@@ -29,12 +29,14 @@ export function attachTabsIndicator(track: HTMLElement): () => void {
     if (!active || !active.offsetWidth || !track.offsetWidth) return;
     // offsetLeft/offsetWidth round to whole pixels, which leaves the block a
     // pixel off a tab sitting on a half pixel; measure the real boxes instead,
-    // undoing any scale an ancestor (a reveal, a hover lift) applies.
+    // undoing any scale an ancestor (a reveal, a hover lift) applies. The block
+    // lives in the bar's scrolled content, so a bar scrolled sideways (phones)
+    // adds its scroll offset back.
     const box = track.getBoundingClientRect();
     const tab = active.getBoundingClientRect();
     const scale = box.width / track.offsetWidth || 1;
-    const left = (tab.left - box.left) / scale - track.clientLeft;
-    const top = (tab.top - box.top) / scale - track.clientTop;
+    const left = (tab.left - box.left) / scale - track.clientLeft + track.scrollLeft;
+    const top = (tab.top - box.top) / scale - track.clientTop + track.scrollTop;
     indicator.style.transform = `translate3d(${left}px, ${top}px, 0)`;
     indicator.style.width = `${tab.width / scale}px`;
     indicator.style.height = `${tab.height / scale}px`;

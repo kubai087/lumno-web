@@ -19,6 +19,7 @@ import {
   LICENSE_URL,
   WEBSITE_GITHUB_URL,
   getSiteStoreVersions,
+  withUtmSource,
 } from "../../lib/site-links";
 
 interface Props {
@@ -117,16 +118,16 @@ const { firefox: firefoxStoreVersion } = await getSiteStoreVersions();
     {
       title: content.footerMoreProjects,
       links: [
-        { label: "Kubai Icons", href: KUBAI_ICONS_URL, external: true },
+        { label: "Kubai Icons", href: withUtmSource(KUBAI_ICONS_URL), external: true },
         {
           label: content.footerAuthorSite,
           // The author's site has Chinese and English pages only.
-          href: locale.startsWith("zh") ? AUTHOR_SITE_URL : AUTHOR_SITE_EN_URL,
+          href: withUtmSource(locale.startsWith("zh") ? AUTHOR_SITE_URL : AUTHOR_SITE_EN_URL),
           external: true,
         },
       ],
     },
-    { title: content.footerFriends, links: FRIEND_LINKS.map((link) => ({ ...link, external: true })) },
+    { title: content.footerFriends, links: FRIEND_LINKS.map((link) => ({ ...link, href: withUtmSource(link.href), external: true })) },
   ]}
   community={{ label: community.label, panel: getCommunityPanel(locale), analyticsLabel: `${analyticsScope}_footer_community` }}
   copyright={content.footerCopyright}

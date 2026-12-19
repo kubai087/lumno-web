@@ -17,6 +17,14 @@ export const AUTHOR_SITE_EN_URL = "https://www.kubai.design/en/";
 /** A friend's site. Plain http until its custom domain serves a valid certificate. */
 export const FRIEND_LINKS = [{ label: "Karl Coding", href: "http://www.leekarl.com/" }] as const;
 
+/** Tags a footer link to another site so that site's analytics can credit visits from Lumno. */
+export const OUTBOUND_UTM_SOURCE = "lumno.kubai.design";
+export function withUtmSource(href: string): string {
+  const url = new URL(href);
+  url.searchParams.set("utm_source", OUTBOUND_UTM_SOURCE);
+  return url.toString();
+}
+
 /** Store versions for the install menu, preferring the ones CI resolved before the build. */
 export function getSiteStoreVersions() {
   return getStoreVersions({

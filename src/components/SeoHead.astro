@@ -141,6 +141,16 @@ const normalizedCurrentHreflang = locale === "en_US" ? "en" : locale.replace("_"
   data-website-id="79a3c9ad-21c1-4e91-8f69-74a3ab07c60a"
   data-domains="lumno.kubai.design"
 ></script>
+<script is:inline>
+  // Session replay and heatmaps. recorder.js has no data-domains option, so load it
+  // only on the live site to keep local and preview sessions out of the recordings.
+  if (location.hostname === "lumno.kubai.design") {
+    const recorder = document.createElement("script");
+    recorder.src = "https://trace.0http.com/recorder.js";
+    recorder.dataset.websiteId = "79a3c9ad-21c1-4e91-8f69-74a3ab07c60a";
+    document.head.appendChild(recorder);
+  }
+</script>
 
 {schemaItems.map((item) => (
   <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />

@@ -4,7 +4,7 @@ Lumno no tiene cuentas ni servidores que almacenen datos de usuarios. Tus pesta�
 
 - No es necesario registrarse ni iniciar sesión. Lumno no recopila tu nombre ni tu dirección de correo electrónico, y no envía estadísticas de uso, clics, identificadores de dispositivo ni informes de errores.
 - El tema, los accesos directos, la elección de fondo y otros ajustes similares se sincronizan a través de tu cuenta del navegador. La sincronización WebDAV está desactivada de forma predeterminada; cuando la activas, tus ajustes completos y los iconos y fondos que has subido se guardan en un servidor que elijas. El historial, los marcadores y las pestañas no se suben.
-- Este sitio web utiliza una herramienta de analítica para conocer el número de visitas y su procedencia. Esto es independiente de la extensión, que no carga ningún script de analítica.
+- Este sitio web utiliza una herramienta de analítica para conocer el número de visitas y su procedencia, y graba reproducciones de sesión y mapas de calor de una parte de las visitas, ocultando lo que escribes en los campos de entrada. Esto es independiente de la extensión, que no carga ningún script de analítica.
 
 Las siguientes solicitudes se envían directamente desde la extensión al servicio correspondiente, sin pasar nunca por nosotros:
 

@@ -4,7 +4,7 @@ O Lumno não tem contas nem servidores que armazenem dados de usuários. Suas gu
 
 - Não é necessário criar uma conta nem fazer login. O Lumno não coleta seu nome nem seu endereço de e-mail e não envia estatísticas de uso, cliques, identificadores de dispositivo nem relatórios de falhas.
 - Tema, atalhos, escolha de papel de parede e configurações semelhantes são sincronizados pela sua conta do navegador. A sincronização WebDAV vem desativada por padrão; quando ativada, suas configurações completas e os ícones e papéis de parede enviados são armazenados em um servidor que você escolher. O histórico, os favoritos e as guias não são enviados.
-- Este site usa uma ferramenta de análise para saber quantas pessoas o visitam e de onde vêm. Isso é independente da extensão, que não carrega nenhum script de análise.
+- Este site usa uma ferramenta de análise para saber quantas pessoas o visitam e de onde vêm, e grava replays de sessão e mapas de calor de parte das visitas, mascarando o que você digita nos campos de entrada. Isso é independente da extensão, que não carrega nenhum script de análise.
 
 As solicitações a seguir são enviadas diretamente da extensão para o serviço correspondente, sem passar por nós:
 

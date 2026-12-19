@@ -4,7 +4,7 @@ Lumno n'a ni comptes ni serveurs qui stockent des données utilisateur. Vos ongl
 
 - Aucune inscription ni connexion n'est requise. Lumno ne collecte ni votre nom ni votre adresse e-mail, et ne transmet aucune statistique d'utilisation, aucun clic, aucun identifiant d'appareil ni aucun rapport de plantage.
 - Le thème, les raccourcis, le choix du fond d'écran et les réglages similaires sont synchronisés par votre compte de navigateur. La synchronisation WebDAV est désactivée par défaut ; lorsqu'elle est activée, l'ensemble de vos réglages ainsi que les icônes et fonds d'écran importés sont stockés sur un serveur de votre choix. L'historique, les favoris et les onglets ne sont pas envoyés.
-- Ce site utilise un outil de mesure d'audience pour connaître le nombre de visiteurs et leur provenance. Cet outil est indépendant de l'extension, qui ne charge aucun script de mesure.
+- Ce site utilise un outil de mesure d'audience pour connaître le nombre de visiteurs et leur provenance, et enregistre des relectures de session et des cartes de chaleur pour une partie des visites, en masquant ce qui est saisi dans les champs de formulaire. Cet outil est indépendant de l'extension, qui ne charge aucun script de mesure.
 
 Les requêtes suivantes sont envoyées directement par l'extension au service concerné, sans jamais passer par nous :
 

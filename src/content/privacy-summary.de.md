@@ -4,7 +4,7 @@ Lumno hat keine Konten und keine Server, auf denen Nutzerdaten gespeichert werde
 
 - Eine Registrierung oder Anmeldung ist nicht erforderlich. Lumno erhebt weder deinen Namen noch deine E-Mail-Adresse und übermittelt keine Nutzungszahlen, Klicks, Gerätekennungen oder Absturzdaten.
 - Design, Shortcuts, Hintergrundauswahl und ähnliche Einstellungen werden über dein Browserkonto synchronisiert. Die WebDAV-Synchronisierung ist standardmäßig deaktiviert; wenn sie aktiviert ist, werden deine vollständigen Einstellungen sowie hochgeladene Symbole und Hintergründe auf einem Server deiner Wahl gespeichert. Verlauf, Lesezeichen und Tabs werden nicht hochgeladen.
-- Diese Website verwendet eine Webanalyse, um die Anzahl der Besuche und deren Herkunft zu messen. Dies ist von der Erweiterung getrennt; die Erweiterung selbst lädt keinerlei Analyseskripte.
+- Diese Website verwendet eine Webanalyse, um die Anzahl der Besuche und deren Herkunft zu messen, und zeichnet für einen Teil der Besuche Sitzungswiedergaben und Heatmaps auf; Eingaben in Formularfeldern werden dabei maskiert. Dies ist von der Erweiterung getrennt; die Erweiterung selbst lädt keinerlei Analyseskripte.
 
 Die folgenden Anfragen gehen direkt von der Erweiterung an den jeweiligen Dienst und nie über uns:
 

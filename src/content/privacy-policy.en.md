@@ -4,10 +4,10 @@ This Privacy Policy ("this Policy") explains how the Lumno browser extension ("t
 
 - **Developer and controller:** Lumno is developed and maintained by an independent developer, Kubai087 (枯白啃设计), who is the controller of the processing described in this Policy.
 - **Contact:** [i@kubai.design](mailto:i@kubai.design). See Section 15.
-- **Effective date:** October 10, 2026.
+- **Effective date:** December 19, 2026.
 - **Governing language:** The Simplified Chinese version of this Policy governs. Other language versions are translations provided for convenience; if they differ, the Simplified Chinese version prevails.
 
-Lumno offers no accounts or cloud storage and runs no servers that store user data. Account sign-in, cloud sync, and product usage analytics were removed from the extension in version 0.9.40.
+Lumno offers no accounts or cloud storage and runs no servers that store extension data. The developer self-hosts only the website's visitor analytics (see Section 6). Account sign-in, cloud sync, and product usage analytics were removed from the extension in version 0.9.40.
 
 In this Policy, "personal information" means any information recorded electronically that relates to an identified or identifiable natural person. Nothing in this Policy limits rights you have under applicable law.
 
@@ -104,7 +104,9 @@ Lumno does not provide cloud sync. Your settings move between devices only in th
 
 ## 6. Website Analytics and Cookies
 
-The website's public pages load the VibeLoft analytics script and may enable Google Analytics (with IP anonymization) at deploy time. These services may process page URLs (including query parameters) and titles, visit times, referring pages, click events, browser language, device and browser type, approximate location, IP addresses, and cookies or similar pseudonymous identifiers.
+The website's public pages load the trace.0http.com analytics script. trace.0http.com is self-hosted and run by the developer, uses no cookies, and counts visits only on `lumno.kubai.design`. It records page URLs (including query parameters) and titles, visit times, referring pages, browser, operating system, device type, screen size, browser language, and the country, region, and city derived from your IP address. Your IP address is used only to derive location and tell visit sessions apart, and is not stored in its original form.
+
+The website's public pages also load the VibeLoft analytics script and may enable Google Analytics (with IP anonymization) at deploy time. These services may process page URLs (including query parameters) and titles, visit times, referring pages, click events, browser language, device and browser type, approximate location, IP addresses, and cookies or similar pseudonymous identifiers.
 
 We use this data only to understand traffic, sources, and performance of the website, and never link it with any data in the extension. The extension itself does not load these scripts. You can block website analytics with your browser's cookie, script-blocking, or tracking-protection features without affecting any extension feature.
 
@@ -138,9 +140,10 @@ The extension stores data in the browser's `chrome.storage.local`, `chrome.stora
 | Settings in browser sync | Kept and deleted by your browser vendor under your browser account and sync settings. |
 | Files on your WebDAV server | Kept on your server until you delete them. Pausing sync, removing a connection, or uninstalling Lumno does not delete them. |
 | Exported settings files | Kept and deleted by you. |
+| Website analytics data in trace.0http.com | Stored on the developer's self-hosted server until the developer deletes it. |
 | Third-party and website analytics data | Kept by each service under its own policy. |
 
-Lumno keeps no personal information about you in any system it controls.
+Apart from the website analytics described in Section 6, Lumno keeps no personal information about you in any system it controls.
 
 ## 9. Your Rights and Choices
 
@@ -152,7 +155,7 @@ You can:
 - Turn off extension sync in your browser to keep settings on one device.
 - Delete data in the extension, clear the extension's data in your browser, or uninstall the extension to remove all local data.
 
-Because Lumno holds no personal information about you, there is usually no Lumno-side data to access, copy, or delete. To exercise rights you may have under applicable law, such as access, portability, correction, deletion, withdrawal of consent, restriction, or objection, or if you have questions about website analytics, contact us as described in Section 15. We will respond within 15 business days of verifying your request, or within any period required by applicable law. You may also lodge a complaint with your local data protection authority. Exercising these rights will never lead to discriminatory treatment.
+Apart from website analytics, Lumno holds no personal information about you. Those analytics use no cookies and keep no original IP addresses, so we usually cannot find the records that relate to you, and there is usually no Lumno-side data to access, copy, or delete. To exercise rights you may have under applicable law, such as access, portability, correction, deletion, withdrawal of consent, restriction, or objection, or if you have questions about website analytics, contact us as described in Section 15. We will respond within 15 business days of verifying your request, or within any period required by applicable law. You may also lodge a complaint with your local data protection authority. Exercising these rights will never lead to discriminatory treatment.
 
 Lumno does not profile you or make automated decisions that produce legal or similarly significant effects on you.
 
@@ -173,7 +176,7 @@ Lumno is intended for a general audience, is not designed for children, and does
 
 ## 12. International Processing
 
-Lumno runs no servers that store user data, so your data is never transferred to systems Lumno controls. Browser vendors, the search, AI, WebDAV, and image services you choose, and GitHub, VibeLoft, and Google Analytics may process data outside your country or region under their own privacy policies and transfer mechanisms.
+Extension data is never transferred to systems Lumno controls. Website analytics are sent to the developer's self-hosted trace.0http.com, whose server may be outside your country or region. Browser vendors, the search, AI, WebDAV, and image services you choose, and GitHub, VibeLoft, and Google Analytics may process data outside your country or region under their own privacy policies and transfer mechanisms.
 
 ## 13. Store User Data Policies
 

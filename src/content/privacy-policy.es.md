@@ -4,10 +4,10 @@ Esta Política de privacidad (la «Política») explica cómo la extensión de n
 
 - **Desarrollador y responsable del tratamiento:** Lumno lo desarrolla y mantiene un desarrollador independiente, Kubai087 (枯白啃设计), responsable del tratamiento descrito en esta Política.
 - **Contacto:** [i@kubai.design](mailto:i@kubai.design). Consulta también la sección 15.
-- **Fecha de entrada en vigor:** 10 de octubre de 2026.
+- **Fecha de entrada en vigor:** 19 de diciembre de 2026.
 - **Idioma de referencia:** la versión en chino simplificado de esta Política es la que rige. Las demás versiones son traducciones informativas; si hay diferencias, prevalece la versión en chino simplificado.
 
-Lumno no ofrece cuentas ni almacenamiento en la nube, y no gestiona servidores que guarden datos de usuarios. El inicio de sesión con cuenta, la sincronización en la nube y las analíticas de uso del producto se eliminaron de la extensión en la versión 0.9.40.
+Lumno no ofrece cuentas ni almacenamiento en la nube, y no gestiona servidores que guarden datos de la extensión. El desarrollador solo aloja por su cuenta la analítica de visitas del sitio web (consulta la sección 6). El inicio de sesión con cuenta, la sincronización en la nube y las analíticas de uso del producto se eliminaron de la extensión en la versión 0.9.40.
 
 En esta Política, «información personal» significa cualquier información registrada electrónicamente que se refiera a una persona física identificada o identificable. Nada de lo dispuesto en esta Política limita los derechos que te reconoce la ley aplicable.
 
@@ -104,7 +104,9 @@ Lumno no ofrece sincronización en la nube. Tus ajustes solo pasan de un disposi
 
 ## 6. Analítica del sitio web y cookies
 
-Las páginas públicas del sitio web cargan el script de analítica de VibeLoft y pueden activar Google Analytics (con anonimización de IP) en el despliegue. Estos servicios pueden tratar las URL de las páginas (incluidos los parámetros de consulta) y sus títulos, las horas de visita, las páginas de referencia, los eventos de clic, el idioma del navegador, el tipo de dispositivo y navegador, la ubicación aproximada, las direcciones IP y cookies o identificadores seudónimos similares.
+Las páginas públicas del sitio web cargan el script de analítica de trace.0http.com. trace.0http.com lo aloja y gestiona el propio desarrollador, no usa cookies y solo cuenta las visitas a `lumno.kubai.design`. Registra las URL de las páginas (incluidos los parámetros de consulta) y sus títulos, las horas de visita, las páginas de referencia, el navegador, el sistema operativo, el tipo de dispositivo, el tamaño de pantalla, el idioma del navegador y el país, la región y la ciudad deducidos de tu dirección IP. La dirección IP solo se usa para deducir la ubicación y distinguir las sesiones de visita, y no se guarda en su forma original.
+
+Las páginas públicas del sitio web también cargan el script de analítica de VibeLoft y pueden activar Google Analytics (con anonimización de IP) en el despliegue. Estos servicios pueden tratar las URL de las páginas (incluidos los parámetros de consulta) y sus títulos, las horas de visita, las páginas de referencia, los eventos de clic, el idioma del navegador, el tipo de dispositivo y navegador, la ubicación aproximada, las direcciones IP y cookies o identificadores seudónimos similares.
 
 Usamos estos datos solo para entender el tráfico, las fuentes y el rendimiento del sitio web, y nunca los vinculamos con datos de la extensión. La extensión en sí no carga estos scripts. Puedes bloquear la analítica del sitio web con las funciones de cookies, bloqueo de scripts o protección contra rastreo de tu navegador sin que ninguna función de la extensión se vea afectada.
 
@@ -138,9 +140,10 @@ La extensión guarda datos en `chrome.storage.local`, `chrome.storage.sync` y el
 | Ajustes en la sincronización del navegador | Los conserva y elimina el fabricante de tu navegador según tu cuenta y tus ajustes de sincronización. |
 | Archivos en tu servidor WebDAV | Se conservan en tu servidor hasta que los elimines. Pausar la sincronización, quitar una conexión o desinstalar Lumno no los elimina. |
 | Archivos de ajustes exportados | Los conservas y eliminas tú. |
+| Datos de analítica del sitio web en trace.0http.com | Se guardan en el servidor que aloja el propio desarrollador hasta que este los elimina. |
 | Datos de terceros y de analítica del sitio web | Cada servicio los conserva según su propia política. |
 
-Lumno no conserva información personal sobre ti en ningún sistema que controle.
+Salvo la analítica del sitio web descrita en la sección 6, Lumno no conserva información personal sobre ti en ningún sistema que controle.
 
 ## 9. Tus derechos y opciones
 
@@ -152,7 +155,7 @@ Puedes:
 - Desactivar la sincronización de extensiones en tu navegador para mantener los ajustes en un solo dispositivo.
 - Eliminar datos en la extensión, borrar los datos de la extensión en tu navegador o desinstalar la extensión para eliminar todos los datos locales.
 
-Como Lumno no tiene información personal sobre ti, normalmente no hay datos en Lumno que consultar, copiar o eliminar. Para ejercer los derechos que te reconozca la ley aplicable, como el acceso, la portabilidad, la rectificación, la supresión, la retirada del consentimiento, la limitación o la oposición, o si tienes preguntas sobre la analítica del sitio web, contáctanos como se indica en la sección 15. Responderemos en un plazo de 15 días hábiles tras verificar tu solicitud, o en el plazo que exija la ley aplicable. También puedes presentar una reclamación ante tu autoridad de protección de datos. Ejercer estos derechos nunca dará lugar a un trato discriminatorio.
+Salvo la analítica del sitio web, Lumno no tiene información personal sobre ti. Esa analítica no usa cookies ni guarda las direcciones IP originales, por lo que normalmente no podemos localizar los registros que te corresponden y no hay datos en Lumno que consultar, copiar o eliminar. Para ejercer los derechos que te reconozca la ley aplicable, como el acceso, la portabilidad, la rectificación, la supresión, la retirada del consentimiento, la limitación o la oposición, o si tienes preguntas sobre la analítica del sitio web, contáctanos como se indica en la sección 15. Responderemos en un plazo de 15 días hábiles tras verificar tu solicitud, o en el plazo que exija la ley aplicable. También puedes presentar una reclamación ante tu autoridad de protección de datos. Ejercer estos derechos nunca dará lugar a un trato discriminatorio.
 
 Lumno no elabora perfiles sobre ti ni toma decisiones automatizadas que produzcan efectos jurídicos sobre ti o te afecten de forma significativa de modo similar.
 
@@ -173,7 +176,7 @@ Lumno está pensado para el público general, no está diseñado para menores y 
 
 ## 12. Tratamiento internacional
 
-Lumno no gestiona servidores que guarden datos de usuarios, por lo que tus datos nunca se transfieren a sistemas que Lumno controle. Los fabricantes de navegadores, los servicios de búsqueda, IA, WebDAV e imágenes que elijas, así como GitHub, VibeLoft y Google Analytics, pueden tratar datos fuera de tu país o región conforme a sus propias políticas de privacidad y mecanismos de transferencia.
+Los datos de la extensión nunca se transfieren a sistemas que Lumno controle. La analítica del sitio web se envía a trace.0http.com, alojado por el propio desarrollador, cuyo servidor puede estar fuera de tu país o región. Los fabricantes de navegadores, los servicios de búsqueda, IA, WebDAV e imágenes que elijas, así como GitHub, VibeLoft y Google Analytics, pueden tratar datos fuera de tu país o región conforme a sus propias políticas de privacidad y mecanismos de transferencia.
 
 ## 13. Políticas de datos de usuario de las tiendas
 

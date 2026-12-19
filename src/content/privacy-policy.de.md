@@ -4,10 +4,10 @@ Diese Datenschutzerklärung („diese Erklärung“) beschreibt, wie die Browser
 
 - **Entwickler und Verantwortlicher:** Lumno wird vom unabhängigen Entwickler Kubai087 (枯白啃设计) entwickelt und gepflegt, der für die in dieser Erklärung beschriebene Verarbeitung verantwortlich ist.
 - **Kontakt:** [i@kubai.design](mailto:i@kubai.design). Siehe auch Abschnitt 15.
-- **Gültig ab:** 10. Oktober 2026.
+- **Gültig ab:** 19. Dezember 2026.
 - **Maßgebliche Sprache:** Maßgeblich ist die vereinfacht-chinesische Fassung dieser Erklärung. Andere Sprachfassungen sind Übersetzungen zur Information; bei Abweichungen gilt die vereinfacht-chinesische Fassung.
 
-Lumno bietet keine Konten und keinen Cloudspeicher an und betreibt keine Server, die Nutzerdaten speichern. Kontoanmeldung, Cloud-Synchronisierung und Nutzungsanalysen wurden in Version 0.9.40 aus der Erweiterung entfernt.
+Lumno bietet keine Konten und keinen Cloudspeicher an und betreibt keine Server, die Daten der Erweiterung speichern. Selbst gehostet wird nur die Besucheranalyse der Website (siehe Abschnitt 6). Kontoanmeldung, Cloud-Synchronisierung und Nutzungsanalysen wurden in Version 0.9.40 aus der Erweiterung entfernt.
 
 „Personenbezogene Daten“ meint in dieser Erklärung alle elektronisch erfassten Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen. Diese Erklärung schränkt keine Rechte ein, die dir nach geltendem Recht zustehen.
 
@@ -104,7 +104,9 @@ Lumno bietet keine Cloud-Synchronisierung. Deine Einstellungen wandern nur auf d
 
 ## 6. Website-Analyse und Cookies
 
-Die öffentlichen Seiten der Website laden das Analyseskript von VibeLoft und können bei der Bereitstellung Google Analytics (mit IP-Anonymisierung) aktivieren. Diese Dienste können Seiten-URLs (einschließlich Abfrageparametern) und Titel, Besuchszeiten, verweisende Seiten, Klickereignisse, Browsersprache, Geräte- und Browsertyp, ungefähren Standort, IP-Adressen sowie Cookies oder ähnliche pseudonyme Kennungen verarbeiten.
+Die öffentlichen Seiten der Website laden das Analyseskript von trace.0http.com. trace.0http.com wird vom Entwickler selbst gehostet und betrieben, verwendet keine Cookies und erfasst nur Besuche auf `lumno.kubai.design`. Es speichert Seiten-URLs (einschließlich Abfrageparametern) und Titel, Besuchszeiten, verweisende Seiten, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Browsersprache sowie Land, Region und Stadt, die aus deiner IP-Adresse abgeleitet werden. Die IP-Adresse dient nur dazu, den Standort abzuleiten und Besuchssitzungen zu unterscheiden, und wird nicht in ihrer ursprünglichen Form gespeichert.
+
+Die öffentlichen Seiten der Website laden außerdem das Analyseskript von VibeLoft und können bei der Bereitstellung Google Analytics (mit IP-Anonymisierung) aktivieren. Diese Dienste können Seiten-URLs (einschließlich Abfrageparametern) und Titel, Besuchszeiten, verweisende Seiten, Klickereignisse, Browsersprache, Geräte- und Browsertyp, ungefähren Standort, IP-Adressen sowie Cookies oder ähnliche pseudonyme Kennungen verarbeiten.
 
 Wir nutzen diese Daten nur, um Zugriffe, Herkunft und Leistung der Website zu verstehen, und verknüpfen sie nie mit Daten in der Erweiterung. Die Erweiterung selbst lädt diese Skripte nicht. Du kannst die Website-Analyse mit den Cookie-, Skriptblocker- oder Trackingschutz-Funktionen deines Browsers blockieren, ohne dass eine Funktion der Erweiterung beeinträchtigt wird.
 
@@ -138,9 +140,10 @@ Die Erweiterung speichert Daten im `chrome.storage.local`, `chrome.storage.sync`
 | Einstellungen in der Browsersynchronisierung | Werden vom Browserhersteller gemäß deinem Browserkonto und deinen Synchronisierungseinstellungen gespeichert und gelöscht. |
 | Dateien auf deinem WebDAV-Server | Bleiben auf deinem Server, bis du sie löschst. Pausieren der Synchronisierung, Trennen der Verbindung oder Deinstallieren von Lumno löscht sie nicht. |
 | Exportierte Einstellungsdateien | Werden von dir aufbewahrt und gelöscht. |
+| Website-Analysedaten in trace.0http.com | Werden auf dem selbst gehosteten Server des Entwicklers gespeichert, bis der Entwickler sie löscht. |
 | Daten von Drittanbietern und der Website-Analyse | Werden von jedem Dienst nach dessen eigener Richtlinie aufbewahrt. |
 
-Lumno speichert in keinem System, das es kontrolliert, personenbezogene Daten über dich.
+Abgesehen von der in Abschnitt 6 beschriebenen Website-Analyse speichert Lumno in keinem System, das es kontrolliert, personenbezogene Daten über dich.
 
 ## 9. Deine Rechte und Wahlmöglichkeiten
 
@@ -152,7 +155,7 @@ Du kannst:
 - Die Synchronisierung von Erweiterungen in deinem Browser ausschalten, damit deine Einstellungen auf einem Gerät bleiben.
 - Daten in der Erweiterung löschen, die Daten der Erweiterung im Browser entfernen oder die Erweiterung deinstallieren, um alle lokalen Daten zu entfernen.
 
-Da Lumno keine personenbezogenen Daten über dich speichert, gibt es auf Seiten von Lumno in der Regel nichts, was eingesehen, kopiert oder gelöscht werden könnte. Um Rechte auszuüben, die dir nach geltendem Recht zustehen – etwa Auskunft, Datenübertragbarkeit, Berichtigung, Löschung, Widerruf der Einwilligung, Einschränkung oder Widerspruch –, oder bei Fragen zur Website-Analyse wende dich bitte wie in Abschnitt 15 beschrieben an uns. Wir antworten innerhalb von 15 Werktagen nach Prüfung deiner Anfrage oder innerhalb der gesetzlich vorgeschriebenen Frist. Du kannst dich außerdem bei der für dich zuständigen Datenschutzaufsichtsbehörde beschweren. Die Ausübung dieser Rechte führt niemals zu einer Benachteiligung.
+Abgesehen von der Website-Analyse speichert Lumno keine personenbezogenen Daten über dich. Diese Analyse verwendet keine Cookies und speichert keine ursprünglichen IP-Adressen, sodass wir die Einträge, die dich betreffen, in der Regel nicht finden können. Auf Seiten von Lumno gibt es daher in der Regel nichts, was eingesehen, kopiert oder gelöscht werden könnte. Um Rechte auszuüben, die dir nach geltendem Recht zustehen – etwa Auskunft, Datenübertragbarkeit, Berichtigung, Löschung, Widerruf der Einwilligung, Einschränkung oder Widerspruch –, oder bei Fragen zur Website-Analyse wende dich bitte wie in Abschnitt 15 beschrieben an uns. Wir antworten innerhalb von 15 Werktagen nach Prüfung deiner Anfrage oder innerhalb der gesetzlich vorgeschriebenen Frist. Du kannst dich außerdem bei der für dich zuständigen Datenschutzaufsichtsbehörde beschweren. Die Ausübung dieser Rechte führt niemals zu einer Benachteiligung.
 
 Lumno erstellt keine Profile über dich und trifft keine automatisierten Entscheidungen, die dir gegenüber rechtliche Wirkung entfalten oder dich in ähnlicher Weise erheblich beeinträchtigen.
 
@@ -173,7 +176,7 @@ Lumno richtet sich an ein allgemeines Publikum, ist nicht für Kinder gestaltet 
 
 ## 12. Verarbeitung im Ausland
 
-Lumno betreibt keine Server, die Nutzerdaten speichern; deine Daten werden daher nie in Systeme übertragen, die Lumno kontrolliert. Browserhersteller, die von dir gewählten Such-, KI-, WebDAV- und Bilddienste sowie GitHub, VibeLoft und Google Analytics können Daten außerhalb deines Landes oder deiner Region nach ihren eigenen Datenschutzerklärungen und Übermittlungsmechanismen verarbeiten.
+Daten der Erweiterung werden nie in Systeme übertragen, die Lumno kontrolliert. Die Website-Analyse wird an das vom Entwickler selbst gehostete trace.0http.com gesendet, dessen Server außerhalb deines Landes oder deiner Region stehen kann. Browserhersteller, die von dir gewählten Such-, KI-, WebDAV- und Bilddienste sowie GitHub, VibeLoft und Google Analytics können Daten außerhalb deines Landes oder deiner Region nach ihren eigenen Datenschutzerklärungen und Übermittlungsmechanismen verarbeiten.
 
 ## 13. Nutzerdatenrichtlinien der Stores
 

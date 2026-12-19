@@ -4,10 +4,10 @@ La présente politique de confidentialité (la «&nbsp;Politique&nbsp;») expliq
 
 - **Développeur et responsable du traitement&nbsp;:** Lumno est développé et maintenu par un développeur indépendant, Kubai087 (枯白啃设计), responsable des traitements décrits dans la présente Politique.
 - **Contact&nbsp;:** [i@kubai.design](mailto:i@kubai.design). Voir aussi la section&nbsp;15.
-- **Date d’entrée en vigueur&nbsp;:** 10&nbsp;octobre&nbsp;2026.
+- **Date d’entrée en vigueur&nbsp;:** 19&nbsp;décembre&nbsp;2026.
 - **Langue de référence&nbsp;:** la version en chinois simplifié de la présente Politique fait foi. Les autres versions sont des traductions fournies à titre indicatif&nbsp;; en cas de divergence, la version en chinois simplifié prévaut.
 
-Lumno ne propose ni compte ni stockage dans le cloud, et n’exploite aucun serveur qui stocke des données d’utilisateurs. La connexion à un compte, la synchronisation dans le cloud et les statistiques d’utilisation du produit ont été retirées de l’extension dans la version 0.9.40.
+Lumno ne propose ni compte ni stockage dans le cloud, et n’exploite aucun serveur qui stocke les données de l’extension. Le développeur n’auto-héberge que la mesure d’audience du site (voir la section&nbsp;6). La connexion à un compte, la synchronisation dans le cloud et les statistiques d’utilisation du produit ont été retirées de l’extension dans la version 0.9.40.
 
 Dans la présente Politique, «&nbsp;données personnelles&nbsp;» désigne toute information enregistrée sous forme électronique se rapportant à une personne physique identifiée ou identifiable. Rien dans cette Politique ne limite les droits que vous confère la loi applicable.
 
@@ -104,7 +104,9 @@ Lumno ne propose pas de synchronisation dans le cloud. Vos réglages ne passent 
 
 ## 6. Mesure d’audience du site et cookies
 
-Les pages publiques du site chargent le script de mesure d’audience de VibeLoft et peuvent activer Google Analytics (avec anonymisation de l’IP) lors du déploiement. Ces services peuvent traiter les URL des pages (paramètres de requête compris) et leurs titres, les heures de visite, les pages de provenance, les clics, la langue du navigateur, le type d’appareil et de navigateur, la localisation approximative, les adresses IP, ainsi que des cookies ou identifiants pseudonymes similaires.
+Les pages publiques du site chargent le script de mesure d’audience de trace.0http.com. trace.0http.com est auto-hébergé et exploité par le développeur, n’utilise aucun cookie et ne mesure que les visites sur `lumno.kubai.design`. Il enregistre les URL des pages (paramètres de requête compris) et leurs titres, les heures de visite, les pages de provenance, le navigateur, le système d’exploitation, le type d’appareil, la taille d’écran, la langue du navigateur, ainsi que le pays, la région et la ville déduits de votre adresse IP. L’adresse IP sert uniquement à déduire la localisation et à distinguer les sessions de visite&nbsp;; elle n’est pas conservée sous sa forme d’origine.
+
+Les pages publiques du site chargent également le script de mesure d’audience de VibeLoft et peuvent activer Google Analytics (avec anonymisation de l’IP) lors du déploiement. Ces services peuvent traiter les URL des pages (paramètres de requête compris) et leurs titres, les heures de visite, les pages de provenance, les clics, la langue du navigateur, le type d’appareil et de navigateur, la localisation approximative, les adresses IP, ainsi que des cookies ou identifiants pseudonymes similaires.
 
 Nous utilisons ces données uniquement pour comprendre la fréquentation, les sources et les performances du site, et ne les associons jamais à des données de l’extension. L’extension elle-même ne charge pas ces scripts. Vous pouvez bloquer la mesure d’audience du site avec les fonctions de gestion des cookies, de blocage de scripts ou de protection contre le pistage de votre navigateur, sans incidence sur les fonctionnalités de l’extension.
 
@@ -138,9 +140,10 @@ L’extension stocke ses données dans `chrome.storage.local`, `chrome.storage.s
 | Réglages dans la synchronisation du navigateur | Conservés et supprimés par l’éditeur de votre navigateur selon votre compte et vos réglages de synchronisation. |
 | Fichiers sur votre serveur WebDAV | Conservés sur votre serveur jusqu’à ce que vous les supprimiez. Suspendre la synchronisation, supprimer une connexion ou désinstaller Lumno ne les supprime pas. |
 | Fichiers de réglages exportés | Conservés et supprimés par vos soins. |
+| Données de mesure d’audience du site dans trace.0http.com | Conservées sur le serveur auto-hébergé du développeur jusqu’à ce qu’il les supprime. |
 | Données des tiers et de mesure d’audience du site | Conservées par chaque service selon sa propre politique. |
 
-Lumno ne conserve aucune donnée personnelle vous concernant dans les systèmes qu’il contrôle.
+En dehors de la mesure d’audience du site décrite à la section&nbsp;6, Lumno ne conserve aucune donnée personnelle vous concernant dans les systèmes qu’il contrôle.
 
 ## 9. Vos droits et vos choix
 
@@ -152,7 +155,7 @@ Vous pouvez&nbsp;:
 - Désactiver la synchronisation des extensions dans votre navigateur pour garder vos réglages sur un seul appareil.
 - Supprimer des données dans l’extension, effacer les données de l’extension dans votre navigateur ou désinstaller l’extension pour supprimer toutes les données locales.
 
-Comme Lumno ne détient aucune donnée personnelle vous concernant, il n’y a généralement rien à consulter, copier ou supprimer côté Lumno. Pour exercer les droits que vous confère la loi applicable — accès, portabilité, rectification, effacement, retrait du consentement, limitation ou opposition — ou pour toute question sur la mesure d’audience du site, contactez-nous comme indiqué à la section&nbsp;15. Nous répondrons dans un délai de 15&nbsp;jours ouvrés après vérification de votre demande, ou dans le délai imposé par la loi applicable. Vous pouvez également introduire une réclamation auprès de votre autorité de protection des données. L’exercice de ces droits n’entraînera jamais de traitement discriminatoire.
+En dehors de la mesure d’audience du site, Lumno ne détient aucune donnée personnelle vous concernant. Cette mesure n’utilise aucun cookie et ne conserve pas les adresses IP d’origine&nbsp;: nous ne pouvons généralement pas retrouver les enregistrements qui vous concernent, et il n’y a donc généralement rien à consulter, copier ou supprimer côté Lumno. Pour exercer les droits que vous confère la loi applicable — accès, portabilité, rectification, effacement, retrait du consentement, limitation ou opposition — ou pour toute question sur la mesure d’audience du site, contactez-nous comme indiqué à la section&nbsp;15. Nous répondrons dans un délai de 15&nbsp;jours ouvrés après vérification de votre demande, ou dans le délai imposé par la loi applicable. Vous pouvez également introduire une réclamation auprès de votre autorité de protection des données. L’exercice de ces droits n’entraînera jamais de traitement discriminatoire.
 
 Lumno ne procède à aucun profilage et ne prend aucune décision automatisée produisant des effets juridiques vous concernant ou vous affectant de manière significative de façon similaire.
 
@@ -173,7 +176,7 @@ Lumno s’adresse au grand public, n’est pas conçu pour les enfants et ne col
 
 ## 12. Traitement international
 
-Lumno n’exploite aucun serveur stockant des données d’utilisateurs&nbsp;: vos données ne sont donc jamais transférées vers des systèmes contrôlés par Lumno. Les éditeurs de navigateurs, les services de recherche, d’IA, WebDAV et d’images que vous choisissez, ainsi que GitHub, VibeLoft et Google Analytics, peuvent traiter des données hors de votre pays ou région selon leurs propres politiques de confidentialité et mécanismes de transfert.
+Les données de l’extension ne sont jamais transférées vers des systèmes contrôlés par Lumno. La mesure d’audience du site est envoyée à trace.0http.com, auto-hébergé par le développeur, dont le serveur peut se trouver hors de votre pays ou région. Les éditeurs de navigateurs, les services de recherche, d’IA, WebDAV et d’images que vous choisissez, ainsi que GitHub, VibeLoft et Google Analytics, peuvent traiter des données hors de votre pays ou région selon leurs propres politiques de confidentialité et mécanismes de transfert.
 
 ## 13. Règles des boutiques relatives aux données utilisateur
 

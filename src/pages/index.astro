@@ -734,6 +734,18 @@ import LanguageHint from "../components/LanguageHint.astro";
         font-weight: 620;
       }
 
+      /* Same tracking as .home-h2 on CJK pages: the Latin value crowds Han characters. */
+      [data-script="cjk"] .hero-copy h1 {
+        letter-spacing: -0.01em;
+      }
+
+      /* The Japanese first line is nine full-width characters: step down so it fits the narrowest phones. */
+      @media (max-width: 359px) {
+        [data-script="cjk"]:lang(ja) .hero-copy h1 {
+          font-size: 30px;
+        }
+      }
+
       .hero-title-line {
         display: block;
         padding-block: 0.1em;

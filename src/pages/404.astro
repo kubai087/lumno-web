@@ -133,6 +133,11 @@ const segments = Object.fromEntries(
     text-wrap: balance;
   }
 
+  /* The script above sets the page language, so this follows :lang() rather than data-script. */
+  .not-found h1:is(:lang(zh), :lang(ja), :lang(ko)) {
+    letter-spacing: -0.01em;
+  }
+
   .not-found__body {
     margin: 14px auto 0;
     max-width: 30em;

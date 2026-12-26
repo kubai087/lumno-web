@@ -29,3 +29,36 @@ test("the folder icon and footer icon draw their shading without SVG filters", (
   }
   assert.doesNotMatch(read("src/components/home/sections/SiteFooter.astro"), /logo\.svg\?raw/);
 });
+
+test("shadows met while scrolling don't animate their softness", () => {
+  const header = read("src/components/site/SiteHeader.astro");
+  const nav = header.slice(header.indexOf("  .top-nav {"), header.indexOf(".top-nav:has("));
+  assert.match(nav, /transition:/);
+  assert.doesNotMatch(nav, /box-shadow \d+ms/);
+
+  const home = read("src/styles/home.css");
+  const softness = [...home.matchAll(/var\(--home-shadow-chip\),\s*(0 6px 14px -6px) rgba/g)].map((match) => match[1]);
+  assert.equal(softness.length, 2, "the utility icon's resting and hover shadows should differ only in colour");
+});
+
+test("the effect warm-up finds the elements it copies", () => {
+  const warmup = read("src/scripts/effect-warmup.ts");
+  const markup = [
+    "src/pages/index.astro",
+    "src/components/ui/hero-parallax.tsx",
+    ...["src/components/home", "src/components/site", "src/components/extension-settings"].flatMap((folder) =>
+      fs.readdirSync(path.join(root, folder), { recursive: true })
+        .filter((file) => /\.(astro|tsx)$/.test(file))
+        .map((file) => path.join(folder, file))),
+  ].map(read).join("\n");
+  const selectors = [...warmup.matchAll(/"((?:\.[\w-]+(?:\[[\w-]+\])* ?)+(?:img)?)"/g)].map((match) => match[1]);
+  assert.ok(selectors.length >= 15);
+  for (const selector of selectors) {
+    for (const [, name] of selector.matchAll(/\.([\w-]+)/g)) {
+      assert.match(markup, new RegExp(`(?<![\\w-])${name}(?![\\w-])`), `${selector} matches nothing on the homepage`);
+    }
+  }
+  assert.match(warmup, /data-home-intro-js/);
+  assert.match(warmup, /lumno:home-intro-complete/);
+  assert.match(read("src/styles/home.css"), /\.effect-warmup\s*\{[^}]*pointer-events:\s*none;/);
+});

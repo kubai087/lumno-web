@@ -578,7 +578,10 @@ html[data-platform="other"] [data-key-mac] {
   border: 1px solid var(--home-hairline-control);
   border-radius: var(--home-radius-sm);
   background: #fff;
-  box-shadow: var(--home-shadow-chip);
+  /* The second shadow is the hover's, still clear: only its colour changes, since every softness on the way would be a separate GPU program. */
+  box-shadow:
+    var(--home-shadow-chip),
+    0 6px 14px -6px rgba(15, 23, 42, 0);
   color: #4b5563;
   transform-origin: top left;
   transition:
@@ -772,6 +775,20 @@ html[data-platform="other"] [data-key-mac] {
   font-size: var(--home-body);
   line-height: var(--home-body-leading);
   text-wrap: pretty;
+}
+
+/* Unseen samples that get the GPU ready for the page below (scripts/effect-warmup.ts). On top, because what is covered isn't drawn. */
+.effect-warmup {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+}
+
+.effect-warmup > * {
+  position: absolute;
 }
 
 /*

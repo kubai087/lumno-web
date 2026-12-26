@@ -544,6 +544,9 @@ import LanguageHint from "../components/LanguageHint.astro";
       import "../scripts/language-preference";
       import "../scripts/language-runtime";
       import "../scripts/home-reveal";
+      import { warmUpEffects } from "../scripts/effect-warmup";
+
+      warmUpEffects();
     </script>
     <script define:vars={{ forcedLocale, routeLanguageMap }}>
       const FORCED_LOCALE = forcedLocale;

@@ -192,7 +192,8 @@ export function parseChromeStoreReviewPage(
   const averageRating = Number.parseFloat(
     textContent(extractClassContent(html, "span", "Vq0ZA")),
   );
-  const ratingCountText = textContent(extractClassContent(html, "p", "xJEoWe"));
+  // Read by its wording: the store moves this count between elements and class names.
+  const ratingCountText = />\s*(\d[\d,]*)\s*个评分\s*</.exec(html)?.[1] ?? "";
   const ratingCount = Number.parseInt(ratingCountText.replace(/\D/g, ""), 10);
   const reviewSections = html.matchAll(
     /<section\b(?=[^>]*\bclass="[^"]*\bT7rvce\b[^"]*")[^>]*>([\s\S]*?)<\/section>/gi,
@@ -274,10 +275,10 @@ export function getChromeStoreReviews(options: ChromeStoreReviewOptions = {}) {
   const request = fetchChromeStoreReviews(fetchImpl, timeoutMs).catch((error) => {
     const message = error instanceof Error ? error.message : String(error);
     console.warn(`[chrome-store-reviews] Live reviews unavailable: ${message}`);
-    if (shouldCache) liveReviewRequest = null;
     return CHROME_STORE_REVIEW_SNAPSHOT;
   });
 
+  // A failure is kept too: every page asks for the reviews, and each retry would wait for the timeout again.
   if (shouldCache) liveReviewRequest = request;
   return request;
 }

@@ -38,7 +38,8 @@ test("Chrome review parser reads live store markup during scheduled static build
     </section>`;
   const html = `
     <span class="Vq0ZA">4.9</span>
-    <p class="xJEoWe">16 个评分</p>
+    <div aria-label="5 星，15 条评分"></div>
+    <span class="OPaHCf">1,016 个评分</span>
     ${reviewCard("review-1", "用户 &amp; 一", 8, "评价一")}
     ${reviewCard("review-2", "用户二", 7, "评价二")}
     ${reviewCard("review-3", "用户三", 6, "评价三")}
@@ -48,7 +49,7 @@ test("Chrome review parser reads live store markup during scheduled static build
 
   assert.equal(snapshot.source, "live");
   assert.equal(snapshot.averageRating, 4.9);
-  assert.equal(snapshot.ratingCount, 16);
+  assert.equal(snapshot.ratingCount, 1016);
   assert.equal(snapshot.reviews.length, 4);
   assert.equal(snapshot.reviews[0].reviewerId, "用户 & 一");
   assert.equal(snapshot.reviews[0].publishedAt, "2026-08-08");

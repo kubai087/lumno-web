@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
  * lib/ordered-dither.ts). The canvas repaints when the image arrives and,
  * debounced, when the box changes size. The container keeps the plain painting
  * as its CSS background, and the canvas fades in over it once data-dither-ready
- * is set (hero-safari-demo.css).
+ * is set (hero-safari-demo.css). When that fade ends, data-dither-settled drops
+ * the background nobody can see any more.
  */
 
 interface DitherShaderProps {
@@ -114,6 +115,11 @@ export function DitherShader({
       requestPaint(RESIZE_DEBOUNCE_MS);
     });
 
+    const onCanvasFadeEnd = (event: TransitionEvent) => {
+      if (event.propertyName === "opacity") host.dataset.ditherSettled = "true";
+    };
+
+    canvas.addEventListener("transitionend", onCanvasFadeEnd);
     document.addEventListener("lumno:home-intro-complete", onIntroComplete);
     image.onload = () => requestPaint(0);
     image.src = src;
@@ -122,6 +128,7 @@ export function DitherShader({
 
     return () => {
       disposed = true;
+      canvas.removeEventListener("transitionend", onCanvasFadeEnd);
       document.removeEventListener("lumno:home-intro-complete", onIntroComplete);
       resizeObserver.disconnect();
       window.clearTimeout(debounceTimer);

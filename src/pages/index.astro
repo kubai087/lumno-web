@@ -87,6 +87,8 @@ const heroOpenSourceAria = githubStars === null
   ? content.heroOpenSource.aria
   : content.heroOpenSource.ariaWithStars.replace("{count}", new Intl.NumberFormat(uiLocale).format(githubStars));
 const localeScript = getLocaleScript(uiLocale);
+// The title's icon draws its shadow in CSS (.hero-title-app-icon): the SVG's own filter chain is slow to paint.
+const heroIconSvg = logoIconSvg.replace(/<filter[\s\S]*?<\/filter>/g, "").replace(/ filter="url\([^"]*\)"/g, "");
 // Chinese pages lead to the WeChat group; every other locale to GitHub and X (lib/community-panel.ts).
 const community = content.community;
 const communityPanel = getCommunityPanel(uiLocale);
@@ -279,7 +281,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         // The full-screen artwork paints before the demo's JS arrives. Honour the skip gestures
         // HeroSafariDemo listens for (a click anywhere, scrolling down, navigation keys) in that
         // window too, instead of dropping them and then playing the whole intro.
-        const skipKeys = new Set(["ArrowDown", "End", "Enter", "Escape", "PageDown", " "]);
+        const skipKeys = new Set(["ArrowDown", "End", "Enter", "Escape", "PageDown", "Tab", " "]);
         const skipEvents = ["click", "wheel", "touchmove", "keydown"];
         const stopEarlySkip = () => skipEvents.forEach((type) => window.removeEventListener(type, skipHomeIntroEarly, true));
         const skipHomeIntroEarly = (event) => {
@@ -368,7 +370,7 @@ import LanguageHint from "../components/LanguageHint.astro";
                 </span>
                 <span class="hero-title-line hero-title-serif-accent">
                   <span class="hero-title-segment">{content.heroTitleSerif.accent}</span>
-                  <span class="hero-title-app-icon" aria-hidden="true" set:html={logoIconSvg}></span>
+                  <span class="hero-title-app-icon" aria-hidden="true" set:html={heroIconSvg}></span>
                 </span>
               </>
             ) : (
@@ -380,7 +382,7 @@ import LanguageHint from "../components/LanguageHint.astro";
                     <span class="hero-title-separator">{heroTitleSeparator}</span>
                   )}
                   {index === heroTitleSegments.length - 1 && (
-                    <span class="hero-title-app-icon" aria-hidden="true" set:html={logoIconSvg}></span>
+                    <span class="hero-title-app-icon" aria-hidden="true" set:html={heroIconSvg}></span>
                   )}
                 </span>
               ))}
@@ -626,6 +628,14 @@ import LanguageHint from "../components/LanguageHint.astro";
       }
 
       /*
+       * The copy can paint before the demo below it has been parsed. Centring it
+       * alone would drop it down the screen and move it up once the demo arrives.
+       */
+      .hero-section:not(:has(> .hero-demo-slot)) {
+        align-content: start;
+      }
+
+      /*
        * Google renders with a viewport stretched far taller than any screen, so a
        * screen-tall hero centred the copy below the edge of its page screenshot.
        */
@@ -640,13 +650,6 @@ import LanguageHint from "../components/LanguageHint.astro";
         max-width: 760px;
         margin: 0 auto;
         text-align: center;
-      }
-
-      .hero-copy > * {
-        transition:
-          opacity 600ms ease-out,
-          translate 680ms cubic-bezier(0.22, 1, 0.36, 1),
-          filter 680ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .hero-open-source {
@@ -665,9 +668,6 @@ import LanguageHint from "../components/LanguageHint.astro";
         text-decoration: none;
         white-space: nowrap;
         transition:
-          opacity 600ms ease-out,
-          translate 680ms cubic-bezier(0.22, 1, 0.36, 1),
-          filter 680ms cubic-bezier(0.22, 1, 0.36, 1),
           color 160ms ease,
           background-color 160ms ease;
       }
@@ -769,6 +769,15 @@ import LanguageHint from "../components/LanguageHint.astro";
         margin-left: clamp(12px, 1.6vw, 20px);
         vertical-align: -0.11em;
         overflow: visible;
+        border-radius: 25%;
+        --lumno-corner-shape: round;
+        /* The icon's own soft blue shadow, in the SVG's 48-unit grid. */
+        --hero-icon-unit: calc(var(--hero-icon-box) / 48);
+        box-shadow:
+          0 var(--hero-icon-unit) calc(var(--hero-icon-unit) * 2) rgba(66, 183, 255, 0.1),
+          calc(var(--hero-icon-unit) * -2) calc(var(--hero-icon-unit) * 3) calc(var(--hero-icon-unit) * 4) rgba(66, 183, 255, 0.09),
+          calc(var(--hero-icon-unit) * -4) calc(var(--hero-icon-unit) * 8) calc(var(--hero-icon-unit) * 5) rgba(66, 183, 255, 0.05),
+          calc(var(--hero-icon-unit) * -7) calc(var(--hero-icon-unit) * 14) calc(var(--hero-icon-unit) * 6) rgba(66, 183, 255, 0.01);
         transform: rotate(4deg);
         transform-origin: 24% 77%;
       }
@@ -915,37 +924,53 @@ import LanguageHint from "../components/LanguageHint.astro";
         opacity: 0;
       }
 
+      /*
+       * The header and the hero copy are painted under the full-screen artwork, not hidden:
+       * the first paint of their text, gradients and shadows makes the GPU compile shaders,
+       * and left until the reveal that work froze the shrinking card. Keep them opaque here;
+       * browsers skip painting a fully transparent layer.
+       */
       html[data-home-intro-js] body[data-home-intro="pending"] .top-nav,
       html[data-home-intro-js] body[data-home-intro="pending"] .hero-copy > * {
-        visibility: hidden;
-        opacity: 0;
-        translate: 0 -16px;
         pointer-events: none;
+        will-change: opacity, translate;
       }
 
-      html[data-home-intro-js] body[data-home-intro="pending"] .hero-copy > * {
-        translate: 0 22px;
-        filter: blur(10px);
+      /* Level with the hero section, which comes later in the page, so the artwork covers it. */
+      html[data-home-intro-js] body[data-home-intro="pending"] .top-nav {
+        z-index: 0;
       }
 
-      html[data-home-intro-js] body[data-home-intro="revealing"] .top-nav {
-        transition-delay: 80ms;
+      html[data-home-intro-js] body:is([data-home-intro="revealing"], [data-home-intro="complete"]) .hero-copy > * {
+        animation: home-hero-enter 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-enter-delay, 0ms) backwards;
       }
 
-      html[data-home-intro-js] body[data-home-intro="revealing"] .hero-open-source {
-        transition-delay: 140ms;
+      html[data-home-intro-js] body:is([data-home-intro="revealing"], [data-home-intro="complete"]) .top-nav[data-nav-surface="hero"] {
+        --hero-enter-shift: -16px;
+        animation: home-hero-enter 620ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
       }
 
-      html[data-home-intro-js] body[data-home-intro="revealing"] .hero-copy h1 {
-        transition-delay: 200ms;
+      .hero-open-source {
+        --hero-enter-delay: 140ms;
       }
 
-      html[data-home-intro-js] body[data-home-intro="revealing"] .hero-description {
-        transition-delay: 300ms;
+      .hero-copy h1 {
+        --hero-enter-delay: 200ms;
       }
 
-      html[data-home-intro-js] body[data-home-intro="revealing"] .hero-actions {
-        transition-delay: 400ms;
+      .hero-description {
+        --hero-enter-delay: 300ms;
+      }
+
+      .hero-actions {
+        --hero-enter-delay: 400ms;
+      }
+
+      @keyframes home-hero-enter {
+        from {
+          opacity: 0;
+          translate: 0 var(--hero-enter-shift, 22px);
+        }
       }
 
       /*
@@ -1284,14 +1309,18 @@ import LanguageHint from "../components/LanguageHint.astro";
         }
 
         html[data-home-intro-js] body[data-home-intro="pending"] main > :not(.hero-section),
-        html[data-home-intro-js] body[data-home-intro="pending"] .site-footer,
-        html[data-home-intro-js] body[data-home-intro="pending"] .top-nav,
-        html[data-home-intro-js] body[data-home-intro="pending"] .hero-copy > * {
+        html[data-home-intro-js] body[data-home-intro="pending"] .site-footer {
           visibility: visible;
           opacity: 1;
-          translate: 0 0;
-          filter: none;
+        }
+
+        html[data-home-intro-js] body[data-home-intro="pending"] .top-nav,
+        html[data-home-intro-js] body[data-home-intro="pending"] .hero-copy > * {
           pointer-events: auto;
+        }
+
+        html[data-home-intro-js] body[data-home-intro="pending"] .top-nav {
+          z-index: var(--home-z-nav);
         }
       }
     </style>

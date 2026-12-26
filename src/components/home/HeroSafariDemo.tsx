@@ -41,6 +41,9 @@ const HOME_INTRO_MOVE_MS = 960;
 const HOME_INTRO_COMPLETION_FALLBACK_MS = HOME_INTRO_MOVE_MS + 240;
 const HOME_INTRO_FALLBACK_MS = 3_600;
 const HOME_INTRO_STABLE_FRAME_COUNT = 8;
+// A visitor who asked to skip is waiting: a shorter layout check, and no holding on for a slow font.
+const HOME_INTRO_SKIP_STABLE_FRAME_COUNT = 2;
+const HOME_INTRO_SKIP_FONT_WAIT_MS = 200;
 const HOME_INTRO_STABLE_FRAME_LIMIT = 120;
 const HOME_INTRO_RECT_EPSILON = 0.5;
 const HOME_INTRO_DESKTOP_SCALE_MAX = 1.32;
@@ -121,13 +124,11 @@ const toDocumentHomeIntroRect = (
 const HERO_SCENE_VARIANTS: Variants = {
   enter: (direction: SceneDirection) => ({
     opacity: 0,
-    filter: "blur(7px)",
     x: direction === "forward" ? 42 : -42,
     scale: 0.997,
   }),
   center: {
     opacity: 1,
-    filter: "blur(0px)",
     x: 0,
     scale: 1,
     transition: {
@@ -137,7 +138,6 @@ const HERO_SCENE_VARIANTS: Variants = {
   },
   exit: (direction: SceneDirection) => ({
     opacity: 0,
-    filter: "blur(7px)",
     x: direction === "forward" ? -32 : 32,
     scale: 0.997,
     transition: {
@@ -150,11 +150,9 @@ const HERO_SCENE_VARIANTS: Variants = {
 const COMMAND_PHASE_VARIANTS: Variants = {
   enter: {
     opacity: 0,
-    filter: "blur(10px)",
   },
   center: {
     opacity: 1,
-    filter: "blur(0px)",
     transition: {
       duration: 0.32,
       ease: [0.22, 1, 0.36, 1],
@@ -162,7 +160,6 @@ const COMMAND_PHASE_VARIANTS: Variants = {
   },
   exit: {
     opacity: 0,
-    filter: "blur(8px)",
     transition: {
       duration: 0.2,
       ease: [0.4, 0, 1, 1],
@@ -1186,6 +1183,7 @@ export function HeroSafariDemo({
   const introResizeObserverRef = useRef<ResizeObserver | null>(null);
   const introTargetRectRef = useRef<HomeIntroRect | null>(null);
   const introRevealRequestedRef = useRef(false);
+  const introSkipRequestedRef = useRef(false);
   const introScrollSkipRequestedRef = useRef(false);
   const introResultsSignaledRef = useRef(false);
   const sceneIndexRef = useRef(initialSceneIndex);
@@ -1510,7 +1508,16 @@ export function HeroSafariDemo({
       // for seconds on slow connections, behind images further down the page
       // and third-party scripts. The stable-frame sampling below still guards
       // the target rect.
-      await document.fonts?.ready;
+      const skipped = introSkipRequestedRef.current;
+      await (skipped
+        ? Promise.race([
+            document.fonts?.ready,
+            new Promise((resolve) => window.setTimeout(resolve, HOME_INTRO_SKIP_FONT_WAIT_MS)),
+          ])
+        : document.fonts?.ready);
+      const requiredStableFrames = skipped
+        ? HOME_INTRO_SKIP_STABLE_FRAME_COUNT
+        : HOME_INTRO_STABLE_FRAME_COUNT;
       if (document.body.dataset.homeIntro !== "pending") {
         return;
       }
@@ -1550,7 +1557,7 @@ export function HeroSafariDemo({
         frameCount += 1;
 
         if (
-          stableFrameCount < HOME_INTRO_STABLE_FRAME_COUNT
+          stableFrameCount < requiredStableFrames
           && frameCount < HOME_INTRO_STABLE_FRAME_LIMIT
         ) {
           introLayoutFrameRef.current = window.requestAnimationFrame(sampleTargetRect);
@@ -1815,6 +1822,7 @@ export function HeroSafariDemo({
       return;
     }
 
+    introSkipRequestedRef.current = true;
     revealHomeIntro();
   }, [revealHomeIntro]);
 
@@ -1825,10 +1833,10 @@ export function HeroSafariDemo({
 
     // The body is scroll-locked until the intro completes. A scroll gesture
     // ends it on the spot instead of waiting out the reveal: the page unlocks
-    // within the same event, so the gesture itself scrolls it. Enter and
-    // Escape only skip, with the usual reveal.
+    // within the same event, so the gesture itself scrolls it. Enter, Escape
+    // and Tab only skip, with the usual reveal.
     const scrollKeys = new Set(["ArrowDown", "End", "PageDown", " "]);
-    const skipKeys = new Set(["Enter", "Escape"]);
+    const skipKeys = new Set(["Enter", "Escape", "Tab"]);
     let unlocked = false;
     const unlock = () => {
       if (unlocked) return;

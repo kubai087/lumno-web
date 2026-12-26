@@ -51,6 +51,7 @@ test("homepage install menu keeps the primary trigger and ordered store links", 
   assert.match(source, /analyticsEvent: "open_chrome_web_store"[\s\S]*analyticsEvent: "open_edge_addons"/);
   assert.match(styles, /\.install-menu \.lumno-settings-select-menu\s*\{[\s\S]*?width:\s*min\(312px,\s*calc\(100vw - 48px\)\);[\s\S]*?padding:\s*6px;/);
   assert.match(styles, /\.install-menu \.lumno-settings-select-option\s*\{[\s\S]*?padding:\s*8px 10px 8px 8px;[\s\S]*?font-size:\s*14px;/);
+  assert.match(styles, /\.lumno-settings-select-menu\[data-open="true"\] \.lumno-settings-badge-accent\s*\{\s*animation:\s*install-menu-recommendation-shine/, "the shine should run only while the menu is open");
   assert.match(styles, /\.lumno-settings-badge-accent\s*\{[\s\S]*?background:\s*[\s\S]*?linear-gradient[\s\S]*?animation:\s*install-menu-recommendation-shine/);
   assert.doesNotMatch(styles, /\.lumno-settings-badge-accent\s*\{[\s\S]*?border:/);
   assert.match(styles, /@media \(prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none;/);
@@ -199,9 +200,12 @@ test("homepage navbar matches the content width and reveals after the hero intro
   );
   assert.match(
     source,
-    /body\[data-home-intro="pending"\] \.top-nav,[\s\S]*?visibility: hidden;[\s\S]*?body\[data-home-intro="revealing"\] \.top-nav[\s\S]*?transition-delay: 80ms;/,
-    "the navbar should stay out of the immersive opening and reveal during the settle transition",
+    /body\[data-home-intro="pending"\] \.top-nav \{\s*z-index: 0;\s*\}[\s\S]*?\[data-home-intro="complete"\]\) \.top-nav\[data-nav-surface="hero"\] \{[\s\S]*?animation: home-hero-enter 620ms [^;]*80ms backwards;/,
+    "the navbar should stay under the immersive opening and enter during the settle transition",
   );
+  const pendingCopy = source.match(/body\[data-home-intro="pending"\] \.hero-copy > \* \{([^}]*)\}/);
+  assert.ok(pendingCopy, "the hero copy should have a pending state");
+  assert.doesNotMatch(pendingCopy[1], /visibility|opacity:/, "the copy should be painted under the artwork before the reveal starts");
   assert.match(
     source,
     /\.top-nav\s*\{[\s\S]*?contain:\s*layout;/,

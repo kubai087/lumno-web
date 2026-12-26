@@ -257,7 +257,6 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     transition:
       opacity 220ms ease,
       translate 340ms var(--release-popover-ease),
-      filter 300ms ease,
       color 160ms ease;
   }
 
@@ -295,18 +294,13 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
   /* The update notice's slow light sweep, across the whole pill until this release is opened. */
   .release-popover-trigger::after {
     position: absolute;
-    inset: -45% -75%;
+    inset: -45% 18.75%;
     content: "";
-    background: linear-gradient(
-      105deg,
-      transparent 38%,
-      rgba(255, 255, 255, 0.5) 48%,
-      rgba(255, 255, 255, 0.7) 50%,
-      rgba(255, 255, 255, 0.5) 52%,
-      transparent 62%
-    );
-    transform: translate3d(-34%, 0, 0) skewX(-16deg);
-    animation: release-popover-sweep 4.8s linear infinite;
+    /* Stops only at 0, 50 and 100%: more of them need a slower GPU program. */
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    transform: translate3d(-136%, 0, 0) skewX(-29deg);
+    /* A few passes, then rest: an endless sweep keeps the GPU busy for as long as the page is open. */
+    animation: release-popover-sweep 4.8s linear 6 forwards;
     pointer-events: none;
   }
 
@@ -316,7 +310,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
 
   @keyframes release-popover-sweep {
     to {
-      transform: translate3d(34%, 0, 0) skewX(-16deg);
+      transform: translate3d(136%, 0, 0) skewX(-29deg);
     }
   }
 
@@ -329,7 +323,6 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
   .release-popover[data-open="true"] .release-popover-trigger {
     opacity: 0;
     translate: 0 8px;
-    filter: blur(6px);
     pointer-events: none;
   }
 
@@ -561,7 +554,6 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     .release-popover[data-hero-visible] .release-popover-trigger {
       opacity: 0;
       translate: 0 8px;
-      filter: blur(6px);
       pointer-events: none;
     }
 

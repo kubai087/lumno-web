@@ -186,6 +186,12 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
       resizeObserver.observe(lane);
     });
 
+    // Rest while out of sight; the margin restarts it before it scrolls into view.
+    new IntersectionObserver(
+      ([entry]) => marquee.toggleAttribute("data-offscreen", !entry.isIntersecting),
+      { rootMargin: "200px" },
+    ).observe(marquee);
+
     const clearHoverPauseTimer = () => {
       if (hoverPauseTimer === undefined) return;
       window.clearTimeout(hoverPauseTimer);
@@ -386,6 +392,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     animation-duration: 44s;
   }
 
+  .chrome-review-marquee[data-offscreen] .chrome-review-marquee__track,
   .chrome-review-marquee[data-hover-paused="true"] .chrome-review-marquee__track,
   .chrome-review-marquee:focus-within .chrome-review-marquee__track {
     animation-play-state: paused;

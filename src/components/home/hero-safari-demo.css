@@ -32,6 +32,8 @@
   filter: none;
   transform-origin: top left;
   will-change: transform;
+  /* A plain round clip moves on the GPU; the continuous corner repaints a full-screen mask every frame. */
+  --lumno-corner-shape: round;
 }
 
 /* Full-screen during the intro: no frame until it settles into the page. */
@@ -236,6 +238,11 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
   opacity: 1;
 }
 
+/* The opaque canvas now covers the box, so the painting under it need not be drawn. */
+.hero-safari-dither[data-dither-settled] {
+  background: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-safari-dither canvas {
     transition: none;
@@ -282,7 +289,7 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
   font-size: 16px;
   line-height: 1;
   pointer-events: none;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 /* The scene picker is a Lumno tab bar (SettingsTabs); only its placement and size live here. */
@@ -376,7 +383,7 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
       .bookmark-focus-demo-phase {
         position: absolute;
         inset: 0;
-        will-change: opacity, filter;
+        will-change: opacity;
       }
 
       .lumno-overlay-panel {
@@ -390,8 +397,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         --onboarding-overlay-scale: 0.96;
         --onboarding-overlay-enter-scale: 0.945;
         --x-ov-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
-        --x-ov-blur: 14px;
-        --x-ov-saturate: 175%;
         --x-ov-border: rgba(0, 0, 0, 0.14);
         --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 6px -1px rgba(15, 23, 42, 0.11), 0 20px 48px -8px rgba(15, 23, 42, 0.15), 0 56px 120px -20px rgba(15, 23, 42, 0.18);
         --x-ov-text: #111827;
@@ -420,8 +425,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         width: min(740px, calc(100% - 48px));
         max-height: min(420px, calc(100% - 62px));
         background: var(--x-ov-bg, rgba(255, 255, 255, 0.95));
-        -webkit-backdrop-filter: blur(var(--x-ov-blur, 24px)) saturate(var(--x-ov-saturate, 165%));
-        backdrop-filter: blur(var(--x-ov-blur, 24px)) saturate(var(--x-ov-saturate, 165%));
         border: 1px solid var(--x-ov-border, rgba(0, 0, 0, 0.08));
         border-radius: var(--x-ov-panel-radius, 26px);
         box-shadow: var(--x-ov-shadow, 0 17px 120px 0 rgba(0, 0, 0, 0.05), 0 32px 44.5px 0 rgba(0, 0, 0, 0.10), 0 80px 120px 0 rgba(0, 0, 0, 0.15));
@@ -434,7 +437,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         line-height: 1;
         overflow: hidden;
         opacity: 0;
-        filter: blur(6px);
         transform: translateX(-50%) translateY(12px) scale(var(--onboarding-overlay-enter-scale, 0.985));
         transform-origin: top center;
         animation: onboarding-overlay-enter 760ms cubic-bezier(0.2, 1, 0.36, 1) 240ms both;
@@ -448,7 +450,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
 
       .lumno-overlay-panel[data-presentation="complete"] {
         opacity: 1;
-        filter: none;
         transform: translateX(-50%) translateY(0) scale(var(--onboarding-overlay-scale, 1));
         animation: none;
       }
@@ -475,7 +476,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         visibility: visible;
         opacity: 1;
         pointer-events: auto;
-        filter: none;
         transform: none;
         animation: none;
       }
@@ -538,7 +538,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         visibility: hidden;
         opacity: 0;
         pointer-events: none;
-        filter: blur(3px);
         transform: translateY(8px) scale(0.992);
         transition:
           background-color 380ms var(--onboarding-overlay-result-hover-ease),
@@ -594,12 +593,10 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
       @keyframes onboarding-overlay-enter {
         0% {
           opacity: 0;
-          filter: blur(6px);
           transform: translateX(-50%) translateY(12px) scale(var(--onboarding-overlay-enter-scale, 0.985));
         }
         100% {
           opacity: 1;
-          filter: blur(0);
           transform: translateX(-50%) translateY(0) scale(var(--onboarding-overlay-scale, 1));
         }
       }
@@ -644,7 +641,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
           visibility: hidden;
           opacity: 0;
           pointer-events: none;
-          filter: blur(3px);
           transform: translateY(8px) scale(0.992);
         }
         1% {
@@ -654,7 +650,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
           visibility: visible;
           opacity: 1;
           pointer-events: auto;
-          filter: blur(0);
           transform: translateY(0);
         }
       }
@@ -707,8 +702,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         --x-ext-search-input-corners:
           var(--x-ov-content-radius) var(--x-ov-content-radius) 0 0;
         --x-ov-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
-        --x-ov-blur: 14px;
-        --x-ov-saturate: 175%;
         --x-ov-border: rgba(0, 0, 0, 0.14);
         --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 6px -1px rgba(15, 23, 42, 0.11), 0 20px 48px -8px rgba(15, 23, 42, 0.15), 0 56px 120px -20px rgba(15, 23, 42, 0.18);
         --x-ov-text: #111827;
@@ -763,8 +756,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         align-items: stretch;
         background: var(--x-ov-bg);
         box-shadow: var(--x-ov-shadow);
-        -webkit-backdrop-filter: blur(var(--x-ov-blur)) saturate(var(--x-ov-saturate));
-        backdrop-filter: blur(var(--x-ov-blur)) saturate(var(--x-ov-saturate));
         overflow: visible;
         opacity: 0;
         transform: translate3d(0, 18px, 0);
@@ -1025,7 +1016,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         visibility: hidden;
         opacity: 0;
         pointer-events: none;
-        filter: blur(3px);
         transform: translateY(8px) scale(0.992);
         animation: onboarding-overlay-row-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--case-delay, 0ms) + var(--site-search-demo-row-delay)) both;
       }
@@ -1136,12 +1126,10 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
       @keyframes onboarding-newtab-section-rise {
         0% {
           opacity: 0;
-          filter: blur(6px);
           transform: translate3d(0, 18px, 0);
         }
         100% {
           opacity: 1;
-          filter: blur(0);
           transform: translate3d(0, 0, 0);
         }
       }
@@ -1230,23 +1218,19 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
       @keyframes site-search-demo-tab-hint-cycle {
         0% {
           opacity: 0;
-          filter: blur(2px);
           transform: translateY(-50%) translateX(8px);
         }
         20%,
         58% {
           opacity: 1;
-          filter: blur(0);
           transform: translateY(-50%) translateX(0);
         }
         66% {
           opacity: 1;
-          filter: blur(0);
           transform: translateY(-50%) translateX(0) scale(0.96);
         }
         100% {
           opacity: 0;
-          filter: blur(2px);
           transform: translateY(-50%) translateX(-8px) scale(0.98);
         }
       }
@@ -1270,10 +1254,18 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         height: 36px;
         opacity: 0;
         transform: rotate(-6deg);
-        filter: drop-shadow(0 12px 16px rgba(15, 23, 42, 0.24));
+      }
+
+      /* The pointer's soft shadow, painted as a gradient instead of a blur filter. */
+      .demo-cursor::before {
+        position: absolute;
+        inset: 0 -12px -26px -8px;
+        background: radial-gradient(closest-side, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0.06) 52%, transparent);
+        content: "";
       }
 
       .demo-cursor svg {
+        position: relative;
         width: 100%;
         height: 100%;
         display: block;
@@ -1555,15 +1547,13 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
   border: 1px solid color-mix(in srgb, var(--green-ink, #4d6653) 10%, transparent);
   border-radius: 999px;
   --lumno-corner-shape: round;
-  background: color-mix(in srgb, #ffffff 72%, transparent);
+  background: color-mix(in srgb, #ffffff 84%, transparent);
   box-shadow: 0 1px 4px color-mix(in srgb, var(--green-ink, #4d6653) 8%, transparent);
   color: color-mix(in srgb, #111827 64%, transparent);
   font: 500 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   transform: translateX(-50%);
   animation: hero-intro-skip-hint-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
   transition: opacity 160ms ease, color 160ms ease, background-color 160ms ease;
@@ -1572,7 +1562,7 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
 .hero-intro-skip-hint:hover,
 .hero-intro-skip-hint:focus-visible {
   color: #111827;
-  background: color-mix(in srgb, #ffffff 90%, transparent);
+  background: color-mix(in srgb, #ffffff 94%, transparent);
 }
 
 .hero-intro-skip-hint:focus-visible {

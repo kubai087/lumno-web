@@ -83,7 +83,7 @@
   border-radius: 8px;
   overflow: hidden;
   background:
-    linear-gradient(110deg, #eef4ff 0%, #eef4ff 38%, #ffffff 50%, #eef4ff 62%, #eef4ff 100%);
+    linear-gradient(110deg, #eef4ff 38%, #ffffff 50%, #eef4ff 62%);
   background-position: 140% 50%;
   background-size: 260% 100%;
   color: #1e3a8a;
@@ -92,6 +92,10 @@
   line-height: 1;
   letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+/* The closed menu stays in the page, so the shine runs only while it is open. */
+.install-menu .lumno-settings-select-menu[data-open="true"] .lumno-settings-badge-accent {
   animation: install-menu-recommendation-shine 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   will-change: background-position;
 }
@@ -108,8 +112,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .install-menu .lumno-settings-badge-accent {
-    animation: none;
     background: #eef4ff;
+  }
+
+  .install-menu .lumno-settings-select-menu[data-open="true"] .lumno-settings-badge-accent {
+    animation: none;
   }
 }
 

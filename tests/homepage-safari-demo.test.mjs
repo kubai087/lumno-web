@@ -125,9 +125,12 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
   assert.match(component, /const viewportTargetRect = toHomeIntroRect\(slot\.getBoundingClientRect\(\)\)/);
   assert.match(component, /visual\.style\.setProperty\("--hero-intro-target-left"/);
   assert.match(component, /HOME_INTRO_STABLE_FRAME_COUNT = 8/);
-  assert.match(component, /await document\.fonts\?\.ready/);
+  assert.match(component, /document\.fonts\?\.ready/);
+  // A skip waits for less: two settled frames, and fonts for a bounded time.
+  assert.match(component, /HOME_INTRO_SKIP_STABLE_FRAME_COUNT = 2/);
+  assert.match(component, /HOME_INTRO_SKIP_FONT_WAIT_MS = 200/);
   assert.match(component, /introResizeObserverRef\.current = new ResizeObserver/);
-  assert.match(component, /stableFrameCount < HOME_INTRO_STABLE_FRAME_COUNT/);
+  assert.match(component, /stableFrameCount < requiredStableFrames/);
   assert.match(component, /const maskKeyframes: Keyframe\[\] = \[\]/);
   assert.match(component, /const contentKeyframes: Keyframe\[\] = \[\]/);
   assert.match(component, /const contentTranslateX = -\(targetRect\.left \* progress\) \/ scaleX/);
@@ -353,6 +356,8 @@ test("hero demo restores the dithered background behind the search overlay", () 
   assert.match(styles, /background:\s*url\("\/assets\/settings-bg-light-monet-newtab\.webp"\) center \/ cover no-repeat,\s*var\(--hero-art-placeholder, none\)/);
   // The dithered canvas fades in over that plain painting once drawn.
   assert.match(styles, /\.hero-safari-dither\[data-dither-ready\] canvas \{\s*opacity: 1;/);
+  // Once the opaque canvas has faded in, the painting under it is no longer drawn.
+  assert.match(styles, /\.hero-safari-dither\[data-dither-settled\] \{\s*background: none;/);
 });
 
 test("dither rendering is throttled and paints a single low-resolution buffer", () => {
@@ -475,7 +480,8 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(component, /data-auto-playing=\{isAutoPlaying \? "true" : "false"\}/);
   assert.match(component, /AnimatePresence custom=\{sceneDirection\} mode="wait"/);
   assert.match(component, /exit=\{reducedMotion \? undefined : "exit"\}/);
-  assert.match(component, /filter: "blur\(7px\)"/);
+  // Each blur radius is a separate GPU program to compile on a first visit.
+  assert.doesNotMatch(component, /filter: "blur\(/);
   assert.match(component, /duration: 0\.2/);
   assert.match(component, /duration: 0\.32/);
   assert.match(component, /highlightBg: "rgb\(236, 236, 237\)"/);

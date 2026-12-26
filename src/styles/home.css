@@ -798,9 +798,10 @@ html[data-platform="other"] [data-key-mac] {
  * than pictures and cards, like the hero copy. No animated blur: every radius it
  * passes through is a separate GPU program, compiled mid-scroll on a first visit.
  *
- * Nothing is hidden until the script arms html[data-home-reveal], which it
- * skips under reduced motion, so those visitors and crawlers get the page as
- * authored. The animation only fills backwards: once it ends the element is
+ * Nothing is hidden until a script arms html[data-home-reveal]: the homepage's
+ * head script when the intro doesn't play, before the first paint, or else
+ * home-reveal.ts. Both skip it under reduced motion, so those visitors and
+ * crawlers get the page as authored. The animation only fills backwards: once it ends the element is
  * back on its own styles, so hover lifts and transitions still work.
  */
 html[data-home-reveal] [data-reveal]:not([data-revealed]) {

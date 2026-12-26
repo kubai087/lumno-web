@@ -210,6 +210,32 @@ import LanguageHint from "../components/LanguageHint.astro";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <LocaleNormalizer />
+    {
+      !forcedLocale && (
+        <script is:inline define:vars={{ routeLanguageMap }}>
+          (() => {
+            // The default route stays stable for first-time visitors and crawlers, whatever their
+            // browser language; a saved choice moves to its own route before anything paints.
+            let storedMode = "";
+            try {
+              storedMode = String(window.localStorage.getItem("_x_extension_language_2024_unique_") || "").trim();
+            } catch (_error) {
+              // Private browsing or blocked storage keeps the default route.
+            }
+            if (!storedMode) return;
+            const browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+            const mode = storedMode.toLowerCase() === "system" ? browserLanguage : storedMode;
+            const targetPath = routeLanguageMap[window.__lumnoNormalizeLocale(mode, "en")];
+            if (targetPath && window.location.pathname !== targetPath) {
+              // The browser keeps drawing this page until the next one arrives: keep the wrong language off screen.
+              document.documentElement.style.display = "none";
+              document.documentElement.setAttribute("data-locale-redirect", "");
+              window.location.replace(`${targetPath}${window.location.search}${window.location.hash}`);
+            }
+          })();
+        </script>
+      )
+    }
     <SeoHead
       title={pageTitle}
       description={pageDescription}
@@ -238,7 +264,8 @@ import LanguageHint from "../components/LanguageHint.astro";
       // measuring what visitors see.
       const isSearchCrawler = /googlebot|google-inspectiontool|bingbot|bingpreview|duckduckbot|applebot|yandexbot|petalbot|slurp|spider|crawler/i.test(navigator.userAgent);
       if (isSearchCrawler) document.documentElement.setAttribute("data-crawler", "");
-      let playHomeIntro = !isSearchCrawler;
+      // A page on its way to another language is not a view: the page it leads to decides about the intro.
+      let playHomeIntro = !isSearchCrawler && !document.documentElement.hasAttribute("data-locale-redirect");
       if (playHomeIntro) {
         try {
           const seenAt = Number(localStorage.getItem(HOME_INTRO_SEEN_KEY)) || 0;
@@ -249,6 +276,31 @@ import LanguageHint from "../components/LanguageHint.astro";
         } catch {}
       }
       document.documentElement.setAttribute(playHomeIntro ? "data-home-intro-js" : "data-home-intro-skip", "");
+      // Without the intro, the hero makes a short entrance of its own (home-hero-enter below). The demo
+      // card rises last; once it has, drop the attribute so nothing later on can start it again.
+      const finishHomeEnter = (event) => {
+        if (event.animationName !== "home-hero-enter" || !event.target.matches(".hero-demo-slot")) return;
+        document.removeEventListener("animationend", finishHomeEnter);
+        document.documentElement.removeAttribute("data-home-enter");
+      };
+      document.addEventListener("animationend", finishHomeEnter);
+      if (!playHomeIntro && !isSearchCrawler) {
+        document.documentElement.setAttribute("data-home-enter", "");
+        // Sections already on screen (a restored scroll position) would show, vanish and fade in
+        // if they waited for that script to hide them. Undone below if the script never arrives.
+        if (typeof IntersectionObserver === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.setAttribute("data-home-reveal", "armed");
+          window.setTimeout(() => {
+            if (document.documentElement.getAttribute("data-home-reveal") === "armed") {
+              document.documentElement.removeAttribute("data-home-reveal");
+            }
+          }, 8000);
+        }
+        // Between pages of this site the bar glides from one to the next (SiteHeader.astro).
+        window.addEventListener("pagereveal", (event) => {
+          if (event.viewTransition) document.documentElement.setAttribute("data-nav-carried", "");
+        }, { once: true });
+      }
       // Shortcut keycaps render both spellings; show Ctrl/Shift instead of ⌘/⇧ off Apple platforms.
       const platformHint = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
       document.documentElement.setAttribute("data-platform", /mac|iphone|ipad|ios/i.test(platformHint) ? "mac" : "other");
@@ -267,6 +319,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         // Settle into the page as a skipped intro would, so the hero card shows from the server HTML.
         document.documentElement.removeAttribute("data-home-intro-js");
         document.documentElement.setAttribute("data-home-intro-skip", "");
+        document.documentElement.setAttribute("data-home-enter", "");
       };
       const liftStalledHomeIntro = () => {
         // Background tabs legitimately pause the intro; only intervene once the page is visible.
@@ -548,8 +601,8 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       warmUpEffects();
     </script>
-    <script define:vars={{ forcedLocale, routeLanguageMap }}>
-      const FORCED_LOCALE = forcedLocale;
+    <script define:vars={{ uiLocale, routeLanguageMap }}>
+      const PAGE_LOCALE = uiLocale;
       const ROUTE_LANGUAGE_MAP = routeLanguageMap;
       const LANGUAGE_STORAGE_KEY = "_x_extension_language_2024_unique_";
 
@@ -575,12 +628,9 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       function setupHomeLanguageRuntime() {
         if (!window.__lumnoLanguagePreference || !window.__lumnoLanguageRuntime) return false;
-        const storedMode = window.__lumnoLanguagePreference.getStoredLanguageMode(LANGUAGE_STORAGE_KEY);
-        // Keep the default canonical page stable for first visits, regardless of
-        // browser language. Explicit routes and saved user choices still win.
-        const initialForcedLocale = FORCED_LOCALE || (!storedMode ? "zh-CN" : null);
         const languageRuntime = window.__lumnoLanguageRuntime.setupLanguageRuntime({
-          forcedLocale: initialForcedLocale,
+          // The head script has already settled the route, so the page's own locale is the language.
+          forcedLocale: PAGE_LOCALE,
           getSystemLocale,
           normalizeLanguageMode,
           routeLanguageMap: ROUTE_LANGUAGE_MAP,
@@ -963,6 +1013,26 @@ import LanguageHint from "../components/LanguageHint.astro";
       html[data-home-intro-js] body:is([data-home-intro="revealing"], [data-home-intro="complete"]) .top-nav[data-nav-surface="hero"] {
         --hero-enter-shift: -16px;
         animation: home-hero-enter 620ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
+      }
+
+      /*
+       * The same entrance when the intro doesn't play, minus the head start the shrinking
+       * artwork takes, with the demo card rising last.
+       */
+      @media (prefers-reduced-motion: no-preference) {
+        html[data-home-enter] .hero-copy > * {
+          animation: home-hero-enter 680ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--hero-enter-delay, 140ms) - 140ms) backwards;
+        }
+
+        html[data-home-enter]:not([data-nav-carried]) body:not(.has-nav-install) .top-nav {
+          --hero-enter-shift: -16px;
+          animation: home-hero-enter 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        }
+
+        html[data-home-enter] .hero-demo-slot {
+          --hero-enter-shift: 32px;
+          animation: home-hero-enter 820ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
+        }
       }
 
       .hero-open-source {

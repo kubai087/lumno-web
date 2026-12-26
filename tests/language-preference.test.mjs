@@ -80,6 +80,24 @@ test("homepage uses the shared language preference helper too", () => {
   assert.doesNotMatch(source, /function applyLanguageMode\(mode, options\)/);
 });
 
+test("a saved language leaves the default route before anything paints", () => {
+  for (const file of ["src/pages/index.astro", "src/pages/release/index.astro", "src/layouts/SitePage.astro"]) {
+    const source = fs.readFileSync(path.join(workspaceRoot, file), "utf8");
+    const headSource = source.slice(0, source.indexOf("</head>"));
+    assert.match(headSource, /style\.display = "none";[\s\S]{0,120}?window\.location\.replace\(`/, file);
+    assert.ok(headSource.indexOf("window.location.replace(`") < headSource.indexOf("<SeoHead"), file);
+  }
+
+  // The page being left must not count as a visit, or the page it leads to would skip its intro.
+  const home = fs.readFileSync(path.join(workspaceRoot, "src/pages/index.astro"), "utf8");
+  assert.match(home, /let playHomeIntro = !isSearchCrawler && !document\.documentElement\.hasAttribute\("data-locale-redirect"\);/);
+});
+
+test("footer language links save the choice so the default route doesn't send readers back", () => {
+  const header = fs.readFileSync(path.join(workspaceRoot, "src/components/site/SiteHeader.astro"), "utf8");
+  assert.match(header, /closest\("\.site-footer__languages"\)\) \{[\s\S]*?localStorage\.setItem\("_x_extension_language_2024_unique_"/);
+});
+
 test("privacy keeps x-default stable until a user has saved a language choice or the extension opens it", () => {
   const source = fs.readFileSync(path.join(workspaceRoot, "src/layouts/SitePage.astro"), "utf8");
   const headSource = source.slice(0, source.indexOf("</head>"));

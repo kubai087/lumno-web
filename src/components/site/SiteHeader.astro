@@ -137,7 +137,15 @@ const {
     (event) => {
       if (!(event.target instanceof Element)) return;
       const link = event.target.closest("#language-menu [data-lang-value], .site-footer__languages a[hreflang], .lang-hint a[hreflang]");
-      if (!link || window.scrollY < 8) return;
+      if (!link) return;
+      // The menu and the suggestion card save the choice themselves. Without it, a footer link to the
+      // default route would send the reader straight back to the language saved before.
+      if (link.closest(".site-footer__languages")) {
+        try {
+          localStorage.setItem("_x_extension_language_2024_unique_", link.getAttribute("hreflang") || "");
+        } catch (_error) {}
+      }
+      if (window.scrollY < 8) return;
       const line = window.scrollY + 96;
       const anchors = [...document.querySelectorAll<HTMLElement>("main section[id], main h2[id], main h3[id]")].filter(
         (element) => /^[a-z][a-z0-9-]*$/.test(element.id),

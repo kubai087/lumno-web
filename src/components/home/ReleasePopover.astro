@@ -326,6 +326,15 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     pointer-events: none;
   }
 
+  /* Without the intro, it follows the hero's own entrance (pages/index.astro). */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-home-enter] .release-popover-trigger {
+      opacity: 0;
+      translate: 0 8px;
+      pointer-events: none;
+    }
+  }
+
   .release-popover-backdrop {
     position: fixed;
     inset: 0;

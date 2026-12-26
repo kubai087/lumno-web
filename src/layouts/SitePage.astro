@@ -95,6 +95,8 @@ import LanguageHint from "../components/LanguageHint.astro";
             if (redirectLocales && !redirectLocales.includes(targetLocale)) return;
             const targetPath = routeLanguageMap[targetLocale];
             if (targetPath && window.location.pathname !== targetPath) {
+              // The browser keeps drawing this page until the next one arrives: keep the wrong language off screen.
+              document.documentElement.style.display = "none";
               window.location.replace(`${targetPath}${window.location.search}${window.location.hash}`);
             }
           })();

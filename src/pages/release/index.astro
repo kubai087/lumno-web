@@ -423,6 +423,8 @@ const STORE_CHIPS = [
             const mode = storedMode && storedMode.toLowerCase() !== "system" ? storedMode : browserLanguage;
             const targetPath = routeLanguageMap[window.__lumnoNormalizeLocale(mode, "en")];
             if (targetPath && window.location.pathname !== targetPath) {
+              // The browser keeps drawing this page until the next one arrives: keep the wrong language off screen.
+              document.documentElement.style.display = "none";
               window.location.replace(`${targetPath}${window.location.search}${window.location.hash}`);
             }
           })();

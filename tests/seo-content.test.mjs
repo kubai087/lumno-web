@@ -201,6 +201,12 @@ test("homepage intro never hides content without JavaScript", () => {
   assert.doesNotMatch(source, /^\s*body\[data-home-intro=/m);
 });
 
+test("homepage hero makes its own entrance when the intro doesn't play", () => {
+  const source = readSource("src/pages/index.astro");
+  assert.match(source, /if \(!playHomeIntro && !isSearchCrawler\) \{\s*document\.documentElement\.setAttribute\("data-home-enter", ""\)/);
+  assert.match(source, /@media \(prefers-reduced-motion: no-preference\) \{\s*html\[data-home-enter\] \.hero-copy > \* \{\s*animation: home-hero-enter/);
+});
+
 test("deploy checkout keeps history for accurate sitemap lastmod", () => {
   assert.match(readSource(".github/workflows/deploy-pages.yml"), /fetch-depth: 0/);
   assert.match(readSource("src/pages/sitemap.xml.ts"), /execFileSync\("git", \["log"/);
@@ -254,7 +260,7 @@ test("homepage shows search crawlers the settled page instead of the intro and s
   const source = readSource("src/pages/index.astro");
   // Crawlers run JS with empty storage, so without this every crawl renders mid-intro with the copy hidden.
   assert.match(source, /const isSearchCrawler = \/googlebot\|google-inspectiontool\|bingbot[^\n]*\.test\(navigator\.userAgent\)/);
-  assert.match(source, /let playHomeIntro = !isSearchCrawler;/);
+  assert.match(source, /let playHomeIntro = !isSearchCrawler && /);
   assert.match(source, /if \(isSearchCrawler\) document\.documentElement\.setAttribute\("data-crawler", ""\)/);
   // Speed tests should keep measuring what visitors see.
   assert.doesNotMatch(source, /const isSearchCrawler = [^\n]*lighthouse/i);

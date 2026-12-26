@@ -200,7 +200,7 @@
   margin: 0;
   color: var(--lumno-panel-text);
   font-size: 16px;
-  font-weight: 550;
+  font-weight: 500;
   line-height: 1.4;
 }
 
@@ -295,7 +295,7 @@
   border-radius: 999px;
   --lumno-corner-shape: round;
   font-size: 12px;
-  font-weight: 550;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   transition: transform 120ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;

@@ -459,7 +459,8 @@ html[data-platform="other"] [data-key-mac] {
 
 .home-part-head__lead {
   color: var(--text-soft, #89919a);
-  font-weight: 550;
+  /* PingFang has no weight between 500 and 600: anything in between renders as synthetic bold. */
+  font-weight: 500;
 }
 
 [data-script="cjk"] .home-part-head__title,

@@ -111,7 +111,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
   ja: {
     pageTitle: "Lumno プライバシーポリシー｜端末内での処理、ブラウザ同期、WebDAV",
     pageDescription:
-      "Lumno にはアカウントもサーバーもありません。タブ、ブックマーク、履歴は端末内で処理され、利用データは収集しません。端末の外に出る通信、ブラウザ同期・WebDAV 同期の範囲、あなたの権利について説明します。",
+      "Lumno にはアカウントもサーバーもありません。タブ、ブックマーク、履歴は端末内で処理され、利用データは収集しません。端末の外に出る通信、同期の範囲、権利を説明します。",
     pageKeywords: ["Lumno プライバシーポリシー", "Chrome 拡張機能 プライバシーポリシー", "ブラウザ拡張機能 プライバシー", "Lumno プライバシー", "Chrome 拡張機能 データ"],
     breadcrumbLabel: "プライバシーポリシー",
     title: "Lumno プライバシーポリシー",
@@ -128,7 +128,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
   ko: {
     pageTitle: "Lumno 개인정보처리방침 | 기기 내 처리, 브라우저 동기화, WebDAV",
     pageDescription:
-      "Lumno에는 계정도 서버도 없습니다. 탭, 북마크, 방문 기록은 기기에만 저장되며 사용 데이터도 수집하지 않습니다. 기기 밖으로 전송되는 요청, 브라우저·WebDAV 동기화, 사용자의 권리를 설명합니다.",
+      "Lumno에는 계정도 서버도 없습니다. 탭, 북마크, 방문 기록은 기기에만 저장되며 사용 데이터도 수집하지 않습니다. 외부 전송, 동기화, 사용자의 권리를 설명합니다.",
     pageKeywords: ["Lumno 개인정보처리방침", "크롬 확장 프로그램 개인정보처리방침", "브라우저 확장 프로그램 개인정보", "Lumno 개인정보", "브라우저 확장 개인정보", "크롬 확장 데이터"],
     breadcrumbLabel: "개인정보처리방침",
     title: "Lumno 개인정보처리방침",
@@ -160,7 +160,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
     },
   },
   fr: {
-    pageTitle: "Politique de confidentialité de Lumno | Données locales, synchro du navigateur et WebDAV",
+    pageTitle: "Politique de confidentialité de Lumno | Données et synchro",
     pageDescription:
       "Ni comptes ni serveurs : onglets, favoris et historique restent sur votre appareil, aucune donnée d'usage n'est collectée. Ce qui le quitte, et vos droits.",
     pageKeywords: ["politique de confidentialité Lumno", "confidentialité extension Chrome", "données personnelles extension navigateur", "confidentialité Lumno", "données extension Chrome"],
@@ -177,7 +177,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
     },
   },
   es: {
-    pageTitle: "Política de privacidad de Lumno | Datos locales, sincronización y WebDAV",
+    pageTitle: "Política de privacidad de Lumno | Datos y sincronización",
     pageDescription:
       "Sin cuentas ni servidores: pestañas, marcadores e historial se quedan en tu dispositivo y no se recopilan datos de uso. Qué sale de él y tus derechos.",
     pageKeywords: ["política de privacidad Lumno", "privacidad extensión Chrome", "privacidad extensión de navegador", "privacidad Lumno", "datos extensión Chrome"],
@@ -194,7 +194,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
     },
   },
   "pt-BR": {
-    pageTitle: "Política de Privacidade do Lumno | Dados locais, sincronização e WebDAV",
+    pageTitle: "Política de Privacidade do Lumno | Dados e sincronização",
     pageDescription:
       "Sem contas nem servidores: guias, favoritos e histórico ficam no seu dispositivo, e nenhum dado de uso é coletado. O que sai dele e quais são seus direitos.",
     pageKeywords: ["política de privacidade Lumno", "privacidade extensão Chrome", "privacidade extensão de navegador", "privacidade do Lumno", "dados de extensão do Chrome"],
@@ -211,7 +211,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
     },
   },
   ru: {
-    pageTitle: "Политика конфиденциальности Lumno — локальные данные, синхронизация и WebDAV",
+    pageTitle: "Политика конфиденциальности Lumno — данные и синхронизация",
     pageDescription:
       "Нет аккаунтов и серверов: вкладки, закладки и история остаются на устройстве, данные об использовании не собираются. Что покидает устройство и ваши права.",
     pageKeywords: ["политика конфиденциальности Lumno", "конфиденциальность расширения Chrome", "персональные данные расширение браузера", "конфиденциальность Lumno", "данные расширения Chrome"],

@@ -43,7 +43,7 @@ const content: GuideLocaleContent = {
   },
   pages: {
     "what-is-lumno": {
-      pageTitle: "Qu'est-ce que Lumno ? Barre de commande et nouvel onglet open source | Aide Lumno",
+      pageTitle: "Lumno, barre de commande et nouvel onglet open source | Aide Lumno",
       pageDescription:
         "Lumno, extension gratuite et open source : ⌘⇧K pour chercher dans vos onglets, favoris et historique ou interroger une IA, et un nouvel onglet personnalisable.",
       keywords: ["Lumno", "barre de commande navigateur", "extension palette de commandes Chrome", "recherche d'onglets", "extension nouvel onglet", "barre de commande Arc"],
@@ -66,7 +66,7 @@ const content: GuideLocaleContent = {
       navTitle: "Ce que Lumno ne fait pas",
     },
     "use-cases": {
-      pageTitle: "Pour qui est Lumno : trop d'onglets, départ d'Arc, développement et écriture | Aide Lumno",
+      pageTitle: "Pour qui est Lumno : trop d'onglets, départ d'Arc, développement | Aide Lumno",
       pageDescription:
         "Usages courants de Lumno : des dizaines d'onglets, le passage depuis Arc, documentation et GitHub, recherche, questions à l'IA et nouvel onglet épuré.",
       keywords: ["cas d'usage Lumno", "trop d'onglets", "alternative à Arc", "extension navigateur développeur", "raccourci pour interroger l'IA"],
@@ -74,7 +74,7 @@ const content: GuideLocaleContent = {
       navTitle: "Cas d'usage",
     },
     faq: {
-      pageTitle: "Questions fréquentes sur Lumno : raccourcis, pages restreintes, nouvel onglet et synchronisation | Aide Lumno",
+      pageTitle: "Questions fréquentes sur Lumno : raccourcis, nouvel onglet | Aide Lumno",
       pageDescription:
         "Questions fréquentes sur Lumno : changer le raccourci, s'il ne fonctionne pas, autres extensions de nouvel onglet, navigateurs, synchronisation et données.",
       keywords: ["Lumno FAQ", "questions fréquentes Lumno", "raccourci extension Chrome ne fonctionne pas", "conflit extension nouvel onglet", "Lumno gratuit"],
@@ -82,7 +82,7 @@ const content: GuideLocaleContent = {
       navTitle: "Questions fréquentes",
     },
     install: {
-      pageTitle: "Installer Lumno depuis le Chrome Web Store, les modules Edge ou les modules Firefox | Aide Lumno",
+      pageTitle: "Installer Lumno sur Chrome, Edge ou Firefox | Aide Lumno",
       pageDescription:
         "Installez Lumno depuis le Chrome Web Store dans Chrome, Dia, Brave ou Arc, depuis les modules Edge dans Edge, ou les modules Firefox dans Firefox et Zen.",
       keywords: ["installer Lumno", "Lumno Chrome Web Store", "Lumno modules Edge", "Lumno modules complémentaires Firefox", "installer une extension Chrome"],
@@ -97,7 +97,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "keyboard-shortcuts": {
-      pageTitle: "Raccourcis clavier de Lumno : par défaut, les modifier et toutes les touches | Aide Lumno",
+      pageTitle: "Raccourcis clavier de Lumno : liste complète et modification | Aide Lumno",
       pageDescription:
         "Lumno s'ouvre avec ⌘⇧K (Ctrl+Maj+K sous Windows), le sélecteur d'onglets avec ⌥Q (Alt+Q). Comment les modifier, et toutes les touches de l'extension.",
       keywords: ["raccourcis Lumno", "modifier raccourci extension Chrome", "chrome://extensions/shortcuts", "Cmd T barre de commande", "ouvrir en arrière-plan"],
@@ -112,7 +112,7 @@ const content: GuideLocaleContent = {
       ],
     },
     sync: {
-      pageTitle: "Synchroniser Lumno entre ordinateurs : synchro du navigateur et WebDAV | Aide Lumno",
+      pageTitle: "Synchroniser Lumno entre ordinateurs : navigateur et WebDAV | Aide Lumno",
       pageDescription:
         "Les réglages de Lumno suivent la synchro du navigateur. Avec WebDAV, emportez aussi icônes, fonds d'écran et citations, via Nextcloud ou un NAS.",
       keywords: ["synchronisation Lumno", "synchro WebDAV", "Nextcloud WebDAV", "synchroniser les réglages d'une extension Chrome", "synchroniser le nouvel onglet"],
@@ -130,7 +130,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "search-tabs-bookmarks-history": {
-      pageTitle: "Chercher dans les onglets ouverts, les favoris et l'historique depuis un seul champ | Aide Lumno",
+      pageTitle: "Chercher onglets, favoris et historique au même endroit | Aide Lumno",
       pageDescription:
         "Appuyez sur ⌘⇧K (Ctrl+Maj+K sous Windows) sur n'importe quelle page pour chercher dans vos onglets ouverts, favoris, historique et sites les plus visités.",
       keywords: ["recherche d'onglets Chrome", "extension recherche favoris", "recherche dans l'historique", "chercher un onglet ouvert", "palette de commandes Chrome"],
@@ -149,7 +149,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "site-search": {
-      pageTitle: "Recherche sur site : tapez un raccourci, appuyez sur Tab, cherchez sur GitHub, YouTube ou ChatGPT | Aide Lumno",
+      pageTitle: "Recherche sur site : raccourci, Tab, puis GitHub | Aide Lumno",
       pageDescription:
         "Lumno intègre 47 raccourcis de recherche. Saisissez gh, yt ou sf puis Tab pour chercher sur GitHub, YouTube ou Stack Overflow, ou interrogez ChatGPT ou Gemini.",
       keywords: ["recherche sur site Chrome", "Tab pour rechercher", "raccourcis de recherche navigateur", "chercher vite sur GitHub", "raccourci ChatGPT", "moteur de recherche personnalisé"],
@@ -165,7 +165,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "tab-switcher": {
-      pageTitle: "Sélecteur d'onglets récents : ⌥Q pour passer d'un onglet récent à l'autre | Aide Lumno",
+      pageTitle: "Sélecteur d'onglets récents avec ⌥Q | Aide Lumno",
       pageDescription:
         "Appuyez sur ⌥Q (Alt+Q sous Windows) pour ouvrir le sélecteur d'onglets récents de Lumno, avec aperçus. Maintenez ⌥, appuyez sur Q, puis relâchez pour basculer.",
       keywords: ["sélecteur d'onglets Chrome", "onglets récents", "Alt Tab pour navigateur", "Arc Ctrl Tab"],
@@ -173,7 +173,7 @@ const content: GuideLocaleContent = {
       navTitle: "Onglets récents",
     },
     "newtab-wallpaper": {
-      pageTitle: "Fonds d'écran du nouvel onglet : tableaux, photo du jour Bing, vos photos et filtres | Aide Lumno",
+      pageTitle: "Fonds d'écran du nouvel onglet : tableaux, Bing, photos | Aide Lumno",
       pageDescription:
         "Changez le fond du nouvel onglet Lumno : tableaux intégrés, photo du jour de Bing, photos sélectionnées ou vos images, avec voile, filtres et aspect de verre.",
       keywords: ["fond d'écran nouvel onglet", "arrière-plan nouvel onglet Chrome", "fond d'écran Bing du jour", "extension nouvel onglet"],
@@ -181,7 +181,7 @@ const content: GuideLocaleContent = {
       navTitle: "Changer le fond d'écran",
     },
     "newtab-bookmarks-shortcuts": {
-      pageTitle: "Raccourcis et favoris du nouvel onglet : ajouter et grouper des sites, trois dispositions | Aide Lumno",
+      pageTitle: "Raccourcis et favoris du nouvel onglet | Aide Lumno",
       pageDescription:
         "Ajoutez vos sites en raccourcis sur le nouvel onglet Lumno, choisissez les icônes, rangez-les en groupes ou dossiers et affichez vos favoris en liste ou barre.",
       keywords: ["raccourcis nouvel onglet", "groupes de raccourcis", "favoris nouvel onglet", "barre de favoris Chrome", "dossiers de favoris", "masquer les favoris du nouvel onglet"],
@@ -189,7 +189,7 @@ const content: GuideLocaleContent = {
       navTitle: "Raccourcis et favoris",
     },
     "newtab-frequent-sites": {
-      pageTitle: "Sites fréquents et cartes de progression : épingler des sites, reprendre une série | Aide Lumno",
+      pageTitle: "Sites fréquents et cartes de progression | Aide Lumno",
       pageDescription:
         "Le nouvel onglet Lumno affiche vos sites fréquents ou récents. Épinglez-en jusqu'à trois ; pour une série ou un feuilleton, la carte passe à l'épisode suivant.",
       keywords: ["sites les plus visités nouvel onglet", "suivre une série", "progression web novel", "épingler des sites", "masquer les cartes du nouvel onglet"],
@@ -197,14 +197,14 @@ const content: GuideLocaleContent = {
       navTitle: "Sites fréquents et progression",
     },
     "newtab-clock-zen": {
-      pageTitle: "Horloge, citation du jour et mode Zen : un nouvel onglet réduit au champ de recherche | Aide Lumno",
+      pageTitle: "Horloge, citation du jour et mode Zen du nouvel onglet | Aide Lumno",
       pageDescription: "Une horloge et des citations de votre fichier dans le nouvel onglet Lumno. Saisissez /zen pour ne garder que la recherche, ou /present pour cacher vos favoris.",
       keywords: ["horloge nouvel onglet", "citation du jour nouvel onglet", "nouvel onglet minimaliste", "mode Zen", "nouvel onglet concentration", "mode présentation"],
       title: "Horloge, citations et mode Zen",
       navTitle: "Horloge, citations et Zen",
     },
     "newtab-other-extensions": {
-      pageTitle: "Utiliser une autre extension de nouvel onglet avec la barre de commande de Lumno | Aide Lumno",
+      pageTitle: "Utiliser Lumno avec une autre extension de nouvel onglet | Aide Lumno",
       pageDescription:
         "Gardez Momentum, Tabliss ou une autre extension de nouvel onglet et la seule barre de commande de Lumno : activez l'autre après Lumno et conservez le choix.",
       keywords: ["conflit extension nouvel onglet", "nouvel onglet Chrome modifié par une extension", "barre de commande Lumno seule", "Momentum", "Tabliss"],
@@ -212,7 +212,7 @@ const content: GuideLocaleContent = {
       navTitle: "Autre extension de nouvel onglet",
     },
     "selection-actions": {
-      pageTitle: "Actions rapides sur la sélection : faire expliquer, traduire ou résumer un texte par l'IA | Aide Lumno",
+      pageTitle: "Expliquer, traduire ou résumer un texte avec l'IA | Aide Lumno",
       pageDescription:
         "Sélectionnez du texte : Lumno propose des actions d'IA (Translate, Explain, Summarize). Il vérifie d'abord sur l'appareil, le bouton n'apparaît pas toujours.",
       keywords: ["sélection de texte IA", "traduire la sélection", "expliquer un texte sélectionné", "extension Chrome sélection IA", "résumer la sélection"],
@@ -220,7 +220,7 @@ const content: GuideLocaleContent = {
       navTitle: "Actions rapides sur la sélection",
     },
     "auto-pip": {
-      pageTitle: "Image dans l'image automatique : les vidéos continuent dans une petite fenêtre quand vous changez d'onglet | Aide Lumno",
+      pageTitle: "Image dans l'image automatique au changement d'onglet | Aide Lumno",
       pageDescription:
         "Changez d'onglet pendant une vidéo : elle passe en image dans l'image, puis revient à votre retour. Déclenchement, exceptions et désactivation.",
       keywords: ["image dans l'image automatique", "extension Chrome image dans l'image", "vidéo fenêtre flottante", "Arc image dans l'image", "changer d'onglet vidéo"],
@@ -228,7 +228,7 @@ const content: GuideLocaleContent = {
       navTitle: "Image dans l'image automatique",
     },
     "link-preview": {
-      pageTitle: "Aperçu des liens : ouvrir un lien dans une petite fenêtre avec Maj+clic | Aide Lumno",
+      pageTitle: "Aperçu des liens dans une petite fenêtre avec Maj+clic | Aide Lumno",
       pageDescription:
         "Maj+clic sur un lien l'ouvre dans une petite fenêtre au-dessus de la page. Fermez-la, ou déplacez-la dans un nouvel onglet ou en écran partagé.",
       keywords: ["aperçu des liens", "voir un lien sans ouvrir d'onglet", "Maj clic lien", "extension Chrome aperçu de lien", "alternative à Arc Peek"],
@@ -236,7 +236,7 @@ const content: GuideLocaleContent = {
       navTitle: "Aperçu des liens",
     },
     "web-clip": {
-      pageTitle: "Capture web : garder une partie de page dans une fenêtre flottante | Aide Lumno",
+      pageTitle: "Capture web : une partie de page en fenêtre flottante | Aide Lumno",
       pageDescription:
         "La capture web place un tableau, du code ou un graphique dans une fenêtre flottante visible quand vous changez d'onglet. Activation, utilisation et limites.",
       keywords: ["capture web", "Document Picture-in-Picture", "fenêtre flottante extension Chrome", "épingler une partie de page", "image dans l'image élément"],
@@ -266,7 +266,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "browser-compatibility": {
-      pageTitle: "Compatibilité des navigateurs : Chrome, Edge, Dia, Brave, Firefox et Safari | Aide Lumno",
+      pageTitle: "Navigateurs compatibles : Chrome, Edge, Dia, Firefox | Aide Lumno",
       pageDescription:
         "Lumno fonctionne entièrement dans Chrome, Edge, Brave, Arc, Vivaldi et autres Chromium. Pas de nouvel onglet dans Dia, des manques dans Firefox, pas de Safari.",
       keywords: ["compatibilité Lumno", "extension Dia", "extension Edge", "version Firefox", "extension Chromium"],
@@ -274,7 +274,7 @@ const content: GuideLocaleContent = {
       navTitle: "Compatibilité des navigateurs",
     },
     "security-open-source": {
-      pageTitle: "Sécurité et open source : code GPL-3.0, autorisations, Manifest V3 | Aide Lumno",
+      pageTitle: "Sécurité et open source : GPL-3.0 et autorisations | Aide Lumno",
       pageDescription:
         "Lumno est open source sous GPL-3.0 sur GitHub, construit sur Manifest V3 sans code distant. Il ne demande que les autorisations nécessaires.",
       keywords: ["Lumno open source", "sécurité Lumno", "autorisations extension Chrome", "Manifest V3"],

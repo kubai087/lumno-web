@@ -45,7 +45,7 @@ const content: GuideLocaleContent = {
     "what-is-lumno": {
       pageTitle: "Lumno 是什麼：開源的瀏覽器命令列與新分頁擴充功能｜Lumno 說明中心",
       pageDescription:
-        "Lumno 是免費開源的瀏覽器擴充功能，在任何網頁按 ⌘⇧K 叫出命令列，搜尋分頁、書籤和瀏覽紀錄，直接在網站內搜尋或問 AI，還有可自訂的新分頁。支援 Chrome、Edge、Dia 等 Chromium 瀏覽器和 Firefox。",
+        "Lumno 是免費開源的瀏覽器擴充功能，按 ⌘⇧K 叫出命令列，搜尋分頁、書籤和瀏覽紀錄，或問 AI，還有可自訂的新分頁。支援 Chrome、Edge、Dia 和 Firefox。",
       keywords: ["Lumno", "瀏覽器命令列", "Chrome 命令列擴充功能", "聚焦搜尋", "新分頁擴充功能", "Arc 命令列"],
       title: "Lumno 是什麼",
       navTitle: "Lumno 是什麼",
@@ -82,9 +82,9 @@ const content: GuideLocaleContent = {
       navTitle: "常見問題",
     },
     install: {
-      pageTitle: "安裝 Lumno：從 Chrome 線上應用程式商店、Edge 附加元件或 Firefox 附加元件安裝｜Lumno 說明中心",
+      pageTitle: "安裝 Lumno：Chrome、Edge 和 Firefox 的安裝方法｜Lumno 說明中心",
       pageDescription:
-        "在 Chrome、Dia、Brave、Arc 中從 Chrome 線上應用程式商店安裝 Lumno，在 Edge 中從 Microsoft Edge 附加元件安裝，在 Firefox 和 Zen 中從 Firefox 附加元件安裝。安裝後會開啟歡迎頁，按 ⌘⇧K 即可開始使用。",
+        "從 Chrome 線上應用程式商店、Microsoft Edge 附加元件或 Firefox 附加元件安裝 Lumno，Dia、Brave、Arc 和 Zen 也能使用。安裝後按 ⌘⇧K 即可開始使用。",
       keywords: ["安裝 Lumno", "Lumno Chrome 線上應用程式商店", "Lumno Edge 附加元件", "Lumno Firefox 附加元件", "安裝 Chrome 擴充功能"],
       title: "安裝 Lumno",
       navTitle: "安裝 Lumno",
@@ -99,7 +99,7 @@ const content: GuideLocaleContent = {
     "keyboard-shortcuts": {
       pageTitle: "Lumno 快速鍵大全：預設快速鍵、修改方式與所有按鍵｜Lumno 說明中心",
       pageDescription:
-        "Lumno 預設用 ⌘⇧K（Windows 為 Ctrl+Shift+K）叫出命令列，用 ⌥Q（Windows 為 Alt+Q）開啟最近分頁切換器，可以在 chrome://extensions/shortcuts 修改，也能改成 ⌘T。附命令列、新分頁、切換器和網頁剪裁中的所有按鍵，以及在背景開啟等對應的滑鼠操作。",
+        "Lumno 預設用 ⌘⇧K（Windows 為 Ctrl+Shift+K）叫出命令列，⌥Q（Alt+Q）開啟最近分頁切換器。說明修改方法，附命令列、新分頁、切換器和網頁剪裁的所有按鍵。",
       keywords: ["Lumno 快速鍵", "修改 Chrome 擴充功能快速鍵", "chrome://extensions/shortcuts", "⌘T 命令列", "在背景開啟分頁"],
       title: "快速鍵",
       navTitle: "快速鍵",
@@ -140,7 +140,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "site-search": {
-      pageTitle: "站內搜尋：輸入簡稱按 Tab，直接在 GitHub、YouTube、維基百科中搜尋｜Lumno 說明中心",
+      pageTitle: "站內搜尋：輸入簡稱按 Tab，直接搜尋 GitHub、YouTube｜Lumno 說明中心",
       pageDescription:
         "Lumno 內建 47 個搜尋入口：輸入 gh、yt、zw 等簡稱後按 Tab，就能直接在 GitHub、YouTube、維基百科中搜尋，也能把問題直接送給 ChatGPT、Gemini、DeepSeek。附簡稱列表。",
       keywords: ["Chrome 站內搜尋", "Tab 鍵站內搜尋", "瀏覽器搜尋捷徑", "快速搜尋 GitHub", "快速問 ChatGPT", "自訂搜尋引擎"],
@@ -165,14 +165,14 @@ const content: GuideLocaleContent = {
     "newtab-wallpaper": {
       pageTitle: "新分頁桌布：內建名畫、Bing 每日桌布、本機圖片和濾鏡｜Lumno 說明中心",
       pageDescription:
-        "在 Lumno 新分頁的外觀設定中更換桌布：內建名畫與插畫、Bing 每日桌布、精選攝影、本機圖片或圖片連結，還能調整遮罩和濾鏡，深色、淺色模式分開設定，也能給搜尋框和卡片換上壓克力或液態玻璃材質。",
+        "更換 Lumno 新分頁的桌布：內建名畫與插畫、Bing 每日桌布、精選攝影或本機圖片，可調整遮罩和濾鏡，深色、淺色模式分開設定，還有玻璃材質可選。",
       keywords: ["新分頁桌布", "Chrome 新分頁背景", "Bing 每日桌布", "新分頁擴充功能", "液態玻璃", "壓克力"],
       title: "更換桌布",
       navTitle: "更換桌布",
     },
     "newtab-bookmarks-shortcuts": {
       pageTitle: "新分頁的捷徑和書籤：新增網站、分組與三種書籤版面｜Lumno 說明中心",
-      pageDescription: "在 Lumno 新分頁加入常用網站的捷徑、自訂圖示、依用途分成群組、把捷徑合併成資料夾，並以多層資料夾、多層級列表或頂端書籤列三種版面瀏覽書籤，也可以調整顯示行數或隱藏書籤。",
+      pageDescription: "在 Lumno 新分頁加入網站捷徑、自訂圖示、分成群組並合併成資料夾，以多層資料夾、多層級列表或頂端書籤列瀏覽書籤，也可以調整行數或隱藏書籤。",
       keywords: ["新分頁捷徑", "捷徑群組", "新分頁書籤", "Chrome 書籤列", "書籤資料夾", "隱藏新分頁書籤"],
       title: "捷徑和書籤",
       navTitle: "捷徑和書籤",
@@ -187,7 +187,7 @@ const content: GuideLocaleContent = {
     },
     "newtab-clock-zen": {
       pageTitle: "時鐘、每日名句和 Zen 模式：讓新分頁只留搜尋框｜Lumno 說明中心",
-      pageDescription: "在 Lumno 新分頁顯示時鐘和每日名句：來自一言的文學和詩詞，或者匯入自己的 TXT、Markdown 句庫。在搜尋框輸入 /zen 進入 Zen 模式，只留下搜尋框；分享螢幕時輸入 /present 開啟簡報模式，隱藏書籤和瀏覽紀錄。",
+      pageDescription: "在 Lumno 新分頁顯示時鐘和每日名句，也可以匯入自己的句庫。輸入 /zen 只留下搜尋框；分享螢幕時輸入 /present，隱藏書籤和瀏覽紀錄。",
       keywords: ["新分頁時鐘", "每日一句", "自訂名言", "極簡新分頁", "Zen 模式", "簡報模式"],
       title: "時鐘、名句和 Zen 模式",
       navTitle: "時鐘、名句和 Zen 模式",
@@ -203,7 +203,7 @@ const content: GuideLocaleContent = {
     "selection-actions": {
       pageTitle: "選字快捷操作：選取文字，讓 AI 解釋、翻譯或摘要｜Lumno 說明中心",
       pageDescription:
-        "在網頁上選取文字後，Lumno 會依照內容提供解答、翻譯、解釋、總結、研究或計算等 AI 操作，可選 ChatGPT、DeepSeek 等。Lumno 先在本機判斷是否需要顯示操作，不會每次選字都顯示。",
+        "在網頁上選取文字後，Lumno 會依照內容提供解答、翻譯、解釋、總結等 AI 操作，可選 ChatGPT、DeepSeek 等。是否顯示由本機判斷，不會每次選字都出現。",
       keywords: ["選字翻譯", "選字 AI", "選取文字 AI 解釋", "瀏覽器選字擴充功能", "選字摘要"],
       title: "選字快捷操作",
       navTitle: "選字快捷操作",
@@ -211,7 +211,7 @@ const content: GuideLocaleContent = {
     "auto-pip": {
       pageTitle: "影片自動子母畫面：切換分頁時影片自動以小視窗播放｜Lumno 說明中心",
       pageDescription:
-        "在網頁上看影片時切換到其他分頁，影片會自動進入子母畫面小視窗繼續播放，切回來時自動收起。說明觸發條件、不會觸發的網站、在 Helium 等瀏覽器中沒有反應時的設定方法，以及開關位置。",
+        "看影片時切換到其他分頁，影片會自動進入子母畫面小視窗繼續播放，切回來時自動收起。說明觸發條件、不會觸發的網站、沒有反應時的設定方法和開關位置。",
       keywords: ["自動子母畫面", "Chrome 子母畫面擴充功能", "切換分頁影片小視窗", "Arc 自動子母畫面", "影片浮動視窗"],
       title: "影片自動子母畫面",
       navTitle: "影片自動子母畫面",
@@ -227,7 +227,7 @@ const content: GuideLocaleContent = {
     "web-clip": {
       pageTitle: "網頁剪裁：把網頁的一部分放進浮動視窗對照查看｜Lumno 說明中心",
       pageDescription:
-        "網頁剪裁可以把表格、程式碼或圖表等網頁內容放進浮動視窗，切換分頁時也一直顯示，原網頁更新時同步重新整理。說明如何開啟、在命令列輸入 /clip 選取內容、使用浮動視窗，以及有哪些限制。",
+        "網頁剪裁可以把表格、程式碼或圖表等網頁內容放進浮動視窗，切換分頁時也一直顯示。說明如何開啟、輸入 /clip 選取內容、使用浮動視窗，以及有哪些限制。",
       keywords: ["網頁剪裁", "文件子母畫面", "網頁 浮動視窗", "Chrome 擴充功能 子母畫面", "網頁 對照查看"],
       title: "網頁剪裁",
       navTitle: "網頁剪裁",
@@ -235,7 +235,7 @@ const content: GuideLocaleContent = {
     "arc-command-bar": {
       pageTitle: "Arc 停止服務後怎麼搬家：匯出資料、選瀏覽器與快速鍵對照｜Lumno 說明中心",
       pageDescription:
-        "Arc 將於 2026 年 12 月 22 日停止服務。了解停止服務時間表、換到 Dia 或其他瀏覽器前如何匯出資料，以及如何用 Lumno 在 Chrome、Dia、Edge 中繼續使用 Arc 式命令列，附 Arc 快速鍵對照表。",
+        "Arc 將於 2026 年 12 月 22 日停止服務。了解停止服務時間表、如何匯出資料，以及如何用 Lumno 在 Chrome、Dia、Edge 中繼續使用 Arc 式命令列，附快速鍵對照表。",
       keywords: ["Arc 停止服務", "Arc 關閉", "Arc 瀏覽器替代", "Arc 匯出資料", "Arc 搬到 Chrome", "Arc 命令列替代", "Arc 快速鍵"],
       title: "從 Arc 搬家",
       navTitle: "從 Arc 搬家",
@@ -257,7 +257,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "瀏覽器相容性：Chrome、Edge、Dia、Brave、Firefox 與 Safari｜Lumno 說明中心",
       pageDescription:
-        "Lumno 在 Chrome、Edge、Brave、Arc、Vivaldi 等 Chromium 瀏覽器中可以使用全部功能；Dia 無法使用新分頁；Firefox 版已在 Firefox 附加元件上架，有部分限制；暫不支援 Safari 和手機瀏覽器。",
+        "Lumno 在 Chrome、Edge、Brave、Arc 等 Chromium 瀏覽器中可以使用全部功能；Dia 無法使用新分頁；Firefox 版有部分限制；暫不支援 Safari 和手機瀏覽器。",
       keywords: ["Lumno 相容性", "Dia 擴充功能", "Edge 擴充功能", "Firefox 版", "Chromium 擴充功能"],
       title: "瀏覽器相容性",
       navTitle: "瀏覽器相容性",

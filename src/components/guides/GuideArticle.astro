@@ -12,6 +12,7 @@ import {
   GUIDE_LOCALES,
   GUIDE_SLUGS,
   buildGuideRouteLanguageMap,
+  fitGuideTitle,
   getGuideContent,
   getGuidePath,
   getGuideScreenshot,
@@ -210,7 +211,7 @@ const structuredData = [
   seoPath={seoPath}
   routeLanguageMap={buildGuideRouteLanguageMap(slug)}
   alternateLocales={GUIDE_LOCALES}
-  title={page.pageTitle}
+  title={fitGuideTitle(page.pageTitle)}
   description={page.pageDescription}
   keywords={buildPageKeywords(page.keywords)}
   type="article"

@@ -66,7 +66,7 @@ const content: GuideLocaleContent = {
       navTitle: "What Lumno can't do",
     },
     "use-cases": {
-      pageTitle: "Who Lumno is for: too many tabs, leaving Arc, developers and writers | Lumno Help",
+      pageTitle: "Who Lumno is for: too many tabs, leaving Arc, developers | Lumno Help",
       pageDescription:
         "Where Lumno helps most: dozens of open tabs, moving from Arc to Chrome or Dia, developers in docs and GitHub, research and writing, AI, and a calm new tab.",
       keywords: ["Lumno use cases", "too many tabs", "Arc alternative", "developer browser extension", "ask AI shortcut"],
@@ -82,7 +82,7 @@ const content: GuideLocaleContent = {
       navTitle: "FAQ",
     },
     install: {
-      pageTitle: "Install Lumno from the Chrome Web Store, Edge Add-ons or Firefox Add-ons | Lumno Help",
+      pageTitle: "Install Lumno on Chrome, Edge or Firefox | Lumno Help",
       pageDescription:
         "Install Lumno from the Chrome Web Store for Chrome, Dia, Brave or Arc, from Edge Add-ons for Edge, or from Firefox Add-ons for Firefox and Zen.",
       keywords: ["install Lumno", "Lumno Chrome Web Store", "Lumno Edge Add-ons", "Lumno Firefox Add-ons", "install Chrome extension"],
@@ -97,7 +97,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "keyboard-shortcuts": {
-      pageTitle: "Lumno keyboard shortcuts: defaults, how to change them, and every key | Lumno Help",
+      pageTitle: "Lumno keyboard shortcuts: defaults, changes and every key | Lumno Help",
       pageDescription:
         "Lumno opens with ⌘⇧K (Ctrl+Shift+K on Windows) and its tab switcher with ⌥Q (Alt+Q). How to change them, plus every key in the command bar and new tab.",
       keywords: ["Lumno shortcuts", "change Chrome extension shortcut", "chrome://extensions/shortcuts", "Cmd T command bar", "open in background tab"],
@@ -149,7 +149,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "site-search": {
-      pageTitle: "Site search: type a shortcut, press Tab, search GitHub, YouTube or ChatGPT | Lumno Help",
+      pageTitle: "Site search: type a shortcut, press Tab, search GitHub | Lumno Help",
       pageDescription:
         "Lumno has 47 built-in search shortcuts. Type gh, yt or sf and press Tab to search GitHub, YouTube or Stack Overflow, or ask ChatGPT, Gemini or Perplexity.",
       keywords: ["Chrome site search", "Tab to search", "search shortcuts browser", "search GitHub fast", "ask ChatGPT shortcut", "custom search engine"],
@@ -173,7 +173,7 @@ const content: GuideLocaleContent = {
       navTitle: "Switch between recent tabs",
     },
     "newtab-wallpaper": {
-      pageTitle: "New tab wallpapers: classic paintings, Bing daily, your photos and filters | Lumno Help",
+      pageTitle: "New tab wallpapers: paintings, Bing daily and your photos | Lumno Help",
       pageDescription:
         "Change Lumno's new tab wallpaper: built-in paintings, Bing's photo of the day, curated photos or your own images, with a mask, filters and a glass finish.",
       keywords: ["new tab wallpaper", "Chrome new tab background", "Bing daily wallpaper", "new tab extension", "liquid glass new tab"],
@@ -181,7 +181,7 @@ const content: GuideLocaleContent = {
       navTitle: "Change the wallpaper",
     },
     "newtab-bookmarks-shortcuts": {
-      pageTitle: "New tab shortcuts and bookmarks: add and group sites, three bookmark layouts | Lumno Help",
+      pageTitle: "New tab shortcuts and bookmarks: groups and layouts | Lumno Help",
       pageDescription:
         "Add sites as shortcuts on Lumno's new tab, pick icons, sort them into groups and folders, and browse bookmarks as folders, a nested list or a top bar.",
       keywords: ["new tab shortcuts", "shortcut groups", "new tab bookmarks", "Chrome bookmarks bar", "bookmark folders", "hide new tab bookmarks"],
@@ -189,7 +189,7 @@ const content: GuideLocaleContent = {
       navTitle: "Shortcuts & bookmarks",
     },
     "newtab-frequent-sites": {
-      pageTitle: "Frequent sites and progress cards: pin sites, keep your place in a show | Lumno Help",
+      pageTitle: "Frequent sites and progress cards on the new tab | Lumno Help",
       pageDescription:
         "Lumno's new tab shows your most visited or recent sites. Pin up to three; a pinned show or serialized novel follows you to the next episode or chapter.",
       keywords: ["new tab most visited", "track show progress", "web novel progress", "pin sites", "hide new tab site cards"],
@@ -197,7 +197,7 @@ const content: GuideLocaleContent = {
       navTitle: "Frequent sites & progress cards",
     },
     "newtab-clock-zen": {
-      pageTitle: "Clock, daily quote and Zen mode: a new tab with just the search box | Lumno Help",
+      pageTitle: "Clock, daily quote and Zen mode on the new tab | Lumno Help",
       pageDescription: "Add a clock and daily quotes from your own file to Lumno's new tab. Type /zen to leave only the search box, or /present to hide bookmarks when sharing.",
       keywords: ["new tab clock", "new tab daily quote", "minimal new tab", "Zen mode", "focus new tab", "presentation mode"],
       title: "Clock, quotes and Zen mode",
@@ -212,7 +212,7 @@ const content: GuideLocaleContent = {
       navTitle: "Use another new tab extension",
     },
     "selection-actions": {
-      pageTitle: "Selection quick actions: select text to have AI explain, translate or summarize it | Lumno Help",
+      pageTitle: "Explain, translate or summarize selected text with AI | Lumno Help",
       pageDescription:
         "Select text and Lumno suggests AI actions such as Translate, Explain or Summarize. It checks on your device first, so it doesn't appear on every selection.",
       keywords: ["select text AI", "AI translate selection", "explain selected text", "Chrome selection AI extension", "summarize selection"],
@@ -220,7 +220,7 @@ const content: GuideLocaleContent = {
       navTitle: "Selection quick actions",
     },
     "auto-pip": {
-      pageTitle: "Auto picture-in-picture: videos keep playing in a small window when you switch tabs | Lumno Help",
+      pageTitle: "Auto picture-in-picture when you switch tabs | Lumno Help",
       pageDescription:
         "Switch tabs while a video plays and it moves into a picture-in-picture window, then closes when you come back. When it starts, and how to turn it off.",
       keywords: ["auto picture-in-picture", "Chrome picture in picture extension", "video floating window", "Arc auto PiP", "PiP when switching tabs"],
@@ -228,7 +228,7 @@ const content: GuideLocaleContent = {
       navTitle: "Auto picture-in-picture",
     },
     "link-preview": {
-      pageTitle: "Link preview: Shift-click a link to open it in a small window | Lumno Help",
+      pageTitle: "Link preview: Shift-click to open links in a small window | Lumno Help",
       pageDescription:
         "Shift-click a link to open it in a small window over the page, then close it or move it to a new tab or split view. Buttons, limits and how to turn it off.",
       keywords: ["link preview", "preview links without opening a tab", "Shift click link", "link preview Chrome extension", "peek link", "Arc Peek alternative"],
@@ -266,7 +266,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "browser-compatibility": {
-      pageTitle: "Browser compatibility: Chrome, Edge, Dia, Brave, Firefox and Safari | Lumno Help",
+      pageTitle: "Browser compatibility: Chrome, Edge, Dia, Firefox, Safari | Lumno Help",
       pageDescription:
         "Lumno works fully in Chrome, Edge, Brave, Arc, Vivaldi and other Chromium browsers. Dia has no Lumno new tab, Firefox has a few gaps, no Safari or mobile.",
       keywords: ["Lumno compatibility", "Dia extension", "Edge extension", "Firefox version", "Chromium extension"],
@@ -274,7 +274,7 @@ const content: GuideLocaleContent = {
       navTitle: "Browser compatibility",
     },
     "security-open-source": {
-      pageTitle: "Security and open source: GPL-3.0 code, permissions, Manifest V3 | Lumno Help",
+      pageTitle: "Security and open source: GPL-3.0 code and permissions | Lumno Help",
       pageDescription:
         "Lumno is open source under GPL-3.0 on GitHub, built on Manifest V3 with no remote code. It requests only the browser permissions it needs.",
       keywords: ["Lumno open source", "Lumno security", "Chrome extension permissions", "Manifest V3"],

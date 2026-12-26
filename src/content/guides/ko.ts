@@ -45,7 +45,7 @@ const content: GuideLocaleContent = {
     "what-is-lumno": {
       pageTitle: "Lumno란? 오픈소스 브라우저 명령 바와 새 탭 | Lumno 도움말",
       pageDescription:
-        "Lumno는 무료 오픈소스 브라우저 확장 프로그램입니다. ⌘⇧K를 누르면 탭, 북마크, 방문 기록을 검색하거나 AI에게 물어볼 수 있고, 새 탭도 원하는 대로 꾸밀 수 있습니다. Chrome, Edge, Dia, Firefox에서 작동합니다.",
+        "Lumno는 무료 오픈소스 브라우저 확장 프로그램입니다. ⌘⇧K로 탭, 북마크, 방문 기록을 검색하고 AI에게 물어볼 수 있습니다. Chrome, Edge, Dia, Firefox에서 작동합니다.",
       keywords: ["Lumno", "브라우저 명령 바", "크롬 명령 팔레트 확장", "탭 검색", "새 탭 확장 프로그램", "Arc 명령 바"],
       title: "Lumno란?",
       navTitle: "Lumno란?",
@@ -60,15 +60,15 @@ const content: GuideLocaleContent = {
     limitations: {
       pageTitle: "Lumno가 할 수 없는 일: 제한 사항과 대안 | Lumno 도움말",
       pageDescription:
-        "Lumno는 브라우저가 아니라 확장 프로그램이라 chrome:// 페이지에서는 명령 바가 열리지 않고, Safari와 Dia의 새 탭은 지원하지 않습니다. 현재의 제한 사항과 대신 사용할 수 있는 도구를 정리했습니다.",
+        "Lumno는 확장 프로그램이라 chrome:// 페이지에서는 명령 바가 열리지 않고, Safari와 Dia의 새 탭은 지원하지 않습니다. 현재 제한 사항과 대안을 정리했습니다.",
       keywords: ["Lumno 한계", "크롬 확장 제한 페이지", "Arc 사이드바 대안", "Dia 새 탭"],
       title: "Lumno가 할 수 없는 일",
       navTitle: "Lumno가 할 수 없는 일",
     },
     "use-cases": {
-      pageTitle: "Lumno 활용 사례: 탭이 많을 때, Arc에서 옮겨 왔을 때, 개발과 글쓰기 | Lumno 도움말",
+      pageTitle: "Lumno 활용 사례: 많은 탭, Arc에서 이전, 개발과 글쓰기 | Lumno 도움말",
       pageDescription:
-        "탭이 수십 개 열려 있을 때, Arc에서 Chrome이나 Dia로 옮겼을 때, 문서와 GitHub를 오가는 개발자, 자료 조사와 글쓰기, AI에게 먼저 묻는 습관, 깔끔한 새 탭까지, Lumno를 활용하는 대표적인 방법을 단계별로 소개합니다.",
+        "탭이 수십 개 열려 있을 때, Arc에서 옮겨 왔을 때, 개발과 자료 조사, 글쓰기, AI에게 묻는 습관까지, Lumno를 활용하는 방법을 단계별로 소개합니다.",
       keywords: ["Lumno 활용", "탭이 너무 많을 때", "Arc 대안", "개발자 브라우저 확장", "AI 바로 질문"],
       title: "활용 사례",
       navTitle: "활용 사례",
@@ -76,15 +76,15 @@ const content: GuideLocaleContent = {
     faq: {
       pageTitle: "Lumno 자주 묻는 질문: 단축키, 제한된 페이지, 새 탭, 동기화 | Lumno 도움말",
       pageDescription:
-        "Lumno에 관해 자주 묻는 질문입니다. 기본 단축키와 변경 방법, 단축키가 작동하지 않을 때의 확인 방법, 다른 새 탭 확장 프로그램과 함께 사용하는 방법, 지원 브라우저, 설정 동기화, 브라우징 데이터 처리 방식을 안내합니다.",
+        "Lumno에 관해 자주 묻는 질문입니다. 단축키 변경과 문제 해결, 다른 새 탭 확장 프로그램과 함께 쓰는 방법, 지원 브라우저, 동기화, 데이터 처리 방식을 안내합니다.",
       keywords: ["Lumno 자주 묻는 질문", "Lumno FAQ", "크롬 확장 단축키 작동 안 함", "새 탭 확장 프로그램 충돌", "Lumno 무료"],
       title: "자주 묻는 질문",
       navTitle: "자주 묻는 질문",
     },
     install: {
-      pageTitle: "Chrome 웹 스토어, Edge 추가 기능, Firefox 부가 기능에서 Lumno 설치하기 | Lumno 도움말",
+      pageTitle: "Lumno 설치하기: Chrome, Edge, Firefox | Lumno 도움말",
       pageDescription:
-        "Chrome, Dia, Brave, Arc에서는 Chrome 웹 스토어에서, Edge에서는 Microsoft Edge 추가 기능에서, Firefox와 Zen에서는 Firefox 부가 기능에서 설치하세요. 설치하면 환영 페이지가 열리며 바로 ⌘⇧K를 사용할 수 있습니다.",
+        "Chrome 웹 스토어, Microsoft Edge 추가 기능, Firefox 부가 기능에서 Lumno를 설치하세요. Dia, Brave, Arc, Zen에서도 쓸 수 있고, 설치 후 바로 ⌘⇧K를 사용할 수 있습니다.",
       keywords: ["Lumno 설치", "Lumno 크롬 웹 스토어", "Lumno Edge 추가 기능", "Lumno Firefox 부가 기능", "크롬 확장 프로그램 설치"],
       title: "Lumno 설치하기",
       navTitle: "Lumno 설치하기",
@@ -114,7 +114,7 @@ const content: GuideLocaleContent = {
     sync: {
       pageTitle: "브라우저 동기화와 WebDAV로 여러 컴퓨터에서 Lumno 쓰기 | Lumno 도움말",
       pageDescription:
-        "Lumno 설정은 브라우저 동기화를 따라 함께 옮겨 갑니다. 직접 올린 아이콘, 배경화면, 문구 모음까지 옮기려면 WebDAV 동기화를 켜세요. Nextcloud, NAS 등 직접 관리하는 WebDAV 서버를 사용할 수 있습니다.",
+        "Lumno 설정은 브라우저 동기화로 옮겨 갑니다. 아이콘, 배경화면, 문구 모음까지 옮기려면 WebDAV 동기화를 켜세요. Nextcloud, NAS 등을 사용할 수 있습니다.",
       keywords: ["Lumno 동기화", "WebDAV 동기화", "Nextcloud WebDAV", "크롬 확장 설정 동기화", "새 탭 동기화"],
       title: "동기화",
       navTitle: "동기화",
@@ -149,9 +149,9 @@ const content: GuideLocaleContent = {
       ],
     },
     "site-search": {
-      pageTitle: "사이트 검색: 단축어 입력 후 Tab으로 GitHub, YouTube, ChatGPT 바로 검색 | Lumno 도움말",
+      pageTitle: "사이트 검색: 단축어와 Tab으로 GitHub, YouTube 검색 | Lumno 도움말",
       pageDescription:
-        "Lumno에는 47개의 검색 단축어가 기본으로 포함되어 있습니다. gh, yt, sf를 입력하고 Tab을 누르면 GitHub, YouTube, Stack Overflow를 바로 검색하고, ChatGPT, Gemini, Perplexity에도 질문을 곧장 보낼 수 있습니다.",
+        "Lumno에는 47개의 검색 단축어가 포함되어 있습니다. gh나 yt를 입력하고 Tab을 누르면 GitHub, YouTube를 바로 검색하고, ChatGPT, Gemini에도 질문할 수 있습니다.",
       keywords: ["크롬 사이트 검색", "Tab 검색", "브라우저 검색 단축어", "GitHub 빠르게 검색", "ChatGPT 바로 질문", "맞춤 검색 엔진"],
       title: "사이트 검색과 AI에게 질문하기",
       navTitle: "사이트 검색·AI 질문",
@@ -167,7 +167,7 @@ const content: GuideLocaleContent = {
     "tab-switcher": {
       pageTitle: "최근 탭 전환기: ⌥Q로 최근 탭 사이를 오가기 | Lumno 도움말",
       pageDescription:
-        "⌥Q(Windows는 Alt+Q)를 누르면 Lumno의 최근 탭 전환기가 열리고, 사용한 순서대로 탭이 미리보기와 함께 표시됩니다. ⌥를 누른 채 Q를 반복해서 눌러 선택하고, ⌥에서 손을 떼면 전환됩니다. 전환기에서 바로 탭을 닫을 수도 있습니다.",
+        "⌥Q(Windows는 Alt+Q)를 누르면 Lumno의 최근 탭 전환기가 열리고, 탭이 사용한 순서대로 표시됩니다. ⌥를 누른 채 Q로 선택하고, 손을 떼면 전환됩니다.",
       keywords: ["크롬 탭 전환", "최근 탭", "브라우저 Alt Tab", "Arc Ctrl Tab"],
       title: "최근 탭 사이 전환",
       navTitle: "최근 탭 전환",
@@ -181,24 +181,24 @@ const content: GuideLocaleContent = {
       navTitle: "배경화면 바꾸기",
     },
     "newtab-bookmarks-shortcuts": {
-      pageTitle: "새 탭 바로가기와 북마크: 사이트 추가와 그룹, 북마크 레이아웃 세 가지 | Lumno 도움말",
+      pageTitle: "새 탭 바로가기와 북마크: 그룹과 레이아웃 | Lumno 도움말",
       pageDescription:
-        "자주 가는 사이트를 Lumno 새 탭에 바로가기로 추가하고 아이콘을 고르고 그룹이나 폴더로 묶어 보세요. 북마크는 폴더, 다단계 목록, 상단 바 중 원하는 방식으로 볼 수 있고, 표시할 줄 수를 바꾸거나 숨길 수도 있습니다.",
+        "자주 가는 사이트를 Lumno 새 탭에 바로가기로 추가하고 그룹이나 폴더로 묶어 보세요. 북마크는 세 가지 레이아웃 중에서 고르거나 숨길 수 있습니다.",
       keywords: ["새 탭 바로가기", "바로가기 그룹", "새 탭 북마크", "크롬 북마크바", "북마크 폴더", "새 탭 북마크 숨기기"],
       title: "바로가기와 북마크",
       navTitle: "바로가기와 북마크",
     },
     "newtab-frequent-sites": {
-      pageTitle: "자주 가는 사이트와 진행 카드: 사이트 고정, 보던 회차 이어 보기 | Lumno 도움말",
+      pageTitle: "자주 가는 사이트와 진행 카드: 보던 회차 이어 보기 | Lumno 도움말",
       pageDescription:
-        "Lumno 새 탭에는 자주 방문하거나 최근에 방문한 사이트가 표시됩니다. 최대 세 개까지 고정할 수 있으며, 드라마나 연재 소설을 고정하면 다음 화로 넘어갈 때 카드도 자동으로 업데이트됩니다. 카드는 한두 줄로 표시하거나 끌 수 있습니다.",
+        "Lumno 새 탭에는 자주 또는 최근에 방문한 사이트가 표시됩니다. 최대 세 개까지 고정할 수 있고, 드라마나 연재 소설은 다음 화로 넘어갈 때 카드도 업데이트됩니다.",
       keywords: ["새 탭 자주 가는 사이트", "드라마 진도 기록", "웹소설 진도", "사이트 고정", "새 탭 카드 숨기기"],
       title: "자주 가는 사이트와 진행 카드",
       navTitle: "자주 가는 사이트·진행 카드",
     },
     "newtab-clock-zen": {
       pageTitle: "시계, 오늘의 문구, Zen 모드: 검색창만 남긴 새 탭 | Lumno 도움말",
-      pageDescription: "Lumno 새 탭에 시계와 내 TXT·Markdown 파일에서 고른 오늘의 문구를 표시하거나, /zen을 입력해 검색창만 남길 수 있습니다. 화면을 공유할 때는 /present로 북마크와 방문 기록을 숨기세요.",
+      pageDescription: "Lumno 새 탭에 시계와 오늘의 문구를 표시하거나, /zen을 입력해 검색창만 남길 수 있습니다. 화면을 공유할 때는 /present로 북마크와 방문 기록을 숨기세요.",
       keywords: ["새 탭 시계", "새 탭 명언", "미니멀 새 탭", "Zen 모드", "집중 새 탭", "발표 모드"],
       title: "시계, 문구, Zen 모드",
       navTitle: "시계·문구·Zen 모드",
@@ -206,15 +206,15 @@ const content: GuideLocaleContent = {
     "newtab-other-extensions": {
       pageTitle: "다른 새 탭 확장 프로그램과 함께 사용하기: Lumno 명령 바만 사용 | Lumno 도움말",
       pageDescription:
-        "Momentum이나 Tabliss 같은 새 탭 확장 프로그램을 계속 사용하면서 Lumno의 명령 바만 사용하는 방법입니다. 다른 확장 프로그램을 Lumno보다 나중에 켜면 새 탭을 바꿉니다. 변경 사항 유지 여부를 물으면 유지를 선택하세요.",
+        "Momentum이나 Tabliss 같은 새 탭 확장 프로그램을 쓰면서 Lumno의 명령 바만 사용하는 방법입니다. 다른 확장 프로그램을 Lumno보다 나중에 켜면 됩니다.",
       keywords: ["새 탭 확장 프로그램 충돌", "크롬 새 탭 확장 프로그램 변경", "Lumno 명령 바만 사용", "Momentum", "Tabliss"],
       title: "다른 새 탭 확장 프로그램과 함께 사용하기",
       navTitle: "다른 새 탭 확장과 함께 사용",
     },
     "selection-actions": {
-      pageTitle: "텍스트 선택 빠른 작업: 선택한 텍스트를 AI로 설명, 번역, 요약하기 | Lumno 도움말",
+      pageTitle: "선택한 텍스트를 AI로 설명, 번역, 요약하기 | Lumno 도움말",
       pageDescription:
-        "웹 페이지에서 텍스트를 선택하면 Lumno가 내용에 따라 답변, 번역, 설명, 요약, 조사, 계산 등의 AI 작업을 표시합니다. 도움이 필요한지 기기에서 먼저 판단하므로 선택할 때마다 나타나지 않습니다.",
+        "웹 페이지에서 텍스트를 선택하면 Lumno가 내용에 따라 답변, 번역, 설명, 요약 등의 AI 작업을 표시합니다. 필요한지는 기기에서 먼저 판단합니다.",
       keywords: ["텍스트 선택 AI", "선택 번역 확장 프로그램", "선택한 텍스트 설명", "크롬 선택 AI", "선택 요약"],
       title: "텍스트 선택 빠른 작업",
       navTitle: "텍스트 선택 빠른 작업",
@@ -222,15 +222,15 @@ const content: GuideLocaleContent = {
     "auto-pip": {
       pageTitle: "자동 PIP: 탭을 전환하면 동영상을 작은 창에서 계속 재생 | Lumno 도움말",
       pageDescription:
-        "동영상을 재생하다가 다른 탭으로 이동하면 동영상이 자동으로 PIP 창에서 재생되고, 돌아오면 원래대로 돌아옵니다. 작동 조건, 제외되는 사이트, 켜고 끄는 방법을 안내합니다.",
+        "동영상을 재생하다가 다른 탭으로 이동하면 자동으로 PIP 창에서 재생되고, 돌아오면 원래대로 돌아옵니다. 작동 조건, 제외되는 사이트, 설정 방법을 안내합니다.",
       keywords: ["자동 PIP", "크롬 PIP 확장 프로그램", "탭 전환 동영상 작은 창", "Arc 자동 PIP", "동영상 플로팅 창"],
       title: "자동 PIP",
       navTitle: "자동 PIP",
     },
     "link-preview": {
-      pageTitle: "링크 미리보기: Shift를 누른 채 링크를 클릭해 작은 창에서 보기 | Lumno 도움말",
+      pageTitle: "링크 미리보기: Shift+클릭으로 작은 창에서 보기 | Lumno 도움말",
       pageDescription:
-        "Shift를 누른 채 링크를 클릭하면 현재 페이지 위의 작은 창에서 링크가 열립니다. 창을 닫으면 읽던 위치로 돌아가고, 새 탭이나 분할 화면으로 옮길 수도 있습니다. 사용 방법, 창의 버튼, 미리보기할 수 없는 경우와 켜고 끄는 방법을 설명합니다.",
+        "Shift를 누른 채 링크를 클릭하면 현재 페이지 위의 작은 창에서 열립니다. 사용 방법, 창의 버튼, 미리보기할 수 없는 경우와 켜고 끄는 방법을 설명합니다.",
       keywords: ["링크 미리보기", "새 탭 없이 링크 보기", "Shift 클릭 링크", "크롬 확장 프로그램 링크 미리보기", "Arc Peek"],
       title: "링크 미리보기",
       navTitle: "링크 미리보기",
@@ -244,9 +244,9 @@ const content: GuideLocaleContent = {
       navTitle: "웹 클립",
     },
     "arc-command-bar": {
-      pageTitle: "Arc 서비스 종료 대비: 데이터 내보내기, 브라우저 고르기, 단축키 비교 | Lumno 도움말",
+      pageTitle: "Arc 서비스 종료 대비: 데이터 내보내기와 브라우저 선택 | Lumno 도움말",
       pageDescription:
-        "Arc는 2026년 12월 22일에 서비스를 종료합니다. 종료 일정, Dia나 다른 브라우저로 옮기기 전에 데이터를 내보내는 방법, Lumno로 Chrome, Dia, Edge에서도 Arc와 비슷한 명령 바를 계속 쓰는 방법을 정리했습니다. Arc 단축키 비교표도 포함되어 있습니다.",
+        "Arc는 2026년 12월 22일에 서비스를 종료합니다. 종료 일정, 데이터를 내보내는 방법, Lumno로 Arc와 비슷한 명령 바를 계속 쓰는 방법을 정리했습니다.",
       keywords: ["Arc 서비스 종료", "Arc 종료", "Arc 브라우저 대안", "Arc 데이터 내보내기", "Arc에서 크롬으로", "Arc 명령 바 대안", "Arc 단축키"],
       title: "Arc에서 옮겨 왔다면",
       navTitle: "Arc에서 옮겨 왔다면",
@@ -266,9 +266,9 @@ const content: GuideLocaleContent = {
       ],
     },
     "browser-compatibility": {
-      pageTitle: "브라우저 호환성: Chrome, Edge, Dia, Brave, Firefox, Safari | Lumno 도움말",
+      pageTitle: "브라우저 호환성: Chrome, Edge, Dia, Firefox, Safari | Lumno 도움말",
       pageDescription:
-        "Lumno는 Chrome, Edge, Brave, Arc, Vivaldi 등 Chromium 브라우저에서 모든 기능이 작동합니다. Dia에서는 새 탭을 쓸 수 없고, Firefox는 일부 기능이 빠지며, Safari와 모바일은 지원하지 않습니다.",
+        "Lumno는 Chrome, Edge, Brave, Arc 등에서 모든 기능이 작동합니다. Dia에서는 새 탭을 쓸 수 없고, Firefox는 일부 기능이 빠지며, Safari와 모바일은 지원하지 않습니다.",
       keywords: ["Lumno 호환성", "Dia 확장 프로그램", "Edge 확장 프로그램", "Firefox 버전", "Chromium 확장"],
       title: "브라우저 호환성",
       navTitle: "브라우저 호환성",

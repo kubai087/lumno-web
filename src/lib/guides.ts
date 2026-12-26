@@ -65,6 +65,22 @@ export type GuideSlug = Exclude<GuideNavKey, "privacy">;
 export const GUIDE_NAV_KEYS: GuideNavKey[] = GUIDE_NAV.flatMap((group) => group.sections.flatMap((section) => [...section.slugs]));
 export const GUIDE_SLUGS: GuideSlug[] = GUIDE_NAV_KEYS.filter((key): key is GuideSlug => key !== "privacy");
 
+// Search results cut titles at about 60 Latin characters; a CJK character is twice as wide.
+const SEO_TITLE_WIDTH = 60;
+const titleWidth = (text: string) => [...text].reduce((width, char) => width + (char > "\u2e7f" ? 2 : 1), 0);
+
+/**
+ * The <title> of a help page. Page titles end in the help center's name ("… | Lumno Help"). When that
+ * would be cut off, the ending shrinks to the brand, or goes when the title already names Lumno.
+ */
+export function fitGuideTitle(pageTitle: string) {
+  if (titleWidth(pageTitle) <= SEO_TITLE_WIDTH) return pageTitle;
+  const parts = pageTitle.match(/^(.+?)(\s*[|｜]\s*)[^|｜]+$/);
+  if (!parts) return pageTitle;
+  const [, topic, divider] = parts;
+  return /lumno/i.test(topic) ? topic : `${topic}${divider}Lumno`;
+}
+
 /** When the pages were last checked against the extension. */
 export const GUIDES_LAST_UPDATED = "2026-10-25";
 export const GUIDES_EXTENSION_VERSION = "1.1.4";

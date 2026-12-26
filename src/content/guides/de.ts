@@ -43,7 +43,7 @@ const content: GuideLocaleContent = {
   },
   pages: {
     "what-is-lumno": {
-      pageTitle: "Was ist Lumno? Open-Source-Befehlsleiste und neuer Tab für den Browser | Lumno-Hilfe",
+      pageTitle: "Was ist Lumno? Open-Source-Befehlsleiste und neuer Tab | Lumno-Hilfe",
       pageDescription:
         "Lumno ist eine kostenlose Open-Source-Erweiterung. Mit ⌘⇧K durchsuchst du Tabs, Lesezeichen und Verlauf oder fragst eine KI, dazu ein anpassbarer neuer Tab.",
       keywords: ["Lumno", "Browser-Befehlsleiste", "Chrome Command Palette Erweiterung", "Tab-Suche", "Neuer-Tab-Erweiterung", "Arc Befehlsleiste"],
@@ -66,7 +66,7 @@ const content: GuideLocaleContent = {
       navTitle: "Was Lumno nicht kann",
     },
     "use-cases": {
-      pageTitle: "Für wen Lumno gemacht ist: zu viele Tabs, Umstieg von Arc, Entwicklung und Schreiben | Lumno-Hilfe",
+      pageTitle: "Für wen Lumno ist: viele Tabs, Umstieg von Arc, Entwicklung | Lumno-Hilfe",
       pageDescription:
         "Wo Lumno am meisten hilft: Dutzende offene Tabs, der Umstieg von Arc, Entwickler zwischen Doku und GitHub, Recherche, KI-Fragen und ein ruhiger neuer Tab.",
       keywords: ["Lumno Anwendungsfälle", "zu viele Tabs", "Arc Alternative", "Browsererweiterung für Entwickler", "KI fragen Tastenkürzel"],
@@ -74,7 +74,7 @@ const content: GuideLocaleContent = {
       navTitle: "Anwendungsfälle",
     },
     faq: {
-      pageTitle: "Häufige Fragen zu Lumno: Tastenkürzel, eingeschränkte Seiten, neuer Tab und Synchronisierung | Lumno-Hilfe",
+      pageTitle: "Häufige Fragen zu Lumno: Tastenkürzel, neuer Tab und Sync | Lumno-Hilfe",
       pageDescription:
         "Häufige Fragen zu Lumno: Tastenkürzel ändern, was tun, wenn es nicht funktioniert, andere Neuer-Tab-Erweiterungen, unterstützte Browser, Sync und Daten.",
       keywords: ["Lumno FAQ", "Lumno häufige Fragen", "Chrome-Erweiterung Tastenkürzel funktioniert nicht", "Neuer-Tab-Erweiterung Konflikt", "Lumno kostenlos"],
@@ -82,7 +82,7 @@ const content: GuideLocaleContent = {
       navTitle: "Häufige Fragen",
     },
     install: {
-      pageTitle: "Lumno aus dem Chrome Web Store, von Edge-Add-ons oder Firefox-Add-ons installieren | Lumno-Hilfe",
+      pageTitle: "Lumno installieren: Chrome, Edge und Firefox | Lumno-Hilfe",
       pageDescription:
         "Installiere Lumno aus dem Chrome Web Store in Chrome, Dia, Brave oder Arc, über Edge-Add-ons in Edge oder über Firefox-Add-ons in Firefox und Zen.",
       keywords: ["Lumno installieren", "Lumno Chrome Web Store", "Lumno Edge-Add-ons", "Lumno Firefox-Add-ons", "Chrome-Erweiterung installieren"],
@@ -112,7 +112,7 @@ const content: GuideLocaleContent = {
       ],
     },
     sync: {
-      pageTitle: "Lumno auf mehreren Computern: mit Browser-Synchronisierung und WebDAV | Lumno-Hilfe",
+      pageTitle: "Lumno auf mehreren Computern: Browser-Sync und WebDAV | Lumno-Hilfe",
       pageDescription:
         "Lumnos Einstellungen laufen über die Browser-Synchronisierung. Mit WebDAV kommen eigene Symbole, Hintergründe und Zitate dazu, etwa über Nextcloud oder ein NAS.",
       keywords: ["Lumno Synchronisierung", "WebDAV Sync", "Nextcloud WebDAV", "Chrome-Erweiterung Einstellungen synchronisieren", "neuer Tab synchronisieren"],
@@ -130,7 +130,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "search-tabs-bookmarks-history": {
-      pageTitle: "Offene Tabs, Lesezeichen und Verlauf in einem Suchfeld durchsuchen | Lumno-Hilfe",
+      pageTitle: "Tabs, Lesezeichen und Verlauf in einem Feld durchsuchen | Lumno-Hilfe",
       pageDescription:
         "Drücke auf jeder Seite ⌘⇧K (Windows: Strg+Umschalt+K), um offene Tabs, Lesezeichen, Verlauf und meistbesuchte Seiten in einem Suchfeld zu durchsuchen.",
       keywords: ["Chrome Tab-Suche", "Lesezeichen-Suche Erweiterung", "Verlauf durchsuchen", "offene Tabs suchen", "Chrome Command Palette"],
@@ -149,7 +149,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "site-search": {
-      pageTitle: "Seitensuche: Kürzel tippen, Tab drücken, GitHub, YouTube oder ChatGPT durchsuchen | Lumno-Hilfe",
+      pageTitle: "Seitensuche: Kürzel, Tab, dann GitHub oder YouTube | Lumno-Hilfe",
       pageDescription:
         "Lumno enthält 47 Suchkürzel. Gib gh, yt oder sf ein und drücke Tab, um GitHub, YouTube oder Stack Overflow zu durchsuchen, oder frage ChatGPT oder Gemini.",
       keywords: ["Chrome Seitensuche", "Tab zum Suchen", "Suchkürzel Browser", "GitHub schnell durchsuchen", "ChatGPT Tastenkürzel", "eigene Suchmaschine"],
@@ -173,7 +173,7 @@ const content: GuideLocaleContent = {
       navTitle: "Zwischen Tabs wechseln",
     },
     "newtab-wallpaper": {
-      pageTitle: "Hintergründe für den neuen Tab: Gemälde, Bing-Bild des Tages, eigene Fotos und Filter | Lumno-Hilfe",
+      pageTitle: "Hintergründe für den neuen Tab: Gemälde, Bing, Fotos | Lumno-Hilfe",
       pageDescription:
         "Ändere den Hintergrund von Lumnos neuem Tab: Gemälde, Bings Bild des Tages, kuratierte Fotos oder eigene Bilder, dazu Abdunkelung, Filter und Glasoptik.",
       keywords: ["Neuer-Tab-Hintergrund", "Chrome neuer Tab Hintergrund", "Bing Bild des Tages", "Neuer-Tab-Erweiterung"],
@@ -181,7 +181,7 @@ const content: GuideLocaleContent = {
       navTitle: "Hintergrund ändern",
     },
     "newtab-bookmarks-shortcuts": {
-      pageTitle: "Shortcuts und Lesezeichen im neuen Tab: Websites hinzufügen und gruppieren, drei Layouts | Lumno-Hilfe",
+      pageTitle: "Shortcuts und Lesezeichen im neuen Tab | Lumno-Hilfe",
       pageDescription:
         "Lege Lieblingsseiten als Shortcuts auf Lumnos neuen Tab, wähle Symbole, ordne sie in Gruppen und Ordnern und zeige Lesezeichen als Ordner, Liste oder Leiste.",
       keywords: ["neuer Tab Shortcuts", "Shortcut-Gruppen", "neuer Tab Lesezeichen", "Chrome Lesezeichenleiste", "Lesezeichenordner", "Lesezeichen im neuen Tab ausblenden"],
@@ -189,7 +189,7 @@ const content: GuideLocaleContent = {
       navTitle: "Shortcuts & Lesezeichen",
     },
     "newtab-frequent-sites": {
-      pageTitle: "Häufig besuchte Seiten und Fortschrittskarten: Seiten anheften, bei Serien dranbleiben | Lumno-Hilfe",
+      pageTitle: "Häufig besuchte Seiten und Fortschrittskarten | Lumno-Hilfe",
       pageDescription:
         "Lumnos neuer Tab zeigt deine meistbesuchten oder letzten Seiten. Hefte bis zu drei an; bei Serien oder Fortsetzungsromanen folgt die Karte der nächsten Folge.",
       keywords: ["neuer Tab meistbesucht", "Serienfortschritt merken", "Webnovel Fortschritt", "Seiten anheften", "Karten im neuen Tab ausblenden"],
@@ -197,14 +197,14 @@ const content: GuideLocaleContent = {
       navTitle: "Häufige Seiten & Fortschritt",
     },
     "newtab-clock-zen": {
-      pageTitle: "Uhr, tägliches Zitat und Zen-Modus: ein neuer Tab nur mit dem Suchfeld | Lumno-Hilfe",
+      pageTitle: "Uhr, tägliches Zitat und Zen-Modus im neuen Tab | Lumno-Hilfe",
       pageDescription: "Zeige in Lumnos neuem Tab eine Uhr und Zitate aus deiner Datei. Mit /zen bleibt nur das Suchfeld, mit /present sind Lesezeichen beim Teilen verborgen.",
       keywords: ["neuer Tab Uhr", "neuer Tab Zitat", "minimalistischer neuer Tab", "Zen-Modus", "neuer Tab fokussiert", "Präsentationsmodus"],
       title: "Uhr, Zitate und Zen-Modus",
       navTitle: "Uhr, Zitate & Zen-Modus",
     },
     "newtab-other-extensions": {
-      pageTitle: "Mit einer anderen Erweiterung für den neuen Tab verwenden: nur Lumnos Befehlsleiste nutzen | Lumno-Hilfe",
+      pageTitle: "Lumno mit einer anderen Neuer-Tab-Erweiterung verwenden | Lumno-Hilfe",
       pageDescription:
         "Behalte Momentum, Tabliss oder eine andere Neuer-Tab-Erweiterung und nutze nur Lumnos Befehlsleiste: Aktiviere die andere nach Lumno und behalte die Änderung.",
       keywords: ["Neuer-Tab-Erweiterung Konflikt", "Chrome neuer Tab von Erweiterung geändert", "nur Lumno Befehlsleiste", "Momentum", "Tabliss"],
@@ -212,7 +212,7 @@ const content: GuideLocaleContent = {
       navTitle: "Mit anderer Neuer-Tab-Erweiterung",
     },
     "selection-actions": {
-      pageTitle: "Schnellaktionen für markierten Text: Text von einer KI erklären, übersetzen oder zusammenfassen lassen | Lumno-Hilfe",
+      pageTitle: "Markierten Text per KI erklären oder übersetzen | Lumno-Hilfe",
       pageDescription:
         "Markiere Text, und Lumno schlägt KI-Aktionen wie Translate, Explain oder Summarize vor. Die Prüfung läuft auf deinem Gerät, daher erscheint es nicht immer.",
       keywords: ["Text markieren KI", "markierten Text übersetzen", "markierten Text erklären", "Chrome Erweiterung Markierung KI", "Text zusammenfassen"],
@@ -220,7 +220,7 @@ const content: GuideLocaleContent = {
       navTitle: "Schnellaktionen für markierten Text",
     },
     "auto-pip": {
-      pageTitle: "Automatisches Bild-im-Bild: Videos laufen beim Tabwechsel in einem kleinen Fenster weiter | Lumno-Hilfe",
+      pageTitle: "Automatisches Bild-im-Bild beim Tabwechsel | Lumno-Hilfe",
       pageDescription:
         "Wechselst du während eines Videos den Tab, läuft es im Bild-im-Bild-Fenster weiter. Wann die Funktion startet, wo nicht und wie du sie deaktivierst.",
       keywords: ["automatisches Bild-im-Bild", "Chrome Bild-im-Bild Erweiterung", "Video Tabwechsel kleines Fenster", "Arc Bild-im-Bild", "schwebendes Videofenster"],
@@ -228,7 +228,7 @@ const content: GuideLocaleContent = {
       navTitle: "Automatisches Bild-im-Bild",
     },
     "link-preview": {
-      pageTitle: "Link-Vorschau: Links mit Umschalt-Klick in einem kleinen Fenster öffnen | Lumno-Hilfe",
+      pageTitle: "Link-Vorschau: mit Umschalt-Klick im kleinen Fenster | Lumno-Hilfe",
       pageDescription:
         "Klicke mit gedrückter Umschalttaste auf einen Link, um ihn in einem kleinen Fenster über der Seite zu öffnen. Schließe es oder verschiebe es in einen Tab.",
       keywords: ["Link-Vorschau", "Link ansehen ohne neuen Tab", "Umschalt-Klick Link", "Link-Vorschau Chrome-Erweiterung", "Arc Peek Alternative"],
@@ -236,7 +236,7 @@ const content: GuideLocaleContent = {
       navTitle: "Link-Vorschau",
     },
     "web-clip": {
-      pageTitle: "Web-Clip: Einen Seitenbereich in einem schwebenden Fenster behalten | Lumno-Hilfe",
+      pageTitle: "Web-Clip: Seitenbereich im schwebenden Fenster behalten | Lumno-Hilfe",
       pageDescription:
         "Mit Web-Clip legst du Tabellen, Code oder Diagramme in ein schwebendes Fenster, das beim Tabwechsel sichtbar bleibt. So nutzt du es, und das sind die Grenzen.",
       keywords: ["Web-Clip", "Document Picture-in-Picture", "schwebendes Fenster Chrome-Erweiterung", "Teil einer Webseite anheften", "Bild im Bild Element"],
@@ -244,7 +244,7 @@ const content: GuideLocaleContent = {
       navTitle: "Web-Clip",
     },
     "arc-command-bar": {
-      pageTitle: "Arc wird eingestellt: so wechselst du zu Dia, Chrome oder Edge | Lumno-Hilfe",
+      pageTitle: "Arc wird eingestellt: Wechsel zu Dia, Chrome oder Edge | Lumno-Hilfe",
       pageDescription:
         "Arc wird am 22. Dezember 2026 eingestellt. Zeitplan, Datenexport und wie Lumno dir in Chrome, Dia und Edge eine Befehlsleiste im Stil von Arc gibt.",
       keywords: ["Arc wird eingestellt", "Arc Browser Einstellung", "Arc Browser Alternative", "Arc Daten exportieren", "von Arc zu Chrome wechseln", "Arc Befehlsleiste Alternative", "Arc Tastenkürzel"],
@@ -266,7 +266,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "browser-compatibility": {
-      pageTitle: "Browserkompatibilität: Chrome, Edge, Dia, Brave, Firefox und Safari | Lumno-Hilfe",
+      pageTitle: "Browserkompatibilität: Chrome, Edge, Dia, Firefox, Safari | Lumno-Hilfe",
       pageDescription:
         "Lumno läuft vollständig in Chrome, Edge, Brave, Arc, Vivaldi und anderen Chromium-Browsern. Kein neuer Tab in Dia, kleine Lücken in Firefox, kein Safari.",
       keywords: ["Lumno Kompatibilität", "Dia Erweiterung", "Edge Erweiterung", "Firefox-Version", "Chromium-Erweiterung"],
@@ -274,7 +274,7 @@ const content: GuideLocaleContent = {
       navTitle: "Browserkompatibilität",
     },
     "security-open-source": {
-      pageTitle: "Sicherheit und Open Source: GPL-3.0-Code, Berechtigungen, Manifest V3 | Lumno-Hilfe",
+      pageTitle: "Sicherheit und Open Source: GPL-3.0, Berechtigungen | Lumno-Hilfe",
       pageDescription:
         "Lumno ist Open Source unter GPL-3.0 auf GitHub, gebaut mit Manifest V3, ohne nachgeladenen Code, und fordert nur die nötigen Browserberechtigungen an.",
       keywords: ["Lumno Open Source", "Lumno Sicherheit", "Chrome-Erweiterung Berechtigungen", "Manifest V3"],
@@ -282,7 +282,7 @@ const content: GuideLocaleContent = {
       navTitle: "Sicherheit & Open Source",
     },
     "ratings-reviews": {
-      pageTitle: "Bewertungen und Presse: Rezensionen im Chrome Web Store und Artikel | Lumno-Hilfe",
+      pageTitle: "Bewertungen und Presse: Chrome Web Store und Artikel | Lumno-Hilfe",
       pageDescription: "Lumnos Bewertung und Rezensionen im Chrome Web Store, die Bewertungsseite bei Firefox-Add-ons sowie Artikel über Lumno.",
       keywords: ["Lumno Bewertungen", "Lumno Rezension", "Chrome Befehlsleiste Erweiterung Test"],
       title: "Bewertungen und Presse",

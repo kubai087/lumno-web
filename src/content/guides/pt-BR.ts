@@ -66,7 +66,7 @@ const content: GuideLocaleContent = {
       navTitle: "O que o Lumno não faz",
     },
     "use-cases": {
-      pageTitle: "Para quem é o Lumno: guias demais, saindo do Arc, desenvolvimento e escrita | Ajuda do Lumno",
+      pageTitle: "Para quem é o Lumno: guias demais, saída do Arc, programação | Ajuda do Lumno",
       pageDescription:
         "Onde o Lumno mais ajuda: dezenas de guias abertas, a mudança do Arc, documentação e GitHub, pesquisa e escrita, perguntas à IA e uma nova guia tranquila.",
       keywords: ["casos de uso do Lumno", "guias demais", "alternativa ao Arc", "extensão de navegador para desenvolvedores", "atalho para perguntar à IA"],
@@ -74,7 +74,7 @@ const content: GuideLocaleContent = {
       navTitle: "Casos de uso",
     },
     faq: {
-      pageTitle: "Perguntas frequentes sobre o Lumno: atalhos, páginas restritas, nova guia e sincronização | Ajuda do Lumno",
+      pageTitle: "Perguntas frequentes sobre o Lumno: atalhos, nova guia e mais | Ajuda do Lumno",
       pageDescription:
         "Perguntas frequentes sobre o Lumno: mudar o atalho, o que fazer se não funcionar, outras extensões de nova guia, navegadores compatíveis, sincronização e dados.",
       keywords: ["perguntas frequentes Lumno", "Lumno FAQ", "atalho de extensão do Chrome não funciona", "conflito extensão nova guia", "Lumno gratuito"],
@@ -82,7 +82,7 @@ const content: GuideLocaleContent = {
       navTitle: "Perguntas frequentes",
     },
     install: {
-      pageTitle: "Instale o Lumno pela Chrome Web Store, pelos Complementos do Edge ou do Firefox | Ajuda do Lumno",
+      pageTitle: "Instale o Lumno no Chrome, Edge ou Firefox | Ajuda do Lumno",
       pageDescription:
         "Instale o Lumno pela Chrome Web Store no Chrome, Dia, Brave ou Arc, pelos Complementos do Edge no Edge, ou pelos Complementos do Firefox no Firefox e no Zen.",
       keywords: ["instalar Lumno", "Lumno Chrome Web Store", "Lumno Complementos do Edge", "Lumno Complementos do Firefox", "instalar extensão do Chrome"],
@@ -97,7 +97,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "keyboard-shortcuts": {
-      pageTitle: "Atalhos de teclado do Lumno: padrões, como mudar e todas as teclas | Ajuda do Lumno",
+      pageTitle: "Atalhos de teclado do Lumno: lista completa e como mudar | Ajuda do Lumno",
       pageDescription:
         "O Lumno abre com ⌘⇧K (Ctrl+Shift+K no Windows) e o alternador de guias com ⌥Q (Alt+Q). Como mudar os atalhos e todas as teclas da barra e da nova guia.",
       keywords: ["atalhos do Lumno", "mudar atalho de extensão do Chrome", "chrome://extensions/shortcuts", "Cmd T barra de comandos", "abrir em segundo plano"],
@@ -112,7 +112,7 @@ const content: GuideLocaleContent = {
       ],
     },
     sync: {
-      pageTitle: "Sincronize o Lumno entre computadores com a sincronização do navegador e WebDAV | Ajuda do Lumno",
+      pageTitle: "Sincronize o Lumno entre computadores: navegador e WebDAV | Ajuda do Lumno",
       pageDescription:
         "As configurações do Lumno acompanham a sincronização do navegador. Com WebDAV, leve também ícones, papéis de parede e citações, usando Nextcloud ou um NAS.",
       keywords: ["sincronização do Lumno", "sincronização WebDAV", "Nextcloud WebDAV", "sincronizar configurações de extensão do Chrome", "sincronizar nova guia"],
@@ -130,7 +130,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "search-tabs-bookmarks-history": {
-      pageTitle: "Pesquise guias abertas, favoritos e histórico em uma única caixa | Ajuda do Lumno",
+      pageTitle: "Pesquise guias, favoritos e histórico em uma única caixa | Ajuda do Lumno",
       pageDescription:
         "Pressione ⌘⇧K (Ctrl+Shift+K no Windows) em qualquer página para pesquisar suas guias abertas, favoritos, histórico e sites mais visitados em uma única caixa.",
       keywords: ["pesquisar guias no Chrome", "extensão para pesquisar favoritos", "pesquisar histórico", "pesquisar guias abertas", "paleta de comandos do Chrome"],
@@ -149,7 +149,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "site-search": {
-      pageTitle: "Pesquisa em sites: digite um atalho, pressione Tab e pesquise no GitHub, YouTube ou ChatGPT | Ajuda do Lumno",
+      pageTitle: "Pesquisa em sites: atalho, Tab e busca no GitHub | Ajuda do Lumno",
       pageDescription:
         "O Lumno inclui 47 atalhos de pesquisa. Digite gh, yt ou sf e aperte Tab para pesquisar no GitHub, YouTube ou Stack Overflow, ou pergunte ao ChatGPT ou Gemini.",
       keywords: ["pesquisa em sites no Chrome", "Tab para pesquisar", "atalhos de pesquisa no navegador", "pesquisar no GitHub rápido", "atalho para o ChatGPT", "mecanismo de pesquisa personalizado"],
@@ -165,7 +165,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "tab-switcher": {
-      pageTitle: "Alternador de guias recentes: pressione ⌥Q para alternar entre guias recentes | Ajuda do Lumno",
+      pageTitle: "Alternador de guias recentes com ⌥Q | Ajuda do Lumno",
       pageDescription:
         "Pressione ⌥Q (Alt+Q no Windows) para abrir o alternador de guias recentes do Lumno, com prévias. Mantenha ⌥, pressione Q várias vezes e solte para alternar.",
       keywords: ["alternador de guias do Chrome", "guias recentes", "Alt Tab para o navegador", "Arc Ctrl Tab"],
@@ -173,7 +173,7 @@ const content: GuideLocaleContent = {
       navTitle: "Guias recentes",
     },
     "newtab-wallpaper": {
-      pageTitle: "Papéis de parede da nova guia: pinturas clássicas, foto do dia do Bing, suas fotos e filtros | Ajuda do Lumno",
+      pageTitle: "Papéis de parede da nova guia: pinturas, Bing e fotos | Ajuda do Lumno",
       pageDescription:
         "Mude o papel de parede da nova guia do Lumno: pinturas, a foto do dia do Bing, fotos selecionadas ou suas imagens, com véu, filtros e acabamento de vidro.",
       keywords: ["papel de parede da nova guia", "fundo da nova guia do Chrome", "papel de parede diário do Bing", "extensão nova guia"],
@@ -181,7 +181,7 @@ const content: GuideLocaleContent = {
       navTitle: "Mudar o papel de parede",
     },
     "newtab-bookmarks-shortcuts": {
-      pageTitle: "Atalhos e favoritos na nova guia: adicione e agrupe sites, três layouts | Ajuda do Lumno",
+      pageTitle: "Atalhos e favoritos na nova guia: grupos e layouts | Ajuda do Lumno",
       pageDescription:
         "Adicione sites como atalhos na nova guia do Lumno, escolha os ícones, separe-os em grupos ou pastas e veja seus favoritos como pastas, lista ou barra no topo.",
       keywords: ["atalhos da nova guia", "grupos de atalhos", "favoritos na nova guia", "barra de favoritos do Chrome", "pastas de favoritos", "ocultar favoritos na nova guia"],
@@ -189,7 +189,7 @@ const content: GuideLocaleContent = {
       navTitle: "Atalhos e favoritos",
     },
     "newtab-frequent-sites": {
-      pageTitle: "Sites frequentes e cartões de progresso: fixe sites e não perca o episódio | Ajuda do Lumno",
+      pageTitle: "Sites frequentes e cartões de progresso na nova guia | Ajuda do Lumno",
       pageDescription:
         "A nova guia do Lumno mostra seus sites mais visitados ou recentes. Fixe até três; com uma série ou romance, o cartão segue para o próximo episódio ou capítulo.",
       keywords: ["sites mais visitados na nova guia", "acompanhar séries", "progresso de web novel", "fixar sites", "ocultar cartões na nova guia"],
@@ -197,7 +197,7 @@ const content: GuideLocaleContent = {
       navTitle: "Sites frequentes e progresso",
     },
     "newtab-clock-zen": {
-      pageTitle: "Relógio, citação diária e modo Zen: uma nova guia só com a caixa de pesquisa | Ajuda do Lumno",
+      pageTitle: "Relógio, citação diária e modo Zen na nova guia | Ajuda do Lumno",
       pageDescription: "Relógio e citações do seu arquivo na nova guia do Lumno. Digite /zen para deixar só a pesquisa ou /present para ocultar favoritos ao compartilhar a tela.",
       keywords: ["relógio na nova guia", "citação diária na nova guia", "nova guia minimalista", "modo Zen", "nova guia para foco", "modo apresentação"],
       title: "Relógio, citações e modo Zen",
@@ -212,7 +212,7 @@ const content: GuideLocaleContent = {
       navTitle: "Outra extensão de nova guia",
     },
     "selection-actions": {
-      pageTitle: "Ações rápidas na seleção: peça à IA para explicar, traduzir ou resumir um texto | Ajuda do Lumno",
+      pageTitle: "Explique, traduza ou resuma o texto selecionado com IA | Ajuda do Lumno",
       pageDescription:
         "Selecione um texto e o Lumno sugere ações de IA como Translate ou Summarize. Ele verifica primeiro no seu dispositivo, por isso não aparece a cada seleção.",
       keywords: ["selecionar texto IA", "traduzir seleção", "explicar texto selecionado", "extensão Chrome seleção IA", "resumir seleção"],
@@ -220,7 +220,7 @@ const content: GuideLocaleContent = {
       navTitle: "Ações rápidas na seleção",
     },
     "auto-pip": {
-      pageTitle: "Picture-in-picture automático: vídeos continuam em uma janela pequena ao trocar de guia | Ajuda do Lumno",
+      pageTitle: "Picture-in-picture automático ao trocar de guia | Ajuda do Lumno",
       pageDescription:
         "Ao trocar de guia durante um vídeo, ele passa para picture-in-picture e volta para a página quando você retorna. Quando é ativado, onde não é e como desativar.",
       keywords: ["picture-in-picture automático", "extensão Chrome picture-in-picture", "vídeo janela flutuante", "Arc PiP automático", "trocar de guia vídeo"],
@@ -228,7 +228,7 @@ const content: GuideLocaleContent = {
       navTitle: "Picture-in-picture automático",
     },
     "link-preview": {
-      pageTitle: "Prévia de links: abra um link em uma janela pequena com Shift+clique | Ajuda do Lumno",
+      pageTitle: "Prévia de links em uma janela pequena com Shift+clique | Ajuda do Lumno",
       pageDescription:
         "Clique em um link segurando Shift para abri-lo em uma janela pequena sobre a página. Feche a janela ou mova o link para uma nova guia ou uma tela dividida.",
       keywords: ["prévia de links", "ver link sem abrir guia", "Shift clique link", "extensão Chrome prévia de link", "alternativa ao Arc Peek"],
@@ -236,7 +236,7 @@ const content: GuideLocaleContent = {
       navTitle: "Prévia de links",
     },
     "web-clip": {
-      pageTitle: "Recorte da web: mantenha parte de uma página em uma janela flutuante | Ajuda do Lumno",
+      pageTitle: "Recorte da web: parte da página em uma janela flutuante | Ajuda do Lumno",
       pageDescription:
         "O recorte da web coloca uma tabela, código ou gráfico em uma janela flutuante que fica visível ao trocar de guia. Como ativar, usar a janela e as limitações.",
       keywords: ["recorte da web", "Document Picture-in-Picture", "janela flutuante extensão Chrome", "fixar parte de uma página", "picture-in-picture elemento"],
@@ -266,7 +266,7 @@ const content: GuideLocaleContent = {
       ],
     },
     "browser-compatibility": {
-      pageTitle: "Compatibilidade com navegadores: Chrome, Edge, Dia, Brave, Firefox e Safari | Ajuda do Lumno",
+      pageTitle: "Navegadores compatíveis: Chrome, Edge, Dia, Firefox | Ajuda do Lumno",
       pageDescription:
         "O Lumno funciona por completo no Chrome, Edge, Brave, Arc, Vivaldi e outros Chromium. Sem nova guia no Dia, com lacunas no Firefox e sem Safari nem celular.",
       keywords: ["compatibilidade do Lumno", "extensão para o Dia", "extensão para o Edge", "versão para Firefox", "extensão Chromium"],
@@ -274,7 +274,7 @@ const content: GuideLocaleContent = {
       navTitle: "Compatibilidade com navegadores",
     },
     "security-open-source": {
-      pageTitle: "Segurança e código aberto: código GPL-3.0, permissões, Manifest V3 | Ajuda do Lumno",
+      pageTitle: "Segurança e código aberto: GPL-3.0 e permissões | Ajuda do Lumno",
       pageDescription:
         "O Lumno é de código aberto sob GPL-3.0 no GitHub, feito com Manifest V3 e sem código remoto. Ele solicita apenas as permissões de navegador necessárias.",
       keywords: ["Lumno código aberto", "segurança do Lumno", "permissões de extensão do Chrome", "Manifest V3"],
@@ -282,7 +282,7 @@ const content: GuideLocaleContent = {
       navTitle: "Segurança e código aberto",
     },
     "ratings-reviews": {
-      pageTitle: "Avaliações e imprensa: avaliações na Chrome Web Store e artigos | Ajuda do Lumno",
+      pageTitle: "Avaliações e imprensa: Chrome Web Store e artigos | Ajuda do Lumno",
       pageDescription: "A nota e as avaliações do Lumno na Chrome Web Store, a página de avaliações nos Complementos do Firefox e os artigos escritos sobre ele.",
       keywords: ["avaliações do Lumno", "nota do Lumno", "análise de extensão de barra de comandos do Chrome"],
       title: "Avaliações e imprensa",

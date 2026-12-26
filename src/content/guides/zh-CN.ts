@@ -45,7 +45,7 @@ const content: GuideLocaleContent = {
     "what-is-lumno": {
       pageTitle: "Lumno 是什么：开源的浏览器命令栏与新标签页扩展｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 是免费开源的浏览器扩展，在任意网页按 ⌘⇧K 打开命令栏，搜索标签页、书签和历史记录，在网站内搜索或向 AI 提问，并提供可自定义的新标签页。支持 Chrome、Edge、Dia 等 Chromium 浏览器和 Firefox。",
+        "Lumno 是免费开源的浏览器扩展，按 ⌘⇧K 打开命令栏，搜索标签页、书签和历史记录，或向 AI 提问，并提供可自定义的新标签页。支持 Chrome、Edge、Dia 和 Firefox。",
       keywords: ["Lumno", "浏览器命令栏", "Chrome 命令栏插件", "聚焦搜索", "新标签页插件", "Arc 命令栏"],
       title: "Lumno 是什么",
       navTitle: "Lumno 是什么",
@@ -85,9 +85,9 @@ const content: GuideLocaleContent = {
       navTitle: "常见问题",
     },
     install: {
-      pageTitle: "安装 Lumno：从 Chrome 应用商店、Edge 加载项或 Firefox 附加组件安装｜Lumno 帮助中心",
+      pageTitle: "安装 Lumno：Chrome、Edge 和 Firefox 的安装方法｜Lumno 帮助中心",
       pageDescription:
-        "在 Chrome、Dia、Brave、Arc 中从 Chrome 应用商店安装 Lumno，在 Edge 中从 Microsoft Edge 加载项安装，在 Firefox 和 Zen 中从 Firefox 附加组件安装。安装后会打开欢迎页，按 ⌘⇧K 即可开始使用。",
+        "从 Chrome 应用商店、Microsoft Edge 加载项或 Firefox 附加组件安装 Lumno，Dia、Brave、Arc 和 Zen 也可以使用。安装后会打开欢迎页，按 ⌘⇧K 即可开始使用。",
       keywords: ["安装 Lumno", "Lumno Chrome 应用商店", "Lumno Edge 加载项", "Lumno Firefox 附加组件", "Chrome 扩展安装"],
       title: "安装 Lumno",
       navTitle: "安装 Lumno",
@@ -105,7 +105,7 @@ const content: GuideLocaleContent = {
     "keyboard-shortcuts": {
       pageTitle: "Lumno 快捷键大全：默认快捷键、修改方法和全部按键｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 默认用 ⌘⇧K（Windows 为 Ctrl+Shift+K）打开命令栏，⌥Q（Windows 为 Alt+Q）打开最近标签页切换器，可在 chrome://extensions/shortcuts 中修改，也可以改为 ⌘T。附命令栏、新标签页、切换器和网页剪裁中的全部按键，以及后台打开等对应的鼠标操作。",
+        "Lumno 默认用 ⌘⇧K（Windows 为 Ctrl+Shift+K）打开命令栏，⌥Q（Alt+Q）打开最近标签页切换器。介绍修改方法，附命令栏、新标签页、切换器和网页剪裁的全部按键。",
       keywords: ["Lumno 快捷键", "修改 Chrome 扩展快捷键", "chrome://extensions/shortcuts", "⌘T 命令栏", "后台打开标签页"],
       title: "快捷键",
       navTitle: "快捷键",
@@ -120,7 +120,7 @@ const content: GuideLocaleContent = {
     sync: {
       pageTitle: "同步设置：用浏览器同步和 WebDAV 在多台电脑间同步 Lumno｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 的设置通过浏览器自带的同步功能同步；开启 WebDAV 同步后，上传的快捷方式图标、自定义壁纸和导入的名句库也能同步，支持坚果云、NAS 和自建服务器。附坚果云的填写方法。",
+        "Lumno 的设置通过浏览器自带的同步功能同步；开启 WebDAV 后，快捷方式图标、自定义壁纸和名句库也能同步，支持坚果云、NAS 和自建服务器，附坚果云填写方法。",
       keywords: ["Lumno 同步", "WebDAV 同步", "坚果云 WebDAV", "Chrome 扩展同步设置", "新标签页同步"],
       title: "同步设置",
       navTitle: "同步设置",
@@ -182,9 +182,9 @@ const content: GuideLocaleContent = {
       navTitle: "切换最近的标签页",
     },
     "newtab-wallpaper": {
-      pageTitle: "新标签页壁纸：内置名画、Bing 每日壁纸、本地图片、滤镜和玻璃材质｜Lumno 帮助中心",
+      pageTitle: "新标签页壁纸：名画、Bing 每日壁纸、本地图片和滤镜｜Lumno 帮助中心",
       pageDescription:
-        "在 Lumno 新标签页的外观设置中更换壁纸：内置名画与插画、Bing 每日壁纸、精选摄影、本地图片或图片链接，并可调整遮罩和滤镜，为浅色和深色模式分别设置，还可以给搜索框和卡片换上亚克力或液态玻璃材质。",
+        "更换 Lumno 新标签页的壁纸：内置名画与插画、Bing 每日壁纸、精选摄影或本地图片，可调整遮罩和滤镜，为浅色和深色模式分别设置，还有玻璃材质可选。",
       keywords: ["新标签页壁纸", "Chrome 新标签页壁纸", "Bing 每日壁纸", "新标签页插件", "液态玻璃", "亚克力"],
       title: "更换壁纸",
       navTitle: "更换壁纸",
@@ -192,7 +192,7 @@ const content: GuideLocaleContent = {
     "newtab-bookmarks-shortcuts": {
       pageTitle: "新标签页的快捷方式和书签：添加、分组与三种书签布局｜Lumno 帮助中心",
       pageDescription:
-        "在 Lumno 新标签页添加常用网站快捷方式、自定义图标、按用途分组、把快捷方式合并成文件夹，并在多层文件夹、多级列表和顶部书签栏三种布局中查看浏览器书签，还可以调整显示行数或隐藏书签。",
+        "在 Lumno 新标签页添加网站快捷方式、自定义图标、分组并合并成文件夹，用多层文件夹、多级列表或顶部书签栏查看书签，还可以调整行数或隐藏书签。",
       keywords: ["新标签页快捷方式", "快捷方式分组", "新标签页书签", "Chrome 书签栏", "书签文件夹", "隐藏新标签页书签"],
       title: "快捷方式和书签",
       navTitle: "快捷方式和书签",
@@ -200,7 +200,7 @@ const content: GuideLocaleContent = {
     "newtab-frequent-sites": {
       pageTitle: "常访网站和追更卡片：置顶网站，自动记录看到哪一集｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 新标签页底部显示最常访问或最近访问的网站，可以置顶最多 3 个卡片，也可以拖到快捷方式或书签中；置顶剧集或连载小说后，卡片会自动更新到最新一集或一章。卡片可以显示 1 至 2 行，也可以关闭。",
+        "Lumno 新标签页底部显示最常访问或最近访问的网站，最多可置顶 3 个；置顶剧集或连载小说后，卡片会自动更新到最新一集或一章。也可以调整行数或关闭。",
       keywords: ["新标签页常用网站", "追剧进度", "连载小说进度", "置顶网站", "关闭新标签页卡片"],
       title: "常访网站和追更卡片",
       navTitle: "常访网站和追更卡片",
@@ -208,15 +208,15 @@ const content: GuideLocaleContent = {
     "newtab-clock-zen": {
       pageTitle: "时钟、每日名句和 Zen 模式：让新标签页只留搜索框｜Lumno 帮助中心",
       pageDescription:
-        "在 Lumno 新标签页显示时钟和每日名句：来自一言的文学和诗词，或者导入自己的 TXT、Markdown 句库。在搜索框输入 /zen 进入 Zen 模式，只保留搜索框；共享屏幕时输入 /present 开启演示模式，隐藏书签和浏览记录。",
+        "在 Lumno 新标签页显示时钟和每日名句，也可以导入自己的句库。输入 /zen 只保留搜索框；共享屏幕时输入 /present，隐藏书签和浏览记录。",
       keywords: ["新标签页时钟", "每日一句", "自定义名言", "极简新标签页", "Zen 模式", "演示模式"],
       title: "时钟、名句和 Zen 模式",
       navTitle: "时钟、名句和 Zen 模式",
     },
     "newtab-other-extensions": {
-      pageTitle: "搭配其他新标签页扩展：保留 Momentum、WeTab 等起始页，只用 Lumno 命令栏｜Lumno 帮助中心",
+      pageTitle: "搭配 Momentum、WeTab 等新标签页扩展，只用 Lumno 命令栏｜Lumno 帮助中心",
       pageDescription:
-        "想继续使用 Momentum、WeTab 等新标签页扩展，同时使用 Lumno 的命令栏：让另一个扩展更晚启用即可接管新标签页。浏览器询问是否保留更改时请选择保留，选择恢复会停用整个扩展。",
+        "继续使用 Momentum、WeTab 等新标签页扩展，同时使用 Lumno 的命令栏：让另一个扩展更晚启用即可。浏览器询问是否保留更改时请选择保留。",
       keywords: ["新标签页扩展冲突", "Chrome 新标签页被扩展接管", "只用 Lumno 命令栏", "Momentum", "WeTab", "Infinity 新标签页"],
       title: "搭配其他新标签页扩展",
       navTitle: "搭配其他新标签页扩展",
@@ -224,7 +224,7 @@ const content: GuideLocaleContent = {
     "selection-actions": {
       pageTitle: "划词快捷操作：选中文字，让 AI 解释、翻译或总结｜Lumno 帮助中心",
       pageDescription:
-        "在网页上选中文字后，Lumno 会根据内容给出解答、翻译、解释、总结、调研或计算等 AI 操作，可选 ChatGPT、DeepSeek 等。Lumno 先在本机判断是否需要显示操作，不会每次划词都显示。",
+        "在网页上选中文字后，Lumno 会根据内容给出解答、翻译、解释、总结等 AI 操作，可选 ChatGPT、DeepSeek 等。是否显示由本机判断，不会每次划词都出现。",
       keywords: ["划词翻译", "划词 AI", "选中文字 AI 解释", "浏览器划词插件", "划词总结"],
       title: "划词快捷操作",
       navTitle: "划词快捷操作",
@@ -232,7 +232,7 @@ const content: GuideLocaleContent = {
     "auto-pip": {
       pageTitle: "视频自动画中画：切换标签页时视频自动小窗播放｜Lumno 帮助中心",
       pageDescription:
-        "在网页上看视频时切换到其他标签页，视频会自动进入画中画小窗继续播放，切回来时自动收起。介绍触发条件、不会触发的网站、在 Helium 等浏览器中没有反应时的设置方法，以及开关位置。",
+        "看视频时切换到其他标签页，视频会自动进入画中画小窗继续播放，切回来时自动收起。介绍触发条件、不会触发的网站、没有反应时的设置方法和开关位置。",
       keywords: ["自动画中画", "Chrome 画中画插件", "切换标签页视频小窗", "Arc 自动画中画", "视频悬浮窗"],
       title: "视频自动画中画",
       navTitle: "视频自动画中画",
@@ -248,7 +248,7 @@ const content: GuideLocaleContent = {
     "web-clip": {
       pageTitle: "网页剪裁：把网页的一部分放进悬浮窗口对照查看｜Lumno 帮助中心",
       pageDescription:
-        "在命令栏输入 /clip，选中网页中的表格、代码或图表，即可在悬浮窗口中单独查看，切换标签页时也一直显示，原网页更新时同步刷新。介绍如何开启、选取内容时的按键、悬浮窗口的操作和使用限制。",
+        "在命令栏输入 /clip，选中网页中的表格、代码或图表，即可在悬浮窗口中单独查看，切换标签页时也一直显示。介绍如何开启、选取内容、操作窗口和使用限制。",
       keywords: ["网页剪裁", "网页悬浮窗", "Document Picture-in-Picture", "网页局部画中画", "Chrome 网页内容悬浮"],
       title: "网页剪裁",
       navTitle: "网页剪裁",
@@ -256,7 +256,7 @@ const content: GuideLocaleContent = {
     "arc-command-bar": {
       pageTitle: "Arc 停用后怎么迁移：导出数据、选浏览器与快捷键对照｜Lumno 帮助中心",
       pageDescription:
-        "Arc 将于 2026 年 12 月 22 日停用。了解停用时间表、换到 Dia 或其他浏览器前如何导出数据，以及如何用 Lumno 在 Chrome、Dia、Edge 中继续使用类似 Arc 的命令栏，附 Arc 快捷键对照表。",
+        "Arc 将于 2026 年 12 月 22 日停用。了解停用时间表、如何导出数据，以及如何用 Lumno 在 Chrome、Dia、Edge 中继续使用类似 Arc 的命令栏，附快捷键对照表。",
       keywords: ["Arc 停用", "Arc 关闭", "Arc 浏览器替代", "Arc 导出数据", "Arc 迁移 Chrome", "Arc 命令栏替代", "Arc 快捷键"],
       title: "从 Arc 迁移",
       navTitle: "从 Arc 迁移",
@@ -278,7 +278,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "浏览器兼容性：Chrome、Edge、Dia、Brave、Firefox 与 Safari｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 在 Chrome、Edge、Brave、Arc、Vivaldi 等 Chromium 浏览器中可以使用全部功能；Dia 中新标签页不可用；Firefox 版已上架 Firefox 附加组件，有若干限制；暂不支持 Safari 和手机浏览器。",
+        "Lumno 在 Chrome、Edge、Brave、Arc 等 Chromium 浏览器中可以使用全部功能；Dia 中新标签页不可用；Firefox 版有若干限制；暂不支持 Safari 和手机浏览器。",
       keywords: ["Lumno 兼容性", "Dia 插件", "Edge 扩展", "Firefox 版", "Chromium 浏览器扩展"],
       title: "浏览器兼容性",
       navTitle: "浏览器兼容性",

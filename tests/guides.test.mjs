@@ -283,6 +283,14 @@ test("the search box runs the extension's matching rules and offers ways to ask 
   assert.doesNotMatch(shell, /review|rating/i);
 });
 
+test("help page titles shrink their ending instead of being cut off", () => {
+  const guides = readSource("src/lib/guides.ts");
+  const article = readSource("src/components/guides/GuideArticle.astro");
+  assert.match(article, /title=\{fitGuideTitle\(page\.pageTitle\)\}/);
+  assert.match(guides, /export function fitGuideTitle\(pageTitle: string\)/);
+  assert.match(guides, /if \(titleWidth\(pageTitle\) <= SEO_TITLE_WIDTH\) return pageTitle;/);
+});
+
 test("help search: question words, synonyms, typos, aliases and recommended reading", async () => {
   await import("../src/scripts/help-center-search.js");
   const { searchIndex, getExactTerms } = globalThis.LumnoHelpCenterSearch;

@@ -46,7 +46,7 @@ test("hero description is two short lines that break at punctuation in Chinese",
 
   // One per locale.
   assert.equal(descriptionsWithLineBreak?.length, 10);
-  assert.match(contentSource, /"Lumno 是开源的浏览器命令栏与新标签页。\\n一个快捷键，搜遍标签页、书签、历史记录和常用网站。"/);
+  assert.match(contentSource, /"Lumno 是开源的浏览器命令栏与新标签页\\n一个快捷键，搜遍标签页、书签、历史记录和常用网站"/);
   assert.match(source, /<CopyLines text=\{content\.heroDescription\} \/>/);
   assert.match(source, /\.hero-copy > p\s*\{[\s\S]*?text-wrap:\s*balance;/);
   assert.match(source, /\.hero-description \.home-copy-line \+ \.home-copy-line\s*\{[\s\S]*?margin-top:\s*8px;/);

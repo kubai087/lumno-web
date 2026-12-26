@@ -310,7 +310,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "在 GitHub 查看 Lumno 的源代码（{count} 个星标）",
     },
     heroDescription:
-      "Lumno 是开源的浏览器命令栏与新标签页。\n一个快捷键，搜遍标签页、书签、历史记录和常用网站。",
+      "Lumno 是开源的浏览器命令栏与新标签页\n一个快捷键，搜遍标签页、书签、历史记录和常用网站",
     heroInstallLabel: "免费安装 Lumno",
     heroInstallAria: {
       chrome: "通过 Chrome 应用商店免费安装 Lumno",
@@ -326,11 +326,11 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
 
     commandBar: {
       title: "在任意网页，一键唤出",
-      description: "标签页、书签、历史记录和 AI，都在一个搜索框里。",
+      description: "标签页、书签、历史记录和 AI，都在一个搜索框里",
       search: {
         label: "统一搜索",
         title: "标签页、书签、历史，一搜全有",
-        description: "拼音也能搜中文，越常用越靠前。",
+        description: "拼音也能搜中文，越常用越靠前",
         query: "sheji",
         mark: "设计",
         switchLabel: "切换",
@@ -344,7 +344,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       siteSearch: {
         label: "站内搜索",
         title: "跳过首页，直接站内搜",
-        description: "输入简称按 Tab，即可在\u00A046\u00A0个网站内直接搜索。",
+        description: "输入简称按 Tab，即可在\u00A046\u00A0个网站内直接搜索",
         keyword: "gh",
         target: "GitHub",
         query: "lumno",
@@ -356,7 +356,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ai: {
         label: "AI 直达",
         title: "有问题，直接问 AI",
-        description: "ChatGPT、DeepSeek、Kimi 随手切换，回车就发问。",
+        description: "ChatGPT、DeepSeek、Kimi 随手切换，回车就发问",
         prompt: "用三句话讲清楚量子纠缠",
         groupLabel: "AI 搜索",
         navigateLabel: "移动",
@@ -377,12 +377,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     aiIntent: {
       title: "选中文字，随手问 AI",
       description:
-        "只在需要时出现。\n点一下，AI 在后台标签页回答。",
+        "只在需要时出现\n点一下，AI 在后台标签页回答",
     },
     newTab: {
       eyebrow: "新标签页",
       title: "每次打开，都是一幅画",
-      description: "名画与山水壁纸、多种滤镜，书签和常用网站一点即达。\n极简或丰富，由你决定。",
+      description: "名画与山水壁纸、多种滤镜，书签和常用网站一点即达\n极简或丰富，由你决定",
       screenshotAlt: "Lumno 新标签页截图：壁纸、搜索框与常用网站卡片",
       screenshotOpenLabel: "查看大图",
       screenshotCloseLabel: "关闭大图",
@@ -405,38 +405,38 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       wallpapers: {
         label: "壁纸",
         title: "日日都有新风景",
-        description: "名画、Bing 每日一图与风光摄影，每天自动换新。",
+        description: "名画、Bing 每日一图与风光摄影，每天自动换新",
         alt: "Lumno 外观设置面板：在内置壁纸之间切换",
       },
       dark: {
         label: "深色模式",
         title: "夜深了，页面也暗下来",
-        description: "随系统进入深色模式，壁纸也换成夜景。",
+        description: "随系统进入深色模式，壁纸也换成夜景",
         alt: "深色模式下的 Lumno 新标签页，月夜山水壁纸",
       },
       bookmarks: {
         label: "书签",
         title: "书签再多，也不用翻找",
-        description: "三种书签布局任选，几百个书签也能一眼找到。",
+        description: "三种书签布局任选，几百个书签也能一眼找到",
         alt: "Lumno 新标签页的三种书签布局：多层文件夹、多级列表与顶部书签栏",
         views: { folder: "多层文件夹", list: "多级列表", top: "顶部书签栏" },
       },
       dock: {
         label: "快捷方式",
         title: "常用网站，一点就到",
-        description: "常用网站排在搜索框下，悬停时像 Dock 一样放大。",
+        description: "常用网站排在搜索框下，悬停时像 Dock 一样放大",
         alt: "悬停时放大的快捷方式图标",
       },
       clock: {
         label: "时间与名句",
         title: "抬眼看时间，顺便读句诗",
-        description: "时钟就在搜索框上方，下方每天换一句诗词。",
+        description: "时钟就在搜索框上方，下方每天换一句诗词",
         alt: "搜索框上方的时钟与下方的每日名句",
       },
       zen: {
         label: "Zen 模式",
         title: "想专注时，只留搜索框",
-        description: "输入 /zen 一键收起其他内容，再输一次即可恢复。",
+        description: "输入 /zen 一键收起其他内容，再输一次即可恢复",
         alt: "Zen 模式下只剩搜索框的新标签页",
       },
       scene: {
@@ -455,33 +455,33 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "一张好壁纸，看不腻",
-        lead: "每天自动换新，深夜换夜景，同一幅画还能玩出八种质感。",
+        lead: "每天自动换新，深夜换夜景，同一幅画还能玩出八种质感",
       },
       toolsPart: {
         title: "功能强大，也能极简",
-        lead: "常用网站、书签、时钟与诗词一应俱全；想专注时，一键只留搜索框。",
+        lead: "常用网站、书签、时钟与诗词一应俱全；想专注时，一键只留搜索框",
         previous: "上一张",
         next: "下一张",
       },
     },
     utilities: {
       title: "还有这些顺手的小功能",
-      description: "每一项都能单独开关，只留你用得上的。",
+      description: "每一项都能单独开关，只留你用得上的",
       items: {
-        clip: { title: "网页剪裁", description: "剪下网页一角，悬浮窗实时更新。" },
+        clip: { title: "网页剪裁", description: "剪下网页一角，悬浮窗实时更新" },
         autoPip: {
           title: "视频自动画中画",
-          description: "切走标签页，视频自动小窗续播。",
+          description: "切走标签页，视频自动小窗续播",
         },
-        linkPreview: { title: "网页预览", description: "按住 Shift 点链接，先在小窗里看一眼。" },
-        tabSwitcher: { title: "标签切换器", description: "像切换应用一样，在最近的标签页间来回。" },
+        linkPreview: { title: "网页预览", description: "按住 Shift 点链接，先在小窗里看一眼" },
+        tabSwitcher: { title: "标签切换器", description: "像切换应用一样，在最近的标签页间来回" },
         progress: {
           title: "追剧追更卡片",
-          description: "钉在新标签页，自动记住看到哪集。",
+          description: "钉在新标签页，自动记住看到哪集",
         },
-        sync: { title: "WebDAV 同步", description: "设置、图标和壁纸，跨浏览器同步。" },
-        pinned: { title: "固定标签页恢复", description: "重启浏览器，固定标签页自动恢复。" },
-        languages: { title: "多语言界面", description: "支持 10 种界面语言。" },
+        sync: { title: "WebDAV 同步", description: "设置、图标和壁纸，跨浏览器同步" },
+        pinned: { title: "固定标签页恢复", description: "重启浏览器，固定标签页自动恢复" },
+        languages: { title: "多语言界面", description: "支持 10 种界面语言" },
       },
     },
     reviews: {
@@ -601,9 +601,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
     ],
     faqMore: { lead: "没有找到你关心的问题？", link: "去帮助中心看看" },
-    finalDescription: "开源浏览器命令栏与新标签页。",
+    finalDescription: "开源浏览器命令栏与新标签页",
 
-    footerTagline: "开源的浏览器命令栏、聚焦搜索与极简新标签页。",
+    footerTagline: "开源的浏览器命令栏、聚焦搜索与极简新标签页",
     footerProduct: "产品",
     footerSupport: "支持",
     footerRelease: "近期更新",
@@ -658,7 +658,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "在 GitHub 查看 Lumno 的原始碼（{count} 顆星）",
     },
     heroDescription:
-      "Lumno 是開源的瀏覽器命令列與新分頁。\n一組快速鍵，就能搜遍分頁、書籤、瀏覽紀錄與常用網站。",
+      "Lumno 是開源的瀏覽器命令列與新分頁\n一組快速鍵，就能搜遍分頁、書籤、瀏覽紀錄與常用網站",
     heroInstallLabel: "免費安裝 Lumno",
     heroInstallAria: {
       chrome: "透過 Chrome 線上應用程式商店免費安裝 Lumno",
@@ -674,11 +674,11 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
 
     commandBar: {
       title: "在任何網頁，一鍵叫出",
-      description: "分頁、書籤、瀏覽紀錄和 AI，都在同一個搜尋框裡。",
+      description: "分頁、書籤、瀏覽紀錄和 AI，都在同一個搜尋框裡",
       search: {
         label: "統一搜尋",
         title: "分頁、書籤、瀏覽紀錄，一搜就有",
-        description: "你越常選的，排得越前面。",
+        description: "你越常選的，排得越前面",
         query: "設計",
         mark: "設計",
         switchLabel: "切換",
@@ -692,7 +692,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       siteSearch: {
         label: "站內搜尋",
         title: "跳過首頁，直接站內搜",
-        description: "輸入簡稱按 Tab，即可在\u00A046\u00A0個網站內直接搜尋。",
+        description: "輸入簡稱按 Tab，即可在\u00A046\u00A0個網站內直接搜尋",
         keyword: "gh",
         target: "GitHub",
         query: "lumno",
@@ -704,7 +704,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ai: {
         label: "AI 直達",
         title: "有問題，直接問 AI",
-        description: "ChatGPT、Gemini、DeepSeek 隨手切換，按 Enter 就送出。",
+        description: "ChatGPT、Gemini、DeepSeek 隨手切換，按 Enter 就送出",
         prompt: "用三句話解釋量子糾纏",
         groupLabel: "AI 搜尋",
         navigateLabel: "移動",
@@ -725,12 +725,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     aiIntent: {
       title: "反白文字，順手問 AI",
       description:
-        "只在需要時出現。\n點一下，AI 在背景分頁回答。",
+        "只在需要時出現\n點一下，AI 在背景分頁回答",
     },
     newTab: {
       eyebrow: "新分頁",
       title: "每次開啟，都是一幅畫",
-      description: "名畫與山水桌布、多種濾鏡，書籤和常用網站一點就到。\n極簡或豐富，由你決定。",
+      description: "名畫與山水桌布、多種濾鏡，書籤和常用網站一點就到\n極簡或豐富，由你決定",
       screenshotAlt: "Lumno 新分頁截圖：桌布、搜尋框與常用網站卡片",
       screenshotOpenLabel: "查看大圖",
       screenshotCloseLabel: "關閉大圖",
@@ -753,38 +753,38 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       wallpapers: {
         label: "桌布",
         title: "日日都有新風景",
-        description: "名畫、Bing 每日一圖與風景攝影，每天自動換新。",
+        description: "名畫、Bing 每日一圖與風景攝影，每天自動換新",
         alt: "Lumno 外觀設定面板：在內建桌布之間切換",
       },
       dark: {
         label: "深色模式",
         title: "夜深了，頁面也暗下來",
-        description: "隨系統進入深色模式，桌布也換成夜景。",
+        description: "隨系統進入深色模式，桌布也換成夜景",
         alt: "深色模式下的 Lumno 新分頁，月夜山水桌布",
       },
       bookmarks: {
         label: "書籤",
         title: "書籤再多，也不用翻找",
-        description: "三種書籤版面任選，幾百個書籤也能一眼找到。",
+        description: "三種書籤版面任選，幾百個書籤也能一眼找到",
         alt: "Lumno 新分頁的三種書籤版面：多層資料夾、多層選單與頂部書籤列",
         views: { folder: "多層資料夾", list: "多層選單", top: "頂部書籤列" },
       },
       dock: {
         label: "捷徑",
         title: "常用網站，一點就到",
-        description: "常用網站排在搜尋框下，滑過時像 Dock 一樣放大。",
+        description: "常用網站排在搜尋框下，滑過時像 Dock 一樣放大",
         alt: "滑鼠停留時放大的捷徑圖示",
       },
       clock: {
         label: "時間與名句",
         title: "抬眼看時間，順便讀一句詩",
-        description: "時鐘就在搜尋框上方，底下每天換一句詩詞。",
+        description: "時鐘就在搜尋框上方，底下每天換一句詩詞",
         alt: "搜尋框上方的時鐘與下方的每日名句",
       },
       zen: {
         label: "Zen 模式",
         title: "想專心時，只留搜尋框",
-        description: "輸入 /zen 一鍵收起其他內容，再輸入一次即可恢復。",
+        description: "輸入 /zen 一鍵收起其他內容，再輸入一次即可恢復",
         alt: "Zen 模式下只剩搜尋框的新分頁",
       },
       scene: {
@@ -803,33 +803,33 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "一張好桌布，看不膩",
-        lead: "每天自動換新，深夜換夜景，同一幅畫還能玩出八種質感。",
+        lead: "每天自動換新，深夜換夜景，同一幅畫還能玩出八種質感",
       },
       toolsPart: {
         title: "功能強大，也能極簡",
-        lead: "常用網站、書籤、時鐘與詩詞一應俱全；想專心時，一鍵只留搜尋框。",
+        lead: "常用網站、書籤、時鐘與詩詞一應俱全；想專心時，一鍵只留搜尋框",
         previous: "上一張",
         next: "下一張",
       },
     },
     utilities: {
       title: "還有這些順手的小功能",
-      description: "每一項都能單獨開關，只留你用得到的。",
+      description: "每一項都能單獨開關，只留你用得到的",
       items: {
-        clip: { title: "網頁剪裁", description: "剪下網頁一角，浮動視窗即時更新。" },
+        clip: { title: "網頁剪裁", description: "剪下網頁一角，浮動視窗即時更新" },
         autoPip: {
           title: "影片自動子母畫面",
-          description: "切走分頁，影片自動轉小視窗續播。",
+          description: "切走分頁，影片自動轉小視窗續播",
         },
-        linkPreview: { title: "網頁預覽", description: "按住 Shift 點連結，先在小視窗裡看一眼。" },
-        tabSwitcher: { title: "分頁切換器", description: "像切換 App 一樣，在最近的分頁間來回。" },
+        linkPreview: { title: "網頁預覽", description: "按住 Shift 點連結，先在小視窗裡看一眼" },
+        tabSwitcher: { title: "分頁切換器", description: "像切換 App 一樣，在最近的分頁間來回" },
         progress: {
           title: "追劇進度卡片",
-          description: "釘選在新分頁，自動記住看到哪一集。",
+          description: "釘選在新分頁，自動記住看到哪一集",
         },
-        sync: { title: "WebDAV 同步", description: "設定、圖示和桌布，跨瀏覽器同步。" },
-        pinned: { title: "釘選分頁復原", description: "重新啟動瀏覽器，釘選分頁自動回來。" },
-        languages: { title: "多語系介面", description: "支援 10 種介面語言。" },
+        sync: { title: "WebDAV 同步", description: "設定、圖示和桌布，跨瀏覽器同步" },
+        pinned: { title: "釘選分頁復原", description: "重新啟動瀏覽器，釘選分頁自動回來" },
+        languages: { title: "多語系介面", description: "支援 10 種介面語言" },
       },
     },
     reviews: {
@@ -949,9 +949,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
     ],
     faqMore: { lead: "沒有找到你想問的問題？", link: "到說明中心看看" },
-    finalDescription: "開源瀏覽器命令列與新分頁。",
+    finalDescription: "開源瀏覽器命令列與新分頁",
 
-    footerTagline: "開源的瀏覽器命令列、聚焦搜尋與極簡新分頁。",
+    footerTagline: "開源的瀏覽器命令列、聚焦搜尋與極簡新分頁",
     footerProduct: "產品",
     footerSupport: "支援",
     footerRelease: "近期更新",

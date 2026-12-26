@@ -276,11 +276,10 @@ const COPY_EASE = [0.22, 1, 0.36, 1] as const;
 const copyTransition = (delay: number): Transition => ({
   opacity: { duration: 0.72, delay, ease: "easeOut" },
   y: { duration: 0.82, delay, ease: COPY_EASE },
-  filter: { duration: 0.82, delay, ease: COPY_EASE },
 });
 const COPY_VARIANTS: Variants = {
-  hidden: { opacity: 0, y: 22, filter: "blur(10px)" },
-  shown: { opacity: 1, y: 0, filter: "blur(0px)" },
+  hidden: { opacity: 0, y: 22 },
+  shown: { opacity: 1, y: 0 },
 };
 
 export function HeroParallax({

@@ -90,9 +90,8 @@ test("homepage second section opens with the tilted screenshot wall", () => {
   assert.match(componentSource, /hasAttribute\("data-crawler"\)/);
   assert.match(componentSource, /const copyRevealed = useRevealOnce\(copyRef\) \|\| reduceMotion;/);
   assert.match(componentSource, /data-hero-parallax-copy/);
-  assert.match(componentSource, /hidden: \{ opacity: 0, y: 22, filter: "blur\(10px\)" \}/);
+  assert.match(componentSource, /hidden: \{ opacity: 0, y: 22 \}/);
   assert.match(componentSource, /opacity: \{ duration: 0\.72, delay, ease: "easeOut" \}/);
-  assert.match(componentSource, /filter: \{ duration: 0\.82, delay, ease: COPY_EASE \}/);
   assert.match(componentSource, /transition=\{copyTransition\(0\.13\)\}/);
   assert.match(componentSource, /hero-parallax__title/);
   assert.match(componentSource, /hero-parallax__description/);

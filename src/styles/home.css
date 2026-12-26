@@ -777,8 +777,9 @@ html[data-platform="other"] [data-key-mac] {
 /*
  * Scroll entrance: anything marked [data-reveal] rises into place the first
  * time it scrolls into view (scripts/home-reveal.ts); things that arrive
- * together follow each other in document order. Headings and leads also come
- * out of a blur, like the hero copy; pictures and cards only rise.
+ * together follow each other in document order. Headings and leads rise less
+ * than pictures and cards, like the hero copy. No animated blur: every radius it
+ * passes through is a separate GPU program, compiled mid-scroll on a first visit.
  *
  * Nothing is hidden until the script arms html[data-home-reveal], which it
  * skips under reduced motion, so those visitors and crawlers get the page as
@@ -809,6 +810,5 @@ html[data-home-reveal] [data-reveal="text"][data-revealed="in"] {
   from {
     opacity: 0;
     translate: 0 18px;
-    filter: blur(8px);
   }
 }

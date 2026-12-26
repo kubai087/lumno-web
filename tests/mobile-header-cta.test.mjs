@@ -310,8 +310,8 @@ test("homepage navbar animates in the community action and opens the community p
   );
   assert.match(
     source,
-    /@keyframes top-nav-surface-enter\s*\{[\s\S]*?from\s*\{[\s\S]*?transform:\s*translateY\(-24px\);[\s\S]*?filter:\s*blur\(8px\);[\s\S]*?to\s*\{[\s\S]*?transform:\s*translateY\(0\);[\s\S]*?filter:\s*blur\(0\);/,
-    "the glass navigation should descend from above while resolving its blur",
+    /@keyframes top-nav-surface-enter\s*\{[\s\S]*?from\s*\{[\s\S]*?transform:\s*translateY\(-24px\);[\s\S]*?to\s*\{[\s\S]*?transform:\s*translateY\(0\);/,
+    "the glass navigation should descend from above",
   );
   assert.doesNotMatch(source, /top-nav-surface-enter\s*\{[\s\S]*?62%/);
   assert.doesNotMatch(source, /top-nav-surface-enter 320ms cubic-bezier/);
@@ -333,7 +333,7 @@ test("homepage navbar animates in the community action and opens the community p
   );
   assert.match(
     source,
-    /body\.has-nav-install\.is-nav-install-exiting \.top-nav\s*\{[\s\S]*?animation:\s*top-nav-surface-exit 120ms cubic-bezier\(0\.4, 0, 1, 1\) both;[\s\S]*?@keyframes top-nav-surface-exit\s*\{[\s\S]*?transform:\s*translateY\(-28px\);[\s\S]*?filter:\s*blur\(8px\);/,
+    /body\.has-nav-install\.is-nav-install-exiting \.top-nav\s*\{[\s\S]*?animation:\s*top-nav-surface-exit 120ms cubic-bezier\(0\.4, 0, 1, 1\) both;[\s\S]*?@keyframes top-nav-surface-exit\s*\{[\s\S]*?transform:\s*translateY\(-28px\);/,
     "scrolling back up should quickly ease the fixed navigation out before restoring the hero header",
   );
   assert.match(source, /@media \(prefers-reduced-motion:\s*reduce\)[\s\S]*?body\.has-nav-install \.top-nav\s*\{[\s\S]*?animation:\s*none;/);

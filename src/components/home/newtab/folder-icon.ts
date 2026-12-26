@@ -2,17 +2,25 @@
  * The extension's bookmark folder icon (src/newtab/bookmark-folder-icon.js),
  * ported as-is: the same Figma SVG, closed ("base") and open ("hover") shapes,
  * and the same 460ms path + gradient morph between them. Only the default
- * blue is kept; the scenes never recolor folders. The filters leave out Figma's
- * blends with an empty background: they change no pixel and are slow to compile.
+ * blue is kept; the scenes never recolor folders. The shadow under the back
+ * panel and the highlight along the front panel's edge are pictures of what the
+ * extension's SVG filters draw: the filters would each need GPU programs of
+ * their own, which hold up scrolling the first time a folder comes into view.
  */
+import highlightClosed from "./folder-shade/highlight-closed.webp?url";
+import highlightOpen from "./folder-shade/highlight-open.webp?url";
+import shadowClosed from "./folder-shade/shadow-closed.webp?url";
+import shadowOpen from "./folder-shade/shadow-open.webp?url";
+
+function shadeImages(name: "shadow" | "highlight", closed: string, open: string) {
+  const image = (state: "closed" | "open", src: string) =>
+    `<image data-folder-${name}="${state}" href="${src}" width="31" height="29" opacity="${state === "closed" ? 1 : 0}"/>`;
+  return image("closed", closed) + image("open", open);
+}
 
 /** The SVG markup for one icon. `idSuffix` keeps its filter/gradient ids unique on the page. */
 export function folderSvg(idSuffix: string) {
   const suffix = String(idSuffix || "default").replace(/[^a-zA-Z0-9_-]/g, "_");
-  const baseLowerFilterId = `x-nt-folder-filter-lower-base-${suffix}`;
-  const baseUpperFilterId = `x-nt-folder-filter-upper-base-${suffix}`;
-  const hoverLowerFilterId = `x-nt-folder-filter-lower-hover-${suffix}`;
-  const hoverUpperFilterId = `x-nt-folder-filter-upper-hover-${suffix}`;
   const baseLowerGradientId = `x-nt-folder-gradient-lower-base-${suffix}`;
   const baseUpperGradientId = `x-nt-folder-gradient-upper-base-${suffix}`;
   const hoverLowerGradientId = `x-nt-folder-gradient-lower-hover-${suffix}`;
@@ -24,11 +32,12 @@ export function folderSvg(idSuffix: string) {
   return `
     <svg viewBox="0 -2 31 29" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <g data-folder-layer="lower">
-        <g class="x-nt-folder-shape x-nt-folder-shape--base" filter="url(#${baseLowerFilterId})">
+        <g class="x-nt-folder-shape x-nt-folder-shape--base">
+          ${shadeImages("shadow", shadowClosed, shadowOpen)}
           <path data-folder-part="lower-body" data-folder-fill-base="url(#${baseLowerGradientId})" data-folder-fill-hover="url(#${hoverLowerGradientId})" d="M7.24 2C6.08213 2 5.5032 2 5.06414 2.23247C4.70983 2.42007 4.42007 2.70983 4.23247 3.06414C4 3.5032 4 4.08213 4 5.24V19.76C4 20.9179 4 21.4968 4.23247 21.9359C4.42007 22.2902 4.70983 22.5799 5.06414 22.7675C5.5032 23 6.08213 23 7.24 23H23.76C24.9179 23 25.4968 23 25.9359 22.7675C26.2902 22.5799 26.5799 22.2902 26.7675 21.9359C27 21.4968 27 20.9179 27 19.76V8.24C27 7.08213 27 6.5032 26.7675 6.06414C26.5799 5.70983 26.2902 5.42007 25.9359 5.23247C25.4968 5 24.9179 5 23.76 5H16.2872C15.7668 5 15.5067 5 15.2631 4.93779C15.0647 4.88712 14.8753 4.80628 14.7014 4.69811C14.488 4.56531 14.308 4.37746 13.948 4.00178L12.9862 2.99822C12.6262 2.62254 12.4462 2.43469 12.2327 2.30189C12.0589 2.19372 11.8694 2.11288 11.6711 2.06221C11.4275 2 11.1673 2 10.647 2H7.24Z" fill="url(#${baseLowerGradientId})"/>
           <path data-folder-part="lower-outline" d="M7.24023 2.5H10.6465C11.1918 2.5 11.3785 2.50393 11.5469 2.54688C11.6957 2.58488 11.8384 2.64543 11.9688 2.72656C12.1163 2.8184 12.2478 2.95016 12.625 3.34375L13.5869 4.34766C13.9294 4.70501 14.1583 4.94931 14.4375 5.12305C14.6547 5.25816 14.8918 5.35857 15.1396 5.42188C15.4582 5.50321 15.7923 5.5 16.2871 5.5H23.7598C24.3471 5.5 24.7568 5.50049 25.0752 5.52734C25.3875 5.5537 25.5669 5.60319 25.7021 5.6748C25.9676 5.81544 26.1846 6.03242 26.3252 6.29785C26.3968 6.4331 26.4463 6.61249 26.4727 6.9248C26.4995 7.24322 26.5 7.65291 26.5 8.24023V19.7598C26.5 20.3471 26.4995 20.7568 26.4727 21.0752C26.4463 21.3875 26.3968 21.5669 26.3252 21.7021C26.1846 21.9676 25.9676 22.1846 25.7021 22.3252C25.5669 22.3968 25.3875 22.4463 25.0752 22.4727C24.7568 22.4995 24.3471 22.5 23.7598 22.5H7.24023C6.65291 22.5 6.24322 22.4995 5.9248 22.4727C5.61249 22.4463 5.4331 22.3968 5.29785 22.3252C5.03242 22.1846 4.81544 21.9676 4.6748 21.7021C4.60319 21.5669 4.5537 21.3875 4.52734 21.0752C4.50049 20.7568 4.5 20.3471 4.5 19.7598V5.24023C4.5 4.65291 4.50049 4.24322 4.52734 3.9248C4.5537 3.61249 4.60319 3.4331 4.6748 3.29785C4.81544 3.03242 5.03242 2.81544 5.29785 2.6748C5.4331 2.60319 5.61249 2.5537 5.9248 2.52734C6.24322 2.50049 6.65291 2.5 7.24023 2.5Z" stroke="var(--stroke-0, #5393FF)"/>
         </g>
-        <g class="x-nt-folder-shape x-nt-folder-shape--hover" filter="url(#${hoverLowerFilterId})">
+        <g class="x-nt-folder-shape x-nt-folder-shape--hover">
           <path data-folder-part-hover="lower-body" d="M7.27966 3C6.06845 3 5.46284 3 5.01299 3.24717C4.65028 3.44648 4.35832 3.75339 4.17738 4.12561C3.95298 4.58724 3.98322 5.19209 4.04371 6.4018L4.71971 19.9218C4.77497 21.027 4.8026 21.5797 5.04189 21.9962C5.23514 22.3326 5.52208 22.6056 5.86774 22.7818C6.29572 23 6.84904 23 7.95566 23H24.4374C25.6583 23 26.2687 23 26.7204 22.7502C27.0846 22.5488 27.3769 22.2388 27.5565 21.8635C27.7794 21.3979 27.7435 20.7885 27.6718 19.5697L27.053 9.04974C26.9885 7.95383 26.9563 7.40587 26.716 6.99327C26.5218 6.65999 26.2354 6.38996 25.8913 6.21572C25.4653 6 24.9164 6 23.8186 6H16.1608C15.6405 6 15.3803 6 15.1367 5.93779C14.9383 5.88712 14.7489 5.80628 14.5751 5.69811C14.3616 5.56531 14.1816 5.37746 13.8216 5.00178L12.8598 3.99822C12.4998 3.62254 12.3198 3.43469 12.1063 3.30189C11.9325 3.19372 11.7431 3.11288 11.5447 3.06221C11.3011 3 11.0409 3 10.5206 3H7.27966Z" fill="url(#${hoverLowerGradientId})"/>
           <path data-folder-part-hover="lower-outline" d="M7.27987 3.5H10.5201C11.0655 3.5 11.2521 3.50393 11.4205 3.54688C11.5693 3.58488 11.712 3.64543 11.8424 3.72656C11.9899 3.8184 12.1214 3.95016 12.4986 4.34375L13.4605 5.34766C13.803 5.70501 14.0319 5.94931 14.3111 6.12305C14.5283 6.25816 14.7654 6.35857 15.0133 6.42188C15.3318 6.50321 15.6659 6.5 16.1607 6.5H23.8189C24.3759 6.5 24.7636 6.50051 25.066 6.52539C25.362 6.54976 25.5338 6.59535 25.6656 6.66211C25.9236 6.7928 26.1382 6.99524 26.2838 7.24512C26.3581 7.37281 26.4139 7.54183 26.4556 7.83594C26.4982 8.13633 26.5216 8.5232 26.5543 9.0791L27.1724 19.5986C27.2088 20.2168 27.2344 20.6491 27.2252 20.9854C27.2161 21.3158 27.1734 21.5048 27.1051 21.6475C26.9703 21.929 26.7512 22.1615 26.4781 22.3125C26.3398 22.389 26.1537 22.4423 25.8248 22.4707C25.4896 22.4996 25.0563 22.5 24.4371 22.5H7.95565C7.3943 22.5 7.00355 22.4998 6.69881 22.4746C6.40048 22.45 6.22764 22.4034 6.09529 22.3359C5.83605 22.2038 5.62012 21.9994 5.47518 21.7471C5.40123 21.6183 5.34672 21.4481 5.30721 21.1514C5.26684 20.8482 5.24736 20.4574 5.21932 19.8965L4.54354 6.37695C4.51286 5.76336 4.49152 5.33461 4.5035 5.00098C4.51527 4.67332 4.5587 4.48532 4.62752 4.34375C4.7632 4.06493 4.98177 3.83493 5.2535 3.68555C5.39147 3.60973 5.57715 3.55741 5.90389 3.5293C6.23648 3.50069 6.66562 3.5 7.27987 3.5Z" stroke="var(--stroke-0, #5393FF)"/>
         </g>
@@ -45,14 +54,15 @@ export function folderSvg(idSuffix: string) {
       </g>
       <g data-folder-layer="upper">
         <g class="x-nt-folder-shape x-nt-folder-shape--base">
-          <g filter="url(#${baseUpperFilterId})">
+          <g>
             <path data-folder-part="upper-body" data-folder-fill-base="url(#${morphUpperGradientId})" data-folder-fill-hover="url(#${morphUpperGradientId})" d="M7.24 5C6.08213 5 5.5032 5 5.06414 5.23247C4.70983 5.42007 4.42007 5.70983 4.23247 6.06414C4 6.5032 4 7.08213 4 8.24V19.76C4 20.9179 4 21.4968 4.23247 21.9359C4.42007 22.2902 4.70983 22.5799 5.06414 22.7675C5.5032 23 6.08213 23 7.24 23H23.76C24.9179 23 25.4968 23 25.9359 22.7675C26.2902 22.5799 26.5799 22.2902 26.7675 21.9359C27 21.4968 27 20.9179 27 19.76V8.24C27 7.08213 27 6.5032 26.7675 6.06414C26.5799 5.70983 26.2902 5.42007 25.9359 5.23247C25.4968 5 24.9179 5 23.76 5H14.9046H7.24Z" fill="url(#${morphUpperGradientId})"/>
             <path data-folder-part="upper-overlay" data-folder-fill-base="url(#${morphUpperOverlayGradientId})" data-folder-fill-hover="url(#${morphUpperOverlayGradientId})" data-folder-opacity-base="0" data-folder-opacity-hover="1" d="M7.24 5C6.08213 5 5.5032 5 5.06414 5.23247C4.70983 5.42007 4.42007 5.70983 4.23247 6.06414C4 6.5032 4 7.08213 4 8.24V19.76C4 20.9179 4 21.4968 4.23247 21.9359C4.42007 22.2902 4.70983 22.5799 5.06414 22.7675C5.5032 23 6.08213 23 7.24 23H23.76C24.9179 23 25.4968 23 25.9359 22.7675C26.2902 22.5799 26.5799 22.2902 26.7675 21.9359C27 21.4968 27 20.9179 27 19.76V8.24C27 7.08213 27 6.5032 26.7675 6.06414C26.5799 5.70983 26.2902 5.42007 25.9359 5.23247C25.4968 5 24.9179 5 23.76 5H14.9046H7.24Z" fill="url(#${morphUpperOverlayGradientId})" opacity="0"/>
           </g>
+          ${shadeImages("highlight", highlightClosed, highlightOpen)}
           <path data-folder-part="upper-outline" d="M7.24023 5.5H23.7598C24.3471 5.5 24.7568 5.50049 25.0752 5.52734C25.3875 5.5537 25.5669 5.60319 25.7021 5.6748C25.9676 5.81544 26.1846 6.03242 26.3252 6.29785C26.3968 6.4331 26.4463 6.61249 26.4727 6.9248C26.4995 7.24322 26.5 7.65291 26.5 8.24023V19.7598C26.5 20.3471 26.4995 20.7568 26.4727 21.0752C26.4463 21.3875 26.3968 21.5669 26.3252 21.7021C26.1846 21.9676 25.9676 22.1846 25.7021 22.3252C25.5669 22.3968 25.3875 22.4463 25.0752 22.4727C24.7568 22.4995 24.3471 22.5 23.7598 22.5H7.24023C6.65291 22.5 6.24322 22.4995 5.9248 22.4727C5.61249 22.4463 5.4331 22.3968 5.29785 22.3252C5.03242 22.1846 4.81544 21.9676 4.6748 21.7021C4.60319 21.5669 4.5537 21.3875 4.52734 21.0752C4.50049 20.7568 4.5 20.3471 4.5 19.7598V8.24023C4.5 7.65291 4.50049 7.24322 4.52734 6.9248C4.5537 6.61249 4.60319 6.4331 4.6748 6.29785C4.81544 6.03242 5.03242 5.81544 5.29785 5.6748C5.4331 5.60319 5.61249 5.5537 5.9248 5.52734C6.24322 5.50049 6.65291 5.5 7.24023 5.5Z" stroke="var(--stroke-0, #5393FF)"/>
         </g>
         <g class="x-nt-folder-shape x-nt-folder-shape--hover">
-          <g filter="url(#${hoverUpperFilterId})">
+          <g>
             <path data-folder-part-hover="upper-body" d="M9.52978 13C8.56387 13 8.08092 13 7.68721 13.1785C7.36853 13.3231 7.09334 13.5487 6.88913 13.8328C6.63684 14.1839 6.54213 14.6574 6.3527 15.6046L5.6487 19.1246C5.37742 20.481 5.24179 21.1591 5.43499 21.6872C5.59036 22.1119 5.88507 22.4713 6.27102 22.707C6.75093 23 7.44255 23 8.82578 23H25.2175C26.1834 23 26.6663 23 27.06 22.8215C27.3787 22.6769 27.6539 22.4513 27.8581 22.1672C28.1104 21.8161 28.2051 21.3426 28.3945 20.3954L29.0985 16.8754C29.3698 15.519 29.5054 14.8409 29.3122 14.3128C29.1569 13.8881 28.8622 13.5287 28.4762 13.293C27.9963 13 27.3047 13 25.9215 13H17.7782H9.52978Z" fill="url(#${hoverUpperGradientId})"/>
             <path data-folder-part-hover="upper-overlay" d="M9.52978 13C8.56387 13 8.08092 13 7.68721 13.1785C7.36853 13.3231 7.09334 13.5487 6.88913 13.8328C6.63684 14.1839 6.54213 14.6574 6.3527 15.6046L5.6487 19.1246C5.37742 20.481 5.24179 21.1591 5.43499 21.6872C5.59036 22.1119 5.88507 22.4713 6.27102 22.707C6.75093 23 7.44255 23 8.82578 23H25.2175C26.1834 23 26.6663 23 27.06 22.8215C27.3787 22.6769 27.6539 22.4513 27.8581 22.1672C28.1104 21.8161 28.2051 21.3426 28.3945 20.3954L29.0985 16.8754C29.3698 15.519 29.5054 14.8409 29.3122 14.3128C29.1569 13.8881 28.8622 13.5287 28.4762 13.293C27.9963 13 27.3047 13 25.9215 13H17.7782H9.52978Z" fill="url(#${hoverUpperOverlayGradientId})"/>
           </g>
@@ -60,38 +70,6 @@ export function folderSvg(idSuffix: string) {
         </g>
       </g>
       <defs>
-        <filter id="${baseLowerFilterId}" x="0" y="0" width="31" height="29" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-          <feOffset dy="2"/>
-          <feGaussianBlur stdDeviation="2"/>
-          <feComposite in2="hardAlpha" operator="out"/>
-          <feColorMatrix type="matrix" values="0 0 0 0 0.541176 0 0 0 0 0.713726 0 0 0 0 1 0 0 0 0.21 0" result="effect1_dropShadow"/>
-          <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
-        </filter>
-        <filter id="${hoverLowerFilterId}" x="0" y="1" width="31.7267" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-          <feOffset dy="2"/>
-          <feGaussianBlur stdDeviation="2"/>
-          <feComposite in2="hardAlpha" operator="out"/>
-          <feColorMatrix type="matrix" values="0 0 0 0 0.541176 0 0 0 0 0.713726 0 0 0 0 1 0 0 0 0.21 0" result="effect1_dropShadow"/>
-          <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
-        </filter>
-        <filter id="${baseUpperFilterId}" x="3.5" y="5" width="26" height="18.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-          <feOffset dy="0.8"/>
-          <feGaussianBlur stdDeviation="0.7"/>
-          <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-          <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.72 0"/>
-          <feBlend mode="normal" in2="SourceGraphic" result="effect1_innerShadow"/>
-        </filter>
-        <filter id="${hoverUpperFilterId}" x="5.34419" y="13" width="24.0589" height="10.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-          <feOffset dy="0.8"/>
-          <feGaussianBlur stdDeviation="0.7"/>
-          <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-          <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.72 0"/>
-          <feBlend mode="normal" in2="SourceGraphic" result="effect1_innerShadow"/>
-        </filter>
         <linearGradient id="${baseLowerGradientId}" x1="15.5" y1="2" x2="15.5" y2="23" gradientUnits="userSpaceOnUse">
           <stop stop-color="#93BBFF"/>
           <stop offset="0.884515" stop-color="#81B0FF"/>
@@ -176,8 +154,7 @@ type IconState = {
   parts: Part[];
   state: "base" | "hover";
   gradient: GradientMorph | null;
-  filterRestoreTimer: number;
-  upperFilter: string | null;
+  highlightTimer: number;
 };
 
 const states = new WeakMap<Element, IconState>();
@@ -447,16 +424,11 @@ function playGradient(morph: GradientMorph, toHover: boolean) {
   morph.rafId = requestAnimationFrame(tick);
 }
 
-// The front panel's inner highlight is dropped while it moves, as in the extension.
-function setUpperFilterSuspended(icon: Element, state: IconState, suspended: boolean) {
-  const group = icon.querySelector('g[data-folder-layer="upper"] .x-nt-folder-shape--base > g[filter]');
-  if (!group) return;
-  if (suspended) {
-    if (state.upperFilter === null) state.upperFilter = group.getAttribute("filter");
-    group.setAttribute("filter", "none");
-  } else if (state.upperFilter) {
-    group.setAttribute("filter", state.upperFilter);
-  }
+function showShade(icon: Element, name: "shadow" | "highlight", shown: "closed" | "open" | "none", transition = "") {
+  icon.querySelectorAll<SVGImageElement>(`[data-folder-${name}]`).forEach((image) => {
+    image.style.transition = transition;
+    image.style.opacity = image.getAttribute(`data-folder-${name}`) === shown ? "1" : "0";
+  });
 }
 
 function animatePart(part: Part, fromD: string, toD: string) {
@@ -534,7 +506,7 @@ function init(icon: Element): IconState | null {
     if (part.fillBase) part.pathEl.setAttribute("fill", part.fillBase);
     if (Number.isFinite(part.opacityBase)) part.pathEl.style.opacity = String(part.opacityBase);
   });
-  const state: IconState = { parts, state: "base", gradient: initGradient(svg), filterRestoreTimer: 0, upperFilter: null };
+  const state: IconState = { parts, state: "base", gradient: initGradient(svg), highlightTimer: 0 };
   states.set(icon, state);
   return state;
 }
@@ -543,8 +515,9 @@ function init(icon: Element): IconState | null {
 export function setFolderOpen(icon: Element, open: boolean) {
   const state = init(icon);
   if (!state || !state.parts.length) return;
-  window.clearTimeout(state.filterRestoreTimer);
-  setUpperFilterSuspended(icon, state, false);
+  window.clearTimeout(state.highlightTimer);
+  showShade(icon, "shadow", open ? "open" : "closed");
+  showShade(icon, "highlight", open ? "open" : "closed");
   const gradient = state.gradient;
   if (gradient) {
     if (gradient.rafId) cancelAnimationFrame(gradient.rafId);
@@ -576,10 +549,12 @@ export function playFolderOpen(icon: Element, open: boolean) {
   if (!state || !state.parts.length) return;
   const target = open ? "hover" : "base";
   if (state.state === target) return;
-  setUpperFilterSuspended(icon, state, true);
+  // The front panel's highlight is dropped while it moves, as in the extension.
+  showShade(icon, "highlight", "none");
+  showShade(icon, "shadow", open ? "open" : "closed", `opacity ${MORPH_DURATION_MS}ms ${MORPH_EASING}`);
   if (state.gradient) playGradient(state.gradient, open);
-  window.clearTimeout(state.filterRestoreTimer);
-  state.filterRestoreTimer = window.setTimeout(() => setUpperFilterSuspended(icon, state, false), MORPH_DURATION_MS + 48);
+  window.clearTimeout(state.highlightTimer);
+  state.highlightTimer = window.setTimeout(() => showShade(icon, "highlight", open ? "open" : "closed"), MORPH_DURATION_MS + 48);
   state.state = target;
   const upperBody = state.parts.find((part) => part.partName === "upper-body");
   state.parts.forEach((part) => {

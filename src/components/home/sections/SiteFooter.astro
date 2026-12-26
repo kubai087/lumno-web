@@ -1,5 +1,5 @@
 ---
-import logoIconSvg from "../../../assets/onboarding/logo.svg?raw";
+import logoIcon from "../../../assets/onboarding/logo-raster.webp";
 import { CommunityTrigger } from "../CommunityTrigger";
 import type { CommunityPanel } from "../../../lib/community-panel";
 
@@ -40,7 +40,8 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   <div class="site-footer__main">
     <div class="site-footer__brand">
       <a class="site-footer__logo" href={homeHref} aria-label="Lumno">
-        <span class="site-footer__icon" aria-hidden="true" set:html={logoIconSvg}></span>
+        {/* A picture of logo.svg: painting the SVG's clip and shadow filters holds up the scroll that first reaches the footer. */}
+        <span class="site-footer__icon" aria-hidden="true"><img src={logoIcon.src} width="44" height="48" alt="" decoding="async" /></span>
         <img src="/assets/textlogo.svg" width="165" height="43" alt="Lumno" />
       </a>
       <p>{taglinePhrases.map((phrase) => <span class="site-footer__phrase">{phrase}</span>)}</p>
@@ -257,12 +258,12 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     overflow: visible;
   }
 
-  .site-footer__icon :global(svg) {
+  .site-footer__logo .site-footer__icon img {
     width: 44px;
     height: 48px;
+    max-width: none;
     display: block;
     transform: translate(-8px, -1px);
-    shape-rendering: geometricPrecision;
   }
 
   .site-footer__logo img {

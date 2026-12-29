@@ -78,33 +78,33 @@ const guideHref = (id: HomeUtilityId) => {
 </section>
 
 <script>
+  import type { KubaiController } from "kubai-icons/runtime";
+
   /*
-   * Each cell plays its icon and art once, a moment after it is mostly on
-   * screen, then rests on the finished frame like the other homepage demos.
+   * Each cell plays its icon's own motion (Kubai Icons) and its art once, a
+   * moment after it is mostly on screen, then rests on the finished frame like the other homepage demos.
    * Cells that arrive together go a beat apart, in reading order.
    *
    * A cell is one link to its help page (the title's link covers it). The
    * pointer entering it, or keyboard focus reaching it, replays its icon and
    * art together; on phones a tap follows the link, so only a cell with no
-   * page replays on a tap. The icon's mark ([data-played]) is on the cell
-   * (home.css), the art's on its tile (UtilityArt). A replay first blurs the
-   * finished frame away ([data-rewind]) and restarts under the blur, which
-   * then clears, so the scene never snaps back.
+   * page replays on a tap. The icon starts from rest, so it answers at once;
+   * the art ([data-played], UtilityArt) first blurs its finished frame away
+   * ([data-rewind]) and restarts under the blur, which then clears, so the
+   * scene never snaps back.
    */
   const cells = Array.from(document.querySelectorAll<HTMLElement>(".utilities__grid > li"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // The elements a cell's play marks: the cell itself (its icon) and its art tile.
-  const marks = (cell: HTMLElement) =>
-    [cell, cell.querySelector<HTMLElement>(".util-art")].filter((element): element is HTMLElement => Boolean(element));
+  const artOf = (cell: HTMLElement) => cell.querySelector<HTMLElement>(".util-art");
 
   if (reduceMotion) {
     // No motion: show every art tile on its finished frame.
-    cells.forEach((cell) => marks(cell).forEach((element) => (element.dataset.played = "")));
+    cells.forEach((cell) => artOf(cell)?.setAttribute("data-played", ""));
   } else if (cells.length) {
     const DELAY = 200;
     const STAGGER = 260;
-    // Matches the [data-rewind] fade-out in home.css and UtilityArt.
+    // Matches the [data-rewind] fade-out in UtilityArt.
     const REWIND = 160;
     // The longest scene; a replay sooner would cut it short.
     const PLAY_LENGTH = 2900;
@@ -113,14 +113,43 @@ const guideHref = (id: HomeUtilityId) => {
     const rewinding = new Set<HTMLElement>();
     let nextStart = 0;
 
+    const icons = new Map<HTMLElement, KubaiController>();
+    const playIcon = (cell: HTMLElement) => {
+      icons.get(cell)?.hover(false);
+      icons.get(cell)?.hover(true);
+    };
+
+    // The motion code loads as the section comes near.
+    const loader = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        loader.disconnect();
+        const { animate } = await import("kubai-icons/runtime");
+        cells.forEach((cell) => {
+          const svg = cell.querySelector<SVGSVGElement>("[data-icon-motion]");
+          if (!svg) return;
+          const motion = JSON.parse(svg.dataset.iconMotion ?? "null");
+          icons.set(cell, animate(svg, { name: "", markup: "", tap: false, style: "line", line: { w: {}, fx: motion } }));
+        });
+      },
+      { rootMargin: "100% 0px" },
+    );
+    loader.observe(cells[0]);
+
     // Dropping the mark for one style pass restarts every animation it drives.
-    const play = (cell: HTMLElement) => {
-      marks(cell).forEach((element) => {
-        delete element.dataset.played;
-        void element.offsetWidth;
-        element.dataset.played = "";
-      });
+    const playArt = (cell: HTMLElement) => {
+      const art = artOf(cell);
+      if (art) {
+        delete art.dataset.played;
+        void art.offsetWidth;
+        art.dataset.played = "";
+      }
       playedAt.set(cell, performance.now());
+    };
+
+    const play = (cell: HTMLElement) => {
+      playIcon(cell);
+      playArt(cell);
     };
 
     // A replay before the cell's turn takes the place of its first play.
@@ -132,16 +161,17 @@ const guideHref = (id: HomeUtilityId) => {
     };
 
     const replay = (cell: HTMLElement) => {
-      if (!("played" in cell.dataset)) {
+      if (!playedAt.has(cell)) {
         playNow(cell);
         return;
       }
+      playIcon(cell);
       if (rewinding.has(cell) || performance.now() - (playedAt.get(cell) ?? -Infinity) < PLAY_LENGTH) return;
       rewinding.add(cell);
-      marks(cell).forEach((element) => (element.dataset.rewind = ""));
+      artOf(cell)?.setAttribute("data-rewind", "");
       window.setTimeout(() => {
-        play(cell);
-        marks(cell).forEach((element) => delete element.dataset.rewind);
+        playArt(cell);
+        artOf(cell)?.removeAttribute("data-rewind");
         rewinding.delete(cell);
       }, REWIND);
     };
@@ -265,17 +295,18 @@ const guideHref = (id: HomeUtilityId) => {
     margin-bottom: var(--home-space-5);
   }
 
-  @container utility (min-width: 300px) {
+  /* The art's width beside the text, shrinking with it (UtilityArt). */
+  @container utility (min-width: 260px) {
     .home-cell__title,
     .home-cell__text {
-      max-width: calc(100% - 136px);
+      max-width: calc(100% - min(136px, 45.3cqw));
     }
   }
 
-  /* Four across leaves no room beside the text, so each cell's art moves
-     below it (UtilityArt), and the text takes the cell's full width. The
+  /* Four across, or two on a small tablet, leaves no room beside the text, so
+     each cell's art moves below it (UtilityArt), and the text takes the cell's full width. The
      narrower cells take a smaller padding too; the art's inset follows it. */
-  @media (min-width: 1280px) {
+  @media (min-width: 1280px), (min-width: 621px) and (max-width: 860px) {
     .utilities__grid > li {
       --home-card-pad: var(--home-space-6);
       display: flex;

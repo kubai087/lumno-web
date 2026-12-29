@@ -1,9 +1,14 @@
 /*
- * One extension pixel at the 1440px render width. The parent must be an inline-size
- * container whose width maps to that render (the filter stage does).
+ * --u is one extension pixel. The parent must be an inline-size container (the
+ * filter stage is). The largest scale matches the wallpaper's 1440px render; on
+ * narrower screens the page keeps its size, then shrinks as one from 860px.
  */
 .nt-mock {
-  --u: calc(100cqw / 1440);
+  --art-w: 100cqw;
+  --art-min: 860px;
+  --art-max: 0.944;
+  --u: calc(1px * var(--art-scale));
+  --top: 24.7%;
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -16,7 +21,7 @@
 /* Clock: Open Sans at 86% width and weight 320, as the extension sets it. */
 .nt-mock__time {
   position: absolute;
-  top: calc(222 * var(--u));
+  top: var(--top);
   right: 0;
   left: 0;
   display: flex;
@@ -35,8 +40,8 @@
 /* Search entry: 640 × 56, 26px radius, frosted white. */
 .nt-mock__search {
   position: absolute;
-  top: calc(320 * var(--u));
-  left: calc(400 * var(--u));
+  top: calc(var(--top) + 98 * var(--u));
+  left: calc(50% - 320 * var(--u));
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -47,8 +52,8 @@
   border-radius: calc(26 * var(--u));
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.01);
-  -webkit-backdrop-filter: blur(18px) saturate(1.65);
-  backdrop-filter: blur(18px) saturate(1.65);
+  -webkit-backdrop-filter: blur(calc(18 * var(--u))) saturate(1.65);
+  backdrop-filter: blur(calc(18 * var(--u))) saturate(1.65);
 }
 
 .nt-mock__search-icon,
@@ -80,7 +85,7 @@
 /* Shortcut row: 64px slots 4px apart, 48px tinted tiles, 28px favicons. */
 .nt-mock__shortcuts {
   position: absolute;
-  top: calc(388 * var(--u));
+  top: calc(var(--top) + 166 * var(--u));
   right: 0;
   left: 0;
   display: flex;

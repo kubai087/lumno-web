@@ -125,6 +125,14 @@ export async function drawKubaiIcon(name, { scale = 1, variant = "outline", colo
     .replace('viewBox="0 0 24 24"', `viewBox="${inset} ${inset} ${box} ${box}"`);
 }
 
+/** An icon's markup with its layers tagged for the library's own motion, and that motion's data (HomeCellIcon). */
+export async function drawMovingKubaiIcon(name) {
+  const { default: icon } = await import(`kubai-icons/line/icons/${name}`);
+  const { lineIconMarkup } = await import("kubai-icons/runtime");
+  const markup = lineIconMarkup(icon, { strokeWidth: STROKE }).replaceAll("__K__", `k-${name}`);
+  return { markup: dropEmptyMasks(markup), motion: icon.line.fx };
+}
+
 function toDataUrl(svg) {
   const encoded = svg.replace(/"/g, "'").replace(/\s+/g, " ").replace(/[%#()<>?[\\\]^`{|}]/g, encodeURIComponent);
   return `url("data:image/svg+xml,${encoded}")`;

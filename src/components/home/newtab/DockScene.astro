@@ -37,7 +37,7 @@ const { scene, alt } = Astro.props;
   }
 
   .dock-search {
-    width: min(352px, calc(100% - 40px));
+    width: min(640px, 90%);
   }
 
   /* Wider than the card: the ends fade out instead of being cut. */
@@ -93,7 +93,7 @@ const { scene, alt } = Astro.props;
 
   /* No script: pin it under ChatGPT, the tile in the resting frame. */
   .dock:not([data-live]) .dock-tip {
-    top: calc(50% + 72px);
+    top: calc(50% + 79px);
     left: calc(50% + 68px);
     opacity: 1;
     transform: translateX(-50%);
@@ -124,14 +124,19 @@ const { scene, alt } = Astro.props;
     let handedOver = false;
     let frame = 0;
 
-    /** Icon centers in scene coordinates; tiles never move, only their icons do. */
-    const measure = () => {
+    /** A point on screen in the scene's own pixels, before its scale. */
+    const toScene = (x: number, y: number): Point => {
       const base = root.getBoundingClientRect();
-      return tiles.map((tile) => {
-        const rect = tile.getBoundingClientRect();
-        return { x: rect.left - base.left + rect.width / 2, y: rect.top - base.top + rect.height / 2, bottom: rect.bottom - base.top };
-      });
+      const scale = base.width / root.offsetWidth || 1;
+      return { x: (x - base.left) / scale, y: (y - base.top) / scale };
     };
+
+    /** Icon centers in scene coordinates; tiles never move, only their icons do. */
+    const measure = () =>
+      tiles.map((tile) => {
+        const rect = tile.getBoundingClientRect();
+        return { ...toScene(rect.left + rect.width / 2, rect.top + rect.height / 2), bottom: toScene(0, rect.bottom).y };
+      });
 
     /*
      * lumno-extension/src/newtab/shortcut-dock.js: influence fades over
@@ -251,8 +256,7 @@ const { scene, alt } = Astro.props;
         cancelAnimationFrame(frame);
         cursor.dataset.visible = "false";
       }
-      const base = root.getBoundingClientRect();
-      magnify({ x: event.clientX - base.left, y: event.clientY - base.top });
+      magnify(toScene(event.clientX, event.clientY));
     });
     // Leaving lets every tile settle back; nothing replays.
     root.addEventListener("pointerleave", () => {

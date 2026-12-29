@@ -1,8 +1,9 @@
 /*
  * Primitives shared by the new tab illustrations, drawn at the extension's
- * real sizes. Values come from lumno-extension: newtab.css, shared/tokens.css,
- * shared/tooltip.css, shared/switch.css, and the measured 1440px render that
- * NewTabMock also follows.
+ * real sizes and scaled with the window around them (.home-art, styles/home.css).
+ * Scripts measure in the scene's own pixels (scene-runtime centerOf). Values
+ * come from lumno-extension: newtab.css, shared/tokens.css, shared/tooltip.css,
+ * shared/switch.css, and the measured 1440px render that NewTabMock also follows.
  */
 
 .nts-scene {
@@ -10,7 +11,12 @@
   --nts-ease-menu: cubic-bezier(0.2, 1.45, 0.35, 1);
   --nts-ease-emphasized: cubic-bezier(0.2, 0.9, 0.2, 1);
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: calc(100% / var(--art-scale, 1));
+  height: calc(100% / var(--art-scale, 1));
+  transform: scale(var(--art-scale, 1));
+  transform-origin: 0 0;
   isolation: isolate;
   overflow: hidden;
   color: #111827;
@@ -19,7 +25,6 @@
   -webkit-font-smoothing: antialiased;
   user-select: none;
   -webkit-user-select: none;
-  container-type: size;
 }
 
 .nts-scene img {
@@ -28,24 +33,6 @@
 
 .nts-scene p {
   margin: 0;
-}
-
-/*
- * Whole-page scenes (wallpaper, dark mode): the new tab laid out as the
- * extension lays it out, at real sizes, then scaled with the window around it.
- * The chrome above is drawn at about 0.7 of a real toolbar (34px bar, 20px
- * address field), so the page uses the same factor and wallpaper, clock,
- * search and panel keep the proportions they have on a real screen.
- * Scripts measure in the scene's own pixels (scene-runtime centerOf).
- */
-.nts-scene--page {
-  --nts-scale: 0.7;
-  --nts-clock-size: 54px;
-  inset: 0 auto auto 0;
-  width: calc(100% / var(--nts-scale));
-  height: calc(100% / var(--nts-scale));
-  transform: scale(var(--nts-scale));
-  transform-origin: 0 0;
 }
 
 /* Clock over search, centred as on the extension's page (search: 90vw, at most 640px). */
@@ -95,13 +82,12 @@
 }
 
 /* ---------- Clock: Open Sans at 86% width, weight 320 ---------- */
-/* Close-up scenes draw it a step smaller than the extension's 54px; whole-page scenes use 54px. */
 /* Over a wallpaper, scene-clock-ink.ts sets an ink sampled from what is behind it. */
 
 .nts-clock {
   color: var(--nts-clock-ink, rgb(42 50 68));
   font-family: "Open Sans", sans-serif;
-  font-size: var(--nts-clock-size, 44px);
+  font-size: 54px;
   font-weight: 320;
   font-variation-settings: "wdth" 86;
   font-variant-numeric: tabular-nums;
@@ -116,50 +102,22 @@
     text-shadow 600ms ease;
 }
 
-/*
- * ---------- Search entry: 56px tall, 26px radius, frosted white ----------
- * Card scenes draw it at 3/4 size, so a box as long as the real one's
- * proportions fits the card; whole-page scenes are already scaled as a page.
- */
-
-.nts-scene {
-  --nts-search-scale: 0.75;
-}
-
-.nts-scene--page {
-  --nts-search-scale: 1;
-}
-
-/*
- * Phones and small tablets: every illustrated input shares one size
- * (--home-ui-scale, styles/home.css). Card scenes draw it directly; page
- * scenes sit inside the page's own scale, so they divide it back out.
- */
-@media (max-width: 760px) {
-  .nts-scene {
-    --nts-search-scale: var(--home-ui-scale);
-  }
-
-  .nts-scene--page {
-    --nts-search-scale: calc(var(--home-ui-scale) / var(--nts-scale));
-  }
-}
+/* ---------- Search entry: 56px tall, 26px radius, frosted white ---------- */
 
 .nts-search {
-  --k: var(--nts-search-scale, 1);
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  height: calc(56px * var(--k));
-  padding: 0 calc(20px * var(--k));
+  height: 56px;
+  padding: 0 20px;
   border: 1px solid rgba(0, 0, 0, 0.14);
-  border-radius: calc(26px * var(--k));
+  border-radius: 26px;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.01);
   -webkit-backdrop-filter: blur(18px) saturate(1.65);
   backdrop-filter: blur(18px) saturate(1.65);
   color: #111827;
-  font-size: calc(16px * var(--k));
+  font-size: 16px;
   transition:
     background-color 600ms ease,
     border-color 600ms ease,
@@ -168,7 +126,7 @@
 
 .nts-search > i {
   flex: none;
-  font-size: calc(16px * var(--k));
+  font-size: 16px;
   line-height: 1;
 }
 
@@ -177,7 +135,7 @@
 }
 
 .nts-search > i:last-child {
-  margin-left: calc(14px * var(--k));
+  margin-left: 14px;
   color: #9ca3af;
 }
 
@@ -188,7 +146,7 @@
   align-items: center;
   min-width: 0;
   height: 100%;
-  margin-left: calc(14px * var(--k));
+  margin-left: 14px;
   overflow: hidden;
   line-height: 1.4;
   white-space: nowrap;
@@ -210,7 +168,7 @@
 .nts-search__caret {
   display: none;
   width: 1.5px;
-  height: calc(20px * var(--k));
+  height: 20px;
   margin-left: 1px;
   border-radius: 1px;
   background: #111827;
@@ -230,13 +188,13 @@
 /* Slash-command badge (mode-commands.js): a quiet pill at the end of the field. */
 .nts-search__badge {
   flex: none;
-  margin-left: calc(10px * var(--k));
-  padding: calc(5px * var(--k)) calc(9px * var(--k));
+  margin-left: 10px;
+  padding: 5px 9px;
   border-radius: 999px;
   --lumno-corner-shape: round;
   background: rgba(17, 24, 39, 0.06);
   color: #4b5563;
-  font-size: max(10px, calc(12px * var(--k)));
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   transition: transform 140ms ease;

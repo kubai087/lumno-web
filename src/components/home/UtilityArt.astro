@@ -40,7 +40,7 @@ const SWITCHER_TABS = [
 const BARS = [42, 64, 50, 78, 36];
 ---
 
-<div class={`util-art util-art--${id}`} aria-hidden="true">
+<div class={`util-art home-art util-art--${id}`} aria-hidden="true">
   <div class="util-art__stage">
     {id === "clip" && (
       <>
@@ -233,18 +233,23 @@ const BARS = [42, 64, 50, 78, 36];
     pointer-events: none;
   }
 
-  /* Only where there is room beside the text (the cell sets the matching
-     text width). */
-  @container utility (min-width: 300px) {
+  /* Beside the text (the cell sets the matching text width). On narrower
+     phones the tile and its drawing shrink together (.home-art). */
+  @container utility (min-width: 260px) {
     .util-art {
+      --art-w: 100cqw;
+      --art-min: 300px;
+      --art-max: 1;
       display: block;
+      width: calc(144px * var(--art-scale));
     }
   }
 
-  /* Four cells across (UtilitiesSection): a panel along the bottom of the
-     cell instead, inset like the side tile, so a row's art lines up. */
-  @media (min-width: 1280px) {
+  /* Cells too narrow for that (UtilitiesSection): a panel along the bottom of
+     the cell instead, inset like the side tile, so a row's art lines up. */
+  @media (min-width: 1280px), (min-width: 621px) and (max-width: 860px) {
     .util-art {
+      --art-scale: 1;
       position: relative;
       top: auto;
       right: auto;
@@ -270,7 +275,7 @@ const BARS = [42, 64, 50, 78, 36];
     left: 50%;
     width: 126px;
     height: 118px;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(var(--art-scale, 1));
     transition:
       filter 260ms ease,
       opacity 260ms ease;

@@ -52,6 +52,12 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "zen"];
     margin-top: var(--home-part-space);
   }
 
+  /* Smaller windows, each about one thing, so the page inside is drawn a step larger. */
+  .ntc :global(.ntf-art) {
+    --art-min: 480px;
+    --art-max: 0.8;
+  }
+
   /* The heading's side padding insets text optically; the buttons sit on the column's edge. */
   .ntc-nav {
     display: flex;

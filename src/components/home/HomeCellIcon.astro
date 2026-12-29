@@ -1,32 +1,20 @@
 ---
 /*
  * Icon chip for the small text cards (utilities): a Kubai line icon drawn at
- * build time. Its strokes carry [data-motion="draw"], so when the cell plays
- * (UtilitiesSection) they draw themselves one after another; solid parts pop
- * in instead. At rest it is the plain icon.
+ * build time, with the data of its built-in motion for the page to play
+ * (UtilitiesSection).
  */
-import { drawKubaiIcon } from "../../../scripts/generate-kubai-icons.mjs";
+import { drawMovingKubaiIcon } from "../../../scripts/generate-kubai-icons.mjs";
 
 interface Props {
   /** A Kubai Icons line icon: https://icons.kubai.design/icons/?style=line */
   name: string;
 }
 
-const STEP = 130;
-const DURATION = 420;
-
 const { name } = Astro.props;
-const svg: string = await drawKubaiIcon(name);
-let part = 0;
-const paths = svg
-  .replace(/^<svg[^>]*>|<\/svg>$/g, "")
-  .replace(/<path /g, "<path data-part ")
-  .replace(/<path data-part ([^>]*?)\/>/g, (_match: string, attributes: string) => {
-    const drawn = attributes.includes("stroke=");
-    return `<path data-motion="${drawn ? "draw" : "pop"}"${drawn ? ' pathLength="1"' : ""} style="--at: ${part++ * STEP}ms; --dur: ${DURATION}ms" ${attributes}/>`;
-  });
+const { markup, motion } = await drawMovingKubaiIcon(name);
 ---
 
 <span class="home-cell__icon" aria-hidden="true">
-  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" focusable="false" set:html={paths} />
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" focusable="false" data-icon-motion={JSON.stringify(motion)} set:html={markup} />
 </span>

@@ -16,7 +16,7 @@ const { scene, alt } = Astro.props;
   The whole new tab with its appearance panel open in the bottom-right corner,
   where the extension puts it. Picking a built-in swaps the wallpaper behind it.
 -->
-<div class="nts-scene nts-scene--page wp" data-wallpaper-scene role="img" aria-label={alt}>
+<div class="nts-scene wp" data-wallpaper-scene role="img" aria-label={alt}>
   <div class="nts-wall">
     {PANEL_WALLPAPERS.map((name, index) => (
       <img src={wallpaper(name)} alt="" width="1280" height="720" loading="lazy" decoding="async" data-wall data-active={String(index === 0)} />
@@ -180,13 +180,6 @@ const { scene, alt } = Astro.props;
   .wp-tile[data-selected="true"] .wp-check {
     opacity: 1;
     transform: none;
-  }
-
-  /* Narrow windows: the panel alone, over the wallpaper. */
-  @container (max-width: 640px) {
-    .wp-page {
-      display: none;
-    }
   }
 </style>
 

@@ -31,7 +31,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
   One feature: title and copy over an animated illustration, on the site's
   card. Every illustration sits in the same browser window, inset from the
   card's sides and running off its bottom, with the extension's UI inside at
-  its real size. The illustration plays once when first seen; hovering the
+  its real sizes, scaled with the window (.home-art). The illustration plays once when first seen; hovering the
   card replays it.
 -->
 <article class="ntf home-card" aria-labelledby={`ntf-title-${id}`}>
@@ -52,7 +52,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
         ))}
       </div>
     )}
-    <div class="ntf-art">
+    <div class="ntf-art home-art">
       <div class="ntf-window">
         <!-- Browser chrome: window controls and an empty address bar, as on a fresh tab. -->
         <div class="ntf-chrome" aria-hidden="true">
@@ -93,6 +93,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     min-width: 0;
     overflow: hidden;
     border-radius: inherit;
+    container-type: inline-size;
   }
 
   h4 {
@@ -134,11 +135,26 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     font-size: 12.5px;
   }
 
+  @container (max-width: 300px) {
+    .ntf-tabs {
+      gap: 0;
+    }
+
+    .ntf-tabs .lumno-settings-tab {
+      padding: 0 8px;
+      font-size: 12px;
+    }
+  }
+
   /* The art sits at the bottom of every card, so cards of any copy length line up. */
   .ntf-art {
+    --art-w: calc(100cqw - 2 * var(--pad));
+    /* Room for the appearance panel, the widest thing on these pages. */
+    --art-min: 460px;
+    --art-max: 0.7;
     position: relative;
     flex: none;
-    height: 340px;
+    height: calc(var(--home-art-gap) + 316px * var(--art-fit));
     margin-top: auto;
   }
 
@@ -160,22 +176,22 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     flex: none;
     align-items: center;
     justify-content: center;
-    height: 34px;
+    height: calc(34px * var(--art-fit));
     background: #eef0f2;
   }
 
   .ntf-lights {
     position: absolute;
     top: 50%;
-    left: 12px;
+    left: calc(12px * var(--art-fit));
     display: flex;
-    gap: 6px;
+    gap: calc(6px * var(--art-fit));
     translate: 0 -50%;
   }
 
   .ntf-lights i {
-    width: 9px;
-    height: 9px;
+    width: calc(9px * var(--art-fit));
+    height: calc(9px * var(--art-fit));
     border-radius: 50%;
     --lumno-corner-shape: round;
     background: rgba(var(--edge), 0.16);
@@ -187,12 +203,12 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     align-items: center;
     box-sizing: border-box;
     width: min(52%, 280px);
-    height: 20px;
-    padding: 0 8px;
+    height: calc(20px * var(--art-fit));
+    padding: 0 calc(8px * var(--art-fit));
     border-radius: var(--home-radius-xs);
     background: #fff;
     color: rgba(var(--edge), 0.35);
-    font-size: 11px;
+    font-size: calc(11px * var(--art-fit));
   }
 
   .ntf-page {

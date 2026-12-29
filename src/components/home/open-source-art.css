@@ -4,12 +4,25 @@
  * edge ink so the art sits on the same paper as everything else.
  */
 
+/* The three cards share one scale, wide enough for the terminal's longest command. */
+.osa-window,
+.osa-terminal-anchor {
+  --art-w: 100cqw;
+  --art-min: 344px;
+  --art-max: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / var(--art-scale));
+  height: calc(100% / var(--art-scale));
+  transform: scale(var(--art-scale));
+  transform-origin: 0 0;
+}
+
 /* ---------- Shared window: the terminal's grey title bar ---------- */
 
 .osa-window {
   --osa-edge: var(--home-edge, 32, 38, 46);
-  position: absolute;
-  inset: 0;
   overflow: hidden;
   background: #fff;
   color: #1f2937;
@@ -229,11 +242,6 @@
 }
 
 /* ---------- Source: MagicUI Terminal, restyled as the site's window ---------- */
-
-.osa-terminal-anchor {
-  position: absolute;
-  inset: 0;
-}
 
 /*
  * Plain (unlayered) rules, so they win over the component's Tailwind

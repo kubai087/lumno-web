@@ -242,7 +242,7 @@ const START_FILTER = "blocks";
   }
 
   .nt-screen--lab {
-    /* NewTabMock sizes itself against this width. */
+    /* NewTabMock scales itself against this width. */
     container-type: inline-size;
     height: auto;
     aspect-ratio: 16 / 10;
@@ -282,7 +282,8 @@ const START_FILTER = "blocks";
 
   .nt-compare__knob {
     position: absolute;
-    top: 50%;
+    /* Below the page's shortcuts. */
+    top: 74%;
     left: 50%;
     display: grid;
     place-items: center;
@@ -330,6 +331,10 @@ const START_FILTER = "blocks";
   }
 
   @media (max-width: 620px) {
+    .nt-screen--lab {
+      aspect-ratio: 4 / 3;
+    }
+
     .nt-compare__knob {
       width: 34px;
       height: 34px;

@@ -1512,6 +1512,12 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
     max-height: calc((100% - 32px) / var(--home-ui-scale));
   }
 
+  /* No room for both: the title in full, without the address or folder after it. */
+  .lumno-overlay-panel .x-ov-suggestion-url-line,
+  .lumno-overlay-panel .x-ov-suggestion-bookmark-path {
+    display: none !important;
+  }
+
   .site-search-demo-stack {
     width: calc(min(100% - 32px, var(--home-ui-panel-max)) / var(--home-ui-scale));
     transform: translateX(-50%) scale(var(--home-ui-scale));

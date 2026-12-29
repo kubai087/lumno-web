@@ -121,11 +121,12 @@
   /*
    * Extension UI scale. Illustrations draw the extension at its real sizes
    * (56px search input, 28px panel radius) and scale the drawing, never the
-   * numbers. Up to 760px every one of them (hero, command bar cards, new tab
-   * scenes) uses this one factor and widens its design width to fill the
-   * card, so the search inputs all read at the same size. On tablets the
-   * card outgrows that, so panels stop at --home-ui-panel-max (as drawn,
-   * after the scale) and centre instead of stretching into long thin bars.
+   * numbers. This factor is for the command bar panels (hero, command bar
+   * cards): up to 760px they share it and widen their design width to fill
+   * the card, so the inputs all read at the same size. On tablets the card
+   * outgrows that, so panels stop at --home-ui-panel-max (as drawn, after the
+   * scale) and centre instead of stretching into long thin bars. Drawings of
+   * whole windows and screens scale with their own width (.home-art).
    */
   --home-ui-scale: 1;
   --home-ui-panel-max: 440px;
@@ -353,6 +354,33 @@ html[data-platform="other"] [data-key-mac] {
 
 
 /*
+ * Illustration scale. An illustration is one drawing: laid out at the
+ * extension's real sizes, then scaled as a whole, so nothing in it grows or
+ * shrinks against the rest. `.home-art` turns the width it has (--art-w) into
+ * that scale: --art-max where there is room (the page inside just gets wider,
+ * as a real one does), and below --art-min, the narrowest width the drawing is
+ * composed for, everything shrinks together. The drawing takes
+ * width: calc(100% / var(--art-scale)) and transform: scale(var(--art-scale)).
+ * --art-fit is the same as a share of the largest size, for its frame.
+ */
+@property --art-w {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.home-art {
+  --art-scale: var(--art-max);
+  --art-fit: calc(var(--art-scale) / var(--art-max));
+}
+
+@supports (transform: scale(tan(atan2(1px, 2px)))) {
+  .home-art {
+    --art-scale: min(var(--art-max), tan(atan2(var(--art-w), var(--art-min))));
+  }
+}
+
+/*
  * Two steps down. At 760px the page tightens its rhythm (gutter, section
  * and heading spacing, card gaps); at 620px the cards themselves shrink, and
  * the inner radius follows the inset so nesting stays concentric.
@@ -368,8 +396,14 @@ html[data-platform="other"] [data-key-mac] {
     --home-control-gap: 10px;
     /* Copy here runs two or three lines, so a full first line would leave a word or two alone on the last. */
     --home-copy-wrap: balance;
-    /* The new tab cards' 3/4 search size: a 42px input, 12px text. */
+    /* A 42px input with 12px text; the narrowest phones shrink it a little further. */
     --home-ui-scale: 0.75;
+  }
+
+  @supports (transform: scale(tan(atan2(1px, 2px)))) {
+    :root {
+      --home-ui-scale: min(0.75, tan(atan2(100vw - 64px, 420px)));
+    }
   }
 
   /*
@@ -494,24 +528,11 @@ html[data-platform="other"] [data-key-mac] {
 .home-cell__icon svg {
   display: block;
   overflow: visible;
-  transition:
-    filter 220ms ease,
-    opacity 220ms ease;
-}
-
-/* Before a replay (UtilitiesSection) the glyph blurs away, so it restarts out of sight. */
-.home-cells > li[data-rewind] .home-cell__icon svg {
-  filter: blur(2px);
-  opacity: 0;
-  transition-duration: 160ms;
 }
 
 /*
- * The cell is marked [data-played] once it has scrolled into view, and again
- * when the pointer enters it or keyboard focus reaches it (UtilitiesSection):
- * the icon draws itself stroke by stroke. Each part's timing arrives as custom
- * properties (HomeCellIcon.astro). Under a pointer the chip also grows from its
- * corner (1.125 keeps it on whole pixels, 32px → 36px).
+ * The icon plays its own motion (UtilitiesSection); under a pointer the chip
+ * also grows from its corner (1.125 keeps it on whole pixels, 32px → 36px).
  */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .home-cells > li:hover .home-cell__icon {
@@ -520,45 +541,6 @@ html[data-platform="other"] [data-key-mac] {
     box-shadow:
       var(--home-shadow-chip),
       0 6px 14px -6px rgba(15, 23, 42, 0.18);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-cells > li[data-played] .home-cell__icon [data-motion="draw"] {
-    animation: home-cell-icon-draw var(--dur) cubic-bezier(0.65, 0, 0.35, 1) var(--at) backwards;
-  }
-
-  .home-cells > li[data-played] .home-cell__icon [data-motion="pop"] {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: home-cell-icon-pop var(--dur) cubic-bezier(0.22, 1, 0.36, 1) var(--at) backwards;
-  }
-}
-
-/* Paths are normalised to a length of 1. Round caps would leave a dot at the start, so it stays hidden until it moves. */
-@keyframes home-cell-icon-draw {
-  0% {
-    opacity: 0;
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 1;
-  }
-  1% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes home-cell-icon-pop {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-  55% {
-    opacity: 1;
-    transform: scale(1.2);
   }
 }
 

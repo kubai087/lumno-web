@@ -86,7 +86,7 @@ export function PrivacyListArt({ title, status, items }: PrivacyListArtProps) {
   const state = reduceMotion ? "done" : inView ? "run" : "idle";
 
   return (
-    <div className="osa-window" ref={anchorRef}>
+    <div className="osa-window home-art" ref={anchorRef}>
       <div className="osa-window__bar">
         <span className="osa-window__dots"><span /><span /><span /></span>
         <span className="osa-window__title">
@@ -132,7 +132,7 @@ export function SyncFileArt({ channels }: SyncFileArtProps) {
   const state = reduceMotion ? "done" : inView ? "run" : "idle";
 
   return (
-    <div className="osa-window" ref={anchorRef}>
+    <div className="osa-window home-art" ref={anchorRef}>
       <div className="osa-window__bar">
         <span className="osa-window__dots"><span /><span /><span /></span>
         <span className="osa-window__title">lumno-settings.json</span>
@@ -173,7 +173,7 @@ export function SourceTerminalArt() {
 
   if (reduceMotion) {
     return (
-      <div className="osa-terminal-anchor" ref={anchorRef}>
+      <div className="osa-terminal-anchor home-art" ref={anchorRef}>
         <div className="osa-terminal">
           <div className="osa-terminal__bar"><span /><span /><span /></div>
           <pre>
@@ -191,7 +191,7 @@ export function SourceTerminalArt() {
   }
 
   return (
-    <div className="osa-terminal-anchor" ref={anchorRef}>
+    <div className="osa-terminal-anchor home-art" ref={anchorRef}>
       <Terminal key={run} className="osa-terminal">
         <TypingAnimation className="osa-terminal__cmd" duration={28}>
           {CLONE_COMMAND}

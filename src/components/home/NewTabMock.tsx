@@ -6,7 +6,7 @@ import "./new-tab-mock.css";
  * The extension's new tab chrome (clock, search bar, shortcut row), drawn as DOM over a
  * wallpaper-only render so it stays sharp at any size and never picks up the wallpaper
  * filter. Geometry, colours and tints are measured from lumno-extension/newtab.html at a
- * 1440 × 900 viewport; the stylesheet scales them to the container width.
+ * 1440 × 900 viewport; the stylesheet scales them with the screen around them (.home-art).
  */
 
 type Shortcut = {
@@ -34,7 +34,7 @@ interface NewTabMockProps {
 
 export function NewTabMock({ placeholder, time = "09:41" }: NewTabMockProps) {
   return (
-    <div className="nt-mock" aria-hidden="true">
+    <div className="nt-mock home-art" aria-hidden="true">
       <time className="nt-mock__time" dateTime={time}>
         {time}
       </time>

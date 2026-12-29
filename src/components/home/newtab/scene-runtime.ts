@@ -138,7 +138,7 @@ export function playOnView(
   return { replay: () => run(0) };
 }
 
-/** Center of `target` in `root`'s own pixels, so scaled scenes (.nts-scene--page) land too. */
+/** Center of `target` in `root`'s own pixels, so the scene's scale doesn't matter. */
 export function centerOf(root: HTMLElement, target: Element, dx = 0, dy = 0) {
   const base = root.getBoundingClientRect();
   const rect = target.getBoundingClientRect();

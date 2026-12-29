@@ -2,7 +2,7 @@
 import type { HOME_CONTENT, HomeUtilityId } from "../../../lib/home-content";
 import { getGuidePath, type GuideSlug } from "../../../lib/guides";
 import type { SupportedLocale } from "../../../lib/locales";
-import HomeCellIcon, { type HomeCellIconName } from "../HomeCellIcon.astro";
+import HomeCellIcon from "../HomeCellIcon.astro";
 import UtilityArt from "../UtilityArt.astro";
 import TitlePair from "../TitlePair.astro";
 
@@ -15,15 +15,15 @@ interface Props {
 
 const { content, locale } = Astro.props;
 
-const UTILITY_ORDER: Array<{ id: HomeUtilityId; icon: HomeCellIconName }> = [
-  { id: "clip", icon: "screenshot-2-line" },
-  { id: "autoPip", icon: "picture-in-picture-2-line" },
-  { id: "linkPreview", icon: "eye-line" },
-  { id: "tabSwitcher", icon: "arrow-left-right-line" },
-  { id: "progress", icon: "play-list-2-line" },
-  { id: "sync", icon: "cloud-line" },
-  { id: "pinned", icon: "pushpin-line" },
-  { id: "languages", icon: "translate-2" },
+const UTILITY_ORDER: Array<{ id: HomeUtilityId; icon: string }> = [
+  { id: "clip", icon: "scan" },
+  { id: "autoPip", icon: "picture-in-picture" },
+  { id: "linkPreview", icon: "eye" },
+  { id: "tabSwitcher", icon: "arrow-left-right" },
+  { id: "progress", icon: "list-video" },
+  { id: "sync", icon: "cloud" },
+  { id: "pinned", icon: "pin" },
+  { id: "languages", icon: "languages" },
 ];
 
 // The help center section that explains each one; the titles link there.

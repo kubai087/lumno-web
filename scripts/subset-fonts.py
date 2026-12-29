@@ -10,9 +10,10 @@ scripts/font-sources. Needs fontTools + brotli:
   Google Fonts' unicode-range buckets, so a page only downloads the scripts it
   renders. The ranges here must match the @font-face blocks in
   src/styles/site.css and public/assets/fonts/open-sans/open-sans.css.
-- Remix Icon: only the icons whose `ri-*` class appears in src/ are kept, both
-  in the font and in the stylesheet. Rerun after using a new icon;
-  tests/font-assets.test.mjs fails until you do.
+- Remix Icon: only the brand marks Kubai Icons has no drawing for (see
+  scripts/generate-kubai-icons.mjs) are kept, both in the font and in the
+  stylesheet. Rerun after using a new one; tests/font-assets.test.mjs fails
+  until you do.
 """
 
 import re
@@ -87,11 +88,13 @@ def subset_open_sans():
 
 
 def used_icon_classes():
+    """Classes Kubai Icons doesn't draw (src/styles/kubai-icons.css): the brand marks."""
+    drawn = set(re.findall(r"^\.(ri-[a-z0-9-]+) \{ --kubai-icon", (ROOT / "src/styles/kubai-icons.css").read_text(encoding="utf8"), re.M))
     used = set()
     for path in (ROOT / "src").rglob("*"):
         if path.suffix in {".astro", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".md", ".css"}:
             used.update(re.findall(r"\bri-[a-z0-9-]+", path.read_text(encoding="utf8")))
-    return used
+    return used - drawn
 
 
 def subset_remixicon():

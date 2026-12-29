@@ -262,20 +262,20 @@ const content: GuideLocaleContent = {
       navTitle: "Recorte da web",
     },
     "arc-command-bar": {
-      pageTitle: "O Arc vai acabar: como mudar para o Dia, Chrome ou Edge | Ajuda do Lumno",
+      pageTitle: "O Arc foi encerrado: como mudar para o Dia, Chrome ou Edge | Ajuda do Lumno",
       pageDescription:
-        "O Arc será encerrado em 22 de dezembro de 2026. Cronograma, como exportar seus dados e como o Lumno mantém uma barra no estilo do Arc no Chrome, Dia e Edge.",
+        "O Arc foi encerrado em 22 de dezembro de 2026. Como exportar seus dados ou importá-los para o Dia e manter uma barra no estilo do Arc com o Lumno.",
       keywords: ["encerramento do Arc", "fim do navegador Arc", "alternativa ao navegador Arc", "exportar dados do Arc", "mudar do Arc para o Chrome", "alternativa à barra de comandos do Arc", "atalhos do Arc"],
       title: "Vindo do Arc",
       navTitle: "Vindo do Arc",
       faq: [
         {
-          question: "Ainda vou conseguir abrir o Arc depois de 22 de dezembro?",
-          answer: "Não. O Arc para Mac e Windows para de funcionar em 22 de dezembro de 2026, e os dados do Arc salvos no seu computador não poderão mais ser abertos. Importe-os para o Dia ou exporte-os antes dessa data.",
+          question: "Ainda dá para usar o Arc?",
+          answer: "Não. O Arc para Mac e Windows parou de funcionar em 22 de dezembro de 2026, e não é mais possível fazer login. Se o Arc ainda estiver instalado no seu computador, você ainda pode importar seus dados para o Dia ou abrir o Arc e exportar uma lista de links.",
         },
         {
-          question: "Uso o Lumno no Arc. Posso manter minhas configurações?",
-          answer: "Sim. Antes do encerramento do Arc, exporte suas configurações no Lumno e importe-as depois de instalar o Lumno no novo navegador. Você também pode ativar a sincronização WebDAV.",
+          question: "Eu usava o Lumno no Arc. Posso manter minhas configurações?",
+          answer: "Se você já tinha exportado suas configurações, importe-as depois de instalar o Lumno no novo navegador. Se a sincronização WebDAV estava ativada, conecte-se ao mesmo servidor para recuperá-las. Não é mais possível exportar as configurações do Lumno a partir do Arc.",
         },
         {
           question: "O Lumno tem relação com o Arc?",

@@ -253,18 +253,18 @@ const content: GuideLocaleContent = {
     "arc-command-bar": {
       pageTitle: "Arc 停止服務後怎麼搬家：匯出資料、選瀏覽器與快速鍵對照｜Lumno 說明中心",
       pageDescription:
-        "Arc 將於 2026 年 12 月 22 日停止服務。了解停止服務時間表、如何匯出資料，以及如何用 Lumno 在 Chrome、Dia、Edge 中繼續使用 Arc 式命令列，附快速鍵對照表。",
+        "Arc 已於 2026 年 12 月 22 日停止服務。了解如何匯出資料或匯入 Dia，以及如何用 Lumno 在 Chrome、Dia、Edge 中繼續使用 Arc 式命令列，附快速鍵對照表。",
       keywords: ["Arc 停止服務", "Arc 關閉", "Arc 瀏覽器替代", "Arc 匯出資料", "Arc 搬到 Chrome", "Arc 命令列替代", "Arc 快速鍵"],
       title: "從 Arc 搬家",
       navTitle: "從 Arc 搬家",
       faq: [
         {
-          question: "12 月 22 日之後還能開啟 Arc 嗎？",
-          answer: "不能。Mac 和 Windows 版 Arc 將於 2026 年 12 月 22 日停止運作，存在電腦上的 Arc 資料也無法再開啟，請在這之前匯入 Dia 或匯出資料。",
+          question: "現在還能開啟 Arc 嗎？",
+          answer: "無法正常使用了。Mac 和 Windows 版 Arc 已於 2026 年 12 月 22 日停止服務，也無法再登入。如果電腦上還裝著 Arc，仍可以把資料匯入 Dia，或開啟 Arc 匯出連結清單。",
         },
         {
           question: "在 Arc 裡裝的 Lumno，設定能遷移到新瀏覽器嗎？",
-          answer: "可以。在 Arc 停止服務前，先在 Lumno 設定中匯出設定，在新瀏覽器安裝 Lumno 後再匯入；也可以開啟 WebDAV 同步。",
+          answer: "如果之前匯出過設定，在新瀏覽器安裝 Lumno 後匯入即可；如果開啟過 WebDAV 同步，連接同一個伺服器就能取回。Arc 停止服務後，無法再從 Arc 裡匯出 Lumno 的設定。",
         },
         {
           question: "Lumno 和 Arc 有什麼關係？",

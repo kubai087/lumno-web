@@ -1,28 +1,28 @@
-[Arc](https://arc.net/) dejará de funcionar el 22 de diciembre de 2026. A partir de entonces, Arc para Mac y Windows no se podrá abrir. Antes de dejar Arc, saca tus datos y luego elige un navegador nuevo. Lumno se inspira en varias funciones de Arc, como la barra de comandos, el cambio entre pestañas recientes, la restauración de pestañas fijadas tras reiniciar y la imagen en imagen automática para vídeos. Instálalo en Chrome, Dia o Edge para seguir usándolas.
+[Arc](https://arc.net/) cerró el 22 de diciembre de 2026 y Arc para Mac y Windows ya no funciona. Si Arc sigue instalado en tu ordenador, todavía puedes importar tus datos en Dia o exportarlos. No desinstales Arc hasta haber terminado. Lumno se inspira en varias funciones de Arc, como la barra de comandos, el cambio entre pestañas recientes, la restauración de pestañas fijadas tras reiniciar y la imagen en imagen automática para vídeos. Instálalo en Chrome, Dia o Edge para seguir usándolas.
 
 Lumno es un proyecto de código abierto independiente y no tiene relación con Arc ni con The Browser Company.
 
 ## Calendario del cierre de Arc {#timeline}
 
 - **22 de octubre**: Arc anunció su cierre. Ya no se pueden crear cuentas de Arc.
-- **23 de noviembre**: Arc Search para iOS y Android pierde sus funciones de IA y deja de permitir iniciar sesión y sincronizar, aunque sigue funcionando como navegador básico.
-- **15 de diciembre**: último día para pedir una copia de los datos personales de tu cuenta de Arc o solicitar que se eliminen.
-- **22 de diciembre**: Arc para Mac y Windows deja de funcionar. Todas las cuentas se desactivan y los datos personales asociados se eliminan en un plazo de 30 días.
+- **23 de noviembre**: Arc Search para iOS y Android perdió sus funciones de IA y dejó de permitir iniciar sesión y sincronizar.
+- **15 de diciembre**: último día para pedir una copia de los datos personales de tu cuenta de Arc o solicitar que se eliminen. El plazo ya ha terminado.
+- **22 de diciembre**: Arc para Mac y Windows dejó de funcionar, sin inicio de sesión ni actualizaciones. Todas las cuentas se desactivaron y los datos personales asociados se eliminan en un plazo de 30 días. Arc Search para Android cerró el mismo día; la app de iOS sigue funcionando como navegador básico.
 
-Después del cierre tampoco podrás abrir Arc para acceder a los datos guardados en tu ordenador. Consulta todos los detalles en el artículo de Arc [Arc Sunset: Key Dates and What to Expect](https://resources.arc.net/hc/en-us/articles/44412972248471).
+El cierre no elimina los datos de Arc guardados en tu ordenador. Consulta todos los detalles en [arc.net](https://arc.net/) y en el artículo de Arc [Arc Sunset: Key Dates and What to Expect](https://resources.arc.net/hc/en-us/articles/44412972248471).
 
-## Exporta tus datos antes del 22 de diciembre {#export}
+## Exporta tus datos después del cierre {#export}
 
 - **Si te pasas a Dia**: no hace falta exportar nada. Instala Dia y elige importar desde Arc. Tus espacios, pestañas fijadas, carpetas, marcadores, historial, contraseñas y extensiones se trasladan, y los espacios se convierten en perfiles de Dia. Mantén Arc instalado hasta que termine la importación. Consulta [Move from Arc to Dia](https://resources.arc.net/hc/en-us/articles/44413129117591).
-- **Si te pasas a otro navegador**: en los ajustes de Arc, abre «Advanced» y selecciona «Export Data». Arc guarda un archivo llamado `Arc Data Export.md` con los enlaces de tus favoritos, pestañas fijadas y carpetas, espacio por espacio. Es una lista de enlaces, no un archivo de marcadores, así que tendrás que abrir o guardar como marcador en tu nuevo navegador los que quieras conservar. Consulta [How Do I Export My Data from Arc?](https://resources.arc.net/hc/en-us/articles/25583851606039).
+- **Si te pasas a otro navegador**: abre Arc. En la pantalla sin sesión iniciada todavía puedes exportar tus datos. Obtendrás una lista de enlaces, no un archivo de marcadores, así que tendrás que abrir o guardar como marcador en tu nuevo navegador los que quieras conservar. Consulta [arc.net](https://arc.net/).
 
 Los Easels y los Boosts no se pueden exportar ni pasan a Dia.
 
-## ¿Usabas Lumno en Arc? Llévate tus ajustes {#lumno-settings}
+## ¿Usabas Lumno en Arc? {#lumno-settings}
 
-Lumno guarda sus ajustes en el navegador donde está instalado, así que no podrás recuperarlos cuando Arc deje de funcionar. Antes de cambiar, [exporta tus ajustes](../sync/#export) en Lumno e impórtalos después de instalar Lumno en el nuevo navegador. También puedes activar la [sincronización WebDAV](../sync/), que además se lleva tus iconos y fondos.
+Lumno guarda sus ajustes en el navegador donde está instalado, y ya no se pueden exportar desde Arc. Si [exportaste tus ajustes](../sync/#export) antes, importa el archivo después de instalar Lumno en el nuevo navegador. Si tenías activada la [sincronización WebDAV](../sync/), conéctate al mismo servidor para recuperar tus ajustes, iconos y fondos. Si no, tendrás que configurar Lumno de nuevo.
 
-Aunque Dia traslade la extensión, exporta antes una copia por si acaso.
+Dia traslada la extensión, pero puede que no los ajustes de Lumno, así que revísalos después de importar.
 
 ## Elige tu próximo navegador {#choose}
 

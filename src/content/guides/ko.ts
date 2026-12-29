@@ -262,20 +262,20 @@ const content: GuideLocaleContent = {
       navTitle: "웹 클립",
     },
     "arc-command-bar": {
-      pageTitle: "Arc 서비스 종료 대비: 데이터 내보내기와 브라우저 선택 | Lumno 도움말",
+      pageTitle: "Arc 서비스 종료 후: 데이터 내보내기와 브라우저 선택 | Lumno 도움말",
       pageDescription:
-        "Arc는 2026년 12월 22일에 서비스를 종료합니다. 종료 일정, 데이터를 내보내는 방법, Lumno로 Arc와 비슷한 명령 바를 계속 쓰는 방법을 정리했습니다.",
+        "Arc는 2026년 12월 22일에 서비스를 종료했습니다. 데이터를 내보내거나 Dia로 가져오는 방법, Lumno로 Arc와 비슷한 명령 바를 계속 쓰는 방법을 정리했습니다.",
       keywords: ["Arc 서비스 종료", "Arc 종료", "Arc 브라우저 대안", "Arc 데이터 내보내기", "Arc에서 크롬으로", "Arc 명령 바 대안", "Arc 단축키"],
       title: "Arc에서 옮겨 왔다면",
       navTitle: "Arc에서 옮겨 왔다면",
       faq: [
         {
-          question: "12월 22일 이후에도 Arc를 열 수 있나요?",
-          answer: "아니요. Mac과 Windows용 Arc는 2026년 12월 22일에 작동을 멈추며, 컴퓨터에 저장된 Arc 데이터도 열 수 없게 됩니다. 그 전에 Dia로 가져오거나 데이터를 내보내세요.",
+          question: "지금도 Arc를 쓸 수 있나요?",
+          answer: "아니요. Mac과 Windows용 Arc는 2026년 12월 22일에 종료되었고 로그인도 할 수 없습니다. 컴퓨터에 Arc가 아직 설치되어 있다면 데이터를 Dia로 가져오거나, Arc를 열어 링크 목록을 내보낼 수 있습니다.",
         },
         {
           question: "Arc에서 쓰던 Lumno 설정을 새 브라우저로 옮길 수 있나요?",
-          answer: "네. Arc 서비스가 종료되기 전에 Lumno 설정을 내보내고, 새 브라우저에 Lumno를 설치한 뒤 가져오세요. WebDAV 동기화를 켜도 됩니다.",
+          answer: "전에 내보낸 설정 파일이 있다면 새 브라우저에 Lumno를 설치한 뒤 가져오세요. WebDAV 동기화를 켜 두었다면 같은 서버에 연결해 되찾을 수 있습니다. 서비스가 종료된 Arc에서는 Lumno 설정을 더 이상 내보낼 수 없습니다.",
         },
         {
           question: "Lumno는 Arc와 관련이 있나요?",

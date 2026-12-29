@@ -1,28 +1,28 @@
-[Arc](https://arc.net/) s'arrête le 22 décembre 2026. Ensuite, Arc pour Mac et Windows ne s'ouvrira plus. Avant de quitter Arc, récupérez vos données, puis choisissez un nouveau navigateur. Lumno reprend plusieurs principes d'Arc : la barre de commande, le passage d'un onglet récent à l'autre, la restauration des onglets épinglés après un redémarrage et l'image dans l'image automatique pour les vidéos. Installez Lumno dans Chrome, Dia ou Edge pour continuer à les utiliser.
+[Arc](https://arc.net/) s'est arrêté le 22 décembre 2026 : Arc pour Mac et Windows ne fonctionne plus. Si Arc est encore installé sur votre ordinateur, vous pouvez toujours importer vos données dans Dia ou les exporter. Ne désinstallez pas Arc avant d'avoir terminé. Lumno reprend plusieurs principes d'Arc : la barre de commande, le passage d'un onglet récent à l'autre, la restauration des onglets épinglés après un redémarrage et l'image dans l'image automatique pour les vidéos. Installez Lumno dans Chrome, Dia ou Edge pour continuer à les utiliser.
 
 Lumno est un projet open source indépendant, sans lien avec Arc ni avec The Browser Company.
 
 ## Calendrier de l'arrêt d'Arc {#timeline}
 
 - **22 octobre** : Arc a annoncé son arrêt. Il n'est plus possible de créer de compte Arc.
-- **23 novembre** : Arc Search pour iOS et Android perd ses fonctions d'IA et ne permet plus de se connecter ni de synchroniser, mais reste utilisable comme simple navigateur.
-- **15 décembre** : dernier jour pour demander une copie des données personnelles de votre compte Arc, ou leur suppression.
-- **22 décembre** : Arc pour Mac et Windows cesse de fonctionner. Tous les comptes sont désactivés et les données personnelles associées sont supprimées sous 30 jours.
+- **23 novembre** : Arc Search pour iOS et Android a perdu ses fonctions d'IA et ne permet plus de se connecter ni de synchroniser.
+- **15 décembre** : dernier jour pour demander une copie des données personnelles de votre compte Arc, ou leur suppression. Ce délai est passé.
+- **22 décembre** : Arc pour Mac et Windows s'est arrêté, sans connexion ni mise à jour possibles. Tous les comptes ont été désactivés et les données personnelles associées sont supprimées sous 30 jours. Arc Search pour Android s'est arrêté le même jour ; l'app iOS reste utilisable comme simple navigateur.
 
-Après l'arrêt, vous ne pourrez plus ouvrir Arc pour accéder aux données enregistrées sur votre ordinateur. Pour tous les détails, consultez l'article d'Arc [Arc Sunset: Key Dates and What to Expect](https://resources.arc.net/hc/en-us/articles/44412972248471).
+Les données d'Arc enregistrées sur votre ordinateur ne sont pas supprimées par l'arrêt. Pour tous les détails, consultez [arc.net](https://arc.net/) et l'article d'Arc [Arc Sunset: Key Dates and What to Expect](https://resources.arc.net/hc/en-us/articles/44412972248471).
 
-## Exportez vos données avant le 22 décembre {#export}
+## Exporter vos données après l'arrêt {#export}
 
 - **Vers Dia** : aucun export nécessaire. Installez Dia et choisissez d'importer depuis Arc. Vos espaces, onglets épinglés, dossiers, favoris, historique, mots de passe et extensions sont repris, et les espaces deviennent des profils Dia. Gardez Arc installé jusqu'à la fin de l'import. Voir [Move from Arc to Dia](https://resources.arc.net/hc/en-us/articles/44413129117591).
-- **Vers un autre navigateur** : dans les réglages d'Arc, ouvrez « Advanced » et choisissez « Export Data ». Arc enregistre un fichier `Arc Data Export.md` qui liste, espace par espace, les liens de vos favoris, onglets épinglés et dossiers. C'est une liste de liens et non un fichier de favoris : ouvrez ou ajoutez vous-même aux favoris ceux que vous voulez garder dans votre nouveau navigateur. Voir [How Do I Export My Data from Arc?](https://resources.arc.net/hc/en-us/articles/25583851606039).
+- **Vers un autre navigateur** : ouvrez Arc. Depuis l'écran déconnecté, vous pouvez toujours exporter vos données. Vous obtenez une liste de liens et non un fichier de favoris : ouvrez ou ajoutez vous-même aux favoris ceux que vous voulez garder dans votre nouveau navigateur. Voir [arc.net](https://arc.net/).
 
 Les Easels et les Boosts ne peuvent pas être exportés et ne sont pas repris dans Dia.
 
-## Vous utilisiez Lumno dans Arc ? Emportez vos réglages {#lumno-settings}
+## Vous utilisiez Lumno dans Arc ? {#lumno-settings}
 
-Lumno enregistre ses réglages dans le navigateur où il est installé : une fois Arc arrêté, impossible de les récupérer. Avant de changer, [exportez vos réglages](../sync/#export) dans Lumno, puis importez-les après avoir installé Lumno dans votre nouveau navigateur. Vous pouvez aussi activer la [synchronisation WebDAV](../sync/), qui emporte aussi vos icônes et fonds d'écran.
+Lumno enregistre ses réglages dans le navigateur où il est installé, et il n'est plus possible de les exporter depuis Arc. Si vous aviez [exporté vos réglages](../sync/#export), importez le fichier après avoir installé Lumno dans votre nouveau navigateur. Si la [synchronisation WebDAV](../sync/) était activée, connectez-vous au même serveur pour récupérer vos réglages, icônes et fonds d'écran. Sinon, il faudra configurer Lumno à nouveau.
 
-Même si Dia reprend l'extension, exportez d'abord une copie, par précaution.
+Dia reprend l'extension, mais pas forcément les réglages de Lumno : vérifiez-les après l'import.
 
 ## Choisir votre prochain navigateur {#choose}
 

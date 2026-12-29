@@ -262,20 +262,20 @@ const content: GuideLocaleContent = {
       navTitle: "Web-Clip",
     },
     "arc-command-bar": {
-      pageTitle: "Arc wird eingestellt: Wechsel zu Dia, Chrome oder Edge | Lumno-Hilfe",
+      pageTitle: "Arc wurde eingestellt: Wechsel zu Dia, Chrome oder Edge | Lumno-Hilfe",
       pageDescription:
-        "Arc wird am 22. Dezember 2026 eingestellt. Zeitplan, Datenexport und wie Lumno dir in Chrome, Dia und Edge eine Befehlsleiste im Stil von Arc gibt.",
-      keywords: ["Arc wird eingestellt", "Arc Browser Einstellung", "Arc Browser Alternative", "Arc Daten exportieren", "von Arc zu Chrome wechseln", "Arc Befehlsleiste Alternative", "Arc Tastenkürzel"],
+        "Arc wurde am 22. Dezember 2026 eingestellt. So exportierst du deine Daten oder importierst sie in Dia und behältst mit Lumno eine Befehlsleiste wie in Arc.",
+      keywords: ["Arc eingestellt", "Arc Browser Einstellung", "Arc Browser Alternative", "Arc Daten exportieren", "von Arc zu Chrome wechseln", "Arc Befehlsleiste Alternative", "Arc Tastenkürzel"],
       title: "Umstieg von Arc",
       navTitle: "Umstieg von Arc",
       faq: [
         {
-          question: "Kann ich Arc nach dem 22. Dezember noch öffnen?",
-          answer: "Nein. Arc für Mac und Windows funktioniert ab dem 22. Dezember 2026 nicht mehr, und die Arc-Daten auf deinem Computer lassen sich danach nicht mehr öffnen. Importiere sie vorher in Dia oder exportiere sie.",
+          question: "Kann ich Arc noch nutzen?",
+          answer: "Nein. Arc für Mac und Windows wurde am 22. Dezember 2026 eingestellt, und du kannst dich nicht mehr anmelden. Ist Arc noch auf deinem Computer installiert, kannst du deine Daten weiterhin in Dia importieren oder Arc öffnen und eine Linkliste exportieren.",
         },
         {
-          question: "Ich nutze Lumno in Arc. Kann ich meine Einstellungen behalten?",
-          answer: "Ja. Exportiere deine Einstellungen in Lumno, bevor Arc eingestellt wird, und importiere sie, nachdem du Lumno im neuen Browser installiert hast. Oder schalte die WebDAV-Synchronisierung ein.",
+          question: "Ich habe Lumno in Arc genutzt. Kann ich meine Einstellungen behalten?",
+          answer: "Hast du deine Einstellungen früher exportiert, importiere sie, nachdem du Lumno im neuen Browser installiert hast. War die WebDAV-Synchronisierung eingeschaltet, verbinde dich mit demselben Server, um sie zurückzuholen. Aus Arc lassen sich die Einstellungen von Lumno nicht mehr exportieren.",
         },
         {
           question: "Hat Lumno etwas mit Arc zu tun?",

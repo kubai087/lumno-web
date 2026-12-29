@@ -1,28 +1,28 @@
-[Arc](https://arc.net/) shuts down on December 22, 2026. After that, Arc for Mac and Windows won't open. Before you leave, move your data out, then pick a new browser. Lumno brings several of Arc's interactions to Chrome, Dia and Edge: the command bar, switching between recent tabs, restoring pinned tabs after a restart, and automatic picture-in-picture for videos.
+[Arc](https://arc.net/) shut down on December 22, 2026, and Arc for Mac and Windows no longer works. If Arc is still installed on your computer, you can still import your data into Dia or export it, so don't uninstall Arc until you're done. Lumno brings several of Arc's interactions to Chrome, Dia and Edge: the command bar, switching between recent tabs, restoring pinned tabs after a restart, and automatic picture-in-picture for videos.
 
 Lumno is an independent open-source project and is not affiliated with Arc or The Browser Company.
 
 ## Arc shutdown timeline {#timeline}
 
 - **October 22**: Arc announced the shutdown. New Arc accounts can no longer be created.
-- **November 23**: Arc Search for iOS and Android loses its AI features and can no longer sign in or sync, but keeps working as a basic browser.
-- **December 15**: Last day to request a copy of your Arc account data, or to ask for it to be deleted.
-- **December 22**: Arc for Mac and Windows stops working. All accounts are deactivated, and account data is deleted within 30 days.
+- **November 23**: Arc Search for iOS and Android lost its AI features, along with sign-in and sync.
+- **December 15**: Last day to request a copy of your Arc account data, or to ask for it to be deleted. Requests are now closed.
+- **December 22**: Arc for Mac and Windows stopped working, with no more sign-in or updates. All accounts were deactivated, and account data is deleted within 30 days. Arc Search for Android was discontinued the same day; the iOS app still works as a basic browser.
 
-After the shutdown, you can't open Arc to reach the data stored on your computer either. For the full details, see Arc's [Arc Sunset: Key Dates and What to Expect](https://resources.arc.net/hc/en-us/articles/44412972248471).
+Arc data stored on your computer isn't deleted by the shutdown. For the full details, see [arc.net](https://arc.net/) and Arc's [Arc Sunset: Key Dates and What to Expect](https://resources.arc.net/hc/en-us/articles/44412972248471).
 
-## Export your data before December 22 {#export}
+## Export your data after the shutdown {#export}
 
 - **Moving to Dia**: no export needed. Install Dia and choose to import from Arc. Your Spaces, pinned tabs, folders, bookmarks, history, passwords and extensions come along, and Spaces become Dia Profiles. Keep Arc installed until the import finishes. See [Move from Arc to Dia](https://resources.arc.net/hc/en-us/articles/44413129117591).
-- **Moving to another browser**: in Arc's settings, open Advanced and select Export Data. Arc saves a file named `Arc Data Export.md` that lists the links in your Favorites, pinned tabs and folders, Space by Space. It's a list of links, not a bookmarks file, so you open or bookmark the ones you want in your new browser yourself. See [How Do I Export My Data from Arc?](https://resources.arc.net/hc/en-us/articles/25583851606039).
+- **Moving to another browser**: open Arc. You can still export your data from the signed-out screen. You get a list of links, not a bookmarks file, so you open or bookmark the ones you want in your new browser yourself. See [arc.net](https://arc.net/).
 
 Easels and Boosts can't be exported and don't come over to Dia.
 
-## Used Lumno in Arc? Take your settings with you {#lumno-settings}
+## Used Lumno in Arc? {#lumno-settings}
 
-Lumno keeps its settings in the browser it's installed in, so they can't be recovered once Arc stops working. Before you switch, [export your settings](../sync/#export) in Lumno and import them after installing Lumno in your new browser. Or turn on [WebDAV sync](../sync/), which also carries your icons and wallpapers.
+Lumno keeps its settings in the browser it's installed in, and they can't be exported from Arc now that it has shut down. If you [exported your settings](../sync/#export) earlier, import that file after installing Lumno in your new browser. If you had [WebDAV sync](../sync/) on, connect to the same server to get your settings, icons and wallpapers back. Otherwise, you'll need to set Lumno up again.
 
-Even if Dia brings the extension over, export a copy first, just in case.
+Dia brings the extension over, but Lumno's settings may not come with it, so check them after importing.
 
 ## Choose your next browser {#choose}
 

@@ -554,9 +554,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc 要停用了，换浏览器后还能用上熟悉的命令栏吗？",
+        question: "Arc 停用了，换浏览器后还能用上熟悉的命令栏吗？",
         answer:
-          "可以。Arc 将于 2026 年 12 月 22 日停用，Lumno 的交互借鉴了 Arc（与 Arc 官方无关），在 Dia、Chrome、Edge 里同样能随时唤起命令栏，一处搜索、快速切换。把快捷键改成 ⌘ T，就是熟悉的 Arc 手感。离开 Arc 前，记得把数据导入 Dia 或导出备份。",
+          "可以。Arc 已于 2026 年 12 月 22 日停用，Lumno 的交互借鉴了 Arc（与 Arc 官方无关），在 Dia、Chrome、Edge 里同样能随时唤起命令栏，一处搜索、快速切换。把快捷键改成 ⌘ T，就是熟悉的 Arc 手感。Arc 里的数据仍可导入 Dia 或导出，完成之前请不要卸载 Arc。",
         guide: { slug: "arc-command-bar", label: "查看 Arc 迁移指南" },
       },
       {
@@ -902,9 +902,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc 要停止服務了，換瀏覽器後還能用到熟悉的命令列嗎？",
+        question: "Arc 停止服務了，換瀏覽器後還能用到熟悉的命令列嗎？",
         answer:
-          "可以。Arc 將於 2026 年 12 月 22 日停止服務，Lumno 的互動參考了 Arc（與 Arc 官方無關），在 Dia、Chrome、Edge 裡一樣能隨時叫出命令列，一處搜尋、快速切換。把快速鍵改成 ⌘ T，就是熟悉的 Arc 手感。離開 Arc 前，記得把資料匯入 Dia 或匯出備份。",
+          "可以。Arc 已於 2026 年 12 月 22 日停止服務，Lumno 的互動參考了 Arc（與 Arc 官方無關），在 Dia、Chrome、Edge 裡一樣能隨時叫出命令列，一處搜尋、快速切換。把快速鍵改成 ⌘ T，就是熟悉的 Arc 手感。Arc 裡的資料仍可匯入 Dia 或匯出，完成之前請不要解除安裝 Arc。",
         guide: { slug: "arc-command-bar", label: "查看 Arc 搬家指南" },
       },
       {
@@ -1247,9 +1247,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc is shutting down. Can I keep the command bar I’m used to?",
+        question: "Arc has shut down. Can I keep the command bar I’m used to?",
         answer:
-          "Yes. Arc shuts down on December 22, 2026, and Lumno borrows from its interactions (it isn’t affiliated with Arc), so in Dia, Chrome, or Edge you can still call up the command bar anytime, search everything in one place, and switch fast. Set the shortcut to ⌘ T for the Arc feel you know, and move your Arc data out before the shutdown.",
+          "Yes. Arc shut down on December 22, 2026, but Lumno borrows from its interactions (it isn’t affiliated with Arc), so in Dia, Chrome, or Edge you can still call up the command bar anytime, search everything in one place, and switch fast. Set the shortcut to ⌘ T for the Arc feel you know. You can still import your Arc data into Dia or export it, so don’t uninstall Arc until you’re done.",
         guide: { slug: "arc-command-bar", label: "Read the Arc migration guide" },
       },
       {
@@ -1585,9 +1585,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc が提供終了しても、いつものコマンドバーは使えますか？",
+        question: "Arc の提供が終了しましたが、いつものコマンドバーは使えますか？",
         answer:
-          "使えます。Arc は 2026年12月22日に提供を終了しますが、Lumno の操作感は Arc を参考にしています（Arc とは無関係です）。Dia、Chrome、Edge でもいつでもコマンドバーを呼び出し、まとめて検索して素早く切り替えられます。ショートカットを ⌘ T に変えれば、Arc と同じ感覚で使えます。Arc を離れる前に、データを Dia に読み込むか書き出しておきましょう。",
+          "使えます。Arc は 2026年12月22日に提供を終了しましたが、Lumno の操作感は Arc を参考にしています（Arc とは無関係です）。Dia、Chrome、Edge でもいつでもコマンドバーを呼び出し、まとめて検索して素早く切り替えられます。ショートカットを ⌘ T に変えれば、Arc と同じ感覚で使えます。Arc のデータは今も Dia に読み込むか書き出せます。終わるまで Arc はアンインストールしないでください。",
         guide: { slug: "arc-command-bar", label: "Arc からの移行ガイドを見る" },
       },
       {
@@ -1923,9 +1923,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc 서비스가 종료되어도 익숙한 커맨드 바를 쓸 수 있나요?",
+        question: "Arc 서비스가 종료되었는데, 익숙한 커맨드 바를 계속 쓸 수 있나요?",
         answer:
-          "네. Arc는 2026년 12월 22일에 서비스를 종료하지만, Lumno는 Arc의 사용 방식을 참고했습니다(Arc와는 관련이 없습니다). Dia, Chrome, Edge에서도 언제든 커맨드 바를 불러 한곳에서 검색하고 빠르게 전환할 수 있습니다. 단축키를 ⌘ T로 바꾸면 Arc와 같은 손맛 그대로입니다. Arc를 떠나기 전에 데이터를 Dia로 가져오거나 내보내 두세요.",
+          "네. Arc는 2026년 12월 22일에 서비스를 종료했지만, Lumno는 Arc의 사용 방식을 참고했습니다(Arc와는 관련이 없습니다). Dia, Chrome, Edge에서도 언제든 커맨드 바를 불러 한곳에서 검색하고 빠르게 전환할 수 있습니다. 단축키를 ⌘ T로 바꾸면 Arc와 같은 손맛 그대로입니다. Arc 데이터는 지금도 Dia로 가져오거나 내보낼 수 있으니, 끝날 때까지 Arc를 삭제하지 마세요.",
         guide: { slug: "arc-command-bar", label: "Arc 이전 가이드 보기" },
       },
       {
@@ -2272,9 +2272,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc wird eingestellt. Kann ich die gewohnte Befehlsleiste behalten?",
+        question: "Arc wurde eingestellt. Kann ich die gewohnte Befehlsleiste behalten?",
         answer:
-          "Ja. Arc wird am 22. Dezember 2026 eingestellt, und Lumno orientiert sich an der Bedienung von Arc (ohne Verbindung zu Arc): Auch in Dia, Chrome oder Edge rufst du die Befehlsleiste jederzeit auf, suchst an einem Ort und wechselst blitzschnell. Leg das Kürzel auf ⌘ T, und es fühlt sich an wie in Arc. Bring deine Arc-Daten vor der Einstellung in Sicherheit.",
+          "Ja. Arc wurde am 22. Dezember 2026 eingestellt, aber Lumno orientiert sich an der Bedienung von Arc (ohne Verbindung zu Arc): Auch in Dia, Chrome oder Edge rufst du die Befehlsleiste jederzeit auf, suchst an einem Ort und wechselst blitzschnell. Leg das Kürzel auf ⌘ T, und es fühlt sich an wie in Arc. Deine Arc-Daten kannst du weiterhin in Dia importieren oder exportieren. Deinstalliere Arc erst danach.",
         guide: { slug: "arc-command-bar", label: "Zur Anleitung für den Umstieg von Arc" },
       },
       {
@@ -2621,9 +2621,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc s’arrête. Puis-je garder la barre de commande à laquelle je suis habitué ?",
+        question: "Arc s’est arrêté. Puis-je garder la barre de commande à laquelle je suis habitué ?",
         answer:
-          "Oui. Arc s’arrête le 22 décembre 2026, et Lumno s’inspire de ses interactions (sans lien avec Arc) : dans Dia, Chrome ou Edge, vous ouvrez la barre de commande à tout moment, cherchez partout au même endroit et passez d’un onglet à l’autre en un éclair. Réglez le raccourci sur ⌘ T pour retrouver vos réflexes d’Arc, et récupérez vos données d’Arc avant l’arrêt.",
+          "Oui. Arc s’est arrêté le 22 décembre 2026, mais Lumno s’inspire de ses interactions (sans lien avec Arc) : dans Dia, Chrome ou Edge, vous ouvrez la barre de commande à tout moment, cherchez partout au même endroit et passez d’un onglet à l’autre en un éclair. Réglez le raccourci sur ⌘ T pour retrouver vos réflexes d’Arc. Vous pouvez toujours importer vos données d’Arc dans Dia ou les exporter : ne désinstallez pas Arc avant d’avoir terminé.",
         guide: { slug: "arc-command-bar", label: "Lire le guide pour quitter Arc" },
       },
       {
@@ -2970,9 +2970,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc cierra. ¿Puedo seguir con la barra de comandos de siempre?",
+        question: "Arc ha cerrado. ¿Puedo seguir con la barra de comandos de siempre?",
         answer:
-          "Sí. Arc deja de funcionar el 22 de diciembre de 2026, y Lumno se inspira en sus interacciones (sin relación con Arc): en Dia, Chrome o Edge puedes abrir la barra de comandos cuando quieras, buscar todo en un solo lugar y cambiar de pestaña al instante. Asigna el atajo a ⌘ T para tener la sensación de Arc que ya conoces, y saca tus datos de Arc antes del cierre.",
+          "Sí. Arc cerró el 22 de diciembre de 2026, pero Lumno se inspira en sus interacciones (sin relación con Arc): en Dia, Chrome o Edge puedes abrir la barra de comandos cuando quieras, buscar todo en un solo lugar y cambiar de pestaña al instante. Asigna el atajo a ⌘ T para tener la sensación de Arc que ya conoces. Todavía puedes importar tus datos de Arc en Dia o exportarlos: no desinstales Arc hasta haber terminado.",
         guide: { slug: "arc-command-bar", label: "Ver la guía para dejar Arc" },
       },
       {
@@ -3316,9 +3316,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "O Arc vai acabar. Posso continuar com a barra de comandos que já conheço?",
+        question: "O Arc foi encerrado. Posso continuar com a barra de comandos que já conheço?",
         answer:
-          "Sim. O Arc será encerrado em 22 de dezembro de 2026, e o Lumno se inspira nas interações dele (sem relação com o Arc): no Dia, no Chrome ou no Edge, você abre a barra de comandos a qualquer momento, pesquisa tudo num só lugar e troca de aba num instante. Defina o atalho como ⌘ T para ter o Arc que você conhece, e leve seus dados do Arc antes do encerramento.",
+          "Sim. O Arc foi encerrado em 22 de dezembro de 2026, mas o Lumno se inspira nas interações dele (sem relação com o Arc): no Dia, no Chrome ou no Edge, você abre a barra de comandos a qualquer momento, pesquisa tudo num só lugar e troca de aba num instante. Defina o atalho como ⌘ T para ter o Arc que você conhece. Você ainda pode importar seus dados do Arc para o Dia ou exportá-los: não desinstale o Arc antes de terminar.",
         guide: { slug: "arc-command-bar", label: "Ver o guia para sair do Arc" },
       },
       {
@@ -3662,9 +3662,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         firefoxOnly: true,
       },
       {
-        question: "Arc закрывается. Можно сохранить привычную командную панель?",
+        question: "Arc закрылся. Можно сохранить привычную командную панель?",
         answer:
-          "Да. Arc прекращает работу 22 декабря 2026 года, а Lumno вдохновлён его интерфейсом (и никак с Arc не связан): в Dia, Chrome или Edge вы так же вызываете командную панель в любой момент, ищете всё в одном месте и мгновенно переключаетесь. Назначьте сочетание ⌘ T — и всё будет как в Arc. Не забудьте до закрытия перенести данные из Arc.",
+          "Да. Arc прекратил работу 22 декабря 2026 года, а Lumno вдохновлён его интерфейсом (и никак с Arc не связан): в Dia, Chrome или Edge вы так же вызываете командную панель в любой момент, ищете всё в одном месте и мгновенно переключаетесь. Назначьте сочетание ⌘ T — и всё будет как в Arc. Данные из Arc по-прежнему можно импортировать в Dia или экспортировать — не удаляйте Arc, пока не закончите.",
         guide: { slug: "arc-command-bar", label: "Руководство по переходу с Arc" },
       },
       {

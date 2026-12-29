@@ -251,20 +251,20 @@ const content: GuideLocaleContent = {
       navTitle: "Webクリップ",
     },
     "arc-command-bar": {
-      pageTitle: "Arc の提供終了に備えて：データの書き出しと移行先の選び方｜Lumno ヘルプ",
+      pageTitle: "Arc の提供終了後の乗り換え：データの書き出しと移行先の選び方｜Lumno ヘルプ",
       pageDescription:
-        "Arc は 2026年12月22日に提供を終了します。終了までの流れ、データの書き出し方、Lumno で Arc のようなコマンドバーを使い続ける方法をまとめました。",
+        "Arc は 2026年12月22日に提供を終了しました。データの書き出しや Dia への読み込み、Lumno で Arc のようなコマンドバーを使い続ける方法をまとめました。",
       keywords: ["Arc 提供終了", "Arc サービス終了", "Arc ブラウザ 代わり", "Arc データ 書き出し", "Arc から Chrome", "Arc コマンドバー 代わり", "Arc ショートカット"],
       title: "Arc から乗り換える",
       navTitle: "Arc から乗り換える",
       faq: [
         {
-          question: "12月22日以降も Arc を開けますか？",
-          answer: "いいえ。Mac 版と Windows 版の Arc は 2026年12月22日に動作しなくなり、コンピュータに保存された Arc のデータも開けなくなります。それまでに Dia に読み込むか、データを書き出してください。",
+          question: "Arc はまだ使えますか？",
+          answer: "いいえ。Mac 版と Windows 版の Arc は 2026年12月22日に提供を終了し、サインインもできません。Arc がコンピュータに残っていれば、データを Dia に読み込むか、Arc を開いてリンクの一覧を書き出せます。",
         },
         {
           question: "Arc で使っていた Lumno の設定は引き継げますか？",
-          answer: "はい。Arc の提供終了前に Lumno の設定画面からエクスポートし、新しいブラウザに Lumno をインストールしてからインポートしてください。WebDAV 同期を使うこともできます。",
+          answer: "以前にエクスポートしたファイルがあれば、新しいブラウザに Lumno をインストールしてからインポートしてください。WebDAV 同期をオンにしていた場合は、同じサーバーに接続すると取り戻せます。提供が終了した Arc からは、Lumno の設定を取り出せません。",
         },
         {
           question: "Lumno は Arc と関係がありますか？",

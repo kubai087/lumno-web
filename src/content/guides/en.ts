@@ -262,20 +262,20 @@ const content: GuideLocaleContent = {
       navTitle: "Web clip",
     },
     "arc-command-bar": {
-      pageTitle: "Arc is shutting down: how to move to Dia, Chrome or Edge | Lumno Help",
+      pageTitle: "Arc has shut down: how to move to Dia, Chrome or Edge | Lumno Help",
       pageDescription:
-        "Arc shuts down on December 22, 2026. See the timeline, how to export your data, and how Lumno keeps an Arc-style command bar in Chrome, Dia and Edge.",
-      keywords: ["Arc shutting down", "Arc browser shutdown", "Arc browser alternative", "export Arc data", "move from Arc to Chrome", "Arc command bar alternative", "Arc shortcuts"],
+        "Arc shut down on December 22, 2026. How to export your data or import it into Dia, and keep an Arc-style command bar in Chrome, Dia and Edge with Lumno.",
+      keywords: ["Arc shut down", "Arc browser shutdown", "Arc browser alternative", "export Arc data", "move from Arc to Chrome", "Arc command bar alternative", "Arc shortcuts"],
       title: "Moving from Arc",
       navTitle: "Moving from Arc",
       faq: [
         {
-          question: "Can I still open Arc after December 22?",
-          answer: "No. Arc for Mac and Windows stops working on December 22, 2026, and the Arc data on your computer can't be opened after that. Import into Dia or export your data before then.",
+          question: "Can I still use Arc?",
+          answer: "No. Arc for Mac and Windows stopped working on December 22, 2026, and you can no longer sign in. If Arc is still installed on your computer, you can still import your data into Dia, or open Arc and export a list of links.",
         },
         {
-          question: "I use Lumno in Arc. Can I keep my settings?",
-          answer: "Yes. Before Arc shuts down, export your settings in Lumno, then import them after installing Lumno in your new browser. Or turn on WebDAV sync.",
+          question: "I used Lumno in Arc. Can I keep my settings?",
+          answer: "If you exported your settings earlier, import them after installing Lumno in your new browser. If you had WebDAV sync on, connect to the same server to get them back. Lumno's settings can no longer be exported from Arc.",
         },
         {
           question: "Is Lumno related to Arc?",

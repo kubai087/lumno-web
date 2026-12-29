@@ -1,28 +1,28 @@
-[Arc](https://arc.net/) wird am 22. Dezember 2026 eingestellt. Danach lässt sich Arc für Mac und Windows nicht mehr öffnen. Bevor du Arc verlässt, bring zuerst deine Daten in Sicherheit und such dir dann einen neuen Browser aus. Lumno orientiert sich an mehreren Bedienkonzepten von Arc, darunter die Befehlsleiste, der Wechsel zwischen den letzten Tabs, das Wiederherstellen angehefteter Tabs nach einem Neustart und automatisches Bild-im-Bild für Videos. In Chrome, Dia und Edge kannst du sie nach der Installation weiter nutzen.
+[Arc](https://arc.net/) wurde am 22. Dezember 2026 eingestellt, Arc für Mac und Windows funktioniert nicht mehr. Ist Arc noch auf deinem Computer installiert, kannst du deine Daten weiterhin in Dia importieren oder exportieren. Deinstalliere Arc erst, wenn du damit fertig bist. Lumno orientiert sich an mehreren Bedienkonzepten von Arc, darunter die Befehlsleiste, der Wechsel zwischen den letzten Tabs, das Wiederherstellen angehefteter Tabs nach einem Neustart und automatisches Bild-im-Bild für Videos. In Chrome, Dia und Edge kannst du sie nach der Installation weiter nutzen.
 
 Lumno ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu Arc oder The Browser Company.
 
 ## Zeitplan der Einstellung von Arc {#timeline}
 
 - **22. Oktober**: Arc hat die Einstellung angekündigt. Neue Arc-Konten lassen sich nicht mehr anlegen.
-- **23. November**: Arc Search für iOS und Android verliert seine KI-Funktionen; Anmelden und Synchronisieren sind nicht mehr möglich. Als einfacher Browser funktioniert die App weiter.
-- **15. Dezember**: Letzter Tag, um eine Kopie der persönlichen Daten deines Arc-Kontos oder deren Löschung anzufordern.
-- **22. Dezember**: Arc für Mac und Windows funktioniert nicht mehr. Alle Konten werden deaktiviert, und die zugehörigen persönlichen Daten werden innerhalb von 30 Tagen gelöscht.
+- **23. November**: Arc Search für iOS und Android hat seine KI-Funktionen verloren; Anmelden und Synchronisieren sind nicht mehr möglich.
+- **15. Dezember**: Letzter Tag, um eine Kopie der persönlichen Daten deines Arc-Kontos oder deren Löschung anzufordern. Die Frist ist abgelaufen.
+- **22. Dezember**: Arc für Mac und Windows wurde eingestellt; Anmeldung und Updates gibt es nicht mehr. Alle Konten wurden deaktiviert, und die zugehörigen persönlichen Daten werden innerhalb von 30 Tagen gelöscht. Arc Search für Android wurde am selben Tag eingestellt, die iOS-App funktioniert weiter als einfacher Browser.
 
-Danach kommst du auch an die Arc-Daten auf deinem Computer nicht mehr heran. Alle Details findest du in Arcs Artikel [Arc Sunset: Key Dates and What to Expect](https://resources.arc.net/hc/en-us/articles/44412972248471).
+Die auf deinem Computer gespeicherten Arc-Daten werden durch die Einstellung nicht gelöscht. Alle Details findest du auf [arc.net](https://arc.net/) und in Arcs Artikel [Arc Sunset: Key Dates and What to Expect](https://resources.arc.net/hc/en-us/articles/44412972248471).
 
-## Daten vor dem 22. Dezember exportieren {#export}
+## Daten nach der Einstellung exportieren {#export}
 
 - **Wechsel zu Dia**: Ein Export ist nicht nötig. Installiere Dia und wähle den Import aus Arc. Spaces, angeheftete Tabs, Ordner, Lesezeichen, Verlauf, Passwörter und Erweiterungen werden übernommen, aus Spaces werden Profile in Dia. Lass Arc installiert, bis der Import abgeschlossen ist. Siehe [Move from Arc to Dia](https://resources.arc.net/hc/en-us/articles/44413129117591).
-- **Wechsel zu einem anderen Browser**: Öffne in den Einstellungen von Arc den Bereich „Advanced“ und wähle „Export Data“. Arc speichert eine Datei namens `Arc Data Export.md`, die die Links aus deinen Favoriten, angehefteten Tabs und Ordnern nach Space auflistet. Es ist eine Linkliste und keine Lesezeichendatei; die Links, die du behalten willst, öffnest du im neuen Browser selbst oder legst sie als Lesezeichen an. Siehe [How Do I Export My Data from Arc?](https://resources.arc.net/hc/en-us/articles/25583851606039).
+- **Wechsel zu einem anderen Browser**: Öffne Arc. Auf dem Bildschirm ohne Anmeldung kannst du deine Daten weiterhin exportieren. Du bekommst eine Linkliste und keine Lesezeichendatei; die Links, die du behalten willst, öffnest du im neuen Browser selbst oder legst sie als Lesezeichen an. Siehe [arc.net](https://arc.net/).
 
 Easels und Boosts lassen sich nicht exportieren und werden auch nicht in Dia übernommen.
 
-## Lumno in Arc genutzt? Nimm deine Einstellungen mit {#lumno-settings}
+## Lumno in Arc genutzt? {#lumno-settings}
 
-Lumno speichert seine Einstellungen in dem Browser, in dem es installiert ist. Sobald Arc nicht mehr läuft, lassen sie sich nicht wiederherstellen. [Exportiere deine Einstellungen](../sync/#export) in Lumno, bevor du wechselst, und importiere sie, nachdem du Lumno im neuen Browser installiert hast. Oder schalte die [WebDAV-Synchronisierung](../sync/) ein, die auch Symbole und Hintergründe mitnimmt.
+Lumno speichert seine Einstellungen in dem Browser, in dem es installiert ist. Aus dem eingestellten Arc lassen sie sich nicht mehr exportieren. Hast du deine [Einstellungen früher exportiert](../sync/#export), importiere die Datei, nachdem du Lumno im neuen Browser installiert hast. War die [WebDAV-Synchronisierung](../sync/) eingeschaltet, verbinde dich mit demselben Server, um Einstellungen, Symbole und Hintergründe zurückzuholen. Andernfalls musst du Lumno neu einrichten.
 
-Auch wenn Dia die Erweiterung mit übernimmt, exportiere zur Sicherheit vorher eine Kopie.
+Dia übernimmt zwar die Erweiterung, aber möglicherweise nicht die Einstellungen von Lumno. Prüfe sie nach dem Import.
 
 ## Den nächsten Browser wählen {#choose}
 

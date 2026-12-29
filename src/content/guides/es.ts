@@ -262,20 +262,20 @@ const content: GuideLocaleContent = {
       navTitle: "Recorte web",
     },
     "arc-command-bar": {
-      pageTitle: "Arc cierra: cómo pasarte a Dia, Chrome o Edge | Ayuda de Lumno",
+      pageTitle: "Arc ha cerrado: cómo pasarte a Dia, Chrome o Edge | Ayuda de Lumno",
       pageDescription:
-        "Arc cierra el 22 de diciembre de 2026. Calendario, cómo exportar tus datos y cómo Lumno mantiene una barra de comandos al estilo de Arc en Chrome, Dia y Edge.",
+        "Arc cerró el 22 de diciembre de 2026. Cómo exportar tus datos o importarlos en Dia, y seguir con una barra de comandos al estilo de Arc con Lumno.",
       keywords: ["cierre de Arc", "Arc deja de funcionar", "alternativa al navegador Arc", "exportar datos de Arc", "pasar de Arc a Chrome", "alternativa barra de comandos Arc", "atajos de Arc"],
       title: "Si vienes de Arc",
       navTitle: "Si vienes de Arc",
       faq: [
         {
-          question: "¿Podré abrir Arc después del 22 de diciembre?",
-          answer: "No. Arc para Mac y Windows deja de funcionar el 22 de diciembre de 2026, y los datos de Arc guardados en tu ordenador ya no se podrán abrir. Impórtalos en Dia o expórtalos antes de esa fecha.",
+          question: "¿Todavía puedo usar Arc?",
+          answer: "No. Arc para Mac y Windows dejó de funcionar el 22 de diciembre de 2026 y ya no se puede iniciar sesión. Si Arc sigue instalado en tu ordenador, todavía puedes importar tus datos en Dia, o abrir Arc y exportar una lista de enlaces.",
         },
         {
-          question: "Uso Lumno en Arc. ¿Puedo conservar mis ajustes?",
-          answer: "Sí. Antes del cierre de Arc, exporta tus ajustes en Lumno e impórtalos después de instalar Lumno en el nuevo navegador. También puedes activar la sincronización WebDAV.",
+          question: "Usaba Lumno en Arc. ¿Puedo conservar mis ajustes?",
+          answer: "Si exportaste tus ajustes antes, impórtalos después de instalar Lumno en el nuevo navegador. Si tenías activada la sincronización WebDAV, conéctate al mismo servidor para recuperarlos. Los ajustes de Lumno ya no se pueden exportar desde Arc.",
         },
         {
           question: "¿Lumno tiene relación con Arc?",

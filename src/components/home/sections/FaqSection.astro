@@ -141,8 +141,12 @@ function parseAnswer(answer: string): AnswerPart[] {
           ))}
         </div>
       ))}
-      <noscript><style is:inline>.faq__group[data-collapsed]{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}.faq__expand{display:none!important}</style></noscript>
-      <div class="faq__foot" data-reveal>
+      {/* Phones start with every answer closed. Inline, so the list never paints open first. */}
+      <script is:inline>
+        if (matchMedia("(max-width: 620px)").matches) document.querySelector("[data-faq-item][open]")?.removeAttribute("open");
+      </script>
+      <noscript><style is:inline>.faq__group[data-collapsed]{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}.faq__expand-row{display:none!important}</style></noscript>
+      <div class="faq__expand-row" data-reveal>
         <SettingsButton
           variant="secondary"
           className="hero-actions-button faq__expand"
@@ -157,6 +161,8 @@ function parseAnswer(answer: string): AnswerPart[] {
         >
           {more.expand}
         </SettingsButton>
+      </div>
+      <div class="faq__foot" data-reveal>
         <p class="faq__more">
           <span>{more.lead}</span><a
             href={more.href}
@@ -247,20 +253,27 @@ function parseAnswer(answer: string): AnswerPart[] {
   .faq__item[data-expanded="true"]::before,
   .faq__item[data-expanded="true"] + .faq__item::before,
   .faq__group:has(> .faq__item:last-child[data-expanded="true"]) + .faq__group > .faq__item:first-child::before,
-  .faq__group:has(> .faq__item:last-child[data-expanded="true"]) + .faq__foot::before,
+  #faq-rest:has(> .faq__item:last-child[data-expanded="true"]) ~ .faq__foot::before,
   .faq__group[data-collapsed] ~ .faq__foot::before {
     opacity: 0;
   }
 
-  /* The questions past the first few: one more row fades out until the button below shows them all. */
+  /* The questions past the first few fade out under the button that shows them all. */
   .faq__group[data-collapsed] {
-    max-height: 76px;
+    max-height: 148px;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(#000, transparent);
-    mask-image: linear-gradient(#000, transparent);
+    -webkit-mask-image: linear-gradient(#000, transparent 80%);
+    mask-image: linear-gradient(#000, transparent 80%);
   }
 
-  .faq__list:not(:has([data-collapsed])) :global(.faq__expand) {
+  .faq__expand-row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-block: -60px 8px;
+  }
+
+  .faq__list:not(:has([data-collapsed])) .faq__expand-row {
     display: none;
   }
 

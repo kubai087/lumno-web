@@ -218,7 +218,7 @@ test("homepage hero exposes install and community actions below the subtitle", (
   assert.match(installTooltip, /attributeName="d"[\s\S]*?dur="2800ms"[\s\S]*?repeatCount="indefinite"/);
   assert.match(installTooltip, /<animateTransform[\s\S]*?type="rotate"/);
   assert.doesNotMatch(installTooltip, /lumno-selection-mark\.png/);
-  assert.doesNotMatch(installTooltip, /iconClass=|ri-arrow-right-up-line/);
+  assert.doesNotMatch(installTooltip, /iconClass=|ri-external-link-line/);
   // The closing CTA is the install button alone; the hero keeps the community entry.
   assert.match(installTooltip, /analyticsLabel = "home_hero_install"[\s\S]*?href=\{hrefs\[store\]\}[\s\S]*?data-analytics-label=\{analyticsLabel\}/);
   assert.match(source, /<FinalCta[\s\S]*?<HeroInstallTooltip[\s\S]*?id="final-install-primary"[\s\S]*?analyticsLabel="home_final_install"[\s\S]*?<\/FinalCta>/);

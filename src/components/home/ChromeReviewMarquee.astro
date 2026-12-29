@@ -58,7 +58,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
           <i class="ri-star-fill" aria-hidden="true"></i>
           {rating}
         </span>
-        <i class="ri-arrow-right-up-line chrome-review-marquee__arrow" aria-hidden="true"></i>
+        <i class="ri-external-link-line chrome-review-marquee__arrow" aria-hidden="true"></i>
       </a>
       {press && (
         <>
@@ -74,7 +74,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
           >
             <img src={press.icon} width="18" height="18" alt="" loading="lazy" decoding="async" />
             {press.label}
-            <i class="ri-arrow-right-up-line chrome-review-marquee__arrow" aria-hidden="true"></i>
+            <i class="ri-external-link-line chrome-review-marquee__arrow" aria-hidden="true"></i>
           </a>
         </>
       )}
@@ -317,11 +317,6 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
   .chrome-review-marquee__arrow {
     margin-left: -2px;
     font-size: 14px;
-    transition: transform 160ms ease;
-  }
-
-  .chrome-review-marquee__store:hover .chrome-review-marquee__arrow {
-    transform: translate(2px, -2px);
   }
 
   .chrome-review-marquee__rows {

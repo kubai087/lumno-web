@@ -71,7 +71,7 @@ export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps)
       {/* Phones keep the panel to the QR: the GitHub note and the follow pills only show from the sm breakpoint up. */}
       {note && (
         <a
-          className="mt-4 self-start max-sm:hidden text-[13px] text-muted-foreground underline-offset-3 hover:text-foreground hover:underline"
+          className="mt-4 inline-flex items-center gap-1 self-start max-sm:hidden text-[13px] text-muted-foreground underline-offset-3 hover:text-foreground hover:underline"
           href={note.href}
           target="_blank"
           rel="noreferrer noopener"
@@ -79,7 +79,8 @@ export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps)
           data-analytics-category="cta"
           data-analytics-label="community_panel"
         >
-          {note.label} →
+          {note.label}
+          <i className="ri-external-link-line shrink-0 text-sm leading-none" aria-hidden="true" />
         </a>
       )}
 
@@ -121,7 +122,7 @@ export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps)
                   <span className="text-sm font-medium">{link.label}</span>
                   {link.description && <span className="text-[13px] text-muted-foreground">{link.description}</span>}
                 </span>
-                <i className="ri-arrow-right-up-line ml-auto shrink-0 text-base leading-none text-muted-foreground" aria-hidden="true" />
+                <i className="ri-external-link-line ml-auto shrink-0 text-base leading-none text-muted-foreground" aria-hidden="true" />
               </a>
             </li>
           ))}

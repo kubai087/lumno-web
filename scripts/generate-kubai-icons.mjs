@@ -37,7 +37,6 @@ export const KUBAI_ICONS = {
   "ri-arrow-left-s-line": ["chevron-left", 0.72],
   "ri-arrow-right-line": ["arrow-right", 0.81],
   "ri-arrow-right-s-line": ["chevron-right", 0.72],
-  "ri-arrow-right-up-line": ["arrow-up-right", 0.81],
   "ri-arrow-up-s-line": ["chevron-up", 0.71],
   "ri-article-line": ["newspaper", 0.92],
   "ri-bar-chart-2-line": ["chart-bar", 0.92],

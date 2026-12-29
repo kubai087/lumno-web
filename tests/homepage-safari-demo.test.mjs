@@ -173,7 +173,7 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
   assert.doesNotMatch(styles, /hero-intro-dither-out|hero-settled-dither-in|hero-safari-dither--intro|hero-safari-dither--settled/);
   // Cells keep a fixed size: a wider box gets more of them, never bigger ones.
   const ditherPaint = readSource("src/lib/ordered-dither.ts");
-  assert.match(ditherPaint, /const columns = Math\.max\(1, Math\.ceil\(width \/ cell\)\)/);
+  assert.match(ditherPaint, /columns: Math\.max\(1, Math\.ceil\(width \/ cell\)\)/);
   assert.doesNotMatch(ditherPaint, /MAX_DITHER_WIDTH|qualityScale/);
   // The canvas painted during the intro carries on through the handoff to the resting size.
   assert.match(dither, /let introSize: Size \| null = null;/);

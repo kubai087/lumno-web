@@ -584,12 +584,18 @@ html[data-platform="other"] [data-key-mac] {
  * crawlers get the page as authored. The animation only fills backwards: once it ends the element is
  * back on its own styles, so hover lifts and transitions still work.
  */
+@property --reveal-delay {
+  syntax: "<time>";
+  inherits: false; /* Inherited, setting it would restyle everything inside the card. */
+  initial-value: 0ms;
+}
+
 html[data-home-reveal] [data-reveal]:not([data-revealed]) {
   opacity: 0;
 }
 
 html[data-home-reveal] [data-revealed="in"],
-html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > * {
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > li {
   animation: home-reveal 800ms var(--home-ease-enter) var(--reveal-delay, 0ms) backwards;
 }
 
@@ -603,13 +609,16 @@ html[data-home-reveal] [data-reveal="panel"][data-revealed="in"] {
   animation-duration: 1100ms;
 }
 
-/* The track itself holds still; its cards come in from the left. */
+/*
+ * The track itself holds still; its cards come in from the left. The rules name
+ * the cards (li): with `> *` the browser restyles everything inside them at once.
+ */
 html[data-home-reveal] [data-reveal="row"][data-revealed="in"] {
   animation: none;
 }
 
-html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > :nth-child(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 100ms); }
-html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > :nth-child(n + 3) { animation-delay: calc(var(--reveal-delay, 0ms) + 200ms); }
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > li:nth-child(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 100ms); }
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > li:nth-child(n + 3) { animation-delay: calc(var(--reveal-delay, 0ms) + 200ms); }
 
 @keyframes home-reveal {
   from {

@@ -36,6 +36,13 @@ export interface DitherTone {
  */
 export const NIGHT_TONE: DitherTone = { brightness: 0, contrast: 1, grain: 0.11, levels: 52 };
 
+/**
+ * For the paintings on cards: finer steps than the hero painting's, since a card's
+ * sky lies under its copy. Brightness and contrast stay neutral, so the picture
+ * keeps its own colours and its pale skies don't burn out.
+ */
+export const DAY_TONE: DitherTone = { brightness: 0, contrast: 1, grain: 0.2, levels: 28 };
+
 /** Output channel for every (Bayer cell, input channel) pair, at `cell * 256 + value`. */
 export function buildDitherTable({ brightness, contrast, grain, levels = 8 }: DitherTone) {
   const table = new Uint8ClampedArray(16 * 256);
@@ -73,32 +80,21 @@ function coverBox(sourceWidth: number, sourceHeight: number, width: number, heig
   };
 }
 
-/**
- * Paints `image` into `canvas` dithered for a `width × height` CSS box, one
- * canvas pixel per `cellSize` CSS pixels. Returns false when there is nothing to paint yet.
- */
-export function paintDitheredImage(
-  canvas: HTMLCanvasElement,
-  image: HTMLImageElement,
-  width: number,
-  height: number,
-  cellSize: number,
+type DitherContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+
+/** Draws `source` over the whole of `context` and returns its dithered pixels, one per cell. */
+export function ditherPixels(
+  context: DitherContext,
+  source: CanvasImageSource,
+  sourceWidth: number,
+  sourceHeight: number,
+  columns: number,
+  rows: number,
   table: Uint8ClampedArray,
   focus: PaintingFocus = CENTER,
 ) {
-  if (width < 1 || height < 1 || image.naturalWidth < 1 || image.naturalHeight < 1) return false;
-  // Cells stay a fixed size, so a wider box gets more of them rather than bigger ones and
-  // the grain never "breathes" while the box resizes.
-  const cell = Math.max(1, Math.floor(cellSize));
-  const columns = Math.max(1, Math.ceil(width / cell));
-  const rows = Math.max(1, Math.ceil(height / cell));
-
-  canvas.width = columns;
-  canvas.height = rows;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) return false;
-  const box = coverBox(image.naturalWidth, image.naturalHeight, columns, rows, focus);
-  context.drawImage(image, box.x, box.y, box.width, box.height);
+  const box = coverBox(sourceWidth, sourceHeight, columns, rows, focus);
+  context.drawImage(source, box.x, box.y, box.width, box.height);
 
   const frame = context.getImageData(0, 0, columns, rows);
   const pixels = frame.data;
@@ -117,6 +113,38 @@ export function paintDitheredImage(
       pixels[index + 3] = 255;
     }
   }
+  return frame;
+}
+
+/**
+ * Cells across and down a `width × height` box. They stay a fixed size, so a wider box gets
+ * more of them rather than bigger ones and the grain never "breathes" while the box resizes.
+ */
+export function ditherGrid(width: number, height: number, cellSize: number) {
+  const cell = Math.max(1, Math.floor(cellSize));
+  return { columns: Math.max(1, Math.ceil(width / cell)), rows: Math.max(1, Math.ceil(height / cell)) };
+}
+
+/**
+ * Paints `image` into `canvas` dithered for a `width × height` CSS box, one
+ * canvas pixel per `cellSize` CSS pixels. Returns false when there is nothing to paint yet.
+ */
+export function paintDitheredImage(
+  canvas: HTMLCanvasElement,
+  image: HTMLImageElement,
+  width: number,
+  height: number,
+  cellSize: number,
+  table: Uint8ClampedArray,
+  focus: PaintingFocus = CENTER,
+) {
+  if (width < 1 || height < 1 || image.naturalWidth < 1 || image.naturalHeight < 1) return false;
+  const { columns, rows } = ditherGrid(width, height, cellSize);
+  canvas.width = columns;
+  canvas.height = rows;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return false;
+  const frame = ditherPixels(context, image, image.naturalWidth, image.naturalHeight, columns, rows, table, focus);
   context.putImageData(frame, 0, 0);
   return true;
 }

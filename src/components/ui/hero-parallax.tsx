@@ -11,11 +11,13 @@ import { ShortcutKeys } from "./shortcut-keys";
  * The wall starts tilted back and lifted, flattens as it scrolls into view, and
  * its rows drift sideways in alternating directions while the page scrolls.
  *
- * Scroll never re-renders React. useStageMotion reads the scroll position,
- * runs four springs and writes their values to CSS custom properties on the
- * stage; the classes below turn those into transforms. The server markup
- * carries the starting values, so the first paint is already the tilted wall,
- * and prefers-reduced-motion swaps in the flat resting frame from CSS alone.
+ * Scroll never re-renders React. The server markup carries the starting
+ * transforms (custom properties on the stage), so the first paint is already
+ * the tilted wall, and prefers-reduced-motion swaps in the flat resting frame
+ * from CSS alone. From then on useStageMotion reads the scroll position, runs
+ * four springs and writes transforms straight to the stage and its rows: a
+ * custom property changed per frame would restyle every card that inherits it.
+ * The rows are layers of their own, so drifting moves them without a repaint.
  */
 
 export interface HeroParallaxShot {
@@ -146,6 +148,18 @@ function useStageMotion(
     let geometry = { top: 0, height: 0, viewport: 0 };
     let frame = 0;
     let lastTime = 0;
+    const rows = Array.from(stage.querySelectorAll<HTMLElement>("[data-drift]"), (element) => ({
+      element,
+      direction: Number(element.dataset.drift),
+    }));
+
+    const render = () => {
+      const { drift, tiltX, tiltZ, lift } = springs;
+      stage.style.transform = `translateY(${lift.value}px) rotateX(${tiltX.value}deg) rotateZ(${tiltZ.value}deg)`;
+      for (const { element, direction } of rows) {
+        element.style.transform = `translateX(${drift.value * direction}px)`;
+      }
+    };
 
     const measure = () => {
       geometry = {
@@ -176,10 +190,15 @@ function useStageMotion(
       lastTime = time;
       const goal = targets();
       let moving = false;
+      let changed = false;
       for (const channel of Object.keys(springs) as Channel[]) {
-        if (advanceSpring(springs[channel], goal[channel], dt)) moving = true;
-        stage.style.setProperty(CHANNEL_VARS[channel], `${springs[channel].value}${CHANNEL_UNITS[channel]}`);
+        const spring = springs[channel];
+        // Scrolling anywhere on the page wakes this: springs already at rest have nothing to draw.
+        if (spring.value === goal[channel] && spring.velocity === 0) continue;
+        changed = true;
+        if (advanceSpring(spring, goal[channel], dt)) moving = true;
       }
+      if (changed) render();
       if (moving) {
         frame = requestAnimationFrame(tick);
       } else {
@@ -210,6 +229,9 @@ function useStageMotion(
       window.removeEventListener("resize", remeasure);
       resizeObserver.disconnect();
       if (frame) cancelAnimationFrame(frame);
+      // Hand back to the classes, which hold the resting frame for reduced motion.
+      stage.style.transform = "";
+      for (const { element } of rows) element.style.transform = "";
     };
   }, [wallRef, stageRef, enabled]);
 }
@@ -368,7 +390,7 @@ export function HeroParallax({
 
       <div
         ref={stageRef}
-        className="[transform:translateY(var(--hp-lift))_rotateX(var(--hp-tilt-x))_rotateZ(var(--hp-tilt-z))] motion-reduce:[transform:translateY(-300px)]"
+        className="will-change-transform [transform:translateY(var(--hp-lift))_rotateX(var(--hp-tilt-x))_rotateZ(var(--hp-tilt-z))] motion-reduce:[transform:translateY(-300px)] motion-reduce:will-change-auto"
         style={stageStyle(RESTING)}
         data-hero-parallax-stage
       >
@@ -408,12 +430,13 @@ function ShotRow({ shots, driftsRight, className, onOpen, openLabel }: ShotRowPr
   return (
     <div
       className={cn(
-        "hero-parallax__row mb-6 flex w-max gap-6 md:mb-20 md:gap-20 motion-reduce:[transform:none]",
+        "hero-parallax__row mb-6 flex w-max gap-6 md:mb-20 md:gap-20 will-change-transform motion-reduce:[transform:none] motion-reduce:will-change-auto",
         driftsRight
           ? "hero-parallax__row--reverse flex-row-reverse [transform:translateX(var(--hp-drift))]"
           : "flex-row [transform:translateX(calc(var(--hp-drift)*-1))]",
         className,
       )}
+      data-drift={driftsRight ? 1 : -1}
     >
       {Array.from({ length: ROW_REPEATS }, (_, copy) =>
         shots.map((shot, index) => (

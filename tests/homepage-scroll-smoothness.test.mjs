@@ -58,3 +58,22 @@ test("the effect warm-up finds the elements it copies", () => {
   assert.match(warmup, /lumno:home-intro-complete/);
   assert.match(read("src/styles/home.css"), /\.effect-warmup\s*\{[^}]*pointer-events:\s*none;/);
 });
+
+test("the wallpaper wall moves without restyling or repainting its cards", () => {
+  const wall = read("src/components/ui/hero-parallax.tsx");
+  assert.doesNotMatch(wall, /style\.setProperty\(/);
+  assert.match(wall, /hero-parallax__row [^"]*will-change-transform/);
+});
+
+test("card paintings are decoded and dithered in a worker", () => {
+  const painting = read("src/components/home/Painting.astro");
+  assert.match(painting, /new Worker\(new URL\("\.\.\/\.\.\/scripts\/painting-worker\.ts", import\.meta\.url\)/);
+  assert.match(painting, /addEventListener\("error"/);
+  assert.match(read("src/scripts/painting-worker.ts"), /imageSmoothingQuality = "medium"/);
+});
+
+test("an entrance restyles the elements that move, not everything inside them", () => {
+  const styles = read("src/styles/home.css");
+  assert.match(styles, /@property --reveal-delay\s*\{[^}]*inherits: false;/);
+  assert.doesNotMatch(styles, /\[data-reveal="row"\]\[data-revealed="in"\] > (\*|:)/);
+});

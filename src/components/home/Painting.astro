@@ -70,19 +70,34 @@ const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
 </style>
 
 <script>
-  import { NIGHT_TONE, buildDitherTable, paintDitheredImage } from "../../lib/ordered-dither";
+  import { DAY_TONE, NIGHT_TONE, buildDitherTable, ditherGrid, paintDitheredImage } from "../../lib/ordered-dither";
+  import type { PaintingReply, PaintingRequest } from "../../scripts/painting-worker";
 
-  /*
-   * The hero painting's cells (DitherShader.tsx) in finer steps, since a card's
-   * sky lies under its copy. Brightness and contrast stay neutral: the picture
-   * keeps its own colours and its pale skies don't burn out.
-   */
   const CELL = 2;
-  const dayTable = buildDitherTable({ brightness: 0, contrast: 1, grain: 0.2, levels: 28 });
-  const nightTable = buildDitherTable(NIGHT_TONE);
   const RESIZE_DEBOUNCE_MS = 90;
 
-  // Cards side by side load their pictures together: one is drawn per frame, so a scroll never waits for the lot.
+  // Paintings come in while the page scrolls, so a worker draws them and the page only shows the result.
+  const canUseWorker = typeof Worker === "function" && typeof OffscreenCanvas === "function";
+  let worker = canUseWorker
+    ? new Worker(new URL("../../scripts/painting-worker.ts", import.meta.url), { type: "module" })
+    : null;
+  const awaiting = new Map<number, { show: (frame: ImageData) => void; paintHere: () => void }>();
+  let lastId = 0;
+
+  worker?.addEventListener("message", ({ data: { id, frame } }: MessageEvent<PaintingReply>) => {
+    const request = awaiting.get(id);
+    awaiting.delete(id);
+    if (frame) request?.show(frame);
+    else request?.paintHere();
+  });
+  // A worker that can't start (an old browser, a blocked script) hands everything back to the page.
+  worker?.addEventListener("error", () => {
+    worker = null;
+    awaiting.forEach(({ paintHere }) => paintHere());
+    awaiting.clear();
+  });
+
+  // Without the worker: one painting per frame, so a scroll never waits for a whole row of cards.
   const queue = new Set<() => void>();
   const drawNext = () => {
     const [draw] = queue;
@@ -99,26 +114,49 @@ const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
   document.querySelectorAll<HTMLElement>("[data-painting]").forEach((painting) => {
     const image = painting.querySelector("img")!;
     const canvas = painting.querySelector("canvas")!;
-    const table = painting.dataset.tone === "night" ? nightTable : dayTable;
+    const night = painting.dataset.tone === "night";
     const focus = { x: Number(painting.dataset.x), y: Number(painting.dataset.y) };
     let timer: number | undefined;
+    let current = 0;
 
-    const paint = () => {
+    const paintOnPage = () => {
+      const table = buildDitherTable(night ? NIGHT_TONE : DAY_TONE);
       if (paintDitheredImage(canvas, image, painting.offsetWidth, painting.offsetHeight, CELL, table, focus)) {
         painting.dataset.ready = "";
       }
     };
-    // Decoded off the main thread first, so drawing doesn't stop to do it.
-    const ready = () => image.decode().then(() => enqueue(paint), () => enqueue(paint));
-    if (image.complete) ready();
-    else image.addEventListener("load", ready, { once: true });
+    const paintHere = () => enqueue(paintOnPage);
+
+    const paint = () => {
+      if (!worker) return paintHere();
+      const width = painting.offsetWidth;
+      const height = painting.offsetHeight;
+      if (width < 1 || height < 1 || !image.naturalWidth) return;
+      const id = ++lastId;
+      current = id;
+      awaiting.set(id, {
+        paintHere,
+        show: (frame) => {
+          // A resize has asked for another size since.
+          if (id !== current) return;
+          canvas.width = frame.width;
+          canvas.height = frame.height;
+          canvas.getContext("2d")?.putImageData(frame, 0, 0);
+          painting.dataset.ready = "";
+        },
+      });
+      const request: PaintingRequest = { id, src: image.currentSrc, ...ditherGrid(width, height, CELL), night, focus };
+      worker.postMessage(request);
+    };
+    if (image.complete) paint();
+    else image.addEventListener("load", paint, { once: true });
 
     let size = "";
     new ResizeObserver(() => {
       const next = `${painting.offsetWidth}x${painting.offsetHeight}`;
       if (size && next !== size) {
         window.clearTimeout(timer);
-        timer = window.setTimeout(() => enqueue(paint), RESIZE_DEBOUNCE_MS);
+        timer = window.setTimeout(paint, RESIZE_DEBOUNCE_MS);
       }
       size = next;
     }).observe(painting);

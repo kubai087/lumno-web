@@ -28,6 +28,10 @@ const pending = new Set(targets);
 
 const kindOf = (element: HTMLElement) => element.dataset.reveal || "";
 
+/** The elements that move: a row's cards, or the element itself. */
+const moversOf = (element: HTMLElement) =>
+  kindOf(element) === "row" ? (Array.from(element.children) as HTMLElement[]) : [element];
+
 const arrive = (element: HTMLElement) => {
   if ("arrived" in element.dataset) return;
   element.dataset.arrived = "";
@@ -36,19 +40,18 @@ const arrive = (element: HTMLElement) => {
 
 const settle = (element: HTMLElement) => {
   element.dataset.revealed = "done";
-  element.style.removeProperty("--reveal-delay");
+  moversOf(element).forEach((mover) => mover.style.removeProperty("--reveal-delay"));
   arrive(element);
 };
 
 const play = (element: HTMLElement, delay: number) => {
   pending.delete(element);
   const duration = DURATION_MS[kindOf(element)] ?? DURATION_MS[""];
-  element.style.setProperty("--reveal-delay", `${delay}ms`);
+  const movers = moversOf(element);
+  movers.forEach((mover) => mover.style.setProperty("--reveal-delay", `${delay}ms`));
   element.dataset.revealed = "in";
   window.setTimeout(() => arrive(element), delay + duration * ARRIVED_AT);
-  // The elements that move: a row's cards, or the element itself.
-  const animations = (kindOf(element) === "row" ? Array.from(element.children) : [element])
-    .flatMap((mover) => mover.getAnimations());
+  const animations = movers.flatMap((mover) => mover.getAnimations());
   Promise.allSettled(animations.map((animation) => animation.finished)).then(() => settle(element));
 };
 

@@ -29,7 +29,7 @@ Wenn nichts passiert, findest du unter [Tastenkürzel](../keyboard-shortcuts/) H
 Klicke in der Symbolleiste deines Browsers auf das Lumno-Symbol, um ein kleines Pop-up zu öffnen. Siehst du das Symbol nicht, klicke auf die Erweiterungen-Schaltfläche mit dem Puzzleteil und hefte Lumno an die Symbolleiste an.
 
 - Oben stehen Titel und Adresse der aktuellen Seite. Ist einer davon abgeschnitten, zeige mit der Maus darauf, um ihn vollständig zu lesen.
-- Seitenaktionen: „Add shortcut“ fügt die Seite zu den Shortcuts im neuen Tab hinzu, außerdem gibt es „Copy link“ und „Open command bar“. Ist [Web-Clip](../web-clip/) in den Einstellungen von Lumno aktiviert, kannst du die Seite von hier aus ausschneiden; auf Seiten mit Video startest du Bild-im-Bild und richtest [automatisches Bild-im-Bild](../auto-pip/) ein.
+- Die Seitenaktionen sind in drei Gruppen geordnet. Oben steht „Open command bar“. Die zweite Gruppe speichert die Seite: „Add shortcut“, „Pin to Recent“ und „Add to Read later“, dazu „Open Read later“ für deine [Read-later](../read-later/)-Liste. Die dritte enthält „Copy link“; ist [Web-Clip](../web-clip/) in den Einstellungen von Lumno aktiviert, kannst du die Seite von hier aus ausschneiden, und auf Seiten mit Video startest du Bild-im-Bild und richtest [automatisches Bild-im-Bild](../auto-pip/) ein.
 - Unter „Quick settings“ wechselst du das Design und schaltest „Match page colors“ und „Show open tabs by default“ um.
 - Unten stehen die Version von Lumno und der Status der WebDAV-Synchronisierung, mit Links zu „Settings“, „Set shortcuts“, „Feedback“ und „What's new“.
 

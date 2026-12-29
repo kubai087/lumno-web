@@ -58,10 +58,11 @@ Enquanto você mantém `⇧`, `⌥` ou `⌘` pressionada, a dica à direita de c
 | Tecla | Ação |
 | --- | --- |
 | `Tab` | Completar uma sugestão; depois de um atalho de site, iniciar a pesquisa no site; com a caixa vazia, pesquisar apenas nas guias abertas; depois de selecionar uma página com as setas, colocar o endereço dela na caixa para editar |
+| Barra de espaço | Com "Site search key" em "Space", iniciar a pesquisa no site depois de um atalho; `Tab` passa a servir só para completar. Veja [Entrar na pesquisa no site com Espaço](../site-search/#space-key) |
 | `Tab` `Tab` | Com a caixa vazia, abrir o painel de escopo de pesquisa; se um escopo já estiver selecionado, basta pressionar uma vez |
 | `⌥ ↑` `⌥ ↓` | Voltar ao que você digitou antes ou depois |
 | `⌘ Z` `⌘ ⇧ Z` | Com o painel de escopo de pesquisa aberto, desfazer ou refazer uma mudança na ordem das fontes de pesquisa |
-| `⌫` | Com a caixa vazia, sair da pesquisa no site, do escopo de pesquisa ou da pesquisa nas guias abertas |
+| `⌫` | Com a caixa vazia, sair da pesquisa no site, do escopo de pesquisa ou da pesquisa nas guias abertas, ou remover o mecanismo escolhido para a caixa |
 | `Esc` | Sair da pesquisa no site, do escopo de pesquisa ou da pesquisa nas guias abertas |
 | `Esc` ou clique fora da barra de comandos | Fechar a barra de comandos |
 
@@ -79,6 +80,7 @@ A caixa de pesquisa da nova guia usa as mesmas teclas da barra de comandos; ali 
 | `⌘ Z` | Desfazer sua última alteração em atalhos ou favoritos, como remover, mover, criar uma pasta ou excluir um grupo |
 | `⌘ ⇧ Z` | Refazer o que você acabou de desfazer |
 | `Esc` | Cancelar enquanto arrasta um atalho ou favorito |
+| Clique na página ou qualquer tecla | Encerrar na hora a animação de entrada da nova guia, com tudo no lugar |
 
 ## Teclas do alternador de guias {#switcher-keys}
 
@@ -92,6 +94,17 @@ A caixa de pesquisa da nova guia usa as mesmas teclas da barra de comandos; ali 
 | `Esc` ou clique fora do alternador | Fechar o alternador e continuar na guia atual |
 
 Se você alterou o atalho do alternador, mantenha pressionada a tecla modificadora do seu próprio atalho.
+
+## Teclas da lista do Read later {#read-later-keys}
+
+| Tecla ou clique | Ação |
+| --- | --- |
+| Clique em uma página | Abrir e marcar como lida; ela continua na lista |
+| `⌘` + clique ou clique com o botão do meio | Abrir em uma guia em segundo plano |
+| `⌘ Z` | Recuperar a página que você acabou de remover; pressione de novo para as anteriores |
+| `⌘ ⇧ Z` | Remover de novo a página recuperada |
+
+Saiba mais em [Read later](../read-later/).
 
 ## Teclas do recorte da web {#web-clip-keys}
 

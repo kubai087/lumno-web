@@ -20,7 +20,7 @@ Si vous ne cliquez pas sur le bouton, il disparaît au bout d'environ deux secon
 
 ## Choisir l'IA et le mode d'ouverture {#provider}
 
-- Preferred provider : choisissez l'IA à utiliser, par exemple ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek ou Kimi.
+- Preferred provider : choisissez l'IA à utiliser, par exemple ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek, Kimi, Copilot, Grok, Qwen Chat, Google AI Studio ou Ant Afu.
 - Search in the background : lorsque cette option est activée, la page de l'IA s'ouvre dans un onglet en arrière-plan sans interrompre votre lecture, et ces onglets sont réunis dans le groupe d'onglets « AI Search ».
 
 ## Confidentialité {#privacy}

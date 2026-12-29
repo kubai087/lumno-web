@@ -154,5 +154,19 @@
   { "q": "分屏打开", "expect": ["browser-compatibility#split-view", "keyboard-shortcuts#command-bar-keys", "faq#using", "link-preview#window", "limitations#browser-ui"] },
   { "q": "演示模式", "expect": ["newtab-clock-zen#presentation"] },
   { "q": "共享屏幕隐藏书签", "expect": ["newtab-clock-zen#presentation", "faq#new-tab"] },
-  { "q": "搜索结果不显示历史", "expect": ["search-tabs-bookmarks-history#result-types", "newtab-clock-zen#presentation"] }
+  { "q": "搜索结果不显示历史", "expect": ["search-tabs-bookmarks-history#result-types", "newtab-clock-zen#presentation"] },
+  { "q": "稍后再读", "expect": ["read-later"] },
+  { "q": "网页存起来以后看", "expect": ["read-later#save"] },
+  { "q": "稍后再读列表在哪", "expect": ["read-later#open"] },
+  { "q": "稍后再读怎么删除", "expect": ["read-later#manage"] },
+  { "q": "动态壁纸", "expect": ["newtab-wallpaper#dynamic"] },
+  { "q": "着色不透明度", "expect": ["newtab-wallpaper#glass"] },
+  { "q": "给书签换图标", "expect": ["newtab-bookmarks-shortcuts#bookmark-icons"] },
+  { "q": "分组并排", "expect": ["newtab-bookmarks-shortcuts#shortcut-groups"] },
+  { "q": "用空格进入站内搜索", "expect": ["site-search#space-key"] },
+  { "q": "预填搜索引擎", "expect": ["site-search#prefill"] },
+  { "q": "抖音检测到高危插件", "expect": ["faq#compatibility"] },
+  { "q": "换回原来的图标", "expect": ["faq#using"] },
+  { "q": "导出壁纸", "expect": ["sync#export"] },
+  { "q": "已打开标签页排序", "expect": ["search-tabs-bookmarks-history#results"] }
 ]

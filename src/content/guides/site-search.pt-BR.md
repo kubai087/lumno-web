@@ -11,9 +11,28 @@ Até agora, para pesquisar no GitHub, era preciso abrir o GitHub e depois usar a
 
 Para voltar à pesquisa normal, pressione `Esc`.
 
+## Entrar na pesquisa no site com Espaço {#space-key}
+
+Se `Tab` não for confortável para você, mude "Site search key" para "Space" em General → Shortcut Settings nas configurações do Lumno. Com Espaço:
+
+- Digite um atalho de site e pressione a barra de espaço para iniciar a pesquisa no site; `Tab` passa a servir só para completar sugestões.
+- Pressione `⌫` logo depois para recuperar o que você digitou e continuar uma frase comum que comece com um atalho.
+- Com um escopo de pesquisa escolhido, a barra de espaço na caixa vazia abre o painel de escopo de pesquisa. Se já houver texto, ela digita um espaço, e `Tab` abre o painel.
+- Um espaço pressionado enquanto você escolhe caracteres em um método de entrada não é afetado.
+
+## Começar com um mecanismo já escolhido {#prefill}
+
+Se você usa sempre o mesmo mecanismo de pesquisa ou uma das suas pesquisas personalizadas, escolha-o em "Search engine set in the search box", em General → Search Result Settings nas configurações do Lumno. Novas guias e a barra de comandos abrem com ele já à esquerda da caixa, pronto para digitar. O padrão é "None (default search engine)".
+
+![A caixa de pesquisa da nova guia abre com uma etiqueta do Google já à esquerda, sem nada digitado](nt-prefill "Um mecanismo já escolhido na caixa de pesquisa")
+
+- Pressione `⌫` na caixa vazia para removê-lo e usar o seu mecanismo padrão.
+- Um endereço da web completo digitado com o mecanismo escolhido abre direto; a pesquisa com esse mecanismo fica na segunda linha.
+- Ative "Reopen the search box with the last site search" no mesmo lugar e, depois de pesquisar com uma pesquisa no site ou uma pesquisa combinada, a próxima caixa de pesquisa abrirá com ela. Entrar em uma pesquisa no site sem pesquisar não é lembrado; remova-a da caixa ou desative a opção para que ela seja esquecida. Esta opção tem prioridade sobre o mecanismo escolhido para a caixa.
+
 ## Atalhos de sites {#shortcuts}
 
-O Lumno inclui 47 atalhos de pesquisa; alguns deles aparecem na tabela a seguir. Se não se lembrar de um atalho, você também pode digitar o nome do site, como `github` ou `youtube`.
+O Lumno inclui 53 atalhos de pesquisa; alguns deles aparecem na tabela a seguir. Se não se lembrar de um atalho, você também pode digitar o nome do site, como `github` ou `youtube`.
 
 | Site | Atalho |
 | --- | --- |
@@ -40,6 +59,7 @@ Digite o atalho da IA, pressione `Tab`, escreva sua pergunta e pressione Enter. 
 | Perplexity | `pplx` |
 | DeepSeek | `ds` |
 | Kimi | `kimi` |
+| Ant Afu | `af` |
 
 ![A caixa mostra o ChatGPT à esquerda com uma pergunta sobre alternativas à barra de comandos do Arc, pronta para abrir o ChatGPT](ai "Digitar gpt e pressionar Tab para enviar a pergunta ao ChatGPT")
 

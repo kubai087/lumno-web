@@ -11,9 +11,28 @@ Um auf GitHub zu suchen, musstest du bisher zuerst GitHub öffnen und dann das d
 
 Um zur normalen Suche zurückzukehren, drücke `Esc`.
 
+## Seitensuche mit der Leertaste {#space-key}
+
+Wenn dir `Tab` nicht liegt, stelle in den Einstellungen von Lumno unter General → Shortcut Settings „Site search key“ auf „Space“. Dann gilt:
+
+- Gib ein Seitenkürzel ein und drücke die Leertaste, um die Seitensuche zu starten; `Tab` vervollständigt dann nur noch Vorschläge.
+- Drückst du direkt danach `⌫`, bekommst du deinen eingegebenen Text zurück und kannst einen normalen Satz weiterschreiben, der mit einem Kürzel beginnt.
+- Ist ein Suchbereich gewählt, öffnet die Leertaste im leeren Suchfeld das Suchbereich-Panel. Steht schon Text im Feld, tippt sie ein Leerzeichen, und `Tab` öffnet das Panel.
+- Ein Leerzeichen, das du beim Auswählen von Zeichen in einer Eingabemethode drückst, ist davon nicht betroffen.
+
+## Mit einer festen Suchmaschine starten {#prefill}
+
+Nutzt du immer dieselbe Suchmaschine oder eine deiner eigenen Suchen, wähle sie in den Einstellungen von Lumno unter General → Search Result Settings bei „Search engine set in the search box“. Neue Tabs und die Befehlsleiste öffnen sich dann mit ihr links im Suchfeld, sodass du gleich lostippen kannst. Standard ist „None (default search engine)“.
+
+![Das Suchfeld des neuen Tabs öffnet sich mit einem Google-Tag links, noch ohne Eingabe](nt-prefill "Eine voreingestellte Suchmaschine im Suchfeld")
+
+- Drücke `⌫` im leeren Suchfeld, um sie zu entfernen und deine Standardsuchmaschine zu verwenden.
+- Eine vollständige Webadresse, die du unter der gewählten Suchmaschine eingibst, öffnet sich direkt; die Suche danach steht in der zweiten Zeile.
+- Schaltest du an derselben Stelle „Reopen the search box with the last site search“ ein, öffnet sich das nächste Suchfeld mit der Seitensuche oder Sammelsuche, mit der du zuletzt gesucht hast. Bloß in eine Seitensuche zu wechseln, ohne zu suchen, wird nicht gemerkt; entfernst du sie aus dem Suchfeld oder schaltest du die Option aus, wird sie vergessen. Diese Option hat Vorrang vor der voreingestellten Suchmaschine.
+
 ## Seitenkürzel {#shortcuts}
 
-Lumno enthält 47 integrierte Suchkürzel. Eine Auswahl findest du in der folgenden Tabelle. Wenn du ein Kürzel nicht mehr weißt, kannst du auch den Namen der Website eingeben, zum Beispiel `github` oder `youtube`.
+Lumno enthält 53 integrierte Suchkürzel. Eine Auswahl findest du in der folgenden Tabelle. Wenn du ein Kürzel nicht mehr weißt, kannst du auch den Namen der Website eingeben, zum Beispiel `github` oder `youtube`.
 
 | Website | Kürzel |
 | --- | --- |
@@ -40,6 +59,7 @@ Gib das Kürzel der KI ein, drücke `Tab`, formuliere deine Frage und drücke di
 | Perplexity | `pplx` |
 | DeepSeek | `ds` |
 | Kimi | `kimi` |
+| Ant Afu | `af` |
 
 ![Das Suchfeld zeigt links ChatGPT mit einer Frage nach Alternativen zu Arcs Befehlsleiste, bereit, ChatGPT zu öffnen](ai "gpt eingeben und Tab drücken, um die Frage an ChatGPT zu senden")
 

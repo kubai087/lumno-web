@@ -151,7 +151,7 @@ const content: GuideLocaleContent = {
     "site-search": {
       pageTitle: "Site search: type a shortcut, press Tab, search GitHub | Lumno Help",
       pageDescription:
-        "Lumno has 47 built-in search shortcuts. Type gh, yt or sf and press Tab to search GitHub, YouTube or Stack Overflow, or ask ChatGPT, Gemini or Perplexity.",
+        "Lumno has 53 built-in search shortcuts. Type gh, yt or sf and press Tab to search GitHub, YouTube or Stack Overflow, or ask ChatGPT, Gemini or Perplexity.",
       keywords: ["Chrome site search", "Tab to search", "search shortcuts browser", "search GitHub fast", "ask ChatGPT shortcut", "custom search engine"],
       title: "Site search and asking AI",
       navTitle: "Site search & asking AI",
@@ -159,7 +159,7 @@ const content: GuideLocaleContent = {
         {
           question: "Which sites are built in?",
           answer:
-            "47 in all: 11 search engines, 11 AI chats and AI search engines (such as ChatGPT, Gemini, Perplexity and DeepSeek), and 24 sites including GitHub, YouTube, Stack Overflow and Reddit, plus the Lumno Help Center. You can add your own.",
+            "53 in all: 12 search engines, 16 AI chats and AI search engines (such as ChatGPT, Gemini, Perplexity and DeepSeek), and 24 sites including GitHub, YouTube, Stack Overflow and Reddit, plus the Lumno Help Center. You can add your own.",
         },
         { question: "Does site search go through Lumno's servers?", answer: "No. Lumno has no servers; pressing Return opens the site's own search page." },
       ],
@@ -210,6 +210,24 @@ const content: GuideLocaleContent = {
       keywords: ["new tab extension conflict", "Chrome new tab changed by extension", "use only Lumno command bar", "Momentum", "Tabliss"],
       title: "Use another new tab extension",
       navTitle: "Use another new tab extension",
+    },
+    "read-later": {
+      pageTitle: "Read later: save pages to the side panel for later | Lumno Help",
+      pageDescription:
+        "Save pages to Lumno's Read later from the context menu, the popup or /later, then read, open and remove them in the browser's side panel. Syncs with WebDAV.",
+      keywords: ["read later", "read later extension", "reading list side panel", "Chrome reading list", "save page for later"],
+      title: "Read later",
+      navTitle: "Read later",
+      faq: [
+        {
+          question: "Does a page leave the list once I open it?",
+          answer: "No. An opened page is only marked as read and stays in the list until you click Done, remove. If you remove one by mistake, press ⌘Z (Ctrl+Z on Windows) to bring it back.",
+        },
+        {
+          question: "Does the Read later list sync to my other computers?",
+          answer: "It's stored on your computer and doesn't go through browser sync. With WebDAV sync on, the lists on your devices are merged, and exported settings include it too.",
+        },
+      ],
     },
     "selection-actions": {
       pageTitle: "Explain, translate or summarize selected text with AI | Lumno Help",

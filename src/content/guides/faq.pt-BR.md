@@ -30,6 +30,10 @@ Sim. A página de atalhos do navegador não aceita `⌃ Tab`, mas você pode exe
 
 Sim, em navegadores com tela dividida, o que por enquanto significa o Chrome 155 ou mais recente. Selecione um resultado na barra de comandos ou na caixa de pesquisa da nova guia e pressione `⌥ ↩` para abri-lo ao lado da página atual. Ao ver a prévia de um link, você também pode clicar em "Abrir em tela dividida" na janela. Em navegadores sem tela dividida, `⌥ ↩` abre uma nova guia. Consulte [Compatibilidade com navegadores](../browser-compatibility/#split-view).
 
+### Por que os ícones do Lumno mudaram? Posso voltar aos antigos?
+
+Desde a versão 1.4.9, o Lumno usa por padrão os Kubai Icons, com traços mais arredondados e uma pequena animação em alguns ícones ao passar o ponteiro. Se preferir os ícones anteriores, mude "Icon style" para "Remix Icon" em Appearance → Global nas configurações do Lumno. A nova guia, as configurações, a barra de comandos e o pop-up mudam juntos.
+
 ## Nova guia {#new-tab}
 
 ### Posso usar apenas a barra de comandos e manter outra extensão de nova guia?
@@ -44,6 +48,10 @@ Isso acontece por causa da opção "Automatically focus input": para colocar o c
 
 Digite `/present` na caixa de pesquisa da nova guia e pressione Enter para ativar o modo apresentação. A nova guia oculta seus favoritos e os cartões de sites, e a pesquisa deixa de mostrar sites frequentes, favoritos e histórico. Digite `/present` novamente para desativá-lo. Consulte [Modo apresentação](../newtab-clock-zen/#presentation).
 
+### Posso pular a animação de entrada da nova guia?
+
+Sim. Enquanto uma nova guia abre, clique em qualquer lugar da página ou pressione qualquer tecla: a animação termina na hora e tudo fica no lugar. Se você clicar antes de a página aparecer, a animação nem é exibida.
+
 ## Compatibilidade {#compatibility}
 
 ### Quais navegadores são compatíveis?
@@ -57,6 +65,10 @@ Os principais recursos são os mesmos, com algumas limitações do Firefox: o re
 ### Funciona no Zen, no LibreWolf e em outros navegadores baseados no Firefox?
 
 Sim. Esses navegadores usam a versão para Firefox: instale-a pelos [Complementos do Firefox](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/). O navegador precisa usar o motor do Firefox 140 ou mais recente.
+
+### O Douyin mostra "检测到高危插件" (extensão de risco detectada). O que fazer?
+
+Atualize o Lumno para a versão 1.4.10 ou mais recente e use o Chrome 130 ou mais recente. O Douyin detectava o Lumno carregando o ícone dele a partir de um endereço fixo; as versões novas não deixam mais as páginas da web carregarem as imagens do Lumno dessa forma, e os ícones do próprio Lumno não são afetados.
 
 ### Funciona no Safari ou no celular?
 

@@ -11,9 +11,28 @@ Jusqu'ici, pour effectuer une recherche sur GitHub, il fallait d'abord ouvrir Gi
 
 Pour revenir à une recherche normale, appuyez sur `Esc`.
 
+## Lancer la recherche sur site avec Espace {#space-key}
+
+Si `Tab` ne vous convient pas, réglez « Site search key » sur « Space » sous General → Shortcut Settings dans les réglages de Lumno. Avec Espace :
+
+- Saisissez un raccourci de site et appuyez sur la barre d'espace pour lancer la recherche sur le site ; `Tab` sert alors seulement à compléter les suggestions.
+- Appuyez sur `⌫` juste après pour retrouver le texte saisi, afin de continuer une phrase ordinaire qui commence par un raccourci.
+- Avec une portée de recherche choisie, la barre d'espace dans un champ vide ouvre le panneau de portée de recherche. Dès qu'il y a du texte, elle tape une espace, et `Tab` ouvre le panneau.
+- Une espace saisie pendant le choix de caractères dans une méthode de saisie n'est pas concernée.
+
+## Démarrer avec un moteur déjà choisi {#prefill}
+
+Si vous utilisez toujours le même moteur de recherche ou l'une de vos recherches personnalisées, choisissez-le pour « Search engine set in the search box » sous General → Search Result Settings dans les réglages de Lumno. Les nouveaux onglets et la barre de commande s'ouvrent alors avec ce moteur déjà affiché à gauche du champ : il ne reste qu'à saisir. Par défaut : « None (default search engine) ».
+
+![Le champ de recherche du nouvel onglet s'ouvre avec une étiquette Google déjà à gauche, sans texte saisi](nt-prefill "Un moteur déjà choisi dans le champ de recherche")
+
+- Appuyez sur `⌫` dans le champ vide pour le retirer et utiliser votre moteur par défaut.
+- Une adresse web complète saisie sous le moteur choisi s'ouvre directement ; la recherche correspondante avec ce moteur est la deuxième ligne.
+- Activez « Reopen the search box with the last site search » au même endroit : après une recherche avec une recherche sur site ou une recherche groupée, le prochain champ de recherche s'ouvre avec elle. Entrer dans une recherche sur site sans chercher n'est pas mémorisé ; retirez-la du champ ou désactivez l'option pour l'oublier. Cette option passe avant le moteur choisi dans le champ.
+
 ## Raccourcis de sites {#shortcuts}
 
-Lumno intègre 47 raccourcis de recherche, dont voici une sélection. Si vous ne vous souvenez plus d'un raccourci, vous pouvez aussi saisir le nom du site, par exemple `github` ou `youtube`.
+Lumno intègre 53 raccourcis de recherche, dont voici une sélection. Si vous ne vous souvenez plus d'un raccourci, vous pouvez aussi saisir le nom du site, par exemple `github` ou `youtube`.
 
 | Site | Raccourci |
 | --- | --- |
@@ -40,6 +59,7 @@ Saisissez le raccourci de l'IA, appuyez sur `Tab`, rédigez votre question, puis
 | Perplexity | `pplx` |
 | DeepSeek | `ds` |
 | Kimi | `kimi` |
+| Ant Afu | `af` |
 
 ![Le champ affiche ChatGPT à gauche avec une question sur les alternatives à la barre de commande d'Arc, prêt à ouvrir ChatGPT](ai "Saisir gpt puis appuyer sur Tab pour envoyer la question à ChatGPT")
 

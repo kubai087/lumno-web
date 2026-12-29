@@ -20,7 +20,7 @@
 
 ## AI와 여는 방식 선택하기 {#provider}
 
-- Preferred provider: 사용할 AI를 선택합니다. ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek, Kimi 중에서 선택할 수 있습니다.
+- Preferred provider: 사용할 AI를 선택합니다. ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek, Kimi, Copilot, Grok, Qwen Chat, Google AI Studio, Ant Afu 중에서 선택할 수 있습니다.
 - Search in the background: 켜면 AI 페이지가 백그라운드 탭에서 열려 읽던 화면이 바뀌지 않으며, 이 탭들은 "AI Search" 탭 그룹으로 묶입니다.
 
 ## 개인정보 {#privacy}

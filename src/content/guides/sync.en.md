@@ -4,13 +4,13 @@ If you use more than one computer or browser, your shortcuts, wallpapers and set
 
 If you're signed in to your browser with sync turned on, Lumno's settings sync automatically. This includes your theme, search engines, shortcuts, pinned site cards, blocklist, wallpaper choice and image links.
 
-Uploaded icons, local wallpapers and imported quote collections are too large for browser sync. To sync them as well, use WebDAV.
+Uploaded icons, icons chosen for bookmarks, local wallpapers, imported quote collections and your Read later list are too large for browser sync. To sync them as well, use WebDAV.
 
 Browsers give each extension a limited amount of sync space. You can add up to 200 shortcuts; any that don't fit in browser sync are kept on that computer only, and sync through WebDAV once it's on. The browser sync card under Account & sync in Lumno's settings shows how many of your shortcuts sync with the browser.
 
 ## WebDAV sync: icons and wallpapers too {#webdav}
 
-WebDAV sync is in beta and is off by default. When it's on, your full settings, uploaded shortcut icons, custom wallpapers and imported quotes are stored on a server you choose.
+WebDAV sync is in beta and is off by default. When it's on, your full settings, the icons of your shortcuts and bookmarks, custom wallpapers, imported quotes and your Read later list are stored on a server you choose.
 
 1. Open Lumno's settings and go to Account & sync → WebDAV.
 2. Click "Add WebDAV" and enter the server address, sync folder, username and app password.
@@ -43,4 +43,8 @@ If you turn off WebDAV or remove the connection, the files stay on your server; 
 
 ## Export and import {#export}
 
-If you prefer not to sync, you can export your configuration to a file in Lumno's settings and import it on another computer. The file contains your settings but not your images.
+If you prefer not to sync, you can export your configuration to a file under Account & sync in Lumno's settings, then import it on another computer or in another browser.
+
+When you click Export settings, you can choose whether to Include custom wallpapers and Include shortcut icons. Both are included by default, and the file is larger with them. The file holds all your settings and all your shortcuts, plus what otherwise syncs only through WebDAV, such as shortcuts that don't fit in browser sync, imported quote collections and your Read later list.
+
+When you import, Lumno checks every image in the file first and writes nothing if any of them is damaged. Wallpapers and icons the file doesn't have stay as they are on that computer, imported wallpapers are added next to the ones you have, and the Read later list is merged with the one already there.

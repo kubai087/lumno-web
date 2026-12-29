@@ -30,6 +30,10 @@ Oui. La page des raccourcis du navigateur n'accepte pas `⌃ Tab`, mais vous pou
 
 Oui, dans les navigateurs qui proposent l'écran partagé, c'est-à-dire pour l'instant Chrome 155 ou version ultérieure. Sélectionnez un résultat dans la barre de commande ou le champ de recherche du nouvel onglet, puis appuyez sur `⌥ ↩` pour l'ouvrir à côté de la page actuelle. Lors de l'aperçu d'un lien, vous pouvez aussi cliquer sur « Ouvrir en écran partagé » dans la fenêtre. Dans les navigateurs sans écran partagé, `⌥ ↩` ouvre plutôt un nouvel onglet. Consultez [Compatibilité des navigateurs](../browser-compatibility/#split-view).
 
+### Pourquoi les icônes de Lumno ont-elles changé ? Puis-je revenir aux anciennes ?
+
+Depuis la version 1.4.9, Lumno utilise par défaut Kubai Icons, aux traits plus arrondis, avec une petite animation sur certaines icônes au survol. Si vous préférez les icônes précédentes, réglez « Icon style » sur « Remix Icon » sous Appearance → Global dans les réglages de Lumno. Le nouvel onglet, les réglages, la barre de commande et la fenêtre contextuelle changent ensemble.
+
 ## Nouvel onglet {#new-tab}
 
 ### Puis-je utiliser uniquement la barre de commande et conserver une autre extension de nouvel onglet ?
@@ -44,6 +48,10 @@ Cela est dû à l'option « Automatically focus input » : pour placer le cur
 
 Saisissez `/present` dans le champ de recherche du nouvel onglet et appuyez sur Entrée pour activer le mode présentation. Le nouvel onglet masque vos favoris et vos cartes de sites, et la recherche n'affiche plus les sites fréquents, les favoris ni l'historique. Saisissez de nouveau `/present` pour le désactiver. Consultez [Mode présentation](../newtab-clock-zen/#presentation).
 
+### Puis-je passer l'animation d'ouverture du nouvel onglet ?
+
+Oui. Pendant l'ouverture d'un nouvel onglet, cliquez n'importe où sur la page ou appuyez sur une touche : l'animation s'arrête aussitôt et tout se met en place. Un clic avant l'affichage de la page la supprime complètement.
+
 ## Compatibilité {#compatibility}
 
 ### Quels navigateurs sont pris en charge ?
@@ -57,6 +65,10 @@ Les fonctions principales sont les mêmes, à quelques limites de Firefox près�
 ### Lumno fonctionne-t-il dans Zen, LibreWolf et les autres navigateurs basés sur Firefox ?
 
 Oui. Ces navigateurs utilisent la version Firefox, à installer depuis les [modules complémentaires Firefox](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/). Le navigateur doit reposer sur Firefox 140 ou une version ultérieure.
+
+### Douyin affiche « 检测到高危插件 » (extension à risque détectée). Que faire ?
+
+Mettez Lumno à jour vers la version 1.4.10 ou ultérieure et utilisez Chrome 130 ou ultérieur. Douyin détectait Lumno en chargeant son icône depuis une adresse fixe ; les nouvelles versions ne laissent plus les pages web charger ainsi les images de Lumno, et les icônes de Lumno elles-mêmes ne sont pas concernées.
 
 ### Lumno fonctionne-t-il dans Safari ou sur mobile ?
 

@@ -151,7 +151,7 @@ const content: GuideLocaleContent = {
     "site-search": {
       pageTitle: "Seitensuche: Kürzel, Tab, dann GitHub oder YouTube | Lumno-Hilfe",
       pageDescription:
-        "Lumno enthält 47 Suchkürzel. Gib gh, yt oder sf ein und drücke Tab, um GitHub, YouTube oder Stack Overflow zu durchsuchen, oder frage ChatGPT oder Gemini.",
+        "Lumno enthält 53 Suchkürzel. Gib gh, yt oder sf ein und drücke Tab, um GitHub, YouTube oder Stack Overflow zu durchsuchen, oder frage ChatGPT oder Gemini.",
       keywords: ["Chrome Seitensuche", "Tab zum Suchen", "Suchkürzel Browser", "GitHub schnell durchsuchen", "ChatGPT Tastenkürzel", "eigene Suchmaschine"],
       title: "Seitensuche und KI fragen",
       navTitle: "Seitensuche & KI fragen",
@@ -159,7 +159,7 @@ const content: GuideLocaleContent = {
         {
           question: "Welche Websites sind dabei?",
           answer:
-            "47 insgesamt: 11 Suchmaschinen, 11 KI-Chats und KI-Suchmaschinen (etwa ChatGPT, Gemini, Perplexity und DeepSeek) und 24 Websites wie GitHub, YouTube, Stack Overflow und Reddit, dazu die Lumno-Hilfe. Eigene kannst du hinzufügen.",
+            "53 insgesamt: 12 Suchmaschinen, 16 KI-Chats und KI-Suchmaschinen (etwa ChatGPT, Gemini, Perplexity und DeepSeek) und 24 Websites wie GitHub, YouTube, Stack Overflow und Reddit, dazu die Lumno-Hilfe. Eigene kannst du hinzufügen.",
         },
         { question: "Läuft die Seitensuche über Lumnos Server?", answer: "Nein. Lumno hat keine Server; mit Enter öffnet sich direkt die Suchseite der Website." },
       ],
@@ -210,6 +210,24 @@ const content: GuideLocaleContent = {
       keywords: ["Neuer-Tab-Erweiterung Konflikt", "Chrome neuer Tab von Erweiterung geändert", "nur Lumno Befehlsleiste", "Momentum", "Tabliss"],
       title: "Mit einer anderen Erweiterung für den neuen Tab verwenden",
       navTitle: "Mit anderer Neuer-Tab-Erweiterung",
+    },
+    "read-later": {
+      pageTitle: "Read later: Seiten in der Seitenleiste für später speichern | Lumno-Hilfe",
+      pageDescription:
+        "Speichere Seiten über das Kontextmenü, das Pop-up oder /later in Lumnos Read later und lies oder entferne sie in der Seitenleiste. Synchronisierbar per WebDAV.",
+      keywords: ["später lesen", "Später-lesen-Erweiterung", "Leseliste Seitenleiste", "Chrome Leseliste", "Seite für später speichern"],
+      title: "Read later",
+      navTitle: "Read later",
+      faq: [
+        {
+          question: "Verschwindet eine Seite aus der Liste, sobald ich sie öffne?",
+          answer: "Nein. Eine geöffnete Seite wird nur als gelesen markiert und bleibt in der Liste, bis du auf „Done, remove“ klickst. Hast du sie versehentlich entfernt, holst du sie mit ⌘Z (unter Windows Strg+Z) zurück.",
+        },
+        {
+          question: "Wird die Read-later-Liste mit meinen anderen Computern synchronisiert?",
+          answer: "Sie wird auf deinem Computer gespeichert und nicht über die Browser-Synchronisierung übertragen. Mit aktivierter WebDAV-Synchronisierung werden die Listen deiner Geräte zusammengeführt, und exportierte Einstellungen enthalten sie ebenfalls.",
+        },
+      ],
     },
     "selection-actions": {
       pageTitle: "Markierten Text per KI erklären oder übersetzen | Lumno-Hilfe",

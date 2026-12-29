@@ -13,7 +13,7 @@ La rangée d'icônes sous le champ de recherche correspond à vos raccourcis. Lo
 3. Choisissez une icône : une icône intégrée, une icône en ligne ou votre propre image (de préférence une image carrée d'au moins 128 × 128 px).
 4. Cliquez sur Enregistrer.
 
-Vous pouvez aussi ajouter la page sur laquelle vous êtes : faites un clic droit sur une zone vide de la page et choisissez Add to Lumno New Tab shortcuts, ou cliquez sur l'icône Lumno dans la barre d'outils et choisissez Add shortcut dans la [fenêtre contextuelle](../install/#toolbar-popup). La page est ajoutée à la fin de votre dernier groupe de raccourcis.
+Vous pouvez aussi ajouter la page sur laquelle vous êtes : faites un clic droit sur une zone vide de la page et choisissez Add to Lumno New Tab shortcuts, ou cliquez sur l'icône Lumno dans la barre d'outils et choisissez Add shortcut dans la [fenêtre contextuelle](../install/#toolbar-popup). La page est ajoutée à la fin de votre dernier groupe de raccourcis. Si vous n'avez pas besoin de cet élément dans le menu contextuel, désactivez « Show “Add to shortcuts” in the page context menu » sous General → New Tab Settings dans les réglages de Lumno ; le bouton de la fenêtre contextuelle reste disponible.
 
 ### Fond des icônes
 
@@ -24,8 +24,9 @@ Dans la boîte de dialogue de modification d'un raccourci, vous pouvez désactiv
 ### Organiser les raccourcis
 
 - Faites un clic droit sur un raccourci pour le modifier ou le supprimer. Si vous en supprimez un par erreur, utilisez le raccourci clavier indiqué dans la notification pour annuler.
-- Faites glisser les raccourcis pour les réorganiser. Déposez-en un sur vos favoris pour le transformer en favori. Vous pouvez aussi sélectionner un raccourci avec `Tab` et appuyer sur `⌥ ←` ou `⌥ →` pour le déplacer d'une position.
-- Le nombre de raccourcis par rangée, la taille des icônes (jusqu'à 112), l'espacement, l'effet d'agrandissement du Dock et le bouton « + » se règlent dans la section Shortcuts des réglages Appearance du nouvel onglet, ou dans les réglages de Lumno, sous Appearance → New Tab. Pour masquer directement « + », cliquez dessus et choisissez « Hide ».
+- Faites glisser les raccourcis pour les réorganiser. Déposez-en un sur vos favoris pour le transformer en favori. Vous pouvez aussi sélectionner un raccourci avec `Tab` et appuyer sur `⌥ ←` ou `⌥ →` pour le déplacer d'une position. Sur un écran tactile, maintenez un raccourci environ 0,35 seconde avant de le faire glisser ; un balayage rapide fait défiler la page.
+- Le nombre de raccourcis par rangée, Shortcut size (jusqu'à 112), Icon size, l'espacement, l'effet d'agrandissement du Dock et le bouton « + » se règlent dans la section Shortcuts des réglages Appearance du nouvel onglet, ou dans les réglages de Lumno, sous Appearance → New Tab. Pour masquer directement « + », cliquez dessus et choisissez « Hide ».
+- Icon size règle la part de son support qu'occupe une icône, de 30 % à 100 %, pour les icônes de sites, les icônes importées et les icônes de dossiers. Shortcut size règle la taille du raccourci entier.
 - Vous pouvez ajouter jusqu'à 200 raccourcis.
 - Si vous n'utilisez pas les raccourcis, désactivez Shortcuts au même endroit : la rangée d'icônes sous le champ de recherche disparaît.
 
@@ -39,9 +40,13 @@ Quand vos raccourcis se multiplient, répartissez-les en groupes selon leur usag
 2. Saisissez un nom pour le groupe, puis cliquez sur Enregistrer. Le nom est facultatif : un groupe sans nom sert simplement à commencer une nouvelle rangée.
 
 - Placez le pointeur sur le titre d'un groupe et cliquez sur « ··· » à sa droite pour renommer le groupe, y ajouter un site ou le déplacer vers le haut ou vers le bas. Vous pouvez aussi double-cliquer sur un titre pour le renommer.
-- Faites glisser le titre d'un groupe pour réorganiser vos groupes. Faites glisser un raccourci dans un autre groupe pour l'y déplacer.
+- Faites glisser le titre d'un groupe, ou l'espace vide autour de ses icônes, pour réorganiser vos groupes. Faites glisser un raccourci dans un autre groupe pour l'y déplacer.
 - « Delete group » déplace les sites du groupe dans le groupe situé au-dessus. « Delete group and sites » demande d'abord une confirmation, puis supprime les deux. Appuyez sur `⌘ Z` pour annuler l'une ou l'autre.
 - Vous pouvez créer jusqu'à 20 groupes.
+
+Si vos groupes sont petits, activez « Auto-fill rows with groups » dans la section Shortcuts des réglages Appearance du nouvel onglet : les groupes se placent alors côte à côte dès qu'une rangée a la place, au lieu d'occuper chacun une rangée. L'option est désactivée par défaut et se trouve aussi sous Appearance → New Tab dans les réglages de Lumno.
+
+![Avec « Auto-fill rows with groups » activé, les groupes Work, AI et Everyday sont côte à côte sur une rangée](nt-groups-row "Des groupes côte à côte")
 
 ## Dossiers de raccourcis {#shortcut-folders}
 
@@ -52,7 +57,7 @@ Quand vos raccourcis s'accumulent, regroupez-les en dossiers, comme les apps sur
 - Le nouveau dossier est enregistré à la fin de la barre de favoris du navigateur et prend la place du raccourci sur lequel vous l'avez déposé. Appuyez sur `⌘ Z` pour annuler.
 - Faites glisser un raccourci sur un dossier pour l'y ranger. Vous pouvez aussi faire glisser un dossier de la zone des favoris vers vos raccourcis.
 - Cliquez sur un dossier pour afficher ses sites, puis cliquez à nouveau pour le fermer.
-- Faites un clic droit sur un site du dossier et choisissez Edit pour lui attribuer une icône, comme pour un raccourci. L'icône est enregistrée uniquement sur cet appareil.
+- Faites un clic droit sur un site du dossier et choisissez Edit pour lui attribuer une icône, comme pour un raccourci. Voir « Icônes des favoris » ci-dessous.
 - Faites un clic droit sur un dossier pour ouvrir toutes ses pages dans un nouveau groupe d'onglets, le renommer, changer sa couleur ou le retirer de vos raccourcis. Le dossier reste dans votre barre de favoris.
 
 ## Favoris {#bookmarks}
@@ -64,8 +69,17 @@ La zone des favoris affiche le contenu de la barre de favoris de votre navigateu
 - Faites un clic droit sur un dossier pour changer sa couleur. Le dossier prend également cette couleur dans les menus.
 - Faites un clic droit sur un dossier et choisissez « Open in new tab group » pour ouvrir toutes ses pages d'un coup, réunies dans un même groupe d'onglets.
 - Faites un clic droit sur un favori ou un dossier et choisissez « Add to shortcuts » pour l'ajouter à la fin de votre dernier groupe de raccourcis. Le favori reste à sa place. S'il figure déjà parmi vos raccourcis, le menu indique « Already in shortcuts ».
-- Cliquez sur l'icône des favoris pour ouvrir le gestionnaire de favoris du navigateur.
+- Cliquez sur le bouton des favoris, en haut à droite de la zone des favoris, pour ouvrir le gestionnaire de favoris du navigateur.
 - Par défaut, les raccourcis et les favoris s'ouvrent dans l'onglet actuel. Pour les ouvrir dans un nouvel onglet, cochez-les dans les réglages de Lumno, sous General → New Tab Settings → Open in a new tab when clicked. Un clic en maintenant `⇧` les ouvre ponctuellement de l'autre façon ; un clic en maintenant `⌘` ou un clic du bouton central les ouvre toujours en arrière-plan.
+
+## Icônes des favoris {#bookmark-icons}
+
+Les favoris peuvent avoir leur propre icône, comme les raccourcis : faites un clic droit sur un favori, choisissez Edit, puis sous Icon source choisissez une icône intégrée, un service d'icônes tiers (Gstatic ou Favicon.is), le cache du navigateur ou une icône personnalisée que vous importez. Si vous n'en choisissez pas, le favori garde l'icône qu'il avait, et vous pouvez toujours y revenir.
+
+![La fenêtre de modification d'un favori : sous son nom et son adresse, le menu Icon source, puis l'icône actuelle avec un bouton Refresh](nt-bookmark-icon "Choisir une icône pour un favori")
+
+- Chaque adresse a une seule icône : le même site affiche la même icône dans vos raccourcis, vos favoris et vos dossiers. Modifiez-la ou réinitialisez-la à un endroit, et elle change partout.
+- Les icônes des favoris ne passent pas par la synchronisation du navigateur. Elles accompagnent la [synchronisation WebDAV](../sync/#webdav) et les réglages exportés.
 
 ## Dispositions des favoris {#bookmark-layouts}
 

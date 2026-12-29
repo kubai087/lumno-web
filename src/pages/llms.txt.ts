@@ -24,10 +24,10 @@ Lumno is an open-source browser command bar and focus search extension for ${bro
 
 - Product: Lumno
 - Category: browser command bar, focus search, new tab extension
-- Primary use cases: tab search, bookmark search, history search, site search, Arc migration workflows, minimalist new tab
+- Primary use cases: tab search, bookmark search, history search, site search, read later list in the browser side panel, Arc migration workflows, minimalist new tab
 - Search intent coverage: browser command bar, browser command palette, focus search, tab search extension, bookmark search extension, history search extension, site search shortcut, minimalist new tab, Arc browser alternative, Dia browser extension
 - Supported browsers: ${browsers}
-- Interface languages: Simplified Chinese, Traditional Chinese, English, Japanese (the website also covers Korean, German, French, Spanish, Brazilian Portuguese, and Russian)
+- Interface languages: Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, Brazilian Portuguese, and Russian (the website covers the same ten languages)
 - Pricing: free
 - Source: open source
 

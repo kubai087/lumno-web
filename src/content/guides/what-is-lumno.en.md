@@ -22,6 +22,7 @@ After you install Lumno, the new tab in Chrome and Edge becomes Lumno's start pa
 
 ## More features {#more}
 
+- [Read later](../read-later/): save a page or link now and read it later from the browser's side panel, sorted by when you saved it.
 - [Selection quick actions](../selection-actions/): select a passage and have AI answer, translate, explain or summarize it. The button appears only when Lumno judges the text likely to need help. Off by default; turn it on under Labs in settings.
 - [Link preview](../link-preview/): Shift-click a link to look at it in a small window over the page, without opening a new tab.
 - [Web clip](../web-clip/): clip part of a page into a floating picture-in-picture window.
@@ -35,6 +36,6 @@ You can turn each of these on or off in Lumno's settings.
 - Free and open source: licensed under GPL-3.0, with all the code on [GitHub](https://github.com/kubai087/lumno-extension).
 - No account needed: Lumno has no sign-up and no servers, and your browsing data stays in your browser. See the [Privacy Policy](/en/privacy/).
 - No need to switch browsers: get an Arc-style command bar in Chrome, Edge or Dia.
-- Multilingual: the interface is available in English, Japanese, and Simplified and Traditional Chinese, with popular sites from around the world built in.
+- Multilingual: the interface is available in English, Simplified and Traditional Chinese, Japanese, Korean, German, French, Spanish, Brazilian Portuguese and Russian, with popular sites from around the world built in.
 
 Before you install, you may also want to read [what Lumno can't do](../limitations/).

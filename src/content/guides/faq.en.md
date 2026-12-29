@@ -30,6 +30,10 @@ Yes. The browser's shortcuts page won't accept `⌃ Tab`, but you can run a shor
 
 Yes, in browsers with split views, which for now means Chrome 155 or later. Select a result in the command bar or the new tab's search box and press `⌥ ↩` to open it beside the current page. When you preview a link, you can also click "Open in split view" in the window. In browsers without split views, `⌥ ↩` opens a new tab instead. See [Browser compatibility](../browser-compatibility/#split-view).
 
+### Why do Lumno's icons look different? Can I go back to the old ones?
+
+Since 1.4.9, Lumno uses Kubai Icons by default, with rounder lines and a little motion on some icons when you hover over them. If you prefer the previous icons, set Icon style to Remix Icon under Appearance → Global in Lumno's settings. The new tab, settings, command bar and toolbar popup all switch together.
+
 ## New tab {#new-tab}
 
 ### Can I use only the command bar and keep another new tab extension?
@@ -44,6 +48,10 @@ This happens when "Automatically focus input" is on: to place your cursor direct
 
 Type `/present` in the new tab's search box and press `↩` to turn on presentation mode. The new tab hides your bookmarks and site cards, and search no longer shows frequent sites, bookmarks or history. Type `/present` again to turn it off. See [Presentation mode](../newtab-clock-zen/#presentation).
 
+### Can I skip the new tab's opening animation?
+
+Yes. While a new tab opens, click anywhere on the page or press any key, and the animation ends at once with everything in place. A click before the page appears skips the animation altogether.
+
 ## Compatibility {#compatibility}
 
 ### Which browsers are supported?
@@ -57,6 +65,10 @@ The main features are the same, with a few Firefox limits: Web clip and Auto pic
 ### Does it work in Zen, LibreWolf and other Firefox-based browsers?
 
 Yes. They use the Firefox version: install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/). The browser needs a Firefox 140 or later engine.
+
+### Douyin says a "high-risk extension" was detected. What should I do?
+
+Update Lumno to 1.4.10 or later, and use Chrome 130 or later. Douyin checked for Lumno by loading its icon from a fixed address; newer versions no longer let web pages load Lumno's images that way, and Lumno's own icons are unaffected.
 
 ### Does it work in Safari or on my phone?
 

@@ -6,7 +6,7 @@ Par défaut, les cartes en bas de la page affichent vos sites les plus visités.
 
 ![Les cartes des sites les plus visités en bas du nouvel onglet : GitHub, Material, Figma et Mozilla](nt-recent "Les plus visités")
 
-Pour afficher plutôt les sites visités récemment, placez le pointeur sur « Most Visited » en haut à gauche des cartes, puis cliquez sur « Recent » lorsqu'il apparaît à côté.
+Pour afficher plutôt les sites visités récemment, placez le pointeur sur « Most Visited » en haut à gauche des cartes, puis cliquez sur « Recent » lorsqu'il apparaît à côté. Dès que votre liste [Read later](../read-later/) contient des pages, « Read later » y apparaît aussi : les cartes affichent alors vos dernières pages enregistrées, et « Show all » ouvre toute la liste dans le panneau latéral.
 
 ## Nombre de rangées et désactivation des cartes {#card-rows}
 
@@ -16,7 +16,7 @@ Pour choisir le nombre de rangées de cartes de sites, utilisez la section Site 
 
 - Faites glisser le curseur pour afficher une ou deux rangées. Par défaut, une seule rangée s'affiche.
 - Faites-le glisser sur 0 pour désactiver les cartes de sites. Le bas du nouvel onglet n'affiche plus ces sites.
-- À côté du curseur, passez de « Show Recent » à « Show Most Visited », comme dans le titre des cartes.
+- À côté du curseur, choisissez « Show Recent », « Show Most Visited » ou « Read later », comme dans le titre des cartes.
 
 Pour masquer un seul site, faites un clic droit sur sa carte et choisissez « Remove ». Le site réapparaît la prochaine fois que vous le consultez, et une carte épinglée est également désépinglée. Pour qu'un site n'apparaisse plus jamais dans le nouvel onglet ni dans les résultats de recherche, ajoutez-le à la « Blacklist » dans les réglages de Lumno.
 

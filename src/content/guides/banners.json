@@ -74,6 +74,11 @@
     "height": 400,
     "color": "#e8e8d8"
   },
+  "read-later": {
+    "width": 2000,
+    "height": 400,
+    "color": "#f8e8e8"
+  },
   "selection-actions": {
     "width": 2000,
     "height": 400,

@@ -14,6 +14,10 @@ La etiqueta que aparece junto a cada resultado indica su procedencia:
 - Bookmark: una página de tu barra de marcadores o de tus carpetas; también se indica la carpeta.
 - Frequent e History: los sitios que más visitas y tu historial de navegación.
 
+Las pestañas abiertas se ordenan junto con los demás resultados según lo bien que coincidan, en lugar de ir siempre primero. Una pestaña abierta solo queda arriba si es la mejor coincidencia, si escribiste su dirección o si es la página que se completó. Una pestaña abierta que coincida siempre aparece en la lista, e Intro en su fila te lleva a ella. Si prefieres que Intro vuelva a abrir la página sin cambiar a la pestaña abierta, desactiva "Quick Switch Opened Tabs" en Search Result Settings de los ajustes de Lumno.
+
+Cuando abres la barra de comandos en una página web y aún no has escrito nada, muestra tus pestañas abiertas, empezando por la que usaste más recientemente. La pestaña actual no aparece, así puedes volver rápido a la anterior. Para ordenarlas por frecuencia de uso, elige "Most used" en "Open tabs order", en General → Command Bar; para ocultar la lista, desactiva "Show all open tabs by default" en el mismo lugar.
+
 También se muestran las sugerencias de tu buscador; pulsa Intro para buscar. Como en la barra de direcciones, al moverte a una sugerencia con las flechas, esta pasa al cuadro de búsqueda, y `Esc` recupera lo que habías escrito. Los resultados que eliges con más frecuencia aparecen más arriba.
 
 De forma predeterminada, el primer resultado es la página que Lumno completa por ti. Si sobre todo buscas, cambia First Search Result Priority a Search First en Search Result Settings, en los ajustes de Lumno: la búsqueda pasa a ser lo primero, seguida del marcador, la entrada del historial o el sitio frecuente cuyo título coincide exactamente con lo que escribiste.

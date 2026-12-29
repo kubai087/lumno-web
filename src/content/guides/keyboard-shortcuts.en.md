@@ -58,10 +58,11 @@ While you hold `⇧`, `⌥` or `⌘`, the hint on the right of each result chang
 | Key | Action |
 | --- | --- |
 | `Tab` | Complete a suggestion; after a site shortcut, start site search; in an empty search box, search open tabs only; after selecting a page with the arrow keys, put its address in the box to edit |
+| Space bar | With Site search key set to Space, start site search after a site shortcut; `Tab` then only completes. See [Use Space for site search](../site-search/#space-key) |
 | `Tab` `Tab` | In an empty search box, open the search scope panel; with a scope already selected, one press is enough |
 | `⌥ ↑` `⌥ ↓` | Bring back the previous or next thing you typed |
 | `⌘ Z` `⌘ ⇧ Z` | While the search scope panel is open, undo or redo a change to the order of search sources |
-| `⌫` | In an empty search box, leave site search, a search scope or open-tab search |
+| `⌫` | In an empty search box, leave site search, a search scope or open-tab search, or clear the search engine set in the search box |
 | `Esc` | Leave site search, a search scope or open-tab search |
 | `Esc`, or click outside the command bar | Close the command bar |
 
@@ -79,6 +80,7 @@ The search box on the new tab page uses the same keys as the command bar, so `�
 | `⌘ Z` | Undo your last change to shortcuts or bookmarks, such as removing, moving, creating a folder or deleting a group |
 | `⌘ ⇧ Z` | Redo what you just undid |
 | `Esc` | Cancel while dragging a shortcut or bookmark |
+| Click the page or press any key | End the new tab's opening animation at once, with everything in place |
 
 ## Keys in the switcher {#switcher-keys}
 
@@ -92,6 +94,17 @@ The search box on the new tab page uses the same keys as the command bar, so `�
 | `Esc`, or click outside the switcher | Close the switcher and stay on the current tab |
 
 If you've changed the switcher's shortcut, hold the modifier key from your own shortcut instead.
+
+## Keys in the Read later list {#read-later-keys}
+
+| Key or click | Action |
+| --- | --- |
+| Click a page | Open it and mark it as read; it stays in the list |
+| Hold `⌘` and click, or middle-click | Open it in a background tab |
+| `⌘ Z` | Bring back the page you just removed; press again for earlier ones |
+| `⌘ ⇧ Z` | Remove again the page you just brought back |
+
+See [Read later](../read-later/).
 
 ## Keys while clipping {#web-clip-keys}
 

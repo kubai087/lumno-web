@@ -20,7 +20,7 @@ Wenn du nicht auf die Schaltfläche klickst, verschwindet sie nach etwa zwei Sek
 
 ## KI und Öffnungsart auswählen {#provider}
 
-- Preferred provider: Wähle die KI aus, zum Beispiel ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek oder Kimi.
+- Preferred provider: Wähle die KI aus, zum Beispiel ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek, Kimi, Copilot, Grok, Qwen Chat, Google AI Studio oder Ant Afu.
 - Search in the background: Wenn diese Option aktiviert ist, öffnet sich die KI-Seite in einem Hintergrund-Tab, sodass dein Lesefluss nicht unterbrochen wird. Diese Tabs werden in der Tabgruppe „AI Search“ gesammelt.
 
 ## Datenschutz {#privacy}

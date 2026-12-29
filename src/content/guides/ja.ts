@@ -142,14 +142,14 @@ const content: GuideLocaleContent = {
     "site-search": {
       pageTitle: "サイト内検索：略称と Tab で GitHub や YouTube を検索｜Lumno ヘルプ",
       pageDescription:
-        "Lumno には 47 の検索ショートカットが入っています。gh や yt と入力して Tab を押せば GitHub や YouTube を直接検索。ChatGPT や Gemini への質問もできます。",
+        "Lumno には 53 の検索ショートカットが入っています。gh や yt と入力して Tab を押せば GitHub や YouTube を直接検索。ChatGPT や Gemini への質問もできます。",
       keywords: ["Chrome サイト内検索", "Tab で検索", "ブラウザ 検索 ショートカット", "GitHub すばやく検索", "ChatGPT ショートカット", "カスタム検索エンジン"],
       title: "サイト内検索と AI への質問",
       navTitle: "サイト内検索と AI",
       faq: [
         {
           question: "どのサイトに対応していますか？",
-          answer: "47 種類です。検索エンジン 11、AI チャットと AI 検索 11（ChatGPT、Gemini、Perplexity、DeepSeek など）、GitHub、YouTube、Stack Overflow などのサイト 24、そして Lumno ヘルプセンター。自分でサイトを追加することもできます。",
+          answer: "53 種類です。検索エンジン 12、AI チャットと AI 検索 16（ChatGPT、Gemini、Perplexity、DeepSeek など）、GitHub、YouTube、Stack Overflow などのサイト 24、そして Lumno ヘルプセンター。自分でサイトを追加することもできます。",
         },
         { question: "サイト内検索は Lumno のサーバーを経由しますか？", answer: "いいえ。Lumno にはサーバーがなく、Enter キーを押すと目的のサイトの検索ページが直接開きます。" },
       ],
@@ -199,6 +199,24 @@ const content: GuideLocaleContent = {
       keywords: ["新しいタブ 拡張機能 競合", "Chrome 新しいタブ 拡張機能で変更", "Lumno コマンドバーだけ", "Momentum", "Tabliss"],
       title: "ほかの新しいタブ拡張機能と併用する",
       navTitle: "ほかの新しいタブ拡張機能と併用",
+    },
+    "read-later": {
+      pageTitle: "あとで読む：ページをサイドパネルに保存して、あとで読む｜Lumno ヘルプ",
+      pageDescription:
+        "Lumno の「あとで読む」で、右クリックメニュー、ツールバーのポップアップ、コマンドバーの /later からページを保存し、ブラウザのサイドパネルで日時ごとに確認、まとめて開く、削除ができます。500 件まで、WebDAV で同期できます。",
+      keywords: ["あとで読む", "あとで読む 拡張機能", "サイドパネル 読書リスト", "Chrome リーディングリスト", "ページを保存してあとで読む"],
+      title: "あとで読む",
+      navTitle: "あとで読む",
+      faq: [
+        {
+          question: "開いたページはリストから自動的に削除されますか？",
+          answer: "いいえ。開いたページは既読になるだけで、「読了して削除」をクリックするまでリストに残ります。間違って削除した場合は ⌘Z（Windows では Ctrl+Z）で元に戻せます。",
+        },
+        {
+          question: "「あとで読む」リストはほかのパソコンと同期されますか？",
+          answer: "リストはこのパソコンに保存され、ブラウザの同期機能では同期されません。WebDAV 同期をオンにすると各デバイスのリストが統合され、設定の書き出しにも含まれます。",
+        },
+      ],
     },
     "selection-actions": {
       pageTitle: "選択したテキストを AI で説明・翻訳・要約｜Lumno ヘルプ",

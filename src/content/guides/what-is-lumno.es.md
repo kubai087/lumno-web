@@ -22,6 +22,7 @@ Después de instalar Lumno, la nueva pestaña de Chrome y Edge muestra la págin
 
 ## Otras funciones {#more}
 
+- [Read later](../read-later/): guarda una página o un enlace ahora y léelos más tarde desde el panel lateral del navegador, ordenados por la fecha en que los guardaste.
 - [Acciones rápidas sobre la selección](../selection-actions/) (Selection quick actions): selecciona un fragmento para que la IA lo responda, lo traduzca, lo explique o lo resuma. El botón solo aparece cuando Lumno considera que el texto necesita ayuda. Está desactivada por defecto; puedes activarla en la sección Labs de los ajustes.
 - [Vista previa de enlaces](../link-preview/): haz clic en un enlace mientras mantienes pulsada `⇧` para verlo en una ventana pequeña sobre la página, sin abrir una pestaña nueva.
 - [Recorte web](../web-clip/): recorta una parte de una página y muéstrala en una ventana flotante de imagen en imagen.
@@ -35,6 +36,6 @@ Puedes activar o desactivar cada una de estas funciones por separado en los ajus
 - Gratuito y de código abierto: Lumno se publica con licencia GPL-3.0 y todo el código está disponible en [GitHub](https://github.com/kubai087/lumno-extension).
 - Sin cuenta: Lumno no requiere registro y no utiliza servidores. Tus datos de navegación se quedan en tu navegador. Para obtener más información, consulta la [Política de privacidad](/es/privacy/).
 - Sin cambiar de navegador: tienes una barra de comandos al estilo de Arc en Chrome, Edge o Dia.
-- Multilingüe: la interfaz está disponible en inglés, japonés y chino simplificado y tradicional, e incluye sitios de todo el mundo.
+- Multilingüe: la interfaz está disponible en español, inglés, alemán, francés, portugués de Brasil, ruso, japonés, coreano y chino simplificado y tradicional, e incluye sitios de todo el mundo.
 
 Antes de instalarlo, también puedes consultar [lo que Lumno no hace](../limitations/).

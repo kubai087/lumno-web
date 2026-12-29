@@ -13,7 +13,7 @@ La fila de iconos situada bajo el cuadro de búsqueda muestra tus accesos direct
 3. Elige un icono: un icono incluido, un icono en línea o tu propia imagen (se recomienda una imagen cuadrada de al menos 128 × 128 px).
 4. Haz clic en Guardar.
 
-También puedes añadir la página en la que estás: haz clic derecho en una zona vacía de la página y elige Add to Lumno New Tab shortcuts, o haz clic en el icono de Lumno en la barra de herramientas y elige Add shortcut en la [ventana emergente](../install/#toolbar-popup). La página se añade al final de tu último grupo de accesos directos.
+También puedes añadir la página en la que estás: haz clic derecho en una zona vacía de la página y elige Add to Lumno New Tab shortcuts, o haz clic en el icono de Lumno en la barra de herramientas y elige Add shortcut en la [ventana emergente](../install/#toolbar-popup). La página se añade al final de tu último grupo de accesos directos. Si no necesitas esta opción en el menú contextual, desactiva "Show “Add to shortcuts” in the page context menu" en General → New Tab Settings de los ajustes de Lumno; el botón de la ventana emergente se mantiene.
 
 ### Fondo de los iconos
 
@@ -24,8 +24,9 @@ En el diálogo de edición de un acceso directo puedes desactivar "Add a backgro
 ### Organizar los accesos directos
 
 - Haz clic con el botón derecho en un acceso directo para editarlo o eliminarlo. Si eliminas uno por error, usa el atajo que aparece en el aviso para deshacer la acción.
-- Arrastra los accesos directos para reordenarlos. Si sueltas uno sobre tus marcadores, se convierte en un marcador. También puedes seleccionar un acceso directo con `Tab` y pulsar `⌥ ←` o `⌥ →` para moverlo una posición.
-- El número de accesos directos por fila, el tamaño de los iconos (hasta 112), el espaciado, la ampliación tipo Dock y el botón "+" se configuran en la sección Shortcuts de los ajustes de Appearance de la nueva pestaña, o en los ajustes de Lumno, en Appearance → New Tab. Para ocultar "+" directamente, haz clic en él y elige "Hide".
+- Arrastra los accesos directos para reordenarlos. Si sueltas uno sobre tus marcadores, se convierte en un marcador. También puedes seleccionar un acceso directo con `Tab` y pulsar `⌥ ←` o `⌥ →` para moverlo una posición. En una pantalla táctil, mantén pulsado un acceso directo unos 0,35 segundos antes de arrastrarlo; si deslizas enseguida, la página se desplaza.
+- El número de accesos directos por fila, Shortcut size (hasta 112), Icon size, el espaciado, la ampliación tipo Dock y el botón "+" se configuran en la sección Shortcuts de los ajustes de Appearance de la nueva pestaña, o en los ajustes de Lumno, en Appearance → New Tab. Para ocultar "+" directamente, haz clic en él y elige "Hide".
+- Icon size fija cuánto de su fondo ocupa un icono, del 30 % al 100 %, para los iconos de sitios, los que subes y los de carpetas por igual. Shortcut size fija el tamaño del acceso directo entero.
 - Puedes añadir hasta 200 accesos directos.
 - Si no necesitas los accesos directos, desactiva Shortcuts en ese mismo lugar y desaparecerá la fila de iconos bajo el cuadro de búsqueda.
 
@@ -39,9 +40,13 @@ Cuando tengas muchos accesos directos, repártelos en grupos según su uso, como
 2. Escribe un nombre para el grupo y haz clic en Guardar. El nombre es opcional: un grupo sin nombre solo sirve para empezar una fila nueva.
 
 - Coloca el puntero sobre el título de un grupo y haz clic en "···", a su derecha, para cambiarle el nombre, añadirle un sitio o moverlo hacia arriba o hacia abajo. También puedes hacer doble clic en un título para cambiarle el nombre.
-- Arrastra el título de un grupo para cambiar el orden de los grupos. Arrastra un acceso directo a otro grupo para moverlo allí.
+- Arrastra el título de un grupo, o el espacio vacío alrededor de sus iconos, para cambiar el orden de los grupos. Arrastra un acceso directo a otro grupo para moverlo allí.
 - "Delete group" pasa los sitios del grupo al grupo de arriba. "Delete group and sites" te pide confirmación y después elimina ambos. Pulsa `⌘ Z` para deshacer cualquiera de las dos acciones.
 - Puedes crear hasta 20 grupos.
+
+Si tus grupos son pequeños, activa "Auto-fill rows with groups" en la sección Shortcuts de los ajustes de Appearance de la nueva pestaña: los grupos se colocan uno al lado del otro cuando una fila tiene sitio, en lugar de ocupar cada uno su propia fila. Está desactivado por defecto y también está en Appearance → New Tab de los ajustes de Lumno.
+
+![Con "Auto-fill rows with groups" activado, los grupos Work, AI y Everyday están uno junto a otro en una fila](nt-groups-row "Grupos uno al lado del otro")
 
 ## Carpetas de accesos directos {#shortcut-folders}
 
@@ -52,7 +57,7 @@ Cuando tengas muchos accesos directos, agrúpalos en carpetas, como las apps en 
 - La carpeta nueva se guarda al final de la barra de marcadores del navegador y ocupa el lugar del acceso directo sobre el que lo soltaste. Pulsa `⌘ Z` para deshacerlo.
 - Arrastra un acceso directo sobre una carpeta para meterlo en ella. También puedes arrastrar una carpeta de la zona de marcadores a tus accesos directos.
 - Haz clic en una carpeta para ver sus sitios y vuelve a hacer clic para cerrarla.
-- Haz clic con el botón derecho en un sitio de la carpeta y elige Edit para ponerle un icono, igual que a un acceso directo. El icono solo se guarda en este dispositivo.
+- Haz clic con el botón derecho en un sitio de la carpeta y elige Edit para ponerle un icono, igual que a un acceso directo. Consulta "Iconos de marcadores" más abajo.
 - Haz clic con el botón derecho en una carpeta para abrir todas sus páginas en un grupo de pestañas nuevo, cambiarle el nombre o el color, o quitarla de tus accesos directos. La carpeta se queda en tu barra de marcadores.
 
 ## Marcadores {#bookmarks}
@@ -64,8 +69,17 @@ La zona de marcadores muestra el contenido de la barra de marcadores de tu naveg
 - Haz clic con el botón derecho en una carpeta para cambiar su color. La carpeta también se muestra con ese color en los menús.
 - Haz clic con el botón derecho en una carpeta y elige "Open in new tab group" para abrir todas sus páginas a la vez, reunidas en un mismo grupo de pestañas.
 - Haz clic con el botón derecho en un marcador o una carpeta y elige "Add to shortcuts" para añadirlo al final de tu último grupo de accesos directos. El marcador se queda donde está. Si ya está entre tus accesos directos, el menú muestra "Already in shortcuts".
-- Haz clic en el icono de marcadores para abrir el administrador de marcadores del navegador.
+- Haz clic en el botón de marcadores, arriba a la derecha de la zona de marcadores, para abrir el administrador de marcadores del navegador.
 - Los accesos directos y los marcadores se abren en la pestaña actual de forma predeterminada. Para abrirlos en una pestaña nueva, márcalos en los ajustes de Lumno, en General → New Tab Settings → Open in a new tab when clicked. Si haces clic manteniendo pulsada `⇧`, se abren esa vez de la otra forma; si haces clic manteniendo pulsada `⌘` o con el botón central, siempre se abren en segundo plano.
+
+## Iconos de marcadores {#bookmark-icons}
+
+Los marcadores también pueden tener su propio icono, igual que los accesos directos: haz clic derecho en un marcador, elige Edit y, en Icon source, elige un icono integrado, un servicio de iconos de terceros (Gstatic o Favicon.is), la caché del navegador o un icono propio que subas. Si no eliges ninguno, el marcador conserva el icono que tenía, y siempre puedes volver a él.
+
+![El cuadro de edición de un marcador: bajo el nombre y la dirección, el menú Icon source y, debajo, el icono actual con un botón Refresh](nt-bookmark-icon "Elegir un icono para un marcador")
+
+- Cada dirección tiene un solo icono: el mismo sitio muestra el mismo icono en tus accesos directos, marcadores y carpetas. Si lo cambias o lo restableces en un sitio, cambia en todos.
+- Los iconos de los marcadores no viajan con la sincronización del navegador. Se incluyen en la [sincronización WebDAV](../sync/#webdav) y en los ajustes exportados.
 
 ## Diseños de marcadores {#bookmark-layouts}
 

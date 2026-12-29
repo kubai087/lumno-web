@@ -14,6 +14,10 @@ The label next to each result shows where it comes from:
 - Bookmark: a page in your bookmarks bar or folders, shown with its folder.
 - Frequent and History: the sites you visit most, and your browsing history.
 
+Open tabs are ranked with the other results by how well they match, instead of always coming first. One comes first only when it's the best match, when you typed its address, or when it's the page being completed. A matching open tab is always in the list, and pressing `↩` on its row switches to it. To have `↩` open the page again instead of switching to the open tab, turn off Quick Switch Opened Tabs under Search Result Settings in Lumno's settings.
+
+When you open the command bar on a web page and haven't typed anything yet, it lists your open tabs, most recently used first, leaving out the tab you're on so you can quickly go back to the previous one. To order them by how often you use them, choose Most used for Open tabs order under General → Command Bar; to hide the list, turn off Show all open tabs by default in the same place.
+
 Suggestions from your search engine also appear; press `↩` to search. As in the address bar, moving onto a suggestion with the arrow keys puts it in the search box, and `Esc` brings back what you typed. Results you choose more often move higher in the list.
 
 By default, the first result is the page Lumno completes for you. If you mostly search, set First Search Result Priority to Search First under Search Result Settings in Lumno's settings: searching comes first, followed by any bookmark, history entry or top site titled exactly what you typed.

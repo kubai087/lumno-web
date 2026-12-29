@@ -109,5 +109,19 @@
   { "q": "分割畫面開啟", "expect": ["browser-compatibility#split-view", "keyboard-shortcuts#command-bar-keys", "faq#using", "link-preview#window"] },
   { "q": "簡報模式", "expect": ["newtab-clock-zen#presentation"] },
   { "q": "分享螢幕隱藏書籤", "expect": ["newtab-clock-zen#presentation", "faq#new-tab"] },
-  { "q": "搜尋結果不顯示歷史", "expect": ["search-tabs-bookmarks-history#result-types", "newtab-clock-zen#presentation"] }
+  { "q": "搜尋結果不顯示歷史", "expect": ["search-tabs-bookmarks-history#result-types", "newtab-clock-zen#presentation"] },
+  { "q": "稍後再讀", "expect": ["read-later"] },
+  { "q": "網頁存起來以後看", "expect": ["read-later#save"] },
+  { "q": "稍後再讀清單在哪", "expect": ["read-later#open"] },
+  { "q": "稍後再讀怎麼刪除", "expect": ["read-later#manage"] },
+  { "q": "動態桌布", "expect": ["newtab-wallpaper#dynamic"] },
+  { "q": "著色不透明度", "expect": ["newtab-wallpaper#glass"] },
+  { "q": "幫書籤換圖示", "expect": ["newtab-bookmarks-shortcuts#bookmark-icons"] },
+  { "q": "群組並排", "expect": ["newtab-bookmarks-shortcuts#shortcut-groups"] },
+  { "q": "用空白鍵進入站內搜尋", "expect": ["site-search#space-key"] },
+  { "q": "預填搜尋引擎", "expect": ["site-search#prefill"] },
+  { "q": "抖音检测到高危插件", "expect": ["faq#compatibility"] },
+  { "q": "換回原來的圖示", "expect": ["faq#using"] },
+  { "q": "匯出桌布", "expect": ["sync#export"] },
+  { "q": "已開啟分頁排序", "expect": ["search-tabs-bookmarks-history#results"] }
 ]

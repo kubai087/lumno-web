@@ -104,5 +104,19 @@
   { "q": "分割ビューで開く", "expect": ["browser-compatibility#split-view", "keyboard-shortcuts#command-bar-keys", "faq#using", "link-preview#window"] },
   { "q": "プレゼンモード", "expect": ["newtab-clock-zen#presentation"] },
   { "q": "画面共有でブックマークを隠す", "expect": ["newtab-clock-zen#presentation", "faq#new-tab"] },
-  { "q": "検索結果に履歴を表示しない", "expect": ["search-tabs-bookmarks-history#result-types", "newtab-clock-zen#presentation"] }
+  { "q": "検索結果に履歴を表示しない", "expect": ["search-tabs-bookmarks-history#result-types", "newtab-clock-zen#presentation"] },
+  { "q": "あとで読む", "expect": ["read-later"] },
+  { "q": "ページをあとで読むために保存", "expect": ["read-later#save"] },
+  { "q": "あとで読むリストはどこ", "expect": ["read-later#open"] },
+  { "q": "あとで読むから削除", "expect": ["read-later#manage"] },
+  { "q": "ダイナミック壁紙", "expect": ["newtab-wallpaper#dynamic"] },
+  { "q": "色の不透明度", "expect": ["newtab-wallpaper#glass"] },
+  { "q": "ブックマークのアイコンを変える", "expect": ["newtab-bookmarks-shortcuts#bookmark-icons"] },
+  { "q": "グループを横に並べる", "expect": ["newtab-bookmarks-shortcuts#shortcut-groups"] },
+  { "q": "スペースキーでサイト内検索", "expect": ["site-search#space-key"] },
+  { "q": "検索エンジンをあらかじめ選ぶ", "expect": ["site-search#prefill"] },
+  { "q": "抖音 高リスクの拡張機能", "expect": ["faq#compatibility"] },
+  { "q": "元のアイコンに戻す", "expect": ["faq#using"] },
+  { "q": "壁紙を書き出す", "expect": ["sync#export"] },
+  { "q": "開いているタブの並び順", "expect": ["search-tabs-bookmarks-history#results"] }
 ]

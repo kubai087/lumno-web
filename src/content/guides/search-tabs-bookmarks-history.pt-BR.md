@@ -14,6 +14,10 @@ O rótulo ao lado de cada resultado indica sua origem:
 - Bookmark: uma página da barra de favoritos ou das suas pastas; a pasta também é exibida.
 - Frequent e History: os sites que você mais visita e seu histórico de navegação.
 
+As guias abertas são ordenadas junto com os outros resultados de acordo com o quanto correspondem, em vez de sempre ficarem em primeiro. Uma guia aberta só fica no topo quando é a melhor correspondência, quando você digitou o endereço dela ou quando é a página completada. Uma guia aberta que corresponda sempre aparece na lista, e Enter na linha dela muda para essa guia. Para que o Enter abra a página de novo sem mudar para a guia aberta, desative "Quick Switch Opened Tabs" em Search Result Settings nas configurações do Lumno.
+
+Quando você abre a barra de comandos em uma página da web e ainda não digitou nada, ela lista as suas guias abertas, começando pela usada mais recentemente. A guia atual fica de fora, para você voltar rápido à anterior. Para ordená-las pela frequência de uso, escolha "Most used" em "Open tabs order", em General → Command Bar; para ocultar a lista, desative "Show all open tabs by default" no mesmo lugar.
+
 As sugestões do seu mecanismo de pesquisa também são exibidas; pressione Enter para pesquisar. Como na barra de endereço, ao passar para uma sugestão com as setas, ela vai para a caixa de pesquisa, e `Esc` traz de volta o que você digitou. Os resultados que você escolhe com mais frequência aparecem mais acima.
 
 Por padrão, o primeiro resultado é a página que o Lumno completa para você. Se você pesquisa mais, mude First Search Result Priority para Search First em Search Result Settings, nas configurações do Lumno: a pesquisa vem primeiro, seguida do favorito, item do histórico ou site frequente cujo título é exatamente o que você digitou.

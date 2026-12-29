@@ -40,18 +40,18 @@ export default {
   },
   faq: {
     "": ["FAQ, common questions, help, troubleshooting"],
-    using: [
+    using: ["Icons changed, icon style, Kubai Icons, switch back to Remix Icon, old icons",
       "Shortcut not working? Hotkey does nothing, keyboard shortcut not responding",
       "Command bar won't open, popup doesn't appear",
       "Command bar colors look wrong, dark mode or light mode doesn't match",
       "Split view like Arc, open two pages side by side",
     ],
-    "new-tab": [
+    "new-tab": ["Skip the new tab entrance animation, opening animation too slow",
       "How do I turn off this extension's new tab? Get the default Chrome new tab back, restore the original new tab",
       "Why does the address bar show a chrome-extension URL on the new tab?",
       "Hide bookmarks and history when sharing my screen or presenting",
     ],
-    compatibility: ["Which browsers does it support? Does it work in Edge, Brave, Dia or Safari?", "Firefox version differences: how is it different from Chrome? What's missing in Firefox? Does it work in Zen, LibreWolf or on my phone?"],
+    compatibility: ["Douyin says a high-risk extension was detected, 检测到高危插件", "Which browsers does it support? Does it work in Edge, Brave, Dia or Safari?", "Firefox version differences: how is it different from Chrome? What's missing in Firefox? Does it work in Zen, LibreWolf or on my phone?"],
     data: ["Does it upload or collect my data? Is it safe?", "Sync not working, how do I sync my settings?"],
   },
   install: {
@@ -60,7 +60,7 @@ export default {
     "after-install": ["What happens after installing? Welcome page, onboarding", "Chrome asked whether to keep the changes to the new tab, chose wrong"],
     try: ["How do I use it after installing? Getting started, first steps"],
     "file-access": ["Use it in local PDF or HTML files, allow access to file URLs"],
-    "toolbar-popup": ["What does the Lumno toolbar icon do? Extension icon, toolbar button, popup menu", "Add a shortcut, copy the link, quick settings or switch the theme from the popup"],
+    "toolbar-popup": ["Pin to Recent, Add to Read later from the popup", "What does the Lumno toolbar icon do? Extension icon, toolbar button, popup menu", "Add a shortcut, copy the link, quick settings or switch the theme from the popup"],
   },
   "keyboard-shortcuts": {
     "": ["Keyboard shortcuts, hotkeys, key bindings, keybindings, key combos, all keys"],
@@ -78,6 +78,7 @@ export default {
     ],
     "newtab-keys": ["New tab keys: undo removing a shortcut, Cmd Z, Ctrl Z, type to search, open shortcuts in background", "Hold Shift and click to open in a new tab or the current tab"],
     "switcher-keys": ["Using the keyboard in the switcher: Alt Q, Option Q, go back, Shift Tab, cancel"],
+    "read-later-keys": ["Read later list keys, undo a removed page"],
     "web-clip-keys": ["Choose the clip area with the keyboard: brackets, scroll wheel for outer and inner elements"],
   },
   sync: {
@@ -87,12 +88,12 @@ export default {
     hosts: ["Which WebDAV server? Nextcloud, NAS, Synology, self-hosted", "Nutstore errors, HTTP 503 or 429, too many requests, throttled, waiting to retry"],
     "second-device": ["Sync to a new computer, sync conflict", "Re-enter WebDAV on another computer, from another device, only the app password"],
     "not-synced": ["Do bookmarks, history and tabs sync?"],
-    export: ["Export settings, import settings, backup file"],
+    export: ["Export wallpapers and icons, move wallpapers and shortcuts to another browser", "Export settings, import settings, backup file"],
   },
   "search-tabs-bookmarks-history": {
     "": ["Search bookmarks, favorites, history, browsing history, open tabs. Find a page I visited before"],
     open: ["How do I open the search box, popup or search bar?"],
-    results: ["What do Open, Bookmark and History mean in results? Search suggestions, ranking", "Arrow keys put a search suggestion in the box, Esc brings back what I typed", "Is the first result a search or a page? Search First, Autocomplete First, First Search Result Priority, bookmark below suggestions"],
+    results: ["Open tabs are not first, open tabs order, most recently used, most used, Quick Switch Opened Tabs", "What do Open, Bookmark and History mean in results? Search suggestions, ranking", "Arrow keys put a search suggestion in the box, Esc brings back what I typed", "Is the first result a search or a page? Search First, Autocomplete First, First Search Result Priority, bookmark below suggestions"],
     "current-tab": ["Open results in the current tab, same tab, open in place like the address bar", "Don't open a new tab, stop opening a new tab every time", "Pinned tab still opens a new tab, what do New Tab and Go mean, hold Shift to open the other way, Option or Alt now opens a split view"],
     "result-types": ["Keep bookmarks, history or frequent sites out of search results, only search tabs", "Uncheck all visible result types, turn off history results"],
     "keyboard-layout": ["Typed with the wrong keyboard layout, forgot to switch keyboard language, gibberish in Russian, Hebrew, Arabic or Korean", "Search ignores accents and full-width characters, Korean initial consonants, pinyin initials, fuzzy pinyin"],
@@ -102,8 +103,10 @@ export default {
   "site-search": {
     "": ["Site search, search inside a website, search engines, change the search engine, default search engine"],
     how: ["What does typing a shortcut and pressing Tab do? Search GitHub, YouTube, Reddit or Wikipedia directly"],
+    "space-key": ["Use Space to enter site search instead of Tab, site search key"],
+    prefill: ["Search box starts with Google, preset search engine, open the search box with a chosen engine", "Reopen with the last site search, remember the last search engine"],
     shortcuts: ["List of site shortcuts, keywords, aliases, abbreviations"],
-    ai: ["Ask ChatGPT, Gemini, Perplexity or DeepSeek directly. AI search"],
+    ai: ["Ant Afu", "Ask ChatGPT, Gemini, Perplexity or DeepSeek directly. AI search"],
     "scope-panel": ["What opens when I press Tab twice? Search scope, switch search engine"],
     order: ["Reorder search engines, change the order of search sources, put my favorite search or AI first, drag to sort"],
     custom: ["Add a custom search engine or my own site. Search several sites at once, multi-search"],
@@ -126,14 +129,15 @@ export default {
       "Curated wallpaper categories, random wallpaper from nature or art only",
     ],
     "save-local": ["Save a Bing or curated wallpaper, download a wallpaper, keep a wallpaper offline, how many local wallpapers"],
-    "dark-mode": ["A different wallpaper for dark mode or night mode"],
+    dynamic: ["Dynamic wallpaper, animated wallpaper, wallpaper that changes with the time of day, Solar Gradients, Distant Mountains, Leaf Shadows, Tideline", "Set a dynamic wallpaper to a fixed time"],
+    "dark-mode": ["Mode: Shared, Light, Dark", "A different wallpaper for dark mode or night mode"],
     effects: ["Wallpaper too busy, can't read the search box: blur, frosted glass, dim, overlay, filters"],
-    glass: ["Liquid glass, acrylic, frosted glass material, glass effect, glassmorphism, iOS style, translucent search box, see-through cards, style, material", "Material theme, keep glass light or dark", "Material theme Auto, glass turns dark over dark wallpapers"],
+    glass: ["Liquid glass, acrylic, frosted glass material, glass effect, glassmorphism, iOS style, translucent search box, see-through cards, style, material", "Adapt material to wallpaper, glass turns dark over dark wallpapers", "Liquid glass too white, tint opacity, clearer glass"],
     sync: ["Does the wallpaper sync to my other computers?"],
   },
   "newtab-bookmarks-shortcuts": {
     "": ["New tab shortcuts, site icons, speed dial, bookmarks bar, favorites"],
-    shortcuts: [
+    shortcuts: ["Icon size, how much of the tile the icon fills", "Can't drag shortcuts on a touch screen",
       "Maximum shortcut icon size, bigger icons",
       "Add the current page to shortcuts from the right-click menu",
       "Shortcut icon background, transparent icons, icon plate color, irregular icons",
@@ -143,8 +147,9 @@ export default {
       "Hide shortcuts, turn off the shortcut icons, how many shortcuts per row, icon size",
       "Move a shortcut with the keyboard, reorder shortcuts",
     ],
-    "shortcut-groups": ["Group shortcuts, organize shortcuts into sections, shortcut categories, group titles, new group, delete group", "Too many shortcuts, how many shortcuts can I add, shortcut limit"],
+    "shortcut-groups": ["Groups side by side, auto-fill rows with groups, two groups in one row", "Group shortcuts, organize shortcuts into sections, shortcut categories, group titles, new group, delete group", "Too many shortcuts, how many shortcuts can I add, shortcut limit"],
     bookmarks: ["Show bookmarks or favorites on the new tab, folder colors, folder icons, open the bookmark manager", "Add a bookmark to shortcuts, turn a bookmark into a shortcut"],
+    "bookmark-icons": ["Change a bookmark's icon, bookmark icons, custom bookmark icon"],
     "bookmark-layouts": [
       "Change the bookmark layout or view: multi-layer folder view, multi-level list view, nested menus, dropdown",
       "Bookmarks bar at the top, top bookmarks bar background, transparent bookmarks bar, bar color, floating bookmarks bar, docked",
@@ -159,7 +164,7 @@ export default {
   },
   "newtab-frequent-sites": {
     "": ["Site cards at the bottom of the new tab, most visited, recently visited, top sites"],
-    frequent: ["Switch between most visited and recently visited"],
+    frequent: ["Show Read later on the new tab", "Switch between most visited and recently visited"],
     "card-rows": [
       "Hide or turn off the site cards at the bottom, remove most visited sites from the new tab",
       "How many rows of site cards, show two rows of cards",
@@ -185,11 +190,20 @@ export default {
     "keep-changes": ["Chrome asked whether to keep the changes and I chose wrong, the extension got disabled"],
     "back-to-lumno": ["Use this extension's new tab again"],
   },
+  "read-later": {
+    "": ["Read later, read it later, reading list, save for later, to-read list"],
+    save: ["Save a page to read later, right-click Read this page later, /later"],
+    open: ["Where is the Read later list? Side panel, /list"],
+    manage: ["Delete a page from Read later", "Remove a page after reading, Done, remove, undo, open all, mark as unread"],
+    newtab: ["Read later on the new tab"],
+    "removal-effect": ["Read later removal animation, burn, peel"],
+    sync: ["Does Read later sync?"],
+  },
   "selection-actions": {
     "": ["Select text, highlight text, translate selection, AI translate, AI explain, AI summarize"],
     smart: ["Why doesn't a button appear when I select text?"],
     how: ["Turn on selection quick actions, where are Labs features?"],
-    provider: ["Choose which AI: ChatGPT, Gemini, DeepSeek"],
+    provider: ["Ant Afu", "Choose which AI: ChatGPT, Gemini, DeepSeek"],
   },
   "link-preview": {
     "": ["Link preview, preview a link, peek at a link, Shift click a link, open link in a popup, quick look, Arc Peek"],

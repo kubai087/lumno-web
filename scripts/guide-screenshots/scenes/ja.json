@@ -299,5 +299,38 @@
         "https://web.telegram.org/"
       ]
     }
+  ],
+  "prefill": "builtin:gg",
+  "readLater": [
+    {
+      "title": "CSS グリッドレイアウト - MDN Web Docs",
+      "url": "https://developer.mozilla.org/ja/docs/Web/CSS/CSS_grid_layout"
+    },
+    {
+      "title": "chrome.sidePanel | API | Chrome for Developers",
+      "url": "https://developer.chrome.com/docs/extensions/reference/api/sidePanel?hl=ja"
+    },
+    {
+      "title": "ブックマーク - Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%96%E3%83%83%E3%82%AF%E3%83%9E%E3%83%BC%E3%82%AF",
+      "opened": true
+    },
+    {
+      "title": "Material Design 3 - Color system",
+      "url": "https://m3.material.io/styles/color/system/overview"
+    },
+    {
+      "title": "note ――つくる、つながる、とどける。",
+      "url": "https://note.com/",
+      "opened": true
+    },
+    {
+      "title": "Learn CSS | web.dev",
+      "url": "https://web.dev/learn/css?hl=ja"
+    },
+    {
+      "title": "Raycast - Your shortcut to everything",
+      "url": "https://www.raycast.com/"
+    }
   ]
 }

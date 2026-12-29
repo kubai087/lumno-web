@@ -58,10 +58,11 @@ Tant que vous maintenez `⇧`, `⌥` ou `⌘`, l'indication affichée à droite 
 | Touche | Action |
 | --- | --- |
 | `Tab` | Compléter une suggestion ; après un raccourci de site, lancer la recherche sur le site ; si le champ est vide, rechercher uniquement dans les onglets ouverts ; après avoir sélectionné une page avec les flèches, placer son adresse dans le champ pour la modifier |
+| Barre d'espace | Avec « Site search key » réglé sur « Space », lancer la recherche sur le site après un raccourci ; `Tab` sert alors seulement à compléter. Voir [Lancer la recherche sur site avec Espace](../site-search/#space-key) |
 | `Tab` `Tab` | Si le champ est vide, ouvrir le panneau de portée de recherche ; si une portée est déjà choisie, une seule pression suffit |
 | `⌥ ↑` `⌥ ↓` | Revenir à la saisie précédente ou suivante |
 | `⌘ Z` `⌘ ⇧ Z` | Panneau de portée de recherche ouvert, annuler ou rétablir un changement d'ordre des sources de recherche |
-| `⌫` | Si le champ est vide, quitter la recherche sur le site, la portée de recherche ou la recherche dans les onglets ouverts |
+| `⌫` | Si le champ est vide, quitter la recherche sur le site, la portée de recherche ou la recherche dans les onglets ouverts, ou retirer le moteur choisi dans le champ |
 | `Esc` | Quitter la recherche sur le site, la portée de recherche ou la recherche dans les onglets ouverts |
 | `Esc` ou clic en dehors de la barre de commande | Fermer la barre de commande |
 
@@ -79,6 +80,7 @@ Le champ de recherche du nouvel onglet utilise les mêmes touches que la barre d
 | `⌘ Z` | Annuler votre dernière modification des raccourcis ou des favoris : suppression, déplacement, création de dossier, suppression de groupe, etc. |
 | `⌘ ⇧ Z` | Rétablir ce que vous venez d'annuler |
 | `Esc` | Annuler le glisser-déposer d'un raccourci ou d'un favori |
+| Clic sur la page ou n'importe quelle touche | Terminer aussitôt l'animation d'ouverture du nouvel onglet, tout étant en place |
 
 ## Touches du sélecteur d'onglets {#switcher-keys}
 
@@ -92,6 +94,17 @@ Le champ de recherche du nouvel onglet utilise les mêmes touches que la barre d
 | `Esc` ou clic en dehors du sélecteur | Fermer le sélecteur et rester sur l'onglet actuel |
 
 Si vous avez modifié le raccourci du sélecteur, maintenez plutôt la touche de modification de votre propre raccourci.
+
+## Touches de la liste Read later {#read-later-keys}
+
+| Touche ou clic | Action |
+| --- | --- |
+| Clic sur une page | L'ouvrir et la marquer comme lue ; elle reste dans la liste |
+| Clic en maintenant `⌘`, ou clic du bouton central | L'ouvrir dans un onglet en arrière-plan |
+| `⌘ Z` | Rétablir la page que vous venez de retirer ; appuyez de nouveau pour les précédentes |
+| `⌘ ⇧ Z` | Retirer de nouveau la page rétablie |
+
+Pour en savoir plus, consultez [Read later](../read-later/).
 
 ## Touches de la capture web {#web-clip-keys}
 

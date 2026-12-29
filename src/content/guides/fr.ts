@@ -151,7 +151,7 @@ const content: GuideLocaleContent = {
     "site-search": {
       pageTitle: "Recherche sur site : raccourci, Tab, puis GitHub | Aide Lumno",
       pageDescription:
-        "Lumno intègre 47 raccourcis de recherche. Saisissez gh, yt ou sf puis Tab pour chercher sur GitHub, YouTube ou Stack Overflow, ou interrogez ChatGPT ou Gemini.",
+        "Lumno intègre 53 raccourcis de recherche. Saisissez gh, yt ou sf puis Tab pour chercher sur GitHub, YouTube ou Stack Overflow, ou interrogez ChatGPT ou Gemini.",
       keywords: ["recherche sur site Chrome", "Tab pour rechercher", "raccourcis de recherche navigateur", "chercher vite sur GitHub", "raccourci ChatGPT", "moteur de recherche personnalisé"],
       title: "Recherche sur site et questions à l'IA",
       navTitle: "Recherche sur site et IA",
@@ -159,7 +159,7 @@ const content: GuideLocaleContent = {
         {
           question: "Quels sites sont intégrés ?",
           answer:
-            "47 au total : 11 moteurs de recherche, 11 chats et moteurs de recherche IA (comme ChatGPT, Gemini, Perplexity et DeepSeek) et 24 sites dont GitHub, YouTube, Stack Overflow et Reddit, plus le centre d'aide Lumno. Vous pouvez ajouter les vôtres.",
+            "53 au total : 12 moteurs de recherche, 16 chats et moteurs de recherche IA (comme ChatGPT, Gemini, Perplexity et DeepSeek) et 24 sites dont GitHub, YouTube, Stack Overflow et Reddit, plus le centre d'aide Lumno. Vous pouvez ajouter les vôtres.",
         },
         { question: "La recherche sur site passe-t-elle par les serveurs de Lumno ?", answer: "Non. Lumno n'a pas de serveur ; lorsque vous appuyez sur Entrée, la page de recherche du site s'ouvre directement." },
       ],
@@ -210,6 +210,24 @@ const content: GuideLocaleContent = {
       keywords: ["conflit extension nouvel onglet", "nouvel onglet Chrome modifié par une extension", "barre de commande Lumno seule", "Momentum", "Tabliss"],
       title: "Utiliser une autre extension de nouvel onglet",
       navTitle: "Autre extension de nouvel onglet",
+    },
+    "read-later": {
+      pageTitle: "Read later : enregistrer des pages dans le panneau latéral | Aide Lumno",
+      pageDescription:
+        "Enregistrez des pages dans Read later depuis le menu contextuel, la fenêtre de Lumno ou /later, puis lisez-les dans le panneau latéral. Synchro par WebDAV.",
+      keywords: ["lire plus tard", "extension lire plus tard", "liste de lecture panneau latéral", "liste de lecture Chrome", "enregistrer une page pour plus tard"],
+      title: "Read later",
+      navTitle: "Read later",
+      faq: [
+        {
+          question: "Une page quitte-t-elle la liste quand je l'ouvre ?",
+          answer: "Non. Une page ouverte est seulement marquée comme lue et reste dans la liste jusqu'à ce que vous cliquiez sur « Done, remove ». Si vous la retirez par erreur, appuyez sur ⌘Z (Ctrl+Z sous Windows) pour la rétablir.",
+        },
+        {
+          question: "La liste Read later se synchronise-t-elle avec mes autres ordinateurs ?",
+          answer: "Elle est enregistrée sur votre ordinateur et ne passe pas par la synchronisation du navigateur. Avec la synchronisation WebDAV activée, les listes de vos appareils sont fusionnées, et les réglages exportés la contiennent aussi.",
+        },
+      ],
     },
     "selection-actions": {
       pageTitle: "Expliquer, traduire ou résumer un texte avec l'IA | Aide Lumno",

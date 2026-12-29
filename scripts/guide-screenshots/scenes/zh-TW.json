@@ -304,5 +304,38 @@
         "https://web.telegram.org/"
       ]
     }
+  ],
+  "prefill": "builtin:gg",
+  "readLater": [
+    {
+      "title": "CSS 格線版面配置 - MDN Web Docs",
+      "url": "https://developer.mozilla.org/zh-TW/docs/Web/CSS/CSS_grid_layout"
+    },
+    {
+      "title": "chrome.sidePanel | API | Chrome for Developers",
+      "url": "https://developer.chrome.com/docs/extensions/reference/api/sidePanel?hl=zh-tw"
+    },
+    {
+      "title": "書籤 - 維基百科，自由的百科全書",
+      "url": "https://zh.wikipedia.org/zh-tw/%E6%9B%B8%E7%B1%A4",
+      "opened": true
+    },
+    {
+      "title": "Material Design 3 - Color system",
+      "url": "https://m3.material.io/styles/color/system/overview"
+    },
+    {
+      "title": "少數派 - 高效工作，品質生活",
+      "url": "https://sspai.com/",
+      "opened": true
+    },
+    {
+      "title": "Learn CSS | web.dev",
+      "url": "https://web.dev/learn/css?hl=zh-tw"
+    },
+    {
+      "title": "Raycast - Your shortcut to everything",
+      "url": "https://www.raycast.com/"
+    }
   ]
 }

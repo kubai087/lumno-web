@@ -13,7 +13,7 @@ Die Symbolreihe unter dem Suchfeld zeigt deine Shortcuts. Wenn du mit dem Mausze
 3. Wähle ein Symbol aus: ein integriertes Symbol, ein Online-Symbol oder ein eigenes Bild (empfohlen ist ein quadratisches Bild ab 128 × 128 px).
 4. Klicke auf „Speichern“.
 
-Du kannst auch die Seite hinzufügen, auf der du gerade bist: Klicke mit der rechten Maustaste auf eine leere Stelle der Seite und wähle „Add to Lumno New Tab shortcuts“, oder klicke in der Symbolleiste auf das Lumno-Symbol und wähle im [Pop-up](../install/#toolbar-popup) „Add shortcut“. Die Seite landet am Ende deiner letzten Shortcut-Gruppe.
+Du kannst auch die Seite hinzufügen, auf der du gerade bist: Klicke mit der rechten Maustaste auf eine leere Stelle der Seite und wähle „Add to Lumno New Tab shortcuts“, oder klicke in der Symbolleiste auf das Lumno-Symbol und wähle im [Pop-up](../install/#toolbar-popup) „Add shortcut“. Die Seite landet am Ende deiner letzten Shortcut-Gruppe. Wenn du diesen Eintrag im Kontextmenü nicht brauchst, schalte in den Einstellungen von Lumno unter General → New Tab Settings „Show “Add to shortcuts” in the page context menu“ aus; die Schaltfläche im Pop-up bleibt.
 
 ### Symbolhintergründe
 
@@ -24,8 +24,9 @@ Im Bearbeitungsdialog eines Shortcuts kannst du „Add a background to irregular
 ### Shortcuts organisieren
 
 - Klicke mit der rechten Maustaste auf einen Shortcut, um ihn zu bearbeiten oder zu entfernen. Wenn du versehentlich einen Shortcut entfernt hast, kannst du dies mit dem in der Meldung angezeigten Tastenkürzel rückgängig machen.
-- Ziehe Shortcuts, um ihre Reihenfolge zu ändern. Wenn du einen Shortcut auf deine Lesezeichen ziehst, wird daraus ein Lesezeichen. Du kannst einen Shortcut auch mit `Tab` auswählen und mit `⌥ ←` oder `⌥ →` um eine Position verschieben.
-- Anzahl pro Reihe, Symbolgröße (bis 112), Abstände, Dock-Vergrößerung und die Schaltfläche „+“ legst du im Abschnitt „Shortcuts“ der Appearance-Einstellungen im neuen Tab oder in den Einstellungen von Lumno unter Appearance → New Tab fest. Um „+“ direkt auszublenden, klicke darauf und wähle „Hide“.
+- Ziehe Shortcuts, um ihre Reihenfolge zu ändern. Wenn du einen Shortcut auf deine Lesezeichen ziehst, wird daraus ein Lesezeichen. Du kannst einen Shortcut auch mit `Tab` auswählen und mit `⌥ ←` oder `⌥ →` um eine Position verschieben. Auf einem Touchscreen hältst du einen Shortcut etwa 0,35 Sekunden gedrückt, bevor du ihn ziehst; wischst du sofort, scrollt die Seite.
+- Anzahl pro Reihe, „Shortcut size“ (bis 112), „Icon size“, Abstände, Dock-Vergrößerung und die Schaltfläche „+“ legst du im Abschnitt „Shortcuts“ der Appearance-Einstellungen im neuen Tab oder in den Einstellungen von Lumno unter Appearance → New Tab fest. Um „+“ direkt auszublenden, klicke darauf und wähle „Hide“.
+- „Icon size“ legt fest, wie viel seiner Fläche ein Symbol ausfüllt, von 30 % bis 100 %, für Website-Symbole, hochgeladene Symbole und Ordnersymbole gleichermaßen. „Shortcut size“ bestimmt die Größe des ganzen Shortcuts.
 - Du kannst bis zu 200 Shortcuts hinzufügen.
 - Brauchst du keine Shortcuts, schalte an derselben Stelle „Shortcuts“ aus. Dann verschwindet die Symbolreihe unter dem Suchfeld.
 
@@ -39,9 +40,13 @@ Wenn du viele Shortcuts hast, kannst du sie nach Zweck in Gruppen wie Arbeit, KI
 2. Gib einen Namen für die Gruppe ein und klicke auf „Speichern“. Der Name ist optional; eine Gruppe ohne Namen beginnt nur eine neue Reihe.
 
 - Bewege den Mauszeiger auf die Überschrift einer Gruppe und klicke rechts auf „···“, um die Gruppe umzubenennen, ihr eine Website hinzuzufügen oder sie nach oben oder unten zu verschieben. Du kannst eine Überschrift auch doppelt anklicken, um sie umzubenennen.
-- Ziehe die Überschrift einer Gruppe, um die Reihenfolge der Gruppen zu ändern. Ziehe einen Shortcut in eine andere Gruppe, um ihn dorthin zu verschieben.
+- Ziehe die Überschrift einer Gruppe oder den freien Bereich um ihre Symbole, um die Reihenfolge der Gruppen zu ändern. Ziehe einen Shortcut in eine andere Gruppe, um ihn dorthin zu verschieben.
 - „Delete group“ verschiebt die Websites der Gruppe in die Gruppe darüber. „Delete group and sites“ fragt zuerst nach und löscht dann beides. Beides kannst du mit `⌘ Z` rückgängig machen.
 - Du kannst bis zu 20 Gruppen anlegen.
+
+Sind deine Gruppen klein, aktiviere im Abschnitt „Shortcuts“ der Appearance-Einstellungen im neuen Tab „Auto-fill rows with groups“: Gruppen stehen dann nebeneinander, sobald eine Reihe Platz hat, statt jeweils eine eigene Reihe zu belegen. Die Option ist standardmäßig aus und auch in den Einstellungen von Lumno unter Appearance → New Tab zu finden.
+
+![Mit „Auto-fill rows with groups“ stehen die Gruppen Work, AI und Everyday nebeneinander in einer Reihe](nt-groups-row "Gruppen nebeneinander")
 
 ## Shortcut-Ordner {#shortcut-folders}
 
@@ -52,7 +57,7 @@ Wenn sich deine Shortcuts häufen, stapelst du sie wie Apps auf dem Homescreen d
 - Der neue Ordner wird am Ende der Lesezeichenleiste deines Browsers gespeichert und erscheint dort, wo der Ziel-Shortcut war. Mit `⌘ Z` machst du das rückgängig.
 - Ziehe einen Shortcut auf einen Ordner, um ihn darin abzulegen. Auch Ordner aus dem Lesezeichenbereich kannst du direkt zu den Shortcuts ziehen.
 - Klicke auf einen Ordner, um seine Websites anzuzeigen, und klicke erneut, um ihn zu schließen.
-- Klicke mit der rechten Maustaste auf eine Website im Ordner und wähle Edit, um ihr wie einem Shortcut ein Symbol zu geben. Das Symbol wird nur auf diesem Gerät gespeichert.
+- Klicke mit der rechten Maustaste auf eine Website im Ordner und wähle Edit, um ihr wie einem Shortcut ein Symbol zu geben. Siehe „Lesezeichensymbole“ unten.
 - Klicke mit der rechten Maustaste auf einen Ordner, um alle seine Seiten in einer neuen Tabgruppe zu öffnen, ihn umzubenennen, seine Farbe zu ändern oder ihn aus den Shortcuts zu entfernen. Der Ordner bleibt in deiner Lesezeichenleiste erhalten.
 
 ## Lesezeichen {#bookmarks}
@@ -64,8 +69,17 @@ Der Lesezeichenbereich zeigt den Inhalt der Lesezeichenleiste deines Browsers. W
 - Klicke mit der rechten Maustaste auf einen Ordner, um seine Farbe zu ändern. Der Ordner erscheint auch in Menüs in dieser Farbe.
 - Klicke mit der rechten Maustaste auf einen Ordner und wähle „Open in new tab group“, um alle seine Seiten auf einmal in einer gemeinsamen Tabgruppe zu öffnen.
 - Klicke mit der rechten Maustaste auf ein Lesezeichen oder einen Ordner und wähle „Add to shortcuts“, um es am Ende deiner letzten Shortcut-Gruppe hinzuzufügen. Das Lesezeichen bleibt, wo es ist. Ist es bereits unter deinen Shortcuts, steht im Menü „Already in shortcuts“.
-- Klicke auf das Lesezeichensymbol, um den Lesezeichen-Manager des Browsers zu öffnen.
+- Klicke oben rechts im Lesezeichenbereich auf die Lesezeichen-Schaltfläche, um den Lesezeichen-Manager des Browsers zu öffnen.
 - Shortcuts und Lesezeichen öffnen sich standardmäßig im aktuellen Tab. Sollen sie sich in einem neuen Tab öffnen, kreuze sie in den Einstellungen von Lumno unter General → New Tab Settings → Open in a new tab when clicked an. Mit gedrückter `⇧`-Taste öffnest du einen Eintrag einmalig auf die andere Art; klickst du mit gedrückter `⌘` oder mit der mittleren Maustaste, öffnet er sich immer im Hintergrund.
+
+## Lesezeichensymbole {#bookmark-icons}
+
+Auch Lesezeichen können wie Shortcuts eigene Symbole haben: Klicke mit der rechten Maustaste auf ein Lesezeichen, wähle „Edit“ und wähle unter „Icon source“ ein integriertes Symbol, einen Symboldienst eines Drittanbieters (Gstatic oder Favicon.is), den Browser-Cache oder ein eigenes hochgeladenes Symbol. Wählst du nichts, behält das Lesezeichen sein bisheriges Symbol; du kannst jederzeit dorthin zurück.
+
+![Der Bearbeitungsdialog eines Lesezeichens: unter Name und Adresse das Menü „Icon source“, darunter das aktuelle Symbol mit der Schaltfläche „Refresh“](nt-bookmark-icon "Ein Symbol für ein Lesezeichen wählen")
+
+- Jede Adresse hat ein Symbol: Dieselbe Website zeigt in Shortcuts, Lesezeichen und Ordnern dasselbe Symbol. Änderst oder setzt du es an einer Stelle zurück, ändert es sich überall.
+- Lesezeichensymbole werden nicht über die Browser-Synchronisierung übertragen. Mit der [WebDAV-Synchronisierung](../sync/#webdav) und in exportierten Einstellungen sind sie dabei.
 
 ## Layouts für Lesezeichen {#bookmark-layouts}
 

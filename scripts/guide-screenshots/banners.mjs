@@ -36,6 +36,7 @@ const BANNERS = {
   "newtab-frequent-sites": ["lumno-newtab-monet-coastal-white", 0.86],
   "newtab-clock-zen": ["lumno-newtab-white-3d-observatory", 0.7],
   "newtab-other-extensions": ["lumno-newtab-impressionist-orchard-white", 0.8],
+  "read-later": ["lumno-newtab-monet-lily-pond-white", 0.7],
   "selection-actions": ["lumno-newtab-white-3d-architecture", 0.4],
   "link-preview": ["lumno-newtab-pointillist-lakeside-white", 0.55],
   "web-clip": ["lumno-newtab-seurat-riverside-white", 0.78],

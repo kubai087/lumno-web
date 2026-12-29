@@ -14,7 +14,11 @@ L'étiquette affichée à côté de chaque résultat indique sa provenance :
 - Bookmark : une page de votre barre de favoris ou de vos dossiers ; le dossier est également indiqué.
 - Frequent et History : les sites que vous visitez le plus souvent et votre historique de navigation.
 
-Les suggestions de votre moteur de recherche s'affichent également ; appuyez sur Entrée pour lancer la recherche. Comme dans la barre d'adresse, une suggestion sélectionnée avec les flèches s'inscrit dans le champ, et `Esc` rétablit ce que vous aviez tapé. Les résultats que vous choisissez le plus souvent apparaissent plus haut.
+Les onglets ouverts sont classés avec les autres résultats selon leur pertinence, au lieu d'arriver toujours en tête. Un onglet ouvert passe en premier seulement s'il est le meilleur résultat, si vous avez saisi son adresse ou s'il est la page complétée. Un onglet ouvert correspondant figure toujours dans la liste, et Entrée sur sa ligne y bascule. Pour qu'Entrée rouvre plutôt la page sans basculer vers l'onglet ouvert, désactivez « Quick Switch Opened Tabs » sous Search Result Settings dans les réglages de Lumno.
+
+Quand vous ouvrez la barre de commande sur une page web sans encore rien saisir, elle liste vos onglets ouverts, du plus récemment utilisé au plus ancien, sans l'onglet où vous êtes, pour revenir vite au précédent. Pour les trier selon leur fréquence d'utilisation, choisissez « Most used » pour « Open tabs order » sous General → Command Bar ; pour masquer cette liste, désactivez « Show all open tabs by default » au même endroit.
+
+Les suggestions de votre moteur de recherche s'affichent également ; appuyez sur Entrée pour lancer la recherche. Comme dans la barre d'adresse, une suggestion sélectionnée avec les flèches s'inscrit dans le champ, et `Esc` rétablit ce que vous aviez tapé. Les résultats que vous choisissez le plus souvent apparaissent plus haut.
 
 Par défaut, le premier résultat est la page que Lumno complète pour vous. Si vous faites surtout des recherches, réglez First Search Result Priority sur Search First sous Search Result Settings dans les réglages de Lumno : la recherche passe en premier, suivie du favori, de l'entrée d'historique ou du site fréquent dont le titre correspond exactement à votre saisie.
 

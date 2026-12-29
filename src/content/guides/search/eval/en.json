@@ -124,5 +124,19 @@
   { "q": "split view", "expect": ["browser-compatibility#split-view", "keyboard-shortcuts#command-bar-keys", "faq#using", "link-preview#window", "limitations#browser-ui"] },
   { "q": "presentation mode", "expect": ["newtab-clock-zen#presentation"] },
   { "q": "hide bookmarks when sharing screen", "expect": ["newtab-clock-zen#presentation", "faq#new-tab"] },
-  { "q": "hide history in search results", "expect": ["search-tabs-bookmarks-history#result-types", "newtab-clock-zen#presentation"] }
+  { "q": "hide history in search results", "expect": ["search-tabs-bookmarks-history#result-types", "newtab-clock-zen#presentation"] },
+  { "q": "read later", "expect": ["read-later"] },
+  { "q": "save a page to read later", "expect": ["read-later#save"] },
+  { "q": "where is the read later list", "expect": ["read-later#open"] },
+  { "q": "remove a page from read later", "expect": ["read-later#manage"] },
+  { "q": "dynamic wallpaper", "expect": ["newtab-wallpaper#dynamic"] },
+  { "q": "tint opacity", "expect": ["newtab-wallpaper#glass"] },
+  { "q": "change bookmark icon", "expect": ["newtab-bookmarks-shortcuts#bookmark-icons"] },
+  { "q": "groups side by side", "expect": ["newtab-bookmarks-shortcuts#shortcut-groups"] },
+  { "q": "use space for site search", "expect": ["site-search#space-key"] },
+  { "q": "preset search engine in search box", "expect": ["site-search#prefill"] },
+  { "q": "douyin high-risk extension", "expect": ["faq#compatibility"] },
+  { "q": "switch back to old icons", "expect": ["faq#using"] },
+  { "q": "export wallpapers", "expect": ["sync#export"] },
+  { "q": "open tabs order", "expect": ["search-tabs-bookmarks-history#results"] }
 ]

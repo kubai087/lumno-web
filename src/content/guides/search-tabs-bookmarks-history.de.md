@@ -14,6 +14,10 @@ Die Kennzeichnung neben jedem Ergebnis gibt an, woher es stammt:
 - Bookmark: eine Seite aus deiner Lesezeichenleiste oder deinen Ordnern; der Ordner wird ebenfalls angezeigt.
 - Frequent und History: deine meistbesuchten Seiten und dein Browserverlauf.
 
+Offene Tabs werden zusammen mit den anderen Ergebnissen danach sortiert, wie gut sie passen, und stehen nicht mehr automatisch an erster Stelle. Ein offener Tab steht nur dann oben, wenn er am besten passt, wenn du seine Adresse eingegeben hast oder wenn er die vervollständigte Seite ist. Ein passender offener Tab erscheint immer in der Liste, und die Eingabetaste auf seiner Zeile wechselt zu ihm. Soll die Eingabetaste die Seite stattdessen neu öffnen, schalte in den Einstellungen von Lumno unter „Search Result Settings“ die Option „Quick Switch Opened Tabs“ aus.
+
+Öffnest du die Befehlsleiste auf einer Webseite und hast noch nichts eingegeben, listet sie deine offenen Tabs auf, die zuletzt verwendeten zuerst. Der aktuelle Tab fehlt dabei, sodass du schnell zum vorherigen zurückkehrst. Um sie nach Häufigkeit zu sortieren, wähle unter General → Command Bar bei „Open tabs order“ die Option „Most used“; um die Liste auszublenden, schalte an derselben Stelle „Show all open tabs by default“ aus.
+
 Zusätzlich werden Vorschläge deiner Suchmaschine angezeigt; mit der Eingabetaste startest du die Suche. Wie in der Adressleiste übernimmt das Suchfeld einen Vorschlag, sobald du ihn mit den Pfeiltasten auswählst, und `Esc` holt deine Eingabe zurück. Ergebnisse, die du häufiger auswählst, erscheinen weiter oben.
 
 Standardmäßig steht oben die Seite, die Lumno für dich vervollständigt. Suchst du meistens, stelle in den Einstellungen von Lumno unter „Search Result Settings“ die Option „First Search Result Priority“ auf „Search First“: Dann steht die Suche oben, direkt gefolgt von einem Lesezeichen, Verlaufseintrag oder häufig besuchten Website, deren Titel genau deiner Eingabe entspricht.

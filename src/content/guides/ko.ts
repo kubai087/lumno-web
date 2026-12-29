@@ -151,7 +151,7 @@ const content: GuideLocaleContent = {
     "site-search": {
       pageTitle: "사이트 검색: 단축어와 Tab으로 GitHub, YouTube 검색 | Lumno 도움말",
       pageDescription:
-        "Lumno에는 47개의 검색 단축어가 포함되어 있습니다. gh나 yt를 입력하고 Tab을 누르면 GitHub, YouTube를 바로 검색하고, ChatGPT, Gemini에도 질문할 수 있습니다.",
+        "Lumno에는 53개의 검색 단축어가 포함되어 있습니다. gh나 yt를 입력하고 Tab을 누르면 GitHub, YouTube를 바로 검색하고, ChatGPT, Gemini에도 질문할 수 있습니다.",
       keywords: ["크롬 사이트 검색", "Tab 검색", "브라우저 검색 단축어", "GitHub 빠르게 검색", "ChatGPT 바로 질문", "맞춤 검색 엔진"],
       title: "사이트 검색과 AI에게 질문하기",
       navTitle: "사이트 검색·AI 질문",
@@ -159,7 +159,7 @@ const content: GuideLocaleContent = {
         {
           question: "어떤 사이트가 기본으로 들어 있나요?",
           answer:
-            "모두 47개입니다. 검색 엔진 11개, ChatGPT, Gemini, Perplexity, DeepSeek 같은 AI 채팅과 AI 검색 11개, GitHub, YouTube, Stack Overflow, Reddit 등 사이트 24개, 그리고 Lumno 도움말 센터가 포함되어 있으며, 직접 추가할 수도 있습니다.",
+            "모두 53개입니다. 검색 엔진 12개, ChatGPT, Gemini, Perplexity, DeepSeek 같은 AI 채팅과 AI 검색 16개, GitHub, YouTube, Stack Overflow, Reddit 등 사이트 24개, 그리고 Lumno 도움말 센터가 포함되어 있으며, 직접 추가할 수도 있습니다.",
         },
         { question: "사이트 검색이 Lumno 서버를 거치나요?", answer: "아니요. Lumno에는 서버가 없습니다. Return 키를 누르면 해당 사이트의 검색 페이지가 바로 열립니다." },
       ],
@@ -210,6 +210,24 @@ const content: GuideLocaleContent = {
       keywords: ["새 탭 확장 프로그램 충돌", "크롬 새 탭 확장 프로그램 변경", "Lumno 명령 바만 사용", "Momentum", "Tabliss"],
       title: "다른 새 탭 확장 프로그램과 함께 사용하기",
       navTitle: "다른 새 탭 확장과 함께 사용",
+    },
+    "read-later": {
+      pageTitle: "Read later: 페이지를 사이드 패널에 저장하고 나중에 읽기 | Lumno 도움말",
+      pageDescription:
+        "Lumno의 Read later로 마우스 오른쪽 버튼 메뉴, 툴바 팝업, 명령 바의 /later에서 페이지를 저장하고, 브라우저 사이드 패널에서 시간순으로 보며 한꺼번에 열거나 삭제하세요. 최대 500개, WebDAV로 동기화할 수 있습니다.",
+      keywords: ["나중에 읽기", "나중에 읽기 확장 프로그램", "사이드 패널 읽기 목록", "크롬 읽기 목록", "페이지 저장 후 나중에 보기"],
+      title: "Read later",
+      navTitle: "Read later",
+      faq: [
+        {
+          question: "연 페이지는 목록에서 자동으로 삭제되나요?",
+          answer: "아니요. 연 페이지는 읽음으로 표시될 뿐이며, Done, remove를 클릭할 때까지 목록에 남아 있습니다. 실수로 삭제했다면 ⌘Z(Windows는 Ctrl+Z)로 되돌릴 수 있습니다.",
+        },
+        {
+          question: "Read later 목록은 다른 컴퓨터와 동기화되나요?",
+          answer: "목록은 이 컴퓨터에 저장되며 브라우저 동기화로 동기화되지 않습니다. WebDAV 동기화를 켜면 기기마다 있는 목록이 합쳐지고, 내보낸 설정에도 포함됩니다.",
+        },
+      ],
     },
     "selection-actions": {
       pageTitle: "선택한 텍스트를 AI로 설명, 번역, 요약하기 | Lumno 도움말",

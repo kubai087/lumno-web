@@ -11,6 +11,7 @@ Haz clic en el botón Appearance, en la esquina inferior derecha de la nueva pes
 | Fuente | Descripción |
 | --- | --- |
 | Built-in | Cuadros, paisajes a tinta e ilustraciones incluidos en Lumno, en versión clara y oscura |
+| Dynamic | Solar Gradients, Distant Mountains, Leaf Shadows y Tideline, que cambian con la hora del día (consulta "Fondos dinámicos" más abajo) |
 | Local | Tus propias imágenes JPG, PNG o WebP, de hasta 8 MB |
 | Bing | La foto del día de Bing, que se actualiza a diario o que puedes elegir entre las de la última semana |
 | Curated | Fotos por categorías como naturaleza, agua, ciudad, minimalista y arte; Mix puede elegir solo de las categorías que marques, y también pueden cambiar cada día |
@@ -21,13 +22,23 @@ Si la actualización diaria está activada, un fondo que elijas tú se mantiene 
 
 Para ver solo algunos tipos de fotos, abre la pestaña Mix en Curated, haz clic en el menú de categorías junto al título de la lista de fotos y marca las que quieras. La lista y la foto del día saldrán solo de esas categorías, y tu elección se sincroniza con el navegador.
 
+## Fondos dinámicos {#dynamic}
+
+Elige la fuente "Dynamic" en la sección Wallpaper para usar uno de los cuatro fondos que cambian con la hora del día: Solar Gradients, Distant Mountains, Leaf Shadows y Tideline. La imagen sigue tu hora local, con una luz distinta desde la noche hasta el amanecer y el atardecer.
+
+![La sección Wallpaper de los ajustes de Appearance con "Dynamic" seleccionado; bajo los cuatro fondos dinámicos, una fila muestra la hora actual, el momento del día y un interruptor "Auto"](nt-dynamic "Fondos dinámicos")
+
+- Los fondos dinámicos sirven para el modo claro y el oscuro a la vez, así que "Dynamic" solo aparece como fuente cuando Mode está en "Shared".
+- Al elegir un fondo dinámico, una fila bajo las miniaturas muestra la hora actual y el momento del día. Arrastra el control deslizante para fijar la imagen en una hora concreta, o activa "Auto" para que vuelva a seguir tu hora local. La hora que fijes se sincroniza con tu navegador y se mantiene en tus otros dispositivos y al cambiar a otro fondo dinámico.
+- Si tu sistema tiene activada la opción de reducir el movimiento o "Motion effects" está desactivado en Lumno, la imagen se queda quieta. En navegadores sin WebGL, Tideline muestra una imagen fija.
+
 ## Guardar un fondo que te guste {#save-local}
 
 Para guardar un fondo de Bing o Curated, haz clic derecho en su miniatura en los ajustes de Appearance y elige Save to local wallpapers. Se guarda con tus fondos locales (Local) y ya no depende de la red. Puedes guardar hasta 30 fondos locales; cuando la colección esté llena, borra algunos primero.
 
 ## Fondos distintos para los modos claro y oscuro {#dark-mode}
 
-La opción "Match light and dark mode" está activada por defecto, por lo que ambos modos usan el mismo fondo. Desactívala para elegir un fondo distinto para cada modo; por ejemplo, un cuadro durante el día y un paisaje a la luz de la luna por la noche.
+Mode, en la sección Wallpaper, está en "Shared" por defecto, por lo que ambos modos usan el mismo fondo. Cámbialo a "Light" o "Dark" para elegir un fondo distinto para cada modo; por ejemplo, un cuadro durante el día y un paisaje a la luz de la luna por la noche.
 
 El modo claro u oscuro se configura en la parte superior del panel: seguir al sistema, siempre claro o siempre oscuro, para toda la extensión o solo para la nueva pestaña.
 
@@ -56,9 +67,13 @@ En la sección Style de los ajustes de Appearance, cambia Material de Default a 
 | --- | --- |
 | Default | El aspecto de siempre de Lumno |
 | Acrylic | Un desenfoque suave sobre un tono translúcido |
-| Liquid glass | Un cristal más limpio; los bordes del cuadro de búsqueda y de sus resultados curvan el fondo como una lente |
+| Liquid glass | Un cristal más limpio cuyos bordes curvan el fondo como un cristal grueso, con un suave brillo en el borde interior |
 
-Con un material de cristal activado, también puedes ajustar Material theme. Auto sigue el modo claro u oscuro de la nueva pestaña, pero usa material oscuro sobre fondos más oscuros para que el texto se lea bien; Light o Dark fija el material y la nueva pestaña en ese modo, con el fondo correspondiente.
+Con un material de cristal, "Adapt material to wallpaper" está activado por defecto: en modo claro, el material se oscurece sobre fondos más oscuros para que el texto siga siendo legible. Si lo desactivas, el material sigue siempre el modo claro u oscuro de la nueva pestaña.
+
+Con "Liquid glass" también puedes ajustar "Tint opacity", por separado para el tema claro y el oscuro, de 0 a 150 % (100 % por defecto). Los valores bajos dejan el cristal más limpio y atenúan también el brillo del borde; al 0 % solo quedan el desenfoque, el borde y la sombra. Lo ajustes como lo ajustes, Lumno mantiene en cada superficie de cristal el tono suficiente, según el fondo que tenga detrás, para que el texto se lea. Ambos ajustes también están en Appearance → New Tab en los ajustes de Lumno.
+
+![La sección Style de los ajustes de Appearance con "Liquid glass" elegido, seguida del interruptor "Adapt material to wallpaper" y de los controles "Tint opacity" claro y oscuro](nt-glass-tint "Tint opacity para Liquid glass")
 
 Los dos materiales de cristal están en fase beta y lucen mejor sobre un fondo. Firefox muestra el acabado de cristal, pero sin la curvatura de los bordes.
 

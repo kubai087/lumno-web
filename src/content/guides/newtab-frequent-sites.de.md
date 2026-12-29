@@ -6,7 +6,7 @@ Standardmäßig zeigen die Karten unten deine meistbesuchten Websites. Klicke au
 
 ![Karten der meistbesuchten Seiten unten im neuen Tab: GitHub, Material, Figma und Mozilla](nt-recent "Meistbesucht")
 
-Um stattdessen die zuletzt besuchten Websites anzuzeigen, bewege den Mauszeiger oben links auf „Most Visited“ und klicke auf „Recent“, sobald es daneben erscheint.
+Um stattdessen die zuletzt besuchten Websites anzuzeigen, bewege den Mauszeiger oben links auf „Most Visited“ und klicke auf „Recent“, sobald es daneben erscheint. Sobald deine [Read-later](../read-later/)-Liste Seiten enthält, erscheint dort auch „Read later“: Die Karten zeigen dann deine zuletzt gespeicherten Seiten, und „Show all“ öffnet die ganze Liste in der Seitenleiste.
 
 ## Reihen und Ausblenden der Karten {#card-rows}
 
@@ -16,7 +16,7 @@ Wie viele Reihen mit Website-Karten angezeigt werden, legst du im Abschnitt „S
 
 - Ziehe den Regler auf eine oder zwei Reihen. Standardmäßig ist es eine Reihe.
 - Ziehe ihn auf 0, um die Website-Karten auszuschalten. Dann zeigt der neue Tab unten keine dieser Websites mehr an.
-- Neben dem Regler wechselst du zwischen „Show Recent“ und „Show Most Visited“, wie in der Überschrift der Karten.
+- Neben dem Regler wechselst du zwischen „Show Recent“, „Show Most Visited“ und „Read later“, wie in der Überschrift der Karten.
 
 Möchtest du nur eine einzelne Website ausblenden, klicke mit der rechten Maustaste auf ihre Karte und wähle „Remove“. Sobald du die Website erneut besuchst, erscheint sie wieder; eine angeheftete Karte wird dabei auch gelöst. Soll eine Website dauerhaft weder im neuen Tab noch in den Suchergebnissen auftauchen, füge sie in den Einstellungen von Lumno zur „Blacklist“ hinzu.
 

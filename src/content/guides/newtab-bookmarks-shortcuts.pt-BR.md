@@ -13,7 +13,7 @@ A fileira de ícones abaixo da caixa de pesquisa mostra seus atalhos. Quando voc
 3. Escolha um ícone: um ícone incluído, um ícone on-line ou uma imagem sua (recomenda-se uma imagem quadrada de pelo menos 128 × 128 px).
 4. Clique em Salvar.
 
-Você também pode adicionar a página em que está: clique com o botão direito em uma área vazia da página e escolha Add to Lumno New Tab shortcuts, ou clique no ícone do Lumno na barra de ferramentas e escolha Add shortcut no [pop-up](../install/#toolbar-popup). A página é adicionada ao fim do seu último grupo de atalhos.
+Você também pode adicionar a página em que está: clique com o botão direito em uma área vazia da página e escolha Add to Lumno New Tab shortcuts, ou clique no ícone do Lumno na barra de ferramentas e escolha Add shortcut no [pop-up](../install/#toolbar-popup). A página é adicionada ao fim do seu último grupo de atalhos. Se não precisar dessa opção no menu de contexto, desative "Show “Add to shortcuts” in the page context menu" em General → New Tab Settings nas configurações do Lumno; o botão do pop-up continua disponível.
 
 ### Fundo dos ícones
 
@@ -24,8 +24,9 @@ Na caixa de edição de um atalho, você pode desativar "Add a background to irr
 ### Organizar os atalhos
 
 - Clique com o botão direito em um atalho para editá-lo ou removê-lo. Se você remover um atalho por engano, use o atalho de teclado indicado no aviso para desfazer.
-- Arraste os atalhos para reordená-los. Se você soltar um atalho sobre os favoritos, ele se torna um favorito. Você também pode selecionar um atalho com `Tab` e pressionar `⌥ ←` ou `⌥ →` para movê-lo uma posição.
-- O número de atalhos por fileira, o tamanho dos ícones (até 112), o espaçamento, a ampliação estilo Dock e o botão "+" são definidos na seção Shortcuts das configurações de Appearance da nova guia, ou nas configurações do Lumno, em Appearance → New Tab. Para ocultar o "+" diretamente, clique nele e escolha "Hide".
+- Arraste os atalhos para reordená-los. Se você soltar um atalho sobre os favoritos, ele se torna um favorito. Você também pode selecionar um atalho com `Tab` e pressionar `⌥ ←` ou `⌥ →` para movê-lo uma posição. Em uma tela sensível ao toque, mantenha um atalho pressionado por cerca de 0,35 segundo antes de arrastar; se deslizar logo, a página rola.
+- O número de atalhos por fileira, Shortcut size (até 112), Icon size, o espaçamento, a ampliação estilo Dock e o botão "+" são definidos na seção Shortcuts das configurações de Appearance da nova guia, ou nas configurações do Lumno, em Appearance → New Tab. Para ocultar o "+" diretamente, clique nele e escolha "Hide".
+- Icon size define quanto do fundo um ícone ocupa, de 30% a 100%, para ícones de sites, ícones enviados e ícones de pastas. Shortcut size define o tamanho do atalho inteiro.
 - Você pode adicionar até 200 atalhos.
 - Se você não precisa dos atalhos, desative Shortcuts no mesmo lugar para remover a fileira de ícones abaixo da caixa de pesquisa.
 
@@ -39,9 +40,13 @@ Quando os atalhos forem muitos, separe-os em grupos por uso, como Trabalho, IA e
 2. Digite um nome para o grupo e clique em Salvar. O nome é opcional: um grupo sem nome serve apenas para começar uma nova fileira.
 
 - Passe o ponteiro sobre o título de um grupo e clique em "···", à direita, para renomear o grupo, adicionar um site a ele ou movê-lo para cima ou para baixo. Você também pode clicar duas vezes em um título para renomeá-lo.
-- Arraste o título de um grupo para mudar a ordem dos grupos. Arraste um atalho para outro grupo para movê-lo para lá.
+- Arraste o título de um grupo, ou o espaço vazio em volta dos ícones, para mudar a ordem dos grupos. Arraste um atalho para outro grupo para movê-lo para lá.
 - "Delete group" passa os sites do grupo para o grupo de cima. "Delete group and sites" pede confirmação e depois exclui os dois. Pressione `⌘ Z` para desfazer qualquer uma das ações.
 - Você pode criar até 20 grupos.
+
+Se os seus grupos forem pequenos, ative "Auto-fill rows with groups" na seção Shortcuts das configurações de Appearance da nova guia: os grupos ficam lado a lado sempre que uma fileira tiver espaço, em vez de cada um ocupar uma fileira. A opção vem desativada e também fica em Appearance → New Tab nas configurações do Lumno.
+
+![Com "Auto-fill rows with groups" ativado, os grupos Work, AI e Everyday ficam lado a lado em uma fileira](nt-groups-row "Grupos lado a lado")
 
 ## Pastas de atalhos {#shortcut-folders}
 
@@ -52,7 +57,7 @@ Quando os atalhos se acumularem, agrupe-os em pastas, como os apps na tela inici
 - A nova pasta é salva no fim da barra de favoritos do navegador e fica no lugar do atalho sobre o qual você soltou. Pressione `⌘ Z` para desfazer.
 - Arraste um atalho até uma pasta para colocá-lo nela. Você também pode arrastar uma pasta da área de favoritos para os atalhos.
 - Clique em uma pasta para ver os sites dela e clique de novo para fechá-la.
-- Clique com o botão direito em um site da pasta e escolha Edit para dar um ícone a ele, como em um atalho. O ícone fica salvo apenas neste dispositivo.
+- Clique com o botão direito em um site da pasta e escolha Edit para dar um ícone a ele, como em um atalho. Veja "Ícones de favoritos" abaixo.
 - Clique com o botão direito em uma pasta para abrir todas as páginas dela em um novo grupo de guias, renomeá-la, mudar a cor ou removê-la dos atalhos. A pasta continua na sua barra de favoritos.
 
 ## Favoritos {#bookmarks}
@@ -64,8 +69,17 @@ A área de favoritos mostra o conteúdo da barra de favoritos do navegador. Quan
 - Clique com o botão direito em uma pasta para mudar a cor dela. A pasta também aparece com essa cor nos menus.
 - Clique com o botão direito em uma pasta e escolha "Open in new tab group" para abrir todas as páginas dela de uma vez, reunidas em um mesmo grupo de guias.
 - Clique com o botão direito em um favorito ou uma pasta e escolha "Add to shortcuts" para adicioná-lo ao fim do seu último grupo de atalhos. O favorito continua onde está. Se ele já estiver entre os seus atalhos, o menu mostra "Already in shortcuts".
-- Clique no ícone de favoritos para abrir o gerenciador de favoritos do navegador.
+- Clique no botão de favoritos, no canto superior direito da área de favoritos, para abrir o gerenciador de favoritos do navegador.
 - Por padrão, atalhos e favoritos abrem na guia atual. Para abri-los em uma nova guia, marque cada um nas configurações do Lumno, em General → New Tab Settings → Open in a new tab when clicked. Clicar segurando `⇧` abre aquele item do outro jeito só daquela vez; clicar segurando `⌘` ou com o botão do meio sempre abre em segundo plano.
+
+## Ícones de favoritos {#bookmark-icons}
+
+Favoritos também podem ter ícones próprios, como os atalhos: clique com o botão direito em um favorito, escolha Edit e, em Icon source, escolha um ícone integrado, um serviço de ícones de terceiros (Gstatic ou Favicon.is), o cache do navegador ou um ícone próprio que você enviar. Se não escolher nenhum, o favorito mantém o ícone que tinha, e você sempre pode voltar a ele.
+
+![A janela de edição de um favorito: abaixo do nome e do endereço, o menu Icon source e, embaixo, o ícone atual com um botão Refresh](nt-bookmark-icon "Escolher um ícone para um favorito")
+
+- Cada endereço tem um único ícone: o mesmo site mostra o mesmo ícone nos atalhos, nos favoritos e nas pastas. Mude ou redefina em um lugar e ele muda em todos.
+- Os ícones de favoritos não vão pela sincronização do navegador. Eles acompanham a [sincronização WebDAV](../sync/#webdav) e as configurações exportadas.
 
 ## Layouts de favoritos {#bookmark-layouts}
 

@@ -20,7 +20,7 @@
 
 ## 选择 AI 和打开方式 {#provider}
 
-- 优先 Provider：选择默认使用的 AI，可选 ChatGPT、Gemini、豆包、千问、元宝、MiniMax、DeepSeek 和 Kimi。
+- 优先 Provider：选择默认使用的 AI，可选 ChatGPT、Gemini、豆包、千问、元宝、MiniMax、DeepSeek、Kimi、Copilot、Grok、Qwen Chat、Google AI Studio 和蚂蚁阿福。
 - 在后台查询：开启后，AI 网页会在后台标签页中打开，不打断当前阅读，这些标签页会统一归入「AI 查询」标签页组。
 
 ## 隐私 {#privacy}

@@ -22,6 +22,7 @@ Une fois Lumno installé, le nouvel onglet de Chrome et d'Edge affiche la page d
 
 ## Autres fonctions {#more}
 
+- [Read later](../read-later/) : enregistrez une page ou un lien maintenant et lisez-les plus tard depuis le panneau latéral du navigateur, classés par date d'enregistrement.
 - [Actions rapides sur la sélection](../selection-actions/) (Selection quick actions) : sélectionnez un passage pour demander à l'IA d'y répondre, de le traduire, de l'expliquer ou de le résumer. Le bouton n'apparaît que lorsque Lumno estime que le texte a besoin d'aide. Désactivé par défaut ; vous pouvez l'activer dans la section Labs des réglages.
 - [Aperçu des liens](../link-preview/) : cliquez sur un lien en maintenant `⇧` enfoncée pour le consulter dans une petite fenêtre au-dessus de la page, sans ouvrir de nouvel onglet.
 - [Capture web](../web-clip/) : découpez une partie d'une page et affichez-la dans une fenêtre flottante en image dans l'image.
@@ -35,6 +36,6 @@ Chacune de ces fonctions peut être activée ou désactivée séparément dans l
 - Gratuit et open source : Lumno est publié sous licence GPL-3.0, et tout le code est disponible sur [GitHub](https://github.com/kubai087/lumno-extension).
 - Aucun compte requis : Lumno ne demande pas d'inscription et n'utilise aucun serveur. Vos données de navigation restent dans votre navigateur. Pour en savoir plus, consultez la [Politique de confidentialité](/fr/privacy/).
 - Aucun changement de navigateur : vous disposez d'une barre de commande inspirée d'Arc dans Chrome, Edge ou Dia.
-- Multilingue : l'interface est disponible en anglais, en japonais et en chinois simplifié et traditionnel, et des sites du monde entier sont intégrés.
+- Multilingue : l'interface est disponible en français, anglais, allemand, espagnol, portugais du Brésil, russe, japonais, coréen et chinois simplifié et traditionnel, et des sites du monde entier sont intégrés.
 
 Avant l'installation, vous pouvez également consulter [ce que Lumno ne fait pas](../limitations/).

@@ -11,6 +11,7 @@ Click the Appearance button in the bottom-right corner of the new tab. Appearanc
 | Source | Description |
 | --- | --- |
 | Built-in | Paintings, ink landscapes and illustrations that come with Lumno, in light and dark versions |
+| Dynamic | Solar Gradients, Distant Mountains, Leaf Shadows and Tideline, which change with the time of day (see Dynamic wallpapers below) |
 | Local | Your own JPG, PNG or WebP images, up to 8 MB |
 | Bing | Bing's photo of the day, updated daily or chosen from the past week |
 | Curated | Photos in categories such as nature, water, city, minimal and art; Mix can draw only from the categories you pick, with an optional new photo every day |
@@ -21,13 +22,23 @@ When daily updates are on, a wallpaper you choose yourself stays for the rest of
 
 To see only some kinds of curated photos, open the Mix tab under Curated, click the category menu next to the photo list's heading, and check the categories you want. The photo list and the daily photo then come only from them, and your choice syncs through your browser.
 
+## Dynamic wallpapers {#dynamic}
+
+Choose Dynamic as the source in the Wallpaper section to use one of four wallpapers that change with the time of day: Solar Gradients, Distant Mountains, Leaf Shadows and Tideline. The scene follows your local time, with different light from night through dawn to dusk.
+
+![The Wallpaper section of Appearance settings with Dynamic selected; below the four dynamic wallpapers, a row shows the current time, the time of day and an Auto switch](nt-dynamic "Dynamic wallpapers")
+
+- Dynamic wallpapers serve both light and dark mode, so Dynamic appears as a source only when Mode is set to Shared.
+- Once you choose a dynamic wallpaper, a row below the thumbnails shows the current time and time of day. Drag the slider to hold the scene at a set time, or turn on Auto to follow your local time again. The time you set syncs through your browser, so it stays the same on your other devices and when you switch to another dynamic wallpaper.
+- With your system's Reduce motion on, or Lumno's Motion effects off, the scene stays still. In browsers without WebGL, Tideline shows a still picture.
+
 ## Keep a wallpaper you like {#save-local}
 
 To keep a Bing or curated wallpaper, right-click its thumbnail in the Appearance settings and choose Save to local wallpapers. It's stored with your Local wallpapers, so it no longer depends on the network. You can keep up to 30 local wallpapers; when the library is full, delete some first.
 
 ## Separate wallpapers for light and dark mode {#dark-mode}
 
-"Match light and dark mode" is on by default, so both modes use the same wallpaper. Turn it off to choose a different wallpaper for each mode, such as a painting by day and a moonlit landscape at night.
+Mode in the Wallpaper section is set to Shared by default, so light and dark mode use the same wallpaper. Switch to Light or Dark to choose a wallpaper for each mode, such as a painting by day and a moonlit landscape at night.
 
 You can set light and dark mode itself at the top of the panel: follow the system, or always use light or dark. You can apply it to the whole extension or only to the new tab.
 
@@ -56,9 +67,13 @@ In the Style section of Appearance settings, change Material from Default to Acr
 | --- | --- |
 | Default | Lumno's original look |
 | Acrylic | A soft blur over a translucent tint |
-| Liquid glass | Clearer glass; the edges of the search box and its results bend the wallpaper behind them like a lens |
+| Liquid glass | Clearer glass whose edges bend the wallpaper behind them like thick glass, with a soft light along the inside of the rim |
 
-With a glass material on, you can also set Material theme. Auto follows the new tab's light or dark mode, but switches to dark material over darker wallpapers to keep text legible; Light or Dark fixes the material and holds the new tab in that mode, with that mode's wallpaper.
+With a glass material on, Adapt material to wallpaper is on by default: in light mode, the material turns dark over darker wallpapers to keep text legible. Turn it off, and the material always matches the new tab's light or dark mode.
+
+With Liquid glass, you can also set Tint opacity, separately for the light and dark themes, from 0 to 150% (100% by default). Lower values are clearer, and the light along the rim fades with them; at 0%, only the blur, the edge and the shadow remain. However you set it, Lumno keeps enough tint on each pane of glass, judged by the wallpaper behind it, for text to stay legible. Both settings are also under Appearance → New Tab in Lumno's settings.
+
+![The Style section of Appearance settings with Liquid glass chosen, followed by the Adapt material to wallpaper switch and Tint opacity sliders for light and dark](nt-glass-tint "Tint opacity for Liquid glass")
 
 Both glass materials are in beta and look best over a wallpaper. Firefox shows the glass finish without the bending at the edges.
 

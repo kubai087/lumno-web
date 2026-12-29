@@ -11,9 +11,28 @@ Hasta ahora, para buscar en GitHub había que abrir primero GitHub y después us
 
 Para volver a una búsqueda normal, pulsa `Esc`.
 
+## Entrar en la búsqueda en el sitio con Espacio {#space-key}
+
+Si `Tab` no te resulta cómodo, cambia "Site search key" a "Space" en General → Shortcut Settings de los ajustes de Lumno. Con Espacio:
+
+- Escribe un atajo de sitio y pulsa la barra espaciadora para iniciar la búsqueda en el sitio; `Tab` pasa a servir solo para completar sugerencias.
+- Pulsa `⌫` justo después para recuperar lo que escribiste y seguir con una frase normal que empiece por un atajo.
+- Con un ámbito de búsqueda elegido, la barra espaciadora en el cuadro vacío abre el panel de ámbito de búsqueda. Si ya hay texto, escribe un espacio, y `Tab` abre el panel.
+- Un espacio que pulses mientras eliges caracteres en un método de entrada no se ve afectado.
+
+## Empezar con un buscador ya elegido {#prefill}
+
+Si usas siempre el mismo buscador o una de tus búsquedas personalizadas, elígelo en "Search engine set in the search box", en General → Search Result Settings de los ajustes de Lumno. Las nuevas pestañas y la barra de comandos se abren con ese buscador ya a la izquierda del cuadro, listo para escribir. Por defecto es "None (default search engine)".
+
+![El cuadro de búsqueda de la nueva pestaña se abre con una etiqueta de Google ya a la izquierda, sin texto escrito](nt-prefill "Un buscador ya elegido en el cuadro de búsqueda")
+
+- Pulsa `⌫` en el cuadro vacío para quitarlo y usar tu buscador predeterminado.
+- Una dirección web completa escrita bajo el buscador elegido se abre directamente; la búsqueda con ese buscador queda en la segunda fila.
+- Activa "Reopen the search box with the last site search" en el mismo lugar y, después de buscar con una búsqueda en el sitio o una búsqueda combinada, el siguiente cuadro de búsqueda se abrirá con ella. Entrar en una búsqueda en el sitio sin buscar no se recuerda; quítala del cuadro o desactiva la opción para que se olvide. Esta opción tiene prioridad sobre el buscador elegido para el cuadro.
+
 ## Atajos de sitios {#shortcuts}
 
-Lumno incluye 47 atajos de búsqueda; en la tabla siguiente se muestran algunos. Si no recuerdas un atajo, también puedes escribir el nombre del sitio, por ejemplo `github` o `youtube`.
+Lumno incluye 53 atajos de búsqueda; en la tabla siguiente se muestran algunos. Si no recuerdas un atajo, también puedes escribir el nombre del sitio, por ejemplo `github` o `youtube`.
 
 | Sitio | Atajo |
 | --- | --- |
@@ -40,6 +59,7 @@ Escribe el atajo de la IA, pulsa `Tab`, escribe tu pregunta y pulsa Intro. Lumno
 | Perplexity | `pplx` |
 | DeepSeek | `ds` |
 | Kimi | `kimi` |
+| Ant Afu | `af` |
 
 ![El cuadro muestra ChatGPT a la izquierda con una pregunta sobre alternativas a la barra de comandos de Arc, listo para abrir ChatGPT](ai "Escribir gpt y pulsar Tab para enviar la pregunta a ChatGPT")
 

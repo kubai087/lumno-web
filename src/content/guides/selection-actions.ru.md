@@ -20,7 +20,7 @@
 
 ## Выбор ИИ и способа открытия {#provider}
 
-- Preferred provider: выберите ИИ, например ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek или Kimi.
+- Preferred provider: выберите ИИ, например ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek, Kimi, Copilot, Grok, Qwen Chat, Google AI Studio или Ant Afu.
 - Search in the background: если параметр включён, страница ИИ открывается в фоновой вкладке и не прерывает чтение, а такие вкладки собираются в группу «AI Search».
 
 ## Конфиденциальность {#privacy}

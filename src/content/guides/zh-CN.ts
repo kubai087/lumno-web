@@ -79,7 +79,7 @@ const content: GuideLocaleContent = {
     faq: {
       pageTitle: "Lumno 常见问题：快捷键、受限页面、新标签页与数据同步｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 的常见问题：默认快捷键和修改方法、快捷键没有反应怎么办、能否搭配其他新标签页扩展、支持哪些浏览器、Firefox 版有什么不同、设置如何同步，以及是否上传浏览数据。",
+        "Lumno 的常见问题：快捷键和修改方法、快捷键没有反应怎么办、图标风格、能否搭配其他新标签页扩展、支持哪些浏览器、抖音提示高危插件、设置如何同步，以及是否上传浏览数据。",
       keywords: ["Lumno 常见问题", "Lumno FAQ", "Chrome 扩展快捷键没反应", "新标签页插件冲突", "Lumno 收费吗"],
       title: "常见问题",
       navTitle: "常见问题",
@@ -120,7 +120,7 @@ const content: GuideLocaleContent = {
     sync: {
       pageTitle: "同步设置：用浏览器同步和 WebDAV 在多台电脑间同步 Lumno｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 的设置通过浏览器自带的同步功能同步；开启 WebDAV 后，快捷方式图标、自定义壁纸和名句库也能同步，支持坚果云、NAS 和自建服务器，附坚果云填写方法。",
+        "Lumno 的设置通过浏览器自带的同步功能同步；开启 WebDAV 后，图标、自定义壁纸、名句库和稍后再读列表也能同步。也可以导出包含图片的配置文件，附坚果云填写方法。",
       keywords: ["Lumno 同步", "WebDAV 同步", "坚果云 WebDAV", "Chrome 扩展同步设置", "新标签页同步"],
       title: "同步设置",
       navTitle: "同步设置",
@@ -157,7 +157,7 @@ const content: GuideLocaleContent = {
     "site-search": {
       pageTitle: "站内搜索：输入简称按 Tab，在 GitHub、B 站、知乎中直接搜索｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 内置 47 个搜索入口：输入 gh、bb、zh 等简称后按 Tab，可以直接在 GitHub、Bilibili、知乎中搜索，也可以把问题直接发给 ChatGPT、DeepSeek、Kimi、豆包。包含简称列表。",
+        "Lumno 内置 53 个搜索入口：输入 gh、bb、zh 等简称后按 Tab 或空格，直接在 GitHub、Bilibili、知乎中搜索，或把问题发给 ChatGPT、DeepSeek。可预填常用搜索引擎，附简称列表。",
       keywords: ["Chrome 站内搜索", "Tab 键站内搜索", "浏览器搜索快捷方式", "快速搜索 GitHub", "DeepSeek 快捷提问", "自定义搜索引擎", "搜索源排序"],
       title: "站内搜索和 AI 提问",
       navTitle: "站内搜索和 AI 提问",
@@ -165,7 +165,7 @@ const content: GuideLocaleContent = {
         {
           question: "支持哪些网站？",
           answer:
-            "内置 47 个：11 个搜索引擎，11 个 AI 和 AI 搜索（如 ChatGPT、DeepSeek、Kimi、Perplexity），以及 GitHub、YouTube、Bilibili、知乎、小红书等 24 个网站，还有 Lumno 帮助中心。也可以添加自定义网站。",
+            "内置 53 个：12 个搜索引擎，16 个 AI 和 AI 搜索（如 ChatGPT、DeepSeek、Kimi、Perplexity），以及 GitHub、YouTube、Bilibili、知乎、小红书等 24 个网站，还有 Lumno 帮助中心。也可以添加自定义网站。",
         },
         {
           question: "站内搜索会经过 Lumno 的服务器吗？",
@@ -184,16 +184,16 @@ const content: GuideLocaleContent = {
     "newtab-wallpaper": {
       pageTitle: "新标签页壁纸：名画、Bing 每日壁纸、本地图片和滤镜｜Lumno 帮助中心",
       pageDescription:
-        "更换 Lumno 新标签页的壁纸：内置名画与插画、Bing 每日壁纸、精选摄影或本地图片，可调整遮罩和滤镜，为浅色和深色模式分别设置，还有玻璃材质可选。",
-      keywords: ["新标签页壁纸", "Chrome 新标签页壁纸", "Bing 每日壁纸", "新标签页插件", "液态玻璃", "亚克力"],
+        "更换 Lumno 新标签页的壁纸：内置名画、随时间变化的动态壁纸、Bing 每日壁纸、精选摄影或本地图片，可调整遮罩和滤镜，为深浅模式分别设置，还可调整液态玻璃的着色。",
+      keywords: ["新标签页壁纸", "动态壁纸", "Chrome 新标签页壁纸", "Bing 每日壁纸", "新标签页插件", "液态玻璃", "亚克力"],
       title: "更换壁纸",
       navTitle: "更换壁纸",
     },
     "newtab-bookmarks-shortcuts": {
       pageTitle: "新标签页的快捷方式和书签：添加、分组与三种书签布局｜Lumno 帮助中心",
       pageDescription:
-        "在 Lumno 新标签页添加网站快捷方式、自定义图标、分组并合并成文件夹，用多层文件夹、多级列表或顶部书签栏查看书签，还可以调整行数或隐藏书签。",
-      keywords: ["新标签页快捷方式", "快捷方式分组", "新标签页书签", "Chrome 书签栏", "书签文件夹", "隐藏新标签页书签"],
+        "在 Lumno 新标签页添加网站快捷方式、自定义图标、分组并排或合并成文件夹，为书签选择图标，用多层文件夹、多级列表或顶部书签栏查看书签，还可调整行数或隐藏书签。",
+      keywords: ["新标签页快捷方式", "快捷方式分组", "书签图标", "新标签页书签", "Chrome 书签栏", "书签文件夹", "隐藏新标签页书签"],
       title: "快捷方式和书签",
       navTitle: "快捷方式和书签",
     },
@@ -220,6 +220,24 @@ const content: GuideLocaleContent = {
       keywords: ["新标签页扩展冲突", "Chrome 新标签页被扩展接管", "只用 Lumno 命令栏", "Momentum", "WeTab", "Infinity 新标签页"],
       title: "搭配其他新标签页扩展",
       navTitle: "搭配其他新标签页扩展",
+    },
+    "read-later": {
+      pageTitle: "稍后再读：把网页存进侧边栏，有空再看｜Lumno 帮助中心",
+      pageDescription:
+        "用 Lumno 的稍后再读，从右键菜单、工具栏弹窗或命令栏的 /later 存入网页，在浏览器侧边栏中按时间查看、批量打开和移除，最多 500 个页面，可通过 WebDAV 同步。",
+      keywords: ["稍后再读", "稍后阅读插件", "浏览器侧边栏阅读列表", "Chrome 阅读清单", "网页收藏稍后看"],
+      title: "稍后再读",
+      navTitle: "稍后再读",
+      faq: [
+        {
+          question: "打开过的页面会自动从列表中删除吗？",
+          answer: "不会。打开过的页面只会标为已读，仍留在列表中，需要你点击「读完，移除」才会移除；误删时可以按 ⌘Z（Windows 为 Ctrl+Z）撤回。",
+        },
+        {
+          question: "稍后再读列表会同步到其他电脑吗？",
+          answer: "列表保存在本机，不通过浏览器同步。开启 WebDAV 同步后，各台设备上的列表会合并；导出配置时也会一并带上。",
+        },
+      ],
     },
     "selection-actions": {
       pageTitle: "划词快捷操作：选中文字，让 AI 解释、翻译或总结｜Lumno 帮助中心",

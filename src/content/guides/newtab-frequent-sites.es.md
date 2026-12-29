@@ -6,7 +6,7 @@ De forma predeterminada, las tarjetas de la parte inferior muestran tus sitios m
 
 ![Tarjetas de sitios más visitados en la parte inferior de la nueva pestaña: GitHub, Material, Figma y Mozilla](nt-recent "Más visitados")
 
-Para ver los sitios visitados recientemente, coloca el puntero sobre "Most Visited", en la esquina superior izquierda de las tarjetas, y haz clic en "Recent" cuando aparezca a su lado.
+Para ver los sitios visitados recientemente, coloca el puntero sobre "Most Visited", en la esquina superior izquierda de las tarjetas, y haz clic en "Recent" cuando aparezca a su lado. Cuando tu lista de [Read later](../read-later/) tiene páginas, también aparece "Read later": las tarjetas muestran entonces las páginas que guardaste por última vez, y "Show all" abre la lista completa en el panel lateral.
 
 ## Filas y desactivar las tarjetas {#card-rows}
 
@@ -16,7 +16,7 @@ Para elegir cuántas filas de tarjetas de sitios se muestran, usa la sección Si
 
 - Arrastra el control deslizante para mostrar una fila o dos. El valor predeterminado es una fila.
 - Arrástralo hasta 0 para desactivar las tarjetas de sitios. La parte inferior de la nueva pestaña deja de mostrar estos sitios.
-- Junto al control deslizante puedes cambiar entre "Show Recent" y "Show Most Visited", las mismas opciones del título de las tarjetas.
+- Junto al control deslizante puedes cambiar entre "Show Recent", "Show Most Visited" y "Read later", las mismas opciones del título de las tarjetas.
 
 Para ocultar solo un sitio, haz clic con el botón derecho en su tarjeta y elige "Remove". El sitio vuelve a aparecer la próxima vez que lo visites, y si la tarjeta estaba fijada, también deja de estarlo. Para que un sitio no aparezca nunca en la nueva pestaña ni en los resultados de búsqueda, añádelo a la "Blacklist" en los ajustes de Lumno.
 

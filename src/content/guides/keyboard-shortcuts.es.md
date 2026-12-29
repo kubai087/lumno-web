@@ -58,10 +58,11 @@ Mientras mantienes pulsada `⇧`, `⌥` o `⌘`, la indicación a la derecha de 
 | Tecla | Acción |
 | --- | --- |
 | `Tab` | Completar una sugerencia; después de un atajo de sitio, iniciar la búsqueda en el sitio; con el cuadro vacío, buscar solo en las pestañas abiertas; tras seleccionar una página con las flechas, poner su dirección en el cuadro para editarla |
+| Barra espaciadora | Con "Site search key" en "Space", iniciar la búsqueda en el sitio después de un atajo; `Tab` pasa a servir solo para completar. Consulta [Entrar en la búsqueda en el sitio con Espacio](../site-search/#space-key) |
 | `Tab` `Tab` | Con el cuadro vacío, abrir el panel de ámbitos de búsqueda; si ya hay un ámbito elegido, basta con pulsar una vez |
 | `⌥ ↑` `⌥ ↓` | Volver a lo que escribiste antes o después |
 | `⌘ Z` `⌘ ⇧ Z` | Con el panel de ámbitos de búsqueda abierto, deshacer o rehacer un cambio en el orden de las fuentes de búsqueda |
-| `⌫` | Con el cuadro vacío, salir de la búsqueda en el sitio, del ámbito de búsqueda o de la búsqueda en pestañas abiertas |
+| `⌫` | Con el cuadro vacío, salir de la búsqueda en el sitio, del ámbito de búsqueda o de la búsqueda en pestañas abiertas, o quitar el buscador elegido para el cuadro |
 | `Esc` | Salir de la búsqueda en el sitio, del ámbito de búsqueda o de la búsqueda en pestañas abiertas |
 | `Esc` o clic fuera de la barra de comandos | Cerrar la barra de comandos |
 
@@ -79,6 +80,7 @@ El cuadro de búsqueda de la nueva pestaña usa las mismas teclas que la barra d
 | `⌘ Z` | Deshacer tu último cambio en los accesos directos o marcadores, como quitar, mover, crear una carpeta o eliminar un grupo |
 | `⌘ ⇧ Z` | Rehacer lo que acabas de deshacer |
 | `Esc` | Cancelar mientras arrastras un acceso directo o un marcador |
+| Clic en la página o cualquier tecla | Terminar al momento la animación de entrada de la nueva pestaña, con todo en su sitio |
 
 ## Teclas del selector de pestañas {#switcher-keys}
 
@@ -92,6 +94,17 @@ El cuadro de búsqueda de la nueva pestaña usa las mismas teclas que la barra d
 | `Esc` o clic fuera del selector | Cerrar el selector y seguir en la pestaña actual |
 
 Si has cambiado el atajo del selector, mantén pulsada la tecla modificadora de tu propio atajo.
+
+## Teclas de la lista de Read later {#read-later-keys}
+
+| Tecla o clic | Acción |
+| --- | --- |
+| Clic en una página | Abrirla y marcarla como leída; se queda en la lista |
+| `⌘` + clic o clic con el botón central | Abrirla en una pestaña en segundo plano |
+| `⌘ Z` | Recuperar la página que acabas de quitar; pulsa de nuevo para las anteriores |
+| `⌘ ⇧ Z` | Volver a quitar la página recuperada |
+
+Más información en [Read later](../read-later/).
 
 ## Teclas del recorte web {#web-clip-keys}
 

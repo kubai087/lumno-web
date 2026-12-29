@@ -1,11 +1,11 @@
 {
   "en/ai": [
     1440,
-    485
+    735
   ],
   "en/clip-command": [
     1440,
-    485
+    735
   ],
   "en/clip-picker": [
     1440,
@@ -29,7 +29,7 @@
   ],
   "en/modemenu": [
     1440,
-    939
+    977
   ],
   "en/newtab": [
     1440,
@@ -38,6 +38,10 @@
   "en/nt-appearance": [
     1440,
     900
+  ],
+  "en/nt-bookmark-icon": [
+    1000,
+    1088
   ],
   "en/nt-bookmarks": [
     1440,
@@ -59,13 +63,29 @@
     1440,
     900
   ],
+  "en/nt-dynamic": [
+    1440,
+    900
+  ],
   "en/nt-glass": [
     1440,
     900
   ],
+  "en/nt-glass-tint": [
+    1440,
+    900
+  ],
+  "en/nt-groups-row": [
+    1440,
+    496
+  ],
   "en/nt-layout-settings": [
     1440,
     609
+  ],
+  "en/nt-prefill": [
+    1440,
+    468
   ],
   "en/nt-recent": [
     1440,
@@ -73,7 +93,7 @@
   ],
   "en/nt-shortcut-folder": [
     1440,
-    768
+    741
   ],
   "en/nt-shortcut-groups": [
     1440,
@@ -93,11 +113,23 @@
   ],
   "en/opentabs": [
     1440,
-    742
+    846
+  ],
+  "en/rl-newtab": [
+    1440,
+    311
+  ],
+  "en/rl-panel": [
+    760,
+    1440
+  ],
+  "en/rl-settings": [
+    1438,
+    390
   ],
   "en/search": [
     1440,
-    918
+    975
   ],
   "en/shortcuts": [
     1440,
@@ -109,7 +141,7 @@
   ],
   "en/sitesearch": [
     1440,
-    485
+    735
   ],
   "en/switcher": [
     1440,
@@ -117,7 +149,7 @@
   ],
   "en/uc-research": [
     1440,
-    652
+    902
   ],
   "en/uc-selection": [
     1440,
@@ -129,15 +161,15 @@
   ],
   "en/uc-tabs": [
     1440,
-    742
+    902
   ],
   "ja/ai": [
     1440,
-    486
+    735
   ],
   "ja/clip-command": [
     1440,
-    486
+    735
   ],
   "ja/clip-picker": [
     1440,
@@ -161,7 +193,7 @@
   ],
   "ja/modemenu": [
     1440,
-    937
+    977
   ],
   "ja/newtab": [
     1440,
@@ -170,6 +202,10 @@
   "ja/nt-appearance": [
     1440,
     900
+  ],
+  "ja/nt-bookmark-icon": [
+    1000,
+    1088
   ],
   "ja/nt-bookmarks": [
     1440,
@@ -191,13 +227,29 @@
     1440,
     900
   ],
+  "ja/nt-dynamic": [
+    1440,
+    900
+  ],
   "ja/nt-glass": [
     1440,
     900
   ],
+  "ja/nt-glass-tint": [
+    1440,
+    900
+  ],
+  "ja/nt-groups-row": [
+    1440,
+    496
+  ],
   "ja/nt-layout-settings": [
     1440,
     609
+  ],
+  "ja/nt-prefill": [
+    1440,
+    468
   ],
   "ja/nt-recent": [
     1440,
@@ -205,7 +257,7 @@
   ],
   "ja/nt-shortcut-folder": [
     1440,
-    768
+    741
   ],
   "ja/nt-shortcut-groups": [
     1440,
@@ -225,11 +277,23 @@
   ],
   "ja/opentabs": [
     1440,
-    742
+    846
+  ],
+  "ja/rl-newtab": [
+    1440,
+    312
+  ],
+  "ja/rl-panel": [
+    760,
+    1440
+  ],
+  "ja/rl-settings": [
+    1438,
+    390
   ],
   "ja/search": [
     1440,
-    1005
+    971
   ],
   "ja/shortcuts": [
     1440,
@@ -241,7 +305,7 @@
   ],
   "ja/sitesearch": [
     1440,
-    485
+    735
   ],
   "ja/switcher": [
     1440,
@@ -249,7 +313,7 @@
   ],
   "ja/uc-research": [
     1440,
-    827
+    902
   ],
   "ja/uc-selection": [
     1440,
@@ -261,15 +325,15 @@
   ],
   "ja/uc-tabs": [
     1440,
-    740
+    902
   ],
   "zh-CN/ai": [
     1440,
-    486
+    735
   ],
   "zh-CN/clip-command": [
     1440,
-    486
+    735
   ],
   "zh-CN/clip-picker": [
     1440,
@@ -293,7 +357,7 @@
   ],
   "zh-CN/modemenu": [
     1440,
-    937
+    977
   ],
   "zh-CN/newtab": [
     1440,
@@ -302,6 +366,10 @@
   "zh-CN/nt-appearance": [
     1440,
     900
+  ],
+  "zh-CN/nt-bookmark-icon": [
+    1000,
+    1088
   ],
   "zh-CN/nt-bookmarks": [
     1440,
@@ -323,13 +391,29 @@
     1440,
     900
   ],
+  "zh-CN/nt-dynamic": [
+    1440,
+    900
+  ],
   "zh-CN/nt-glass": [
     1440,
     900
   ],
+  "zh-CN/nt-glass-tint": [
+    1440,
+    900
+  ],
+  "zh-CN/nt-groups-row": [
+    1440,
+    496
+  ],
   "zh-CN/nt-layout-settings": [
     1440,
     611
+  ],
+  "zh-CN/nt-prefill": [
+    1440,
+    468
   ],
   "zh-CN/nt-recent": [
     1440,
@@ -337,7 +421,7 @@
   ],
   "zh-CN/nt-shortcut-folder": [
     1440,
-    768
+    741
   ],
   "zh-CN/nt-shortcut-groups": [
     1440,
@@ -357,15 +441,27 @@
   ],
   "zh-CN/opentabs": [
     1440,
-    742
+    846
   ],
   "zh-CN/pinyin": [
     1440,
-    652
+    846
+  ],
+  "zh-CN/rl-newtab": [
+    1440,
+    311
+  ],
+  "zh-CN/rl-panel": [
+    760,
+    1440
+  ],
+  "zh-CN/rl-settings": [
+    1438,
+    392
   ],
   "zh-CN/search": [
     1440,
-    827
+    968
   ],
   "zh-CN/shortcuts": [
     1440,
@@ -377,7 +473,7 @@
   ],
   "zh-CN/sitesearch": [
     1440,
-    486
+    735
   ],
   "zh-CN/switcher": [
     1440,
@@ -385,7 +481,7 @@
   ],
   "zh-CN/uc-research": [
     1440,
-    652
+    846
   ],
   "zh-CN/uc-selection": [
     1440,
@@ -397,15 +493,15 @@
   ],
   "zh-CN/uc-tabs": [
     1440,
-    740
+    902
   ],
   "zh-TW/ai": [
     1440,
-    486
+    735
   ],
   "zh-TW/clip-command": [
     1440,
-    486
+    735
   ],
   "zh-TW/clip-picker": [
     1440,
@@ -429,7 +525,7 @@
   ],
   "zh-TW/modemenu": [
     1440,
-    937
+    977
   ],
   "zh-TW/newtab": [
     1440,
@@ -438,6 +534,10 @@
   "zh-TW/nt-appearance": [
     1440,
     900
+  ],
+  "zh-TW/nt-bookmark-icon": [
+    1000,
+    1088
   ],
   "zh-TW/nt-bookmarks": [
     1440,
@@ -459,13 +559,29 @@
     1440,
     900
   ],
+  "zh-TW/nt-dynamic": [
+    1440,
+    900
+  ],
   "zh-TW/nt-glass": [
     1440,
     900
   ],
+  "zh-TW/nt-glass-tint": [
+    1440,
+    900
+  ],
+  "zh-TW/nt-groups-row": [
+    1440,
+    496
+  ],
   "zh-TW/nt-layout-settings": [
     1440,
     611
+  ],
+  "zh-TW/nt-prefill": [
+    1440,
+    468
   ],
   "zh-TW/nt-recent": [
     1440,
@@ -473,7 +589,7 @@
   ],
   "zh-TW/nt-shortcut-folder": [
     1440,
-    768
+    741
   ],
   "zh-TW/nt-shortcut-groups": [
     1440,
@@ -493,11 +609,23 @@
   ],
   "zh-TW/opentabs": [
     1440,
-    740
+    846
+  ],
+  "zh-TW/rl-newtab": [
+    1440,
+    311
+  ],
+  "zh-TW/rl-panel": [
+    760,
+    1440
+  ],
+  "zh-TW/rl-settings": [
+    1438,
+    392
   ],
   "zh-TW/search": [
     1440,
-    918
+    975
   ],
   "zh-TW/shortcuts": [
     1440,
@@ -509,7 +637,7 @@
   ],
   "zh-TW/sitesearch": [
     1440,
-    485
+    735
   ],
   "zh-TW/switcher": [
     1440,
@@ -517,7 +645,7 @@
   ],
   "zh-TW/uc-research": [
     1440,
-    652
+    902
   ],
   "zh-TW/uc-selection": [
     1440,
@@ -529,6 +657,6 @@
   ],
   "zh-TW/uc-tabs": [
     1440,
-    742
+    902
   ]
 }

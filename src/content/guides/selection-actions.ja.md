@@ -20,7 +20,7 @@
 
 ## AI と開き方を選ぶ {#provider}
 
-- 優先プロバイダー：使用する AI を選択します。ChatGPT、Gemini、豆包、千問、元宝、MiniMax、DeepSeek、Kimi から選べます。
+- 優先プロバイダー：使用する AI を選択します。ChatGPT、Gemini、豆包、千問、元宝、MiniMax、DeepSeek、Kimi、Copilot、Grok、Qwen Chat、Google AI Studio、Ant Afu（蚂蚁阿福）から選べます。
 - バックグラウンドで検索：オンにすると、AI のページがバックグラウンドのタブで開くため、読んでいる途中で画面が切り替わりません。これらのタブは「AI 検索」タブグループにまとめられます。
 
 ## プライバシー {#privacy}

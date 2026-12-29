@@ -58,10 +58,11 @@ Solange du `⇧`, `⌥` oder `⌘` gedrückt hältst, passt sich der Hinweis rec
 | Taste | Funktion |
 | --- | --- |
 | `Tab` | Vorschlag vervollständigen; nach einem Seitenkürzel die Seitensuche starten; bei leerem Suchfeld nur offene Tabs durchsuchen; nach Auswahl einer Seite mit den Pfeiltasten ihre Adresse zum Bearbeiten ins Suchfeld übernehmen |
+| Leertaste | Steht „Site search key“ auf „Space“: nach einem Seitenkürzel die Seitensuche starten; `Tab` vervollständigt dann nur. Siehe [Seitensuche mit der Leertaste](../site-search/#space-key) |
 | `Tab` `Tab` | Bei leerem Suchfeld das Suchbereich-Panel öffnen; ist bereits ein Suchbereich ausgewählt, genügt ein Druck |
 | `⌥ ↑` `⌥ ↓` | Zur vorherigen oder nächsten Eingabe wechseln |
 | `⌘ Z` `⌘ ⇧ Z` | Bei geöffnetem Suchbereich-Panel eine Änderung an der Reihenfolge der Suchquellen rückgängig machen oder wiederherstellen |
-| `⌫` | Bei leerem Suchfeld die Seitensuche, den Suchbereich oder die Suche in offenen Tabs beenden |
+| `⌫` | Bei leerem Suchfeld die Seitensuche, den Suchbereich oder die Suche in offenen Tabs beenden oder die voreingestellte Suchmaschine entfernen |
 | `Esc` | Seitensuche, Suchbereich oder Suche in offenen Tabs beenden |
 | `Esc` oder Klick außerhalb der Befehlsleiste | Befehlsleiste schließen |
 
@@ -79,6 +80,7 @@ Im Suchfeld des neuen Tabs gelten dieselben Tasten wie in der Befehlsleiste, auc
 | `⌘ Z` | Die letzte Änderung an Shortcuts oder Lesezeichen rückgängig machen, etwa Entfernen, Verschieben, das Anlegen eines Ordners oder das Löschen einer Gruppe |
 | `⌘ ⇧ Z` | Das gerade Rückgängiggemachte wiederherstellen |
 | `Esc` | Ziehen eines Shortcuts oder Lesezeichens abbrechen |
+| Klick auf die Seite oder eine beliebige Taste | Die Einblendanimation des neuen Tabs sofort beenden, alles steht an seinem Platz |
 
 ## Tasten im Tab-Umschalter {#switcher-keys}
 
@@ -92,6 +94,17 @@ Im Suchfeld des neuen Tabs gelten dieselben Tasten wie in der Befehlsleiste, auc
 | `Esc` oder Klick außerhalb des Umschalters | Umschalter schließen und im aktuellen Tab bleiben |
 
 Wenn du das Tastenkürzel des Umschalters geändert hast, hältst du stattdessen die Sondertaste aus deinem eigenen Kürzel gedrückt.
+
+## Tasten in der Read-later-Liste {#read-later-keys}
+
+| Taste oder Klick | Funktion |
+| --- | --- |
+| Klick auf eine Seite | Seite öffnen und als gelesen markieren; sie bleibt in der Liste |
+| `⌘`-Klick oder Mittelklick | In einem Hintergrund-Tab öffnen |
+| `⌘ Z` | Die eben entfernte Seite zurückholen; erneut drücken für frühere |
+| `⌘ ⇧ Z` | Die eben zurückgeholte Seite wieder entfernen |
+
+Mehr dazu unter [Read later](../read-later/).
 
 ## Tasten bei Web-Clip {#web-clip-keys}
 

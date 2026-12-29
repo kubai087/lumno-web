@@ -20,7 +20,7 @@
 
 ## 選擇 AI 和開啟方式 {#provider}
 
-- 優先 Provider：選擇預設使用的 AI，可選 ChatGPT、Gemini、豆包、千問、元寶、MiniMax、DeepSeek 和 Kimi。
+- 優先 Provider：選擇預設使用的 AI，可選 ChatGPT、Gemini、豆包、千問、元寶、MiniMax、DeepSeek、Kimi、Copilot、Grok、Qwen Chat、Google AI Studio 和螞蟻阿福。
 - 在背景查詢：開啟後，AI 網頁會在背景分頁中開啟，不會打斷目前的閱讀，這些分頁會統一歸入「AI 查詢」分頁群組。
 
 ## 隱私 {#privacy}

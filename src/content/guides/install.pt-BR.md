@@ -29,7 +29,7 @@ Se nada acontecer, consulte as verificações em [Atalhos de teclado](../keyboar
 Clique no ícone do Lumno na barra de ferramentas do navegador para abrir um pequeno pop-up. Se o ícone não aparecer, clique no botão de extensões em forma de peça de quebra-cabeça e fixe o Lumno na barra de ferramentas.
 
 - No topo aparecem o título e o endereço da página atual. Se algum estiver cortado, passe o ponteiro sobre ele para ler por inteiro.
-- Ações da página: Add shortcut adiciona a página aos atalhos da nova guia, e você também pode usar Copy link ou Open command bar. Com o [recorte da web](../web-clip/) ativado nas configurações do Lumno, você pode recortar a página daqui; em uma página com vídeo, pode iniciar o picture-in-picture e configurar o [picture-in-picture automático](../auto-pip/).
+- As ações da página ficam em três grupos. No topo está Open command bar. O segundo grupo salva a página: Add shortcut, Pin to Recent e Add to Read later, além de Open Read later para ver a sua lista do [Read later](../read-later/). O terceiro tem Copy link; com o [recorte da web](../web-clip/) ativado nas configurações do Lumno, você pode recortar a página daqui, e em uma página com vídeo, iniciar o picture-in-picture e configurar o [picture-in-picture automático](../auto-pip/).
 - Abra Quick settings para trocar o tema e ligar ou desligar Match page colors e Show open tabs by default.
 - Na parte de baixo aparecem a versão do Lumno e o status da sincronização WebDAV, com links para Settings, Set shortcuts, Feedback e What's new.
 

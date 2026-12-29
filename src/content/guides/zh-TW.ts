@@ -142,14 +142,14 @@ const content: GuideLocaleContent = {
     "site-search": {
       pageTitle: "站內搜尋：輸入簡稱按 Tab，直接搜尋 GitHub、YouTube｜Lumno 說明中心",
       pageDescription:
-        "Lumno 內建 47 個搜尋入口：輸入 gh、yt、zw 等簡稱後按 Tab，就能直接在 GitHub、YouTube、維基百科中搜尋，也能把問題直接送給 ChatGPT、Gemini、DeepSeek。附簡稱列表。",
+        "Lumno 內建 53 個搜尋入口：輸入 gh、yt、zw 等簡稱後按 Tab，就能直接在 GitHub、YouTube、維基百科中搜尋，也能把問題直接送給 ChatGPT、Gemini、DeepSeek。附簡稱列表。",
       keywords: ["Chrome 站內搜尋", "Tab 鍵站內搜尋", "瀏覽器搜尋捷徑", "快速搜尋 GitHub", "快速問 ChatGPT", "自訂搜尋引擎"],
       title: "站內搜尋和問 AI",
       navTitle: "站內搜尋和問 AI",
       faq: [
         {
           question: "支援哪些網站？",
-          answer: "內建 47 個：11 個搜尋引擎、11 個 AI 和 AI 搜尋（例如 ChatGPT、Gemini、DeepSeek、Perplexity），以及 GitHub、YouTube、維基百科等 24 個網站，還有 Lumno 說明中心。也可以加入自訂網站。",
+          answer: "內建 53 個：12 個搜尋引擎、16 個 AI 和 AI 搜尋（例如 ChatGPT、Gemini、DeepSeek、Perplexity），以及 GitHub、YouTube、維基百科等 24 個網站，還有 Lumno 說明中心。也可以加入自訂網站。",
         },
         { question: "站內搜尋會經過 Lumno 的伺服器嗎？", answer: "不會。Lumno 沒有自己的伺服器，按 Enter 後會直接開啟目標網站的搜尋網址。" },
       ],
@@ -199,6 +199,24 @@ const content: GuideLocaleContent = {
       keywords: ["新分頁擴充功能衝突", "Chrome 新分頁被擴充功能接管", "只用 Lumno 命令列", "Momentum", "Infinity 新分頁"],
       title: "搭配其他新分頁擴充功能",
       navTitle: "搭配其他新分頁擴充功能",
+    },
+    "read-later": {
+      pageTitle: "稍後再讀：把網頁存進側邊欄，有空再看｜Lumno 說明中心",
+      pageDescription:
+        "用 Lumno 的稍後再讀，從右鍵選單、工具列彈出視窗或命令列的 /later 存入網頁，在瀏覽器側邊欄中依時間查看、一次開啟和移除，最多 500 個頁面，可透過 WebDAV 同步。",
+      keywords: ["稍後再讀", "稍後閱讀擴充功能", "瀏覽器側邊欄閱讀清單", "Chrome 閱讀清單", "網頁收藏稍後看"],
+      title: "稍後再讀",
+      navTitle: "稍後再讀",
+      faq: [
+        {
+          question: "開啟過的頁面會自動從列表中刪除嗎？",
+          answer: "不會。開啟過的頁面只會標為已讀，仍留在列表中，需要你按一下「讀完，移除」才會移除；誤刪時可以按 ⌘Z（Windows 為 Ctrl+Z）復原。",
+        },
+        {
+          question: "稍後再讀列表會同步到其他電腦嗎？",
+          answer: "列表儲存在本機，不會透過瀏覽器同步。開啟 WebDAV 同步後，各台裝置上的列表會合併；匯出設定時也會一併帶上。",
+        },
+      ],
     },
     "selection-actions": {
       pageTitle: "選字快捷操作：選取文字，讓 AI 解釋、翻譯或摘要｜Lumno 說明中心",

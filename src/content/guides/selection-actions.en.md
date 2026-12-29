@@ -20,7 +20,7 @@ If you don't click the button, it disappears after about two seconds.
 
 ## Choose the AI and how it opens {#provider}
 
-- Preferred provider: choose the AI to use, such as ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek or Kimi.
+- Preferred provider: choose the AI to use, such as ChatGPT, Gemini, Doubao, Qwen, Yuanbao, MiniMax, DeepSeek, Kimi, Copilot, Grok, Qwen Chat, Google AI Studio or Ant Afu.
 - Search in the background: when this is on, the AI page opens in a background tab so your reading isn't interrupted, and these tabs are collected in the "AI Search" tab group.
 
 ## Privacy {#privacy}

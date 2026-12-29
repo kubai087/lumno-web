@@ -299,5 +299,38 @@
         "https://web.telegram.org/"
       ]
     }
+  ],
+  "prefill": "builtin:gg",
+  "readLater": [
+    {
+      "title": "How to Do Great Work",
+      "url": "https://paulgraham.com/greatwork.html"
+    },
+    {
+      "title": "chrome.sidePanel | API | Chrome for Developers",
+      "url": "https://developer.chrome.com/docs/extensions/reference/api/sidePanel"
+    },
+    {
+      "title": "CSS grid layout - MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+      "opened": true
+    },
+    {
+      "title": "Bookmark (digital) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bookmark_(digital)"
+    },
+    {
+      "title": "Color system - Material Design 3",
+      "url": "https://m3.material.io/styles/color/system/overview",
+      "opened": true
+    },
+    {
+      "title": "Learn CSS | web.dev",
+      "url": "https://web.dev/learn/css"
+    },
+    {
+      "title": "Hacker News",
+      "url": "https://news.ycombinator.com/"
+    }
   ]
 }

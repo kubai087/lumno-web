@@ -4,13 +4,13 @@ Wenn du mehrere Computer oder Browser verwendest, können deine Shortcuts, Hinte
 
 Wenn du in deinem Browser angemeldet bist und die Synchronisierung aktiviert ist, werden Lumnos Einstellungen automatisch synchronisiert. Dazu gehören Design, Suchmaschinen, Shortcuts, angeheftete Websitekarten, die Sperrliste sowie deine Hintergrundauswahl und Bildlinks.
 
-Hochgeladene Symbole, lokale Hintergründe und importierte Zitatsammlungen sind für die Browser-Synchronisierung zu groß. Um auch diese zu synchronisieren, verwende WebDAV.
+Hochgeladene Symbole, für Lesezeichen gewählte Symbole, lokale Hintergründe, importierte Zitatsammlungen und deine Read-later-Liste sind für die Browser-Synchronisierung zu groß. Um auch diese zu synchronisieren, verwende WebDAV.
 
 Browser stellen jeder Erweiterung nur begrenzten Speicher für die Synchronisierung bereit. Du kannst bis zu 200 Shortcuts hinzufügen; was nicht in die Browser-Synchronisierung passt, bleibt nur auf diesem Computer gespeichert und wird über WebDAV synchronisiert, sobald du es aktivierst. Wie viele deiner Shortcuts mit dem Browser synchronisiert werden, siehst du in den Einstellungen von Lumno unter „Account & sync“.
 
 ## WebDAV-Synchronisierung: auch Symbole und Hintergründe {#webdav}
 
-Die WebDAV-Synchronisierung befindet sich in der Betaphase und ist standardmäßig deaktiviert. Wenn sie aktiviert ist, werden deine vollständigen Einstellungen, hochgeladenen Shortcut-Symbole, eigenen Hintergründe und importierten Zitate auf einem Server deiner Wahl gespeichert.
+Die WebDAV-Synchronisierung befindet sich in der Betaphase und ist standardmäßig deaktiviert. Wenn sie aktiviert ist, werden deine vollständigen Einstellungen, die Symbole deiner Shortcuts und Lesezeichen, eigene Hintergründe, importierte Zitate und deine Read-later-Liste auf einem Server deiner Wahl gespeichert.
 
 1. Öffne die Einstellungen von Lumno und gehe zu „Account & sync“ → WebDAV.
 2. Klicke auf „Add WebDAV“ und gib Serveradresse, Sync-Ordner, Benutzernamen und App-Passwort ein.
@@ -43,4 +43,8 @@ Wenn du WebDAV deaktivierst oder die Verbindung entfernst, bleiben die Dateien a
 
 ## Exportieren und importieren {#export}
 
-Wenn du keine Synchronisierung verwenden möchtest, kannst du deine Konfiguration in den Einstellungen von Lumno als Datei exportieren und auf einem anderen Computer importieren. Die Datei enthält deine Einstellungen, aber keine Bilder.
+Wenn du keine Synchronisierung verwenden möchtest, kannst du deine Konfiguration in den Einstellungen von Lumno unter „Account & sync“ als Datei exportieren und auf einem anderen Computer oder in einem anderen Browser importieren.
+
+Wenn du auf „Export settings“ klickst, kannst du wählen, ob „Include custom wallpapers“ und „Include shortcut icons“ dabei sein sollen. Standardmäßig ist beides enthalten; mit Bildern wird die Datei größer. Die Datei enthält alle Einstellungen und alle Shortcuts, außerdem Inhalte, die sonst nur über WebDAV synchronisiert werden, etwa Shortcuts, die nicht in die Browser-Synchronisierung passen, importierte Zitatsammlungen und deine Read-later-Liste.
+
+Beim Importieren prüft Lumno zuerst jedes Bild in der Datei und schreibt nichts, wenn eines davon beschädigt ist. Hintergründe und Symbole, die nicht in der Datei sind, bleiben auf dem Computer erhalten, importierte Hintergründe kommen zu den vorhandenen hinzu, und die Read-later-Liste wird mit der vorhandenen zusammengeführt.

@@ -151,7 +151,7 @@ const content: GuideLocaleContent = {
     "site-search": {
       pageTitle: "Búsqueda en sitios: atajo, Tab y buscas en GitHub | Ayuda de Lumno",
       pageDescription:
-        "Lumno trae 47 atajos de búsqueda. Escribe gh, yt o sf y pulsa Tab para buscar en GitHub, YouTube o Stack Overflow, o pregunta a ChatGPT, Gemini o Perplexity.",
+        "Lumno trae 53 atajos de búsqueda. Escribe gh, yt o sf y pulsa Tab para buscar en GitHub, YouTube o Stack Overflow, o pregunta a ChatGPT, Gemini o Perplexity.",
       keywords: ["búsqueda en sitios Chrome", "Tab para buscar", "atajos de búsqueda navegador", "buscar en GitHub rápido", "atajo para ChatGPT", "buscador personalizado"],
       title: "Búsqueda en sitios y preguntas a la IA",
       navTitle: "Búsqueda en sitios e IA",
@@ -159,7 +159,7 @@ const content: GuideLocaleContent = {
         {
           question: "¿Qué sitios vienen incluidos?",
           answer:
-            "47 en total: 11 buscadores, 11 chats y buscadores con IA (como ChatGPT, Gemini, Perplexity y DeepSeek) y 24 sitios, entre ellos GitHub, YouTube, Stack Overflow y Reddit, además del centro de ayuda de Lumno. Puedes añadir los tuyos.",
+            "53 en total: 12 buscadores, 16 chats y buscadores con IA (como ChatGPT, Gemini, Perplexity y DeepSeek) y 24 sitios, entre ellos GitHub, YouTube, Stack Overflow y Reddit, además del centro de ayuda de Lumno. Puedes añadir los tuyos.",
         },
         { question: "¿La búsqueda en sitios pasa por servidores de Lumno?", answer: "No. Lumno no tiene servidores; al pulsar Intro se abre directamente la página de búsqueda del sitio." },
       ],
@@ -210,6 +210,24 @@ const content: GuideLocaleContent = {
       keywords: ["conflicto extensión nueva pestaña", "nueva pestaña de Chrome cambiada por una extensión", "solo barra de comandos de Lumno", "Momentum", "Tabliss"],
       title: "Usar otra extensión de nueva pestaña",
       navTitle: "Otra extensión de nueva pestaña",
+    },
+    "read-later": {
+      pageTitle: "Read later: guarda páginas en el panel lateral para leer después | Ayuda de Lumno",
+      pageDescription:
+        "Guarda páginas en Read later desde el menú contextual, la ventana emergente o /later, y léelas o quítalas en el panel lateral. Se sincroniza por WebDAV.",
+      keywords: ["leer más tarde", "extensión leer más tarde", "lista de lectura panel lateral", "lista de lectura Chrome", "guardar página para después"],
+      title: "Read later",
+      navTitle: "Read later",
+      faq: [
+        {
+          question: "¿Una página sale de la lista cuando la abro?",
+          answer: "No. Una página abierta solo se marca como leída y se queda en la lista hasta que hagas clic en \"Done, remove\". Si la quitas por error, pulsa ⌘Z (Ctrl+Z en Windows) para recuperarla.",
+        },
+        {
+          question: "¿La lista de Read later se sincroniza con mis otros ordenadores?",
+          answer: "Se guarda en tu ordenador y no viaja con la sincronización del navegador. Con la sincronización WebDAV activada, las listas de tus dispositivos se combinan, y los ajustes exportados también la incluyen.",
+        },
+      ],
     },
     "selection-actions": {
       pageTitle: "Explica, traduce o resume el texto seleccionado con IA | Ayuda de Lumno",

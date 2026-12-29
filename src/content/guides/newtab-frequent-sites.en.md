@@ -6,7 +6,7 @@ By default, the cards at the bottom show your most visited sites. Click a card t
 
 ![Most visited cards at the bottom of the new tab: GitHub, Material, Figma and Mozilla](nt-recent "Most visited")
 
-To see recently visited sites instead, hover over "Most Visited" at the top left of the cards and click "Recent" when it appears beside it.
+To see recently visited sites instead, hover over "Most Visited" at the top left of the cards and click "Recent" when it appears beside it. Once your [Read later](../read-later/) list has pages, Read later appears there too: the cards then show your latest saved pages, and Show all opens the whole list in the side panel.
 
 ## Rows and turning off cards {#card-rows}
 
@@ -16,7 +16,7 @@ To choose how many rows of site cards appear, use the Site Cards section of the 
 
 - Drag the slider to show one row or two. The default is one row.
 - Drag it to 0 to turn off site cards. The bottom of the new tab no longer shows these sites.
-- Next to the slider, switch between Show Recent and Show Most Visited, the same choices as in the cards' heading.
+- Next to the slider, switch between Show Recent, Show Most Visited and Read later, the same choices as in the cards' heading.
 
 To hide just one site, right-click its card and choose Remove. The site comes back the next time you visit it, and a pinned card is unpinned as well. To keep a site off the new tab and out of search results for good, add it to the Blacklist in Lumno's settings.
 

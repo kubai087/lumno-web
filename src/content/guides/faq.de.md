@@ -30,6 +30,10 @@ Ja. Die Tastenkürzel-Seite des Browsers nimmt `⌃ Tab` nicht an, aber du kanns
 
 Ja, in Browsern mit geteilter Ansicht, derzeit also Chrome 155 oder neuer. Wähle in der Befehlsleiste oder im Suchfeld des neuen Tabs ein Ergebnis aus und drücke `⌥ ↩`, um es neben der aktuellen Seite zu öffnen. In der Link-Vorschau kannst du außerdem im Fenster auf „In geteilter Ansicht öffnen“ klicken. In Browsern ohne geteilte Ansicht öffnet `⌥ ↩` stattdessen einen neuen Tab. Siehe [Browserkompatibilität](../browser-compatibility/#split-view).
 
+### Warum sehen die Symbole von Lumno anders aus? Kann ich zu den alten zurück?
+
+Seit 1.4.9 verwendet Lumno standardmäßig Kubai Icons, mit runderen Linien und einer kleinen Bewegung bei manchen Symbolen, wenn du mit dem Mauszeiger darauf zeigst. Gefallen dir die bisherigen Symbole besser, stelle in den Einstellungen von Lumno unter Appearance → Global „Icon style“ auf „Remix Icon“. Neuer Tab, Einstellungen, Befehlsleiste und Pop-up wechseln gemeinsam.
+
 ## Neuer Tab {#new-tab}
 
 ### Kann ich nur die Befehlsleiste verwenden und eine andere Erweiterung für den neuen Tab behalten?
@@ -44,6 +48,10 @@ Das liegt an der Option „Automatically focus input“: Damit der Cursor direkt
 
 Gib `/present` in das Suchfeld des neuen Tabs ein und drücke die Eingabetaste, um den Präsentationsmodus einzuschalten. Der neue Tab blendet dann deine Lesezeichen und Website-Karten aus, und die Suche zeigt keine häufig besuchten Seiten, Lesezeichen und Verlaufseinträge mehr an. Gib erneut `/present` ein, um ihn auszuschalten. Siehe [Präsentationsmodus](../newtab-clock-zen/#presentation).
 
+### Kann ich die Einblendanimation des neuen Tabs überspringen?
+
+Ja. Klicke beim Öffnen eines neuen Tabs irgendwo auf die Seite oder drücke eine beliebige Taste, dann endet die Animation sofort und alles steht an seinem Platz. Ein Klick, bevor die Seite erscheint, überspringt die Animation ganz.
+
 ## Kompatibilität {#compatibility}
 
 ### Welche Browser werden unterstützt?
@@ -57,6 +65,10 @@ Die wichtigsten Funktionen sind gleich, nur Firefox setzt ein paar Grenzen: Web-
 ### Funktioniert Lumno in Zen, LibreWolf und anderen Firefox-basierten Browsern?
 
 Ja. Diese Browser nutzen die Firefox-Version, die du über [Firefox-Add-ons](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/) installierst. Der Browser muss auf Firefox 140 oder neuer basieren.
+
+### Douyin meldet „检测到高危插件“ (eine riskante Erweiterung wurde erkannt). Was kann ich tun?
+
+Aktualisiere Lumno auf Version 1.4.10 oder neuer und verwende Chrome 130 oder neuer. Douyin hat Lumno erkannt, indem es dessen Symbol von einer festen Adresse geladen hat; neuere Versionen lassen Webseiten Lumnos Bilder nicht mehr auf diese Weise laden. Lumnos eigene Symbole sind davon nicht betroffen.
 
 ### Funktioniert Lumno in Safari oder auf dem Smartphone?
 

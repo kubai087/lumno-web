@@ -4,13 +4,13 @@ Si usas varios ordenadores o navegadores, tus accesos directos, fondos y ajustes
 
 Si has iniciado sesión en el navegador y la sincronización está activada, los ajustes de Lumno se sincronizan automáticamente. Esto incluye el tema, los buscadores, los accesos directos, las tarjetas de sitios fijadas, la lista de bloqueo, la elección de fondo y los enlaces de imagen.
 
-Los iconos que subes, los fondos locales y las colecciones de citas que importas ocupan demasiado para la sincronización del navegador. Para sincronizarlos también, usa WebDAV.
+Los iconos que subes, los iconos que eliges para los marcadores, los fondos locales, las colecciones de citas que importas y tu lista de Read later ocupan demasiado para la sincronización del navegador. Para sincronizarlos también, usa WebDAV.
 
 El navegador da a cada extensión un espacio de sincronización limitado. Puedes añadir hasta 200 accesos directos; los que no caben en la sincronización del navegador se quedan solo en ese ordenador y se sincronizan por WebDAV cuando lo activas. En los ajustes de Lumno, en Account & sync, puedes ver cuántos de tus accesos directos se sincronizan con el navegador.
 
 ## Sincronización WebDAV: también iconos y fondos {#webdav}
 
-La sincronización WebDAV está en fase beta y desactivada de forma predeterminada. Cuando la activas, tus ajustes completos, los iconos de accesos directos que has subido, tus fondos personalizados y las citas que has importado se guardan en el servidor que elijas.
+La sincronización WebDAV está en fase beta y desactivada de forma predeterminada. Cuando la activas, tus ajustes completos, los iconos de tus accesos directos y marcadores, tus fondos personalizados, las citas que has importado y tu lista de Read later se guardan en el servidor que elijas.
 
 1. Abre los ajustes de Lumno y ve a Account & sync → WebDAV.
 2. Haz clic en "Add WebDAV" e introduce la dirección del servidor, la carpeta de sincronización, el nombre de usuario y la contraseña de aplicación.
@@ -43,4 +43,8 @@ Si desactivas WebDAV o eliminas la conexión, los archivos se mantienen en tu se
 
 ## Exportar e importar {#export}
 
-Si prefieres no usar la sincronización, puedes exportar tu configuración a un archivo desde los ajustes de Lumno e importarlo en otro ordenador. El archivo contiene tus ajustes, pero no tus imágenes.
+Si prefieres no usar la sincronización, puedes exportar tu configuración a un archivo desde Account & sync en los ajustes de Lumno e importarlo en otro ordenador o en otro navegador.
+
+Al hacer clic en "Export settings" puedes elegir si incluir "Include custom wallpapers" e "Include shortcut icons". Ambos se incluyen por defecto, y con ellos el archivo pesa más. El archivo contiene todos tus ajustes y todos tus accesos directos, además de lo que de otro modo solo se sincroniza por WebDAV, como los accesos directos que no caben en la sincronización del navegador, las colecciones de citas importadas y tu lista de Read later.
+
+Al importar, Lumno comprueba primero cada imagen del archivo y no escribe nada si alguna está dañada. Los fondos y los iconos que no estén en el archivo se quedan como están en el ordenador, los fondos importados se suman a los que ya tienes y la lista de Read later se combina con la que ya hay.

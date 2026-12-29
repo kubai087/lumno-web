@@ -22,6 +22,7 @@ Nach der Installation zeigt der neue Tab in Chrome und Edge die Startseite von L
 
 ## Weitere Funktionen {#more}
 
+- [Read later](../read-later/): Speichere eine Seite oder einen Link jetzt und lies sie später in der Seitenleiste des Browsers, sortiert nach Speicherzeit.
 - [Schnellaktionen für markierten Text](../selection-actions/) (Selection quick actions): Markiere eine Passage und lass sie von der KI beantworten, übersetzen, erklären oder zusammenfassen. Die Schaltfläche erscheint nur, wenn Lumno den Text als hilfebedürftig einschätzt. Standardmäßig deaktiviert; du aktivierst die Funktion in den Einstellungen unter Labs.
 - [Link-Vorschau](../link-preview/): Klicke mit gedrückter `⇧`-Taste auf einen Link, um ihn in einem kleinen Fenster über der Seite anzusehen, ohne einen neuen Tab zu öffnen.
 - [Web-Clip](../web-clip/): Schneide einen Teil einer Seite aus und zeige ihn in einem schwebenden Bild-im-Bild-Fenster an.
@@ -35,6 +36,6 @@ Jede dieser Funktionen kannst du in den Einstellungen von Lumno einzeln aktivier
 - Kostenlos und Open Source: Lumno steht unter der GPL-3.0, der gesamte Code ist auf [GitHub](https://github.com/kubai087/lumno-extension) verfügbar.
 - Kein Konto erforderlich: Lumno hat keine Registrierung und keine Server. Deine Browserdaten bleiben in deinem Browser. Weitere Informationen findest du in der [Datenschutzerklärung](/de/privacy/).
 - Kein Browserwechsel nötig: Du erhältst eine Befehlsleiste im Stil von Arc in Chrome, Edge oder Dia.
-- Mehrsprachig: Die Oberfläche ist auf Englisch, Japanisch sowie in vereinfachtem und traditionellem Chinesisch verfügbar, und Websites aus vielen Ländern sind bereits integriert.
+- Mehrsprachig: Die Oberfläche ist auf Deutsch, Englisch, Französisch, Spanisch, brasilianischem Portugiesisch, Russisch, Japanisch, Koreanisch sowie in vereinfachtem und traditionellem Chinesisch verfügbar, und Websites aus vielen Ländern sind bereits integriert.
 
 Lies vor der Installation auch, [was Lumno nicht kann](../limitations/).

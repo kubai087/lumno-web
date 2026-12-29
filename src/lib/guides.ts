@@ -43,7 +43,7 @@ export const GUIDE_NAV = [
           "newtab-other-extensions",
         ],
       },
-      { id: "more", slugs: ["selection-actions", "link-preview", "web-clip", "auto-pip"] },
+      { id: "more", slugs: ["read-later", "selection-actions", "link-preview", "web-clip", "auto-pip"] },
       { id: "scenarios", slugs: ["arc-command-bar"] },
     ],
   },
@@ -82,8 +82,8 @@ export function fitGuideTitle(pageTitle: string) {
 }
 
 /** When the pages were last checked against the extension. */
-export const GUIDES_LAST_UPDATED = "2026-10-25";
-export const GUIDES_EXTENSION_VERSION = "1.1.4";
+export const GUIDES_LAST_UPDATED = "2026-12-29";
+export const GUIDES_EXTENSION_VERSION = "1.5.0";
 
 type GuideFaqItem = { question: string; answer: string };
 

@@ -30,7 +30,7 @@ fs.mkdirSync(OUT, { recursive: true });
 // The new tab packs its shortcuts into several storage keys; the extension's own code does the packing.
 const shortcutsStoreFile = path.join(WORK, "shortcuts-store.mjs");
 await build({
-  entryPoints: [path.join(EXT_SOURCE, "src/domain/shortcuts-store.ts")],
+  entryPoints: [path.join(EXT_SOURCE, "src/domain/shortcuts/storage-plan.ts")],
   bundle: true,
   format: "esm",
   platform: "neutral",
@@ -38,8 +38,13 @@ await build({
   logLevel: "silent",
 });
 const ShortcutsStore = await import(pathToFileURL(shortcutsStoreFile).href);
+// Where the shortcuts that do not fit browser sync are kept (src/domain/settings/newtab-shortcuts.ts).
+const SHORTCUTS_LOCAL_OVERFLOW_KEY = "_x_extension_newtab_shortcuts_local_overflow_2026_unique_";
 const cfg = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "scenes", `${locale}.json`), "utf8"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// The extension's own labels in this language, to find menu items and tabs by their text.
+const messages = JSON.parse(fs.readFileSync(path.join(EXT, "_locales", locale.replace("-", "_"), "messages.json"), "utf8"));
+const label = (key) => (messages[key] ? messages[key].message : key);
 const APPLE_LANGUAGE = { "zh-CN": "zh-Hans", "zh-TW": "zh-Hant", en: "en", ja: "ja" };
 
 // "blank" in the tab list is a plain local page, so nothing competes with Lumno behind the overlay.
@@ -258,7 +263,7 @@ async function saveShortcuts(items, groups) {
   await sw.evaluate(async ({ payload, overflow }) => {
     await chrome.storage.sync.set(payload);
     await chrome.storage.local.set(overflow);
-  }, { payload: plan.payload, overflow: { [ShortcutsStore.SHORTCUTS_LOCAL_OVERFLOW_KEY]: plan.overflowRecord } });
+  }, { payload: plan.payload, overflow: { [SHORTCUTS_LOCAL_OVERFLOW_KEY]: plan.overflowRecord } });
   await sleep(300);
 }
 async function dismissHints(page) {
@@ -291,6 +296,26 @@ async function pickOption(page, id, index) {
     select.dispatchEvent(new Event("change", { bubbles: true }));
   }, { id, index });
   await sleep(900);
+}
+
+// Pages saved for later, at times spread over the list's groups: today, yesterday, the past week and month.
+let readLaterSeeded = false;
+async function seedReadLater() {
+  if (readLaterSeeded) return;
+  readLaterSeeded = true;
+  // The browser's clock is held at 09:41 on October 10 (openNewtab), so the times count back from there.
+  const now = new Date("2026-10-10T09:41:00").getTime();
+  const day = 24 * 60 * 60 * 1000;
+  const ages = [0.05, 0.2, 1.1, 1.3, 3, 5, 12];
+  const pages = Object.fromEntries((cfg.readLater || []).map((page, index) => {
+    const addedAt = Math.round(now - (ages[index] ?? 20) * day);
+    return [page.url, { url: page.url, title: page.title, addedAt, openedAt: page.opened ? addedAt + 60 * 60 * 1000 : 0 }];
+  }));
+  for (const page of cfg.readLater || []) await (await visit(page.url)).close();
+  await sw.evaluate(async (value) => {
+    await chrome.storage.local.set({ _x_extension_read_later_pages_2026_unique_: value });
+  }, pages);
+  await sleep(500);
 }
 
 // Stage the new tab like the homepage artwork: shortcuts without the "+", the clock, and the
@@ -512,16 +537,17 @@ const scenes = {
       async (keys) => chrome.storage.sync.get(keys),
       [BOOKMARK_COUNT_KEY, BOOKMARK_COLUMNS_KEY],
     );
-    for (const [index, mode] of ["folder", "list", "top"].entries()) {
+    const BOOKMARK_VIEW_MODE_KEY = "_x_extension_bookmark_view_mode_2026_unique_";
+    for (const mode of ["folder", "list", "top"]) {
       // The list shot has one row of four: the menus open over empty space instead of half-covering a
       // card, and the open folder keeps room for its name beside the site icons it shows while open.
-      await setPrefs(
-        mode === "list"
+      await setPrefs({
+        [BOOKMARK_VIEW_MODE_KEY]: mode,
+        ...(mode === "list"
           ? { [BOOKMARK_COUNT_KEY]: 4, [BOOKMARK_COLUMNS_KEY]: 4 }
-          : { [BOOKMARK_COUNT_KEY]: bookmarkCount ?? 8, [BOOKMARK_COLUMNS_KEY]: bookmarkColumns ?? 6 },
-      );
+          : { [BOOKMARK_COUNT_KEY]: bookmarkCount ?? 8, [BOOKMARK_COLUMNS_KEY]: bookmarkColumns ?? 6 }),
+      });
       const page = await openNewtab();
-      await pickOption(page, "#_x_extension_newtab_bookmark_mode_2026_unique_", index);
       await page.mouse.move(5, 5);
       await sleep(900);
       if (mode === "top") {
@@ -549,9 +575,7 @@ const scenes = {
     }
     await setPrefs({ [BOOKMARK_COUNT_KEY]: bookmarkCount ?? 8, [BOOKMARK_COLUMNS_KEY]: bookmarkColumns ?? 6 });
     if (subfolderId) await sw.evaluate((id) => chrome.bookmarks.removeTree(id), subfolderId);
-    const reset = await openNewtab();
-    await pickOption(reset, "#_x_extension_newtab_bookmark_mode_2026_unique_", 0);
-    await reset.close();
+    await setPrefs({ [BOOKMARK_VIEW_MODE_KEY]: "folder" });
   },
   // Settings → Appearance → New Tab: bookmark rows (0 hides them), bookmarks per row, folder icons, site cards.
   async "nt-layout-settings"() {
@@ -672,6 +696,126 @@ const scenes = {
     await page.close();
     await setPrefs({ _x_extension_newtab_glass_style_2026_unique_: "none" });
     await unstageFullNewtab();
+  },
+  // Shortcut groups side by side: "Auto-fill rows with groups" on, the same three groups as above.
+  async "nt-groups-row"() {
+    const groups = cfg.shortcutGroups;
+    if (!groups) return;
+    const shortcuts = cfg.shortcuts || [];
+    const AUTO_FILL_KEY = "_x_extension_newtab_shortcut_group_auto_fill_2026_unique_";
+    const BOOKMARK_COUNT_KEY = "_x_extension_bookmark_count_2024_unique_";
+    const bookmarkCount = await sw.evaluate(async (key) => (await chrome.storage.sync.get(key))[key], BOOKMARK_COUNT_KEY);
+    await setPrefs({ [AUTO_FILL_KEY]: true, [BOOKMARK_COUNT_KEY]: 0 });
+    await saveShortcuts(
+      groups.flatMap((group, index) => group.urls.map((url) => ({ ...shortcuts.find((item) => item.url === url), groupId: `guide-group-${index}` }))),
+      groups.map((group, index) => ({ id: `guide-group-${index}`, title: group.title })),
+    );
+    const page = await openNewtab();
+    await page.addStyleTag({ content: "#_x_extension_newtab_bottom_dock_scroller_2024_unique_ > section:not(#_x_extension_newtab_bookmarks_2024_unique_) { visibility: hidden !important; }" });
+    await sleep(800);
+    await shot("nt-groups-row", page, await boxOf(page, ["#_x_extension_newtab_root_2024_unique_", ".x-nt-shortcut-group-header", ".x-nt-shortcut-tile"]));
+    await page.close();
+    await saveShortcuts(shortcuts);
+    await setPrefs({ [AUTO_FILL_KEY]: false, [BOOKMARK_COUNT_KEY]: bookmarkCount ?? 8 });
+  },
+  // The edit dialog of a bookmark, which now offers icons as the shortcut dialog does.
+  async "nt-bookmark-icon"() {
+    const page = await openNewtab();
+    const card = page.locator("#_x_extension_newtab_bookmarks_2024_unique_").getByText(cfg.bookmarkIconTitle || "GitHub", { exact: true }).first();
+    await card.click({ button: "right" }).catch(() => {});
+    await sleep(700);
+    await page.getByText(label("bookmarks_edit"), { exact: true }).last().click().catch(() => {});
+    await sleep(1500);
+    await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 8000 }).catch(() => {});
+    await shot("nt-bookmark-icon", page, await boxOf(page, [".x-nt-shortcut-form"]));
+    await page.keyboard.press("Escape");
+    await page.close();
+  },
+  // A search box that opens with a search engine already chosen.
+  async "nt-prefill"() {
+    const PREFILL_KEY = "_x_extension_newtab_search_prefill_2026_unique_";
+    await setPrefs({ [PREFILL_KEY]: cfg.prefill || "builtin:gg" });
+    const page = await openNewtab();
+    await page.addStyleTag({ content: "#_x_extension_newtab_shortcuts_2026_unique_ { visibility: hidden !important; }" });
+    await sleep(1200);
+    await shot("nt-prefill", page, await boxOf(page, ["#_x_extension_newtab_wordmark_2026_unique_", "#_x_extension_newtab_root_2024_unique_"]));
+    await page.close();
+    await setPrefs({ [PREFILL_KEY]: "" });
+  },
+  // The Appearance panel on dynamic wallpapers, with one chosen so its time row shows.
+  async "nt-dynamic"() {
+    const page = await openNewtab();
+    await page.click(".x-nt-wallpaper-button");
+    await sleep(1200);
+    await page.getByText(label("newtab_wallpaper_dynamic_section"), { exact: true }).first().click().catch(() => {});
+    await sleep(1200);
+    await page.locator(".x-nt-wallpaper-tile").filter({ visible: true }).first().click().catch(() => {});
+    await sleep(2500);
+    await page.mouse.move(5, 5);
+    await sleep(600);
+    await shot("nt-dynamic", page);
+    await page.close();
+    await setPrefs({ _x_extension_newtab_wallpaper_2026_unique_: { version: 2, sameForModes: true, light: cfg.wallpaper, dark: cfg.wallpaper } });
+  },
+  // Liquid glass chosen in the panel's Style section, with its tint sliders.
+  async "nt-glass-tint"() {
+    await stageFullNewtab();
+    await setPrefs({ _x_extension_newtab_glass_style_2026_unique_: "liquid" });
+    const page = await openNewtab();
+    await sleep(1200);
+    await page.click(".x-nt-wallpaper-button");
+    await sleep(1800);
+    await shot("nt-glass-tint", page);
+    await page.close();
+    await setPrefs({ _x_extension_newtab_glass_style_2026_unique_: "none" });
+    await unstageFullNewtab();
+  },
+  // Read later: the list in the side panel (its page in a narrow tab), on the New Tab, and its setting.
+  async "rl-panel"() {
+    await seedReadLater();
+    const page = await ctx.newPage();
+    await page.clock.setFixedTime(new Date("2026-10-10T09:41:00"));
+    await page.setViewportSize({ width: 380, height: 720 });
+    await page.goto(`${extBase}src/read-later-page/read-later.html`);
+    await sleep(2500);
+    await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 8000 }).catch(() => {});
+    await page.mouse.move(370, 5);
+    await sleep(500);
+    await shot("rl-panel", page);
+    await page.close();
+  },
+  async "rl-newtab"() {
+    await seedReadLater();
+    const RECENT_MODE_KEY = "_x_extension_recent_mode_2024_unique_";
+    await setPrefs({ [RECENT_MODE_KEY]: "readLater" });
+    const page = await openNewtab();
+    await sleep(1200);
+    await shot("rl-newtab", page, await boxOf(page, ["#_x_extension_newtab_bottom_dock_scroller_2024_unique_ > section:not(#_x_extension_newtab_bookmarks_2024_unique_)"]));
+    await page.close();
+    await setPrefs({ [RECENT_MODE_KEY]: "most" });
+  },
+  async "rl-settings"() {
+    const page = await ctx.newPage();
+    await page.goto(`${extBase}src/options/options.html`);
+    await sleep(2000);
+    await page.click("._x_extension_settings_tab_button_2024_unique_[data-tab='appearance']");
+    await sleep(1200);
+    const box = await page.evaluate(({ title, row, pad }) => {
+      const byText = (text) => [...document.querySelectorAll("body *")].find((el) => el.children.length === 0 && el.textContent.trim() === text);
+      const heading = byText(title);
+      const setting = byText(row);
+      if (!heading || !setting) return null;
+      heading.scrollIntoView({ block: "center" });
+      let panel = heading.parentElement;
+      while (panel && !panel.contains(setting)) panel = panel.parentElement;
+      const edges = panel.getBoundingClientRect();
+      let rowEl = setting;
+      while (rowEl.parentElement && rowEl.parentElement !== panel && rowEl.getBoundingClientRect().width < edges.width - 80) rowEl = rowEl.parentElement;
+      return { left: edges.left + pad + 2, top: heading.getBoundingClientRect().top - 12, right: edges.right - pad - 2, bottom: rowEl.getBoundingClientRect().bottom };
+    }, { title: label("settings_read_later_section_title"), row: label("settings_read_later_removal_effect_title"), pad: PAD });
+    await sleep(600);
+    await shot("rl-settings", page, box);
+    await page.close();
   },
   async "nt-recent"() {
     const page = await openNewtab();

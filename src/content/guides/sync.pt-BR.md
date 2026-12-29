@@ -4,13 +4,13 @@ Se você usa vários computadores ou navegadores, seus atalhos, papéis de pared
 
 Se você estiver conectado ao navegador com a sincronização ativada, as configurações do Lumno serão sincronizadas automaticamente. Isso inclui o tema, os mecanismos de pesquisa, os atalhos, os cartões de sites fixados, a lista de bloqueio, a escolha de papel de parede e os links de imagem.
 
-Os ícones enviados, os papéis de parede locais e as coleções de citações importadas são grandes demais para a sincronização do navegador. Para sincronizá-los também, use o WebDAV.
+Os ícones enviados, os ícones escolhidos para favoritos, os papéis de parede locais, as coleções de citações importadas e a sua lista do Read later são grandes demais para a sincronização do navegador. Para sincronizá-los também, use o WebDAV.
 
 O navegador reserva a cada extensão um espaço de sincronização limitado. Você pode adicionar até 200 atalhos; os que não cabem na sincronização do navegador ficam apenas naquele computador e passam a ser sincronizados pelo WebDAV quando você o ativa. Nas configurações do Lumno, em Account & sync, você vê quantos dos seus atalhos são sincronizados pelo navegador.
 
 ## Sincronização WebDAV: ícones e papéis de parede incluídos {#webdav}
 
-A sincronização WebDAV está em versão beta e vem desativada por padrão. Quando ativada, suas configurações completas, os ícones de atalhos enviados, os papéis de parede personalizados e as citações importadas são armazenados no servidor que você escolher.
+A sincronização WebDAV está em versão beta e vem desativada por padrão. Quando ativada, suas configurações completas, os ícones dos seus atalhos e favoritos, os papéis de parede personalizados, as citações importadas e a sua lista do Read later são armazenados no servidor que você escolher.
 
 1. Abra as configurações do Lumno e acesse Account & sync → WebDAV.
 2. Clique em "Add WebDAV" e informe o endereço do servidor, a pasta de sincronização, o nome de usuário e a senha de app.
@@ -43,4 +43,8 @@ Se você desativar o WebDAV ou remover a conexão, os arquivos permanecerão no 
 
 ## Exportar e importar {#export}
 
-Se preferir não usar a sincronização, você pode exportar sua configuração para um arquivo nas configurações do Lumno e importá-lo em outro computador. O arquivo contém suas configurações, mas não suas imagens.
+Se preferir não usar a sincronização, você pode exportar sua configuração para um arquivo em Account & sync nas configurações do Lumno e importá-lo em outro computador ou em outro navegador.
+
+Ao clicar em "Export settings", você pode escolher se inclui "Include custom wallpapers" e "Include shortcut icons". Os dois vêm incluídos por padrão, e o arquivo fica maior com eles. O arquivo contém todas as configurações e todos os atalhos, além do que de outra forma só é sincronizado pelo WebDAV, como os atalhos que não cabem na sincronização do navegador, as coleções de citações importadas e a sua lista do Read later.
+
+Na importação, o Lumno verifica primeiro cada imagem do arquivo e não grava nada se alguma estiver danificada. Papéis de parede e ícones que não estão no arquivo continuam no computador, os papéis de parede importados se somam aos que você já tem, e a lista do Read later é combinada com a que já existe.

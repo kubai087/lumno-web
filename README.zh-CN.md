@@ -31,7 +31,6 @@
 | `/help/<slug>/` | 帮助中心（目录在 `src/lib/guides.ts`，正文在 `src/content/guides/`），带站内搜索 |
 | `/release/` | 更新日志，构建时从 [lumno-extension 的 GitHub Releases](https://github.com/kubai087/lumno-extension/releases) 拉取 |
 | `/privacy/` | 隐私政策（`src/content/privacy-policy*.md`） |
-| `/account/`、`/oauth/`、`/auth/` | 基于 Supabase 的账号登录页 |
 | `/llms.txt`、`/llms-full.txt` | 给 AI 搜索引擎读的摘要 |
 
 所有页面都会预渲染简体中文（`/`）和另外九种语言（`/en/`、`/zh-tw/`、`/ja/`、`/ko/`、`/de/`、`/fr/`、`/es/`、`/pt-br/`、`/ru/`）。线上是 GitHub Pages 上的纯静态文件，不需要服务器。
@@ -82,7 +81,7 @@ npm run dev        # http://localhost:4321
 | `npm test` | 运行 Node 测试（`tests/*.test.mjs`） |
 | `npm run search-eval` | 逐条输出帮助中心搜索评测结果 |
 
-不做任何配置也能构建。如果要开启统计、站长平台验证、账号登录或更换更新日志的数据源，把 [`.env.example`](.env.example) 复制为 `.env`；里面的变量都是可选的，每项都有说明。
+不做任何配置也能构建。如果要开启统计、站长平台验证或更换更新日志的数据源，把 [`.env.example`](.env.example) 复制为 `.env`；里面的变量都是可选的，每项都有说明。
 
 构建 `/release/` 时会调用 GitHub API。没有 token 时共用匿名额度；如果构建因此失败，设置 `GITHUB_RELEASES_TOKEN` 即可。
 
@@ -91,7 +90,7 @@ npm run dev        # http://localhost:4321
 ```text
 src/
   pages/            路由；[locale]/ 为九种带前缀的语言生成同样的页面
-  layouts/          SitePage（更新日志、隐私政策）、AuthLayout（账号页）
+  layouts/          SitePage（更新日志、隐私政策）、PlainLayout（404 页）
   components/
     home/           首页各区块与演示
     guides/         帮助中心框架与文章渲染

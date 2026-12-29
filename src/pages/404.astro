@@ -1,5 +1,5 @@
 ---
-import AuthLayout from "../layouts/AuthLayout.astro";
+import PlainLayout from "../layouts/PlainLayout.astro";
 import LocaleNormalizer from "../components/LocaleNormalizer.astro";
 import { DEFAULT_LOCALE, LOCALE_CONFIG, buildLocalizedPath, type SupportedLocale } from "../lib/locales";
 import { GUIDE_LOCALES, getGuideContent, getGuideNavTitle, getGuidePath, type GuideSlug } from "../lib/guides";
@@ -43,7 +43,7 @@ const segments = Object.fromEntries(
 );
 ---
 
-<AuthLayout title={page.documentTitle} description={page.body} compact>
+<PlainLayout title={page.documentTitle} description={page.body}>
   <LocaleNormalizer />
   <script is:inline define:vars={{ pages, segments }}>
     (() => {
@@ -61,13 +61,13 @@ const segments = Object.fromEntries(
     })();
   </script>
 
-  <section class="auth-card not-found" aria-labelledby="not-found-title">
+  <section class="plain-card not-found" aria-labelledby="not-found-title">
     <p class="not-found__code" aria-hidden="true">404</p>
     <h1 id="not-found-title" data-404="title">{page.title}</h1>
     <p class="not-found__body" data-404="body">{page.body}</p>
-    <div class="auth-actions not-found__actions">
-      <a class="auth-button auth-button-primary" href={page.homeHref} data-404-href="homeHref" data-404="home">{page.home}</a>
-      <a class="auth-button auth-button-secondary" href={page.helpHref} data-404-href="helpHref" data-404="help">{page.help}</a>
+    <div class="plain-actions not-found__actions">
+      <a class="plain-button plain-button-primary" href={page.homeHref} data-404-href="homeHref" data-404="home">{page.home}</a>
+      <a class="plain-button plain-button-secondary" href={page.helpHref} data-404-href="helpHref" data-404="help">{page.help}</a>
     </div>
     <nav class="not-found__popular" aria-labelledby="not-found-popular">
       <p id="not-found-popular" data-404="popular">{page.popular}</p>
@@ -102,13 +102,13 @@ const segments = Object.fromEntries(
         node.setAttribute("href", guide.href);
         node.querySelector("span").textContent = guide.title;
       });
-      document.querySelectorAll(".auth-brand").forEach((node) => {
+      document.querySelectorAll(".plain-brand").forEach((node) => {
         node.setAttribute("href", page.homeHref);
         node.setAttribute("aria-label", page.home);
       });
     })();
   </script>
-</AuthLayout>
+</PlainLayout>
 
 <style>
   .not-found {
@@ -118,9 +118,9 @@ const segments = Object.fromEntries(
 
   .not-found__code {
     margin: 0;
-    color: var(--auth-green);
+    color: var(--plain-green);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
   }
 
@@ -129,7 +129,7 @@ const segments = Object.fromEntries(
     font-size: clamp(28px, 3.4vw, 36px);
     line-height: 1.1;
     letter-spacing: -0.04em;
-    font-weight: 640;
+    font-weight: 600;
     text-wrap: balance;
   }
 
@@ -141,7 +141,7 @@ const segments = Object.fromEntries(
   .not-found__body {
     margin: 14px auto 0;
     max-width: 30em;
-    color: var(--auth-muted);
+    color: var(--plain-muted);
     font-size: 14px;
     line-height: 1.65;
     text-wrap: pretty;
@@ -154,13 +154,13 @@ const segments = Object.fromEntries(
   .not-found__popular {
     margin-top: 28px;
     padding-top: 22px;
-    border-top: 1px solid var(--auth-line);
+    border-top: 1px solid var(--plain-line);
     text-align: left;
   }
 
   .not-found__popular p {
     margin: 0 0 8px;
-    color: var(--auth-muted);
+    color: var(--plain-muted);
     font-size: 12px;
     font-weight: 600;
   }
@@ -180,7 +180,7 @@ const segments = Object.fromEntries(
     margin: 0 -10px;
     padding: 9px 10px;
     border-radius: 10px;
-    color: var(--auth-ink);
+    color: var(--plain-ink);
     font-size: 14px;
     text-decoration: none;
     transition: background-color 160ms ease;
@@ -191,7 +191,7 @@ const segments = Object.fromEntries(
   }
 
   .not-found__popular i {
-    color: var(--auth-soft);
+    color: var(--plain-soft);
     font-size: 18px;
   }
 </style>

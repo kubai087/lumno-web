@@ -31,7 +31,6 @@
 | `/help/<slug>/` | Help center (sidebar tree in `src/lib/guides.ts`, articles in `src/content/guides/`) with its own client-side search |
 | `/release/` | Release notes, pulled from [lumno-extension's GitHub Releases](https://github.com/kubai087/lumno-extension/releases) at build time |
 | `/privacy/` | Privacy policy (`src/content/privacy-policy*.md`) |
-| `/account/`, `/oauth/`, `/auth/` | Account sign-in pages backed by Supabase |
 | `/llms.txt`, `/llms-full.txt` | Summaries for answer engines |
 
 Every page is prerendered in Simplified Chinese (`/`) and nine more languages (`/en/`, `/zh-tw/`, `/ja/`, `/ko/`, `/de/`, `/fr/`, `/es/`, `/pt-br/`, `/ru/`). Production is plain static files on GitHub Pages; no server runs.
@@ -82,7 +81,7 @@ npm run dev        # http://localhost:4321
 | `npm test` | Node test runner (`tests/*.test.mjs`) |
 | `npm run search-eval` | Help search evaluation with per-query output |
 
-The site builds without any configuration. To turn on analytics, webmaster verification, sign-in or a different release source, copy [`.env.example`](.env.example) to `.env`; every variable there is optional and explained inline.
+The site builds without any configuration. To turn on analytics, webmaster verification or a different release source, copy [`.env.example`](.env.example) to `.env`; every variable there is optional and explained inline.
 
 Building `/release/` calls the GitHub API. Without a token you share the anonymous rate limit; set `GITHUB_RELEASES_TOKEN` if builds start failing on it.
 
@@ -91,7 +90,7 @@ Building `/release/` calls the GitHub API. Without a token you share the anonymo
 ```text
 src/
   pages/            Routes; [locale]/ mirrors every page for the nine prefixed languages
-  layouts/          SitePage (release, privacy), AuthLayout (account pages)
+  layouts/          SitePage (release, privacy), PlainLayout (404)
   components/
     home/           Homepage sections and demos
     guides/         Help center shell and article rendering

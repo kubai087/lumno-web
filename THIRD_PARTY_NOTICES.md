@@ -27,7 +27,7 @@ Lumno is a trademark of its author. A fork must use a different name and logo an
 
 ### shadcn/ui
 
-`src/components/ui/` (`alert`, `avatar`, `badge`, `button`, `card`, `dialog`, `field`, `input`, `label`, `separator`, `spinner`, `tooltip`) started from [shadcn/ui](https://github.com/shadcn-ui/ui) and may have been modified.
+`src/components/ui/` (`button`, `dialog`, `tooltip`) started from [shadcn/ui](https://github.com/shadcn-ui/ui) and may have been modified.
 
 MIT License, Copyright (c) 2023 shadcn.
 
@@ -48,7 +48,7 @@ Earlier versions of these two files in the repository history were adapted from 
 
 ### Other npm dependencies
 
-Packages installed from npm (Astro, React, Motion, Radix UI, Supabase and the rest of `package.json`) are not stored in this repository. Each is distributed under its own license, shown in its package.
+Packages installed from npm (Astro, React, Motion, Radix UI and the rest of `package.json`) are not stored in this repository. Each is distributed under its own license, shown in its package.
 
 ## Fonts
 

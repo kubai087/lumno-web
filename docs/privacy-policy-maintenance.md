@@ -60,7 +60,6 @@ Lumno 不运营存放用户数据的服务器。若重新引入账号、云端�
 
 ## 仍需产品层处理的事项
 
-- 官网仍构建 `/account/`、`/auth/callback/`、`/oauth/authorize/` 页面并使用 Supabase 客户端；本政策按“扩展与官网公开页面”编写，未覆盖这些页面。若它们仍在使用，需要在政策中补充披露；若已废弃，应删除页面与相关配置。
 - 壁纸选择面板的预览缩略图以普通 `<img>` 加载，在线搜索建议的 `fetch` 未显式设置 `referrerPolicy`；政策已按现状措辞。若代码补齐 `referrerPolicy="no-referrer"` / `credentials: "omit"`，可相应收紧政策表述。
 
 - 当前官网公开页会加载 VibeLoft，并可能启用 Google Analytics；仅在政策中披露不能替代部分地区要求的网站统计同意机制。上线面向相关地区前，应评估是否按地区延迟加载并提供撤回入口。

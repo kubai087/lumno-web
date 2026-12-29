@@ -70,7 +70,7 @@ Last updated: 2026-10-22
 ## Open Source
 
 - The repository is public. Code is MIT (`LICENSE`); the Lumno brand, screenshots, artwork, written content and QR codes are all rights reserved, and third-party fonts, icons, logos and adapted components keep their own licenses. `THIRD_PARTY_NOTICES.md` lists which files are which: update it whenever you add or remove such a file.
-- Only commit values that ship to browsers anyway (Supabase publishable key, reCAPTCHA site key, IndexNow key). Anything secret belongs in repository secrets, and `.env` stays untracked.
+- Only commit values that ship to browsers anyway (such as the IndexNow key). Anything secret belongs in repository secrets, and `.env` stays untracked.
 - Don't commit internal planning notes or local debugging pages; `docs/seo-recommendations.md` stays local.
 - Pull requests are checked by `.github/workflows/ci.yml`; `deploy-pages.yml` only runs in `kubai087/lumno-web`.
 

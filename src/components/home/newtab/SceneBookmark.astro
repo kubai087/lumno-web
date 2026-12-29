@@ -8,10 +8,12 @@ interface Props {
   name: string;
   link?: BookmarkLink;
   row?: boolean;
+  /** Sites shown at the end of a folder card while it is open. */
+  peek?: BookmarkLink[];
   [attribute: `data-${string}`]: string | undefined;
 }
 
-const { name, link, row = false, ...data } = Astro.props;
+const { name, link, row = false, peek = [], ...data } = Astro.props;
 ---
 
 {row ? (
@@ -21,8 +23,9 @@ const { name, link, row = false, ...data } = Astro.props;
     {!link && <i class="ri-arrow-right-s-line nts-menu__chevron"></i>}
   </span>
 ) : (
-  <span class="nts-card" {...data}>
+  <span class:list={["nts-card", { "nts-card--folder": !link }]} {...data}>
     {link ? <SceneFavicon icon={link.icon} /> : <SceneFolderIcon />}
     <span class="nts-card__title">{name}</span>
+    {peek.length > 0 && <span class="nts-card__peek">{peek.map(({ icon }) => <SceneFavicon icon={icon} />)}</span>}
   </span>
 )}

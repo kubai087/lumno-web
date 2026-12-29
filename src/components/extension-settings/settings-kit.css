@@ -1,25 +1,24 @@
 .lumno-settings-kit {
-  --lumno-panel-bg: #fff;
-  --lumno-panel-border: rgba(0, 0, 0, 0.12);
-  --lumno-panel-text: #111827;
-  --lumno-panel-subtext: #6b7280;
-  --lumno-divider: rgba(15, 23, 42, 0.12);
+  --lumno-panel-bg: var(--ui-surface);
+  --lumno-panel-border: rgba(var(--ui-tint), 0.12);
+  --lumno-panel-text: var(--ui-900);
+  --lumno-panel-subtext: var(--ui-500);
+  --lumno-divider: rgba(var(--ui-tint), 0.12);
   --lumno-focus: rgba(59, 130, 246, 0.65);
   --lumno-focus-bg: rgba(59, 130, 246, 0.08);
-  --lumno-control-bg: rgba(15, 23, 42, 0.04);
-  --lumno-control-hover-bg: rgba(0, 0, 0, 0.05);
-  --lumno-control-open-bg: rgba(0, 0, 0, 0.08);
-  --lumno-menu-bg: #fff;
-  --lumno-tab-bg: rgba(15, 23, 42, 0.04);
-  --lumno-tab-active-bg: #fff;
-  --lumno-tab-active-text: #0f172a;
-  --lumno-tab-inactive-text: #8b94a4;
-  --lumno-selected-bg: #111827;
-  --lumno-selected-text: #f9fafb;
-  --lumno-control-border: rgba(15, 23, 42, 0.08);
-  --lumno-icon-bg: rgba(15, 23, 42, 0.05);
+  --lumno-control-bg: rgba(var(--ui-tint), 0.04);
+  --lumno-control-hover-bg: rgba(var(--ui-tint), 0.05);
+  --lumno-control-open-bg: rgba(var(--ui-tint), 0.08);
+  --lumno-menu-bg: var(--ui-surface);
+  --lumno-tab-bg: rgba(var(--ui-tint), 0.04);
+  --lumno-tab-active-bg: var(--ui-raised);
+  --lumno-tab-active-text: var(--ui-900);
+  --lumno-tab-inactive-text: var(--ui-500);
+  --lumno-selected-bg: var(--ui-900);
+  --lumno-selected-text: var(--ui-50);
+  --lumno-control-border: rgba(var(--ui-tint), 0.08);
+  --lumno-icon-bg: rgba(var(--ui-tint), 0.05);
   color: var(--lumno-panel-text);
-  color-scheme: light;
   font-family:
     Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -56,7 +55,7 @@
   border: 1px solid var(--lumno-panel-border);
   border-radius: 22px;
   background: var(--lumno-panel-bg);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(var(--ui-shade), 0.08);
 }
 
 .lumno-settings-panel *,
@@ -128,7 +127,7 @@
 .lumno-settings-tab[data-active="true"] {
   background: var(--lumno-tab-active-bg);
   color: var(--lumno-tab-active-text);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 3px rgba(var(--ui-shade), 0.1);
 }
 
 /* Sliding indicator (tabs-indicator.ts): one white block slides under the active
@@ -145,7 +144,7 @@
   z-index: 0;
   border-radius: var(--lumno-settings-tab-radius, var(--lumno-settings-segment-radius, 8px));
   background: var(--lumno-tab-active-bg);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 3px rgba(var(--ui-shade), 0.1);
   pointer-events: none;
 }
 
@@ -157,7 +156,7 @@
 
 .lumno-settings-segmented > .lumno-tabs-indicator {
   border-radius: var(--lumno-settings-segment-radius);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 3px rgba(var(--ui-shade), 0.12);
 }
 
 .lumno-settings-tab,
@@ -298,7 +297,7 @@
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 120ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  transition: opacity 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .lumno-settings-button-icon {
@@ -315,8 +314,9 @@
   shape-rendering: geometricPrecision;
 }
 
+/* A press only dims: nothing on the site moves or shrinks under the pointer. */
 .lumno-settings-button:active:not(:disabled) {
-  transform: translateY(1px) scale(0.985);
+  opacity: 0.86;
 }
 
 .lumno-settings-button:disabled {
@@ -325,25 +325,25 @@
 }
 
 .lumno-settings-button-secondary {
-  border-color: rgba(15, 23, 42, 0.06);
-  background: #fff;
-  color: #1f2937;
+  border-color: rgba(var(--ui-tint), 0.06);
+  background: var(--ui-surface);
+  color: var(--ui-800);
   box-shadow:
-    0 2px 2px rgba(15, 23, 42, 0.025),
-    0 1px 1px rgba(15, 23, 42, 0.035),
-    0 0 1px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    0 2px 2px rgba(var(--ui-shade), 0.025),
+    0 1px 1px rgba(var(--ui-shade), 0.035),
+    0 0 1px rgba(var(--ui-shade), 0.06),
+    inset 0 1px 0 rgba(var(--ui-gloss), 0.75);
 }
 
 /* Hover styles need a real pointer: on touch screens :hover stays on the last thing tapped. */
 @media (hover: hover) {
   .lumno-settings-button-secondary:hover:not(:disabled) {
-    border-color: rgba(15, 23, 42, 0.08);
-    background: #f8fafc;
+    border-color: rgba(var(--ui-tint), 0.08);
+    background: var(--ui-50);
     box-shadow:
-      0 2px 3px rgba(15, 23, 42, 0.032),
-      0 1px 1px rgba(15, 23, 42, 0.045),
-      0 0 1px rgba(15, 23, 42, 0.07);
+      0 2px 3px rgba(var(--ui-shade), 0.032),
+      0 1px 1px rgba(var(--ui-shade), 0.045),
+      0 0 1px rgba(var(--ui-shade), 0.07);
   }
 }
 
@@ -360,23 +360,24 @@
   }
 }
 
+/*
+ * One face and a shadow outside it. A border or inset lines along the edge would
+ * each be smoothed on their own and leave a tick where the straight side meets
+ * the curve. The gradient covers the border box, so it doesn't repeat under it.
+ */
 .lumno-settings-button-primary {
-  border-color: #040404;
-  background: linear-gradient(180deg, #404859 0%, #273042 100%);
-  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--ui-primary-top) 0%, var(--ui-primary-bottom) 100%) border-box;
+  color: var(--ui-primary-text);
   box-shadow:
-    0 2px 5px rgba(15, 23, 42, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+    0 1px 2px rgba(var(--ui-shade), 0.2),
+    0 3px 8px -2px rgba(var(--ui-shade), 0.22);
   font-weight: 500;
 }
 
 @media (hover: hover) {
   .lumno-settings-button-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #4b5568 0%, #303a4e 100%);
-    box-shadow:
-      0 3px 7px rgba(15, 23, 42, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    background: linear-gradient(180deg, var(--ui-primary-top-hover) 0%, var(--ui-primary-bottom-hover) 100%) border-box;
   }
 }
 
@@ -422,11 +423,11 @@
 .lumno-settings-switch-track {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(var(--ui-tint), 0.1);
   border-radius: 999px;
   --lumno-corner-shape: round;
   background: linear-gradient(180deg, #e7eaf0 0%, #d8dce5 100%);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+  box-shadow: inset 0 1px 2px rgba(var(--ui-shade), 0.12);
   transition: background 180ms ease, border-color 180ms ease;
 }
 
@@ -438,13 +439,13 @@
   height: 18px;
   border-radius: 50%;
   --lumno-corner-shape: round;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: var(--ui-surface);
+  box-shadow: 0 1px 3px rgba(var(--ui-shade), 0.28), inset 0 1px 0 rgba(var(--ui-gloss), 0.95);
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .lumno-settings-switch input:checked + .lumno-settings-switch-track {
-  border-color: #111827;
+  border-color: var(--ui-900);
   background: linear-gradient(180deg, #3e4759 0%, #202838 100%);
 }
 
@@ -506,7 +507,7 @@
 .lumno-settings-segment[data-active="true"] {
   background: var(--lumno-tab-active-bg);
   color: var(--lumno-tab-active-text);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 3px rgba(var(--ui-shade), 0.12);
 }
 
 .lumno-settings-select {
@@ -535,10 +536,10 @@
   justify-content: space-between;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid var(--lumno-control-border, rgba(15, 23, 42, 0.08));
+  border: 1px solid var(--lumno-control-border, rgba(var(--ui-tint), 0.08));
   border-radius: 10px;
-  background: var(--lumno-control-bg, rgba(15, 23, 42, 0.04));
-  color: var(--lumno-panel-text, #111827);
+  background: var(--lumno-control-bg, rgba(var(--ui-tint), 0.04));
+  color: var(--lumno-panel-text, var(--ui-900));
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -573,7 +574,7 @@
 }
 
 .lumno-settings-select-chevron {
-  color: var(--lumno-panel-subtext, #6b7280);
+  color: var(--lumno-panel-subtext, var(--ui-500));
   font-size: 16px;
   transition: transform 160ms ease;
 }
@@ -585,7 +586,7 @@
 .lumno-settings-select-menu {
   --lumno-settings-menu-radius: 17px;
   --lumno-settings-menu-border-width: 1px;
-  --lumno-settings-menu-border-color: rgba(0, 0, 0, 0.14);
+  --lumno-settings-menu-border-color: rgba(var(--ui-tint), 0.14);
   --lumno-settings-menu-padding: 6px;
   --lumno-settings-option-radius: max(
     0px,
@@ -595,8 +596,8 @@
       var(--lumno-settings-menu-padding)
     )
   );
-  --lumno-settings-menu-closed-transform: translateY(-6px) scale(0.96, 0.86);
-  --lumno-settings-menu-open-transform: translateY(0) scale(1, 1);
+  --lumno-settings-menu-closed-transform: translateY(-4px);
+  --lumno-settings-menu-open-transform: translateY(0);
   position: absolute;
   z-index: 20;
   top: calc(100% + 6px);
@@ -609,8 +610,8 @@
   gap: 4px;
   border: var(--lumno-settings-menu-border-width) solid var(--lumno-settings-menu-border-color);
   border-radius: var(--lumno-settings-menu-radius);
-  background: var(--lumno-menu-bg, #fff);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08);
+  background: var(--lumno-menu-bg, var(--ui-surface));
+  box-shadow: 0 12px 30px rgba(var(--ui-shade), 0.16), 0 2px 8px rgba(var(--ui-shade), 0.08);
   opacity: 0;
   visibility: hidden;
   transform: var(--lumno-settings-menu-closed-transform);
@@ -619,8 +620,8 @@
   will-change: transform, opacity;
   transition:
     opacity 170ms ease,
-    transform 360ms cubic-bezier(0.2, 1.45, 0.35, 1),
-    visibility 0s linear 360ms;
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 200ms;
 }
 
 .lumno-settings-kit[data-theme="dark"] .lumno-settings-select-menu {
@@ -628,7 +629,7 @@
 }
 
 .lumno-settings-select-menu[data-placement="above"] {
-  --lumno-settings-menu-closed-transform: translateY(6px) scale(0.96, 0.86);
+  --lumno-settings-menu-closed-transform: translateY(4px);
   top: auto;
   bottom: calc(100% + 8px);
   transform-origin: bottom center;
@@ -690,12 +691,24 @@
   padding: 9px 10px;
   border-radius: var(--lumno-settings-option-radius, 9px);
   background: transparent;
-  color: var(--lumno-panel-text, #111827);
+  color: var(--lumno-panel-text, var(--ui-900));
   font-size: 13px;
   font-weight: 500;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+}
+
+/* The heading of a group further down a menu, under a hairline. */
+.lumno-settings-select-group {
+  display: block;
+  margin: 6px 10px 0;
+  padding: 12px 0 6px;
+  border-top: 1px solid var(--lumno-control-border, rgba(var(--ui-tint), 0.08));
+  color: var(--lumno-panel-subtext, var(--ui-500));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
 }
 
 /* Header options that only apply in some states (settings-select-runtime.ts toggles them). */
@@ -705,13 +718,13 @@
 
 @media (hover: hover) {
   .lumno-settings-select-option:hover {
-    background: var(--lumno-control-hover-bg, rgba(0, 0, 0, 0.05));
+    background: var(--lumno-control-hover-bg, rgba(var(--ui-tint), 0.05));
   }
 }
 
 .lumno-settings-select-option[data-selected="true"] {
-  background: var(--lumno-selected-bg, #111827);
-  color: var(--lumno-selected-text, #f9fafb);
+  background: var(--lumno-selected-bg, var(--ui-900));
+  color: var(--lumno-selected-text, var(--ui-50));
 }
 
 .lumno-settings-input {
@@ -766,7 +779,7 @@
   border: 2px solid transparent;
   border-radius: 9px;
   background: var(--lumno-control-bg);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 4px rgba(var(--ui-shade), 0.12);
 }
 
 .lumno-settings-theme-preview img {
@@ -781,7 +794,7 @@
 }
 
 .lumno-settings-theme-option[data-selected="true"] .lumno-settings-theme-preview {
-  border-color: #6b7280;
+  border-color: var(--ui-500);
 }
 
 .lumno-settings-theme-preview > i {
@@ -795,8 +808,8 @@
   height: 18px;
   border-radius: 50%;
   --lumno-corner-shape: round;
-  background: #111827;
-  color: #fff;
+  background: var(--ui-900);
+  color: var(--ui-50);
   font-size: 12px;
 }
 
@@ -820,7 +833,7 @@
   overflow: hidden;
   border: 3px solid #000;
   border-radius: 8px;
-  background: linear-gradient(180deg, #ededed 0%, #fff 100%);
+  background: linear-gradient(180deg, #ededed 0%, var(--ui-surface) 100%);
   box-shadow: 0 4px 0 var(--lumno-key-shadow);
   color: #000;
   font-size: 12px;
@@ -851,7 +864,7 @@
 
 .lumno-settings-badge-accent {
   background: rgba(59, 130, 246, 0.1);
-  color: #2563eb;
+  color: var(--ui-accent);
 }
 
 .lumno-settings-control-group {

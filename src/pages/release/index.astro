@@ -451,17 +451,20 @@ const STORE_CHIPS = [
     <link rel="stylesheet" href="/assets/fonts/open-sans/open-sans.css" />
     <style>
       :root {
-        --bg: #ffffff;
-        --text: #101828;
-        --muted: #667085;
-        --line: #eaecf0;
-        --border-soft: #d8dde3;
-        --card: #ffffff;
-        --chip-bg: #f9fafb;
-        --chip-text: #475467;
+        --text: var(--text-main);
+        --muted: var(--ui-500);
+        --border-soft: var(--ui-300);
+        --card: var(--bg);
+        --chip-bg: var(--ui-50);
+        --chip-text: var(--ui-600);
+        --published-line: #a3e5c8;
+        --published-bg: #ecfdf3;
+        --published-text: #027a48;
+        --reviewing-line: #ffd19a;
+        --reviewing-bg: #fff8eb;
+        --reviewing-text: #b54708;
         /* The shared top bar: a 58px pill, 6px from the top. */
         --release-header-offset: calc(64px + var(--top-nav-safe-shift));
-        --text-main: #15171a;
         --safe-area-bottom: 0px;
         --safe-area-bottom: env(safe-area-inset-bottom, 0px);
       }
@@ -474,7 +477,7 @@ const STORE_CHIPS = [
       html {
         scrollbar-gutter: stable;
         scrollbar-width: thin;
-        scrollbar-color: color-mix(in srgb, #15171a 18%, transparent) transparent;
+        scrollbar-color: color-mix(in srgb, var(--text-main) 18%, transparent) transparent;
       }
 
       /*
@@ -530,7 +533,7 @@ const STORE_CHIPS = [
         min-width: 0;
         border-radius: 16px;
         overflow: hidden;
-        background: #f1f5f9 center / cover no-repeat;
+        background: var(--ui-100) center / cover no-repeat;
         position: relative;
         aspect-ratio: 2200 / 586;
         min-height: 132px;
@@ -582,7 +585,7 @@ const STORE_CHIPS = [
         font-weight: 600;
         line-height: 1;
         letter-spacing: 0;
-        color: #111827;
+        color: var(--ui-900);
         text-shadow: none;
         display: inline-flex;
         align-items: center;
@@ -686,7 +689,7 @@ const STORE_CHIPS = [
         height: 10px;
         border-radius: 999px;
         --lumno-corner-shape: round;
-        background: #111827;
+        background: var(--ui-900);
       }
 
       .entry-content {
@@ -748,27 +751,27 @@ const STORE_CHIPS = [
       }
 
       .chip-github {
-        border-color: #d0d5dd;
-        background: #f8fafc;
-        color: #334155;
+        border-color: var(--ui-300);
+        background: var(--ui-50);
+        color: var(--ui-700);
       }
 
       .chip-store.is-published {
-        border-color: #a3e5c8;
-        background: #ecfdf3;
-        color: #027a48;
+        border-color: var(--published-line);
+        background: var(--published-bg);
+        color: var(--published-text);
       }
 
       .chip-store.is-reviewing {
-        border-color: #ffd19a;
-        background: #fff8eb;
-        color: #b54708;
+        border-color: var(--reviewing-line);
+        background: var(--reviewing-bg);
+        color: var(--reviewing-text);
         cursor: default;
       }
 
       .entry-summary {
         margin-top: 16px;
-        color: #344054;
+        color: var(--ui-700);
         line-height: 1.7;
         font-size: 15px;
         text-wrap: pretty;
@@ -791,7 +794,7 @@ const STORE_CHIPS = [
       }
 
       :global(.entry-summary a) {
-        color: #175cd3;
+        color: var(--ui-accent);
         text-decoration: none;
       }
 
@@ -802,8 +805,8 @@ const STORE_CHIPS = [
       :global(.entry-summary code) {
         font-size: 0.95em;
         font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-        background: #f2f4f7;
-        border: 1px solid #e4e7ec;
+        background: var(--ui-100);
+        border: 1px solid var(--ui-200);
         border-radius: 6px;
         padding: 1px 5px;
       }
@@ -811,8 +814,8 @@ const STORE_CHIPS = [
       :global(.entry-summary pre) {
         margin: 12px 0;
         padding: 10px 12px;
-        background: #f8fafc;
-        border: 1px solid #e4e7ec;
+        background: var(--ui-50);
+        border: 1px solid var(--ui-200);
         border-radius: 10px;
         overflow-x: auto;
       }
@@ -833,7 +836,7 @@ const STORE_CHIPS = [
       .accordion {
         border: 1px solid var(--line);
         border-radius: 10px;
-        background: #ffffff;
+        background: var(--ui-surface);
         overflow: hidden;
       }
 
@@ -842,8 +845,8 @@ const STORE_CHIPS = [
         padding: 10px 12px;
         font-size: 14px;
         font-weight: 600;
-        color: #1d2939;
-        background: #f9fafb;
+        color: var(--ui-800);
+        background: var(--ui-50);
         list-style: none;
       }
 
@@ -854,7 +857,7 @@ const STORE_CHIPS = [
       .accordion > summary::after {
         content: "+";
         float: right;
-        color: #667085;
+        color: var(--ui-500);
         transition: transform 220ms ease;
       }
 
@@ -873,7 +876,7 @@ const STORE_CHIPS = [
         overflow: hidden;
         margin: 0;
         padding: 10px 16px 14px 30px;
-        color: #344054;
+        color: var(--ui-700);
         font-size: 14px;
         line-height: 1.65;
         text-wrap: pretty;
@@ -885,7 +888,7 @@ const STORE_CHIPS = [
       }
 
       :global(.accordion-list a) {
-        color: #175cd3;
+        color: var(--ui-accent);
         text-decoration: none;
       }
 
@@ -895,8 +898,8 @@ const STORE_CHIPS = [
 
       :global(.accordion-list code) {
         font-size: 12px;
-        background: #f2f4f7;
-        border: 1px solid #e4e7ec;
+        background: var(--ui-100);
+        border: 1px solid var(--ui-200);
         border-radius: 6px;
         padding: 1px 5px;
       }
@@ -910,10 +913,10 @@ const STORE_CHIPS = [
         padding: 9px 14px;
         border-radius: 999px;
         --lumno-corner-shape: round;
-        border: 1px solid #d0d5dd;
-        background: linear-gradient(180deg, #ffffff 0%, #ecedef 100%);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), inset 0 -4px 3px rgba(255, 255, 255, 0.59);
-        color: #4b545f;
+        border: 1px solid var(--ui-300);
+        background: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-100) 100%);
+        box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.02), inset 0 -4px 3px rgba(var(--ui-gloss), 0.59);
+        color: var(--ui-600);
         text-decoration: none;
         font-size: 14px;
         line-height: 1;
@@ -923,7 +926,6 @@ const STORE_CHIPS = [
         justify-content: center;
         gap: 8px;
         transition:
-          transform 180ms ease,
           box-shadow 180ms ease,
           border-color 180ms ease,
           background 180ms ease;
@@ -935,26 +937,24 @@ const STORE_CHIPS = [
 
       @media (hover: hover) and (pointer: fine) {
         .entry-link-btn:hover {
-          transform: translateY(-1px);
-          border-color: #d2d8df;
-          background: linear-gradient(180deg, #ffffff 0%, #e8ebef 100%);
+          border-color: var(--ui-300);
+          background: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-200) 100%);
           box-shadow:
-            0 14px 18px rgba(0, 0, 0, 0.04),
-            0 2px 3px rgba(0, 0, 0, 0.04),
-            inset 0 -4px 3px rgba(255, 255, 255, 0.65);
+            0 14px 18px rgba(var(--ui-shade), 0.04),
+            0 2px 3px rgba(var(--ui-shade), 0.04),
+            inset 0 -4px 3px rgba(var(--ui-gloss), 0.65);
         }
       }
 
       .entry-link-btn:active {
-        transform: translateY(1px);
-        background: linear-gradient(180deg, #ffffff 0%, #ecedef 100%);
+        background: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-100) 100%);
         box-shadow:
-          0 2px 5px rgba(0, 0, 0, 0.06),
-          inset 0 -4px 3px rgba(255, 255, 255, 0.59);
+          0 2px 5px rgba(var(--ui-shade), 0.06),
+          inset 0 -4px 3px rgba(var(--ui-gloss), 0.59);
       }
 
       .entry-link-btn:focus-visible {
-        outline: 2px solid rgba(75, 84, 95, 0.35);
+        outline: 2px solid rgba(var(--ui-tint), 0.35);
         outline-offset: 2px;
       }
 

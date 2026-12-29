@@ -47,14 +47,12 @@ test("homepage install menu keeps the primary trigger and ordered store links", 
   assert.match(source, /label: chromeLabel[\s\S]*label: edgeLabel/);
   assert.match(source, /label: chromeLabel[\s\S]*labelSuffix: renderOptionDetail\(chromeVersionTag[\s\S]*meta: <SettingsBadge tone="accent">/);
   assert.match(source, /label: edgeLabel[\s\S]*labelSuffix: renderOptionDetail\(edgeVersionTag\)/);
-  assert.match(source, /iconClass: "ri-chrome-fill[\s\S]*iconClass: "ri-edge-new-fill/);
+  assert.match(source, /icon: storeLogo\("chrome"\)[\s\S]*icon: storeLogo\("edge"\)/);
   assert.match(source, /analyticsEvent: "open_chrome_web_store"[\s\S]*analyticsEvent: "open_edge_addons"/);
-  assert.match(styles, /\.install-menu \.lumno-settings-select-menu\s*\{[\s\S]*?width:\s*min\(312px,\s*calc\(100vw - 48px\)\);[\s\S]*?padding:\s*6px;/);
-  assert.match(styles, /\.install-menu \.lumno-settings-select-option\s*\{[\s\S]*?padding:\s*8px 10px 8px 8px;[\s\S]*?font-size:\s*14px;/);
-  assert.match(styles, /\.lumno-settings-select-menu\[data-open="true"\] \.lumno-settings-badge-accent\s*\{\s*animation:\s*install-menu-recommendation-shine/, "the shine should run only while the menu is open");
-  assert.match(styles, /\.lumno-settings-badge-accent\s*\{[\s\S]*?background:\s*[\s\S]*?linear-gradient[\s\S]*?animation:\s*install-menu-recommendation-shine/);
+  assert.match(styles, /\.install-menu \.lumno-settings-select-menu\s*\{[\s\S]*?width:\s*min\(312px,\s*calc\(100vw - 48px\)\);/);
+  assert.match(styles, /\.install-menu \.lumno-settings-select-option\s*\{[\s\S]*?min-height:\s*56px;/);
   assert.doesNotMatch(styles, /\.lumno-settings-badge-accent\s*\{[\s\S]*?border:/);
-  assert.match(styles, /@media \(prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none;/);
+  assert.doesNotMatch(styles, /animation:/, "the recommendation badge should stay still");
 });
 
 test("homepage glass navigation enters after the hero primary CTA has scrolled away", () => {
@@ -281,16 +279,16 @@ test("homepage navbar animates in the community action and opens the community p
     /@media \(max-width:\s*760px\)[\s\S]*?\.top-nav \.lang-control,\s*\.top-nav \.lang-select,\s*\.top-nav \.install-menu\s*\{\s*position:\s*static;[\s\S]*?\.top-nav-more-dropdown,\s*\.top-nav \.lang-control \.lumno-settings-select-menu,\s*\.top-nav \.install-menu \.lumno-settings-select-menu\s*\{/,
     "the language and install menus should open as the same full-width sheet as the overflow menu",
   );
-  assert.match(source, /\.top-nav-more-dropdown[^{]*\{[^}]*background:\s*var\(--lumno-menu-bg,\s*#fff\);/);
+  assert.match(source, /\.top-nav-more-dropdown[^{]*\{[^}]*background:\s*var\(--lumno-menu-bg,\s*var\(--ui-surface\)\);/);
   assert.doesNotMatch(source, /\.top-nav-more-dropdown[^{]*\{[^}]*backdrop-filter:/);
   assert.match(
     source,
-    /@media \(min-width:\s*761px\) and \(max-width:\s*900px\)[\s\S]*?body\.has-nav-install \.top-nav-ghost-links\s*\{[\s\S]*?display:\s*none;[\s\S]*?body\.has-nav-install \.top-nav-more-menu\s*\{[\s\S]*?display:\s*block;/,
+    /@media \(min-width:\s*761px\) and \(max-width:\s*960px\)[\s\S]*?body\.has-nav-install \.top-nav-ghost-links\s*\{[\s\S]*?display:\s*none;[\s\S]*?body\.has-nav-install \.top-nav-more-menu\s*\{[\s\S]*?display:\s*block;/,
     "the primary install state should collapse the centered links before they overlap the right actions",
   );
   assert.match(
     source,
-    /@media \(max-width:\s*760px\)[\s\S]*?\.top-nav-more-option\s*\{[\s\S]*?min-height:\s*50px;[\s\S]*?padding:\s*13px 15px;/,
+    /@media \(max-width:\s*760px\)[\s\S]*?\.top-nav \.lumno-settings-select-option\s*\{[\s\S]*?min-height:\s*48px;[\s\S]*?touch-action:\s*manipulation;/,
     "mobile menu rows should expose generous touch targets",
   );
 
@@ -301,7 +299,7 @@ test("homepage navbar animates in the community action and opens the community p
   );
   assert.match(
     source,
-    /\.top-nav\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?top:\s*18px;[\s\S]*?min-height:\s*58px;[\s\S]*?padding:\s*6px 8px;[\s\S]*?body\.has-nav-install \.top-nav\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?top:\s*6px;[\s\S]*?background:\s*rgba\(255, 255, 255, 0\.84\);[\s\S]*?backdrop-filter:\s*blur\(18px\);[\s\S]*?body\.has-nav-install:not\(\.is-nav-install-settled\) \.top-nav\s*\{[\s\S]*?animation:\s*top-nav-surface-enter 320ms ease-out/,
+    /\.top-nav\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?top:\s*18px;[\s\S]*?min-height:\s*58px;[\s\S]*?padding:\s*6px 8px;[\s\S]*?body\.has-nav-install \.top-nav\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?top:\s*6px;[\s\S]*?background:\s*rgba\(var\(--ui-surface-rgb\), 0\.84\);[\s\S]*?backdrop-filter:\s*blur\(18px\);[\s\S]*?body\.has-nav-install:not\(\.is-nav-install-settled\) \.top-nav\s*\{[\s\S]*?animation:\s*top-nav-surface-enter 320ms ease-out/,
     "the initial header should scroll away before the fixed glass surface appears",
   );
   assert.match(

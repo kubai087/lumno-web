@@ -25,7 +25,7 @@
 }
 
 .top-nav-contact-menu[data-open="true"] .top-nav-contact-toggle {
-  background: var(--lumno-control-hover-bg, rgba(29, 32, 36, 0.06));
+  background: var(--lumno-control-hover-bg, rgba(var(--ui-tint), 0.06));
   color: var(--lumno-panel-text, #212733);
 }
 
@@ -50,27 +50,6 @@
   display: contents;
 }
 
-.top-nav-more-dropdown .lumno-settings-select-branch,
-.top-nav-more-dropdown .lumno-settings-select-submenu-inner {
-  gap: 2px;
-}
-
-.top-nav-more-option .lumno-settings-select-option-expand-icon {
-  margin-left: auto;
-  color: var(--lumno-panel-subtext, #68717c);
-  font-size: 18px;
-  transition: transform 160ms ease;
-}
-
-.top-nav-more-option[data-expanded="true"] .lumno-settings-select-option-expand-icon {
-  transform: rotate(90deg);
-}
-
-.top-nav-more-dropdown .top-nav-more-option[data-depth="1"] {
-  padding-left: 38px;
-  color: var(--lumno-panel-subtext, #68717c);
-}
-
 @media (max-width: 760px) {
   .top-nav-more-shell {
     display: block;
@@ -81,8 +60,7 @@
 @media (prefers-reduced-motion: reduce) {
   .top-nav-community-slot,
   .top-nav-community-slot .top-nav-ghost-button,
-  .top-nav-contact-toggle .lumno-settings-select-chevron,
-  .top-nav-more-option .lumno-settings-select-option-expand-icon {
+  .top-nav-contact-toggle .lumno-settings-select-chevron {
     animation: none;
     transition: none;
   }

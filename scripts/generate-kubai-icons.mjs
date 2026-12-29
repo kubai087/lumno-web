@@ -39,26 +39,23 @@ export const KUBAI_ICONS = {
   "ri-arrow-right-s-line": ["chevron-right", 0.72],
   "ri-arrow-up-s-line": ["chevron-up", 0.71],
   "ri-article-line": ["newspaper", 0.92],
-  "ri-bar-chart-2-line": ["chart-bar", 0.92],
   "ri-book-open-line": ["book-open", 0.92],
   "ri-bookmark-3-line": ["bookmark", 0.95],
   "ri-bookmark-line": ["bookmark", 0.95],
   "ri-brush-2-line": ["brush", 0.91],
+  "ri-chat-smile-2-line": ["message-circle", 0.92],
   "ri-check-line": ["check", 0.85],
-  "ri-close-circle-line": ["circle-x", 0.92],
   "ri-close-line": ["x", 0.72],
   "ri-computer-line": ["monitor", 0.92],
   "ri-contract-left-right-line": ["fold-horizontal", 0.92],
   "ri-corner-down-left-line": ["corner-down-left", 0.88],
   "ri-delete-bin-6-line": ["trash", 0.92],
-  "ri-download-2-line": ["download", 1],
   "ri-download-fill": ["download", 0.96],
   "ri-expand-left-right-line": ["unfold-horizontal", 0.92],
   "ri-external-link-line": ["external-link", 0.91],
   "ri-flask-line": ["test-tube", 0.91],
   "ri-fullscreen-line": ["fullscreen", 0.92],
   "ri-global-line": ["globe", 0.92],
-  "ri-hard-drive-3-line": ["hard-drive", 0.92],
   "ri-history-fill": ["history", 1],
   "ri-history-line": ["history", 1],
   "ri-layout-4-line": ["layout-dashboard", 0.92],
@@ -66,23 +63,20 @@ export const KUBAI_ICONS = {
   "ri-lightbulb-line": ["lightbulb", 0.95],
   "ri-link": ["link", 0.9],
   "ri-list-check": ["list-checks", 0.92],
-  "ri-map-pin-line": ["map-pin", 0.95],
   "ri-menu-line": ["menu", 0.92],
+  "ri-more-line": ["more-horizontal", 0.77],
   "ri-moon-clear-line": ["moon", 0.92],
   "ri-moon-line": ["moon", 0.92],
   "ri-palette-line": ["palette", 0.92],
-  "ri-play-fill": ["play", 0.8, "fill"],
   "ri-pushpin-fill": ["pin", 0.87, "fill"],
   "ri-puzzle-fill": ["puzzle", 0.95, "fill"],
+  "ri-question-line": ["circle-help", 0.92],
   "ri-radar-line": ["radar", 0.93],
-  "ri-refresh-line": ["rotate-cw", 1],
-  "ri-restart-line": ["rotate-cw", 1],
   "ri-scissors-cut-line": ["scissors", 1],
   "ri-search-ai-line": ["sparkles", 1],
   "ri-search-line": ["search", 1],
   "ri-settings-3-line": ["settings-hexagon", 0.91],
   "ri-settings-line": ["settings-hexagon", 0.91],
-  "ri-shield-check-line": ["shield-check", 1],
   "ri-sparkling-2-fill": ["sparkles", 1, "fill"],
   "ri-star-fill": ["star", 0.95, "fill"],
   "ri-star-line": ["star", 1],
@@ -122,14 +116,6 @@ export async function drawKubaiIcon(name, { scale = 1, variant = "outline", colo
   const box = round(24 / scale);
   return dropEmptyMasks(lineStill(icon.line, { s: round(STROKE / scale), variant, color, id: `k-${name}` }))
     .replace('viewBox="0 0 24 24"', `viewBox="${inset} ${inset} ${box} ${box}"`);
-}
-
-/** An icon's markup with its layers tagged for the library's own motion, and that motion's data (HomeCellIcon). */
-export async function drawMovingKubaiIcon(name) {
-  const { default: icon } = await import(`kubai-icons/line/icons/${name}`);
-  const { lineIconMarkup } = await import("kubai-icons/runtime");
-  const markup = lineIconMarkup(icon, { strokeWidth: STROKE }).replaceAll("__K__", `k-${name}`);
-  return { markup: dropEmptyMasks(markup), motion: icon.line.fx };
 }
 
 function toDataUrl(svg) {

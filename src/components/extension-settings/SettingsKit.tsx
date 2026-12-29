@@ -1,6 +1,7 @@
 import {
   Children,
   cloneElement,
+  Fragment,
   isValidElement,
   useEffect,
   useId,
@@ -400,6 +401,10 @@ export type SettingsSelectItem<T extends string = string> = {
   children?: ReadonlyArray<SettingsSelectItem<T>>;
   labelSuffix?: ReactNode;
   iconClass?: string;
+  /** A picture or an inline SVG in the icon's place. */
+  icon?: ReactNode;
+  /** Starts a group: a quiet heading above this item, under a divider. */
+  groupLabel?: string;
   meta?: ReactNode;
   i18n?: string;
   href?: string;
@@ -698,7 +703,7 @@ export function SettingsSelect<T extends string>({
     const optionContent = (
       <>
         <span className="lumno-settings-select-option-label">
-          {item.iconClass ? <i className={item.iconClass} aria-hidden="true" /> : null}
+          {item.icon ?? (item.iconClass ? <i className={item.iconClass} aria-hidden="true" /> : null)}
           {item.label}
           {item.labelSuffix}
         </span>
@@ -807,7 +812,15 @@ export function SettingsSelect<T extends string>({
       >
         {items.map((item) => {
           const expanded = Boolean(item.children?.length && expandedValues.has(item.value));
-          if (!item.children?.length) return renderOption(item, 0);
+          if (!item.children?.length) {
+            if (!item.groupLabel) return renderOption(item, 0);
+            return (
+              <Fragment key={item.value}>
+                <span className="lumno-settings-select-group" role="presentation">{item.groupLabel}</span>
+                {renderOption(item, 0)}
+              </Fragment>
+            );
+          }
 
           return (
             <div className="lumno-settings-select-branch" key={item.value}>

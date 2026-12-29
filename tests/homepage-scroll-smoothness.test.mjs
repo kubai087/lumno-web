@@ -35,10 +35,6 @@ test("shadows met while scrolling don't animate their softness", () => {
   const nav = header.slice(header.indexOf("  .top-nav {"), header.indexOf("body.has-nav-install .top-nav {"));
   assert.match(nav, /transition:/);
   assert.doesNotMatch(nav, /box-shadow \d+ms/);
-
-  const home = read("src/styles/home.css");
-  const softness = [...home.matchAll(/var\(--home-shadow-chip\),\s*(0 6px 14px -6px) rgba/g)].map((match) => match[1]);
-  assert.equal(softness.length, 2, "the utility icon's resting and hover shadows should differ only in colour");
 });
 
 test("the effect warm-up finds the elements it copies", () => {

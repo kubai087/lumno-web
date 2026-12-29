@@ -16,14 +16,18 @@ import "./home-nav-ghost-links.css";
  * the glass pill.
  */
 
+const NEW_TAB_MARK = <i className="ri-external-link-line" aria-hidden="true" />;
+
 type NavGhostLinkValue = "community" | "release" | "help" | "contact";
 
 /** One of the author's profiles in the contact entry. */
-export type NavContactItem = { value: string; label: string; href: string; iconClass: string; analyticsEvent: string };
+export type NavContactItem = { value: string; label: string; href: string; iconClass?: string; iconSvg?: string; analyticsEvent: string };
 
 type NavGhostLink = {
   value: NavGhostLinkValue;
   label: string;
+  /** Shown in the phone menu; the bar's own links are words alone. */
+  iconClass: string;
   href?: string;
   analyticsEvent: string;
   analyticsCategory: "navigation" | "cta";
@@ -62,6 +66,8 @@ export default function HomeNavGhostLinks({
     value: item.value,
     label: item.label,
     iconClass: item.iconClass,
+    icon: item.iconSvg ? <span className="top-nav-option-svg" aria-hidden="true" dangerouslySetInnerHTML={{ __html: item.iconSvg }} /> : undefined,
+    meta: NEW_TAB_MARK,
     href: item.href,
     target: "_blank",
     rel: "noreferrer noopener",
@@ -75,6 +81,7 @@ export default function HomeNavGhostLinks({
     {
       value: "community",
       label: communityLabel,
+      iconClass: "ri-chat-smile-2-line",
       analyticsEvent: "open_community_panel",
       analyticsCategory: "cta",
       analyticsLabel: "home_header_community",
@@ -82,6 +89,7 @@ export default function HomeNavGhostLinks({
     {
       value: "release",
       label: releaseLabel,
+      iconClass: "ri-history-line",
       href: releaseHref,
       analyticsEvent: "open_release_page",
       analyticsCategory: "navigation",
@@ -90,6 +98,7 @@ export default function HomeNavGhostLinks({
     {
       value: "help",
       label: helpLabel,
+      iconClass: "ri-question-line",
       href: helpHref,
       analyticsEvent: "open_help_center",
       analyticsCategory: "navigation",
@@ -98,6 +107,7 @@ export default function HomeNavGhostLinks({
     {
       value: "contact",
       label: contactLabel,
+      iconClass: "ri-twitter-x-line",
       href: contactItems.length === 1 ? contactItems[0].href : undefined,
       analyticsEvent: contactItems.length === 1 ? contactItems[0].analyticsEvent : "open_contact_menu",
       analyticsCategory: "cta",
@@ -105,12 +115,14 @@ export default function HomeNavGhostLinks({
     },
   ];
 
-  const menuItems: ReadonlyArray<SettingsSelectItem<string>> = links.map((link) => ({
+  // Several profiles are listed under their own heading, so the phone menu shows everything at once.
+  const profilesListed = contactItems.length > 1;
+  const menuLinks: SettingsSelectItem<string>[] = links.filter((link) => link.value !== "contact" || !profilesListed).map((link) => ({
     value: link.value,
     label: link.label,
+    iconClass: link.iconClass,
     href: link.href,
-    ...(link.href && link.value === "contact" ? { target: "_blank", rel: "noreferrer noopener" } : {}),
-    ...(link.value === "contact" && !link.href ? { children: contactMenuItems } : {}),
+    ...(link.value === "contact" ? { target: "_blank", rel: "noreferrer noopener", meta: NEW_TAB_MARK } : {}),
     analyticsEvent: link.analyticsEvent,
     analyticsCategory: link.analyticsCategory,
     analyticsLabel: link.analyticsLabel,
@@ -124,6 +136,9 @@ export default function HomeNavGhostLinks({
         }
       : {}),
   }));
+  const menuItems: ReadonlyArray<SettingsSelectItem<string>> = profilesListed
+    ? [...menuLinks, ...contactMenuItems.map((item, index) => (index === 0 ? { ...item, groupLabel: contactLabel } : item))]
+    : menuLinks;
 
   return (
     <>

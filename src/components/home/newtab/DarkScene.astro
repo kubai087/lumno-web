@@ -2,7 +2,6 @@
 import type { HomeNewTabScene } from "../../../lib/home-content";
 import SceneCursor from "./SceneCursor.astro";
 import SceneSearch from "./SceneSearch.astro";
-import { DAY_NIGHT_PAIRS, wallpaper } from "./scene-data";
 
 interface Props {
   scene: HomeNewTabScene;
@@ -15,31 +14,16 @@ const MODES = [
   { mode: "dark", icon: "ri-moon-clear-line", label: scene.darkLabel },
   { mode: "system", icon: "ri-computer-line", label: scene.systemLabel },
 ];
-const LAYERS = [
-  { theme: "light", time: "09:41", pick: 0 },
-  { theme: "dark", time: "23:30", pick: 1 },
-] as const;
 ---
 
 <!--
-  The whole new tab by day and by night, each with its own wallpaper; night
-  grows out of the top-right corner when the mode switch flips. Each pass
-  starts on day and ends on night, which is also the resting frame.
+  Day and night: flipping the switch turns the card's own painting, its copy
+  and the page's controls together. Each pass starts on day and ends on night,
+  which is also the resting frame.
 -->
-<div class="nts-scene dk" data-dark-scene data-mode="dark" role="img" aria-label={alt}>
-  {LAYERS.map(({ theme, time, pick }) => (
-    <div class="dk-layer" data-layer={theme} data-theme={theme} aria-hidden="true">
-      <div class="nts-wall">
-        {DAY_NIGHT_PAIRS.map((pair, index) => (
-          <img src={wallpaper(pair[pick])} alt="" width="1280" height="720" loading="lazy" decoding="async" data-wall data-active={String(index === 0)} />
-        ))}
-      </div>
-      <div class="nts-page dk-page">
-        <p class="nts-clock">{time}</p>
-        <div class="nts-page__search"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
-      </div>
-    </div>
-  ))}
+<div class="nts-scene dk" data-dark-scene role="img" aria-label={alt}>
+  <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock" data-clock>23:30</p></div>
+  <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
 
   <div class="nts-tabs nts-tabs--float dk-tabs" aria-hidden="true" data-tabs>
     <span class="nts-tabs__indicator"></span>
@@ -52,38 +36,9 @@ const LAYERS = [
 </div>
 
 <style>
-  .dk {
-    --origin: 100% 0%;
-  }
-
-  .dk-layer {
-    position: absolute;
-    inset: 0;
-    isolation: isolate;
-  }
-
-  .dk-layer[data-layer="dark"] {
-    clip-path: circle(0 at var(--origin));
-    transition: clip-path 1100ms cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .dk[data-mode="dark"] .dk-layer[data-layer="dark"] {
-    clip-path: circle(150% at var(--origin));
-  }
-
-  /* Rewinding to day for a new pass happens in one frame. */
-  .dk[data-instant] .dk-layer[data-layer="dark"] {
-    transition: none;
-  }
-
-  /* Clock and search where the extension puts them; the switch floats at the bottom. */
-  .dk-page {
-    --nts-page-top: 84px;
-  }
-
   .dk-tabs {
     position: absolute;
-    bottom: 28px;
+    top: 152px;
     left: 50%;
     z-index: 2;
     translate: -50% 0;
@@ -91,41 +46,40 @@ const LAYERS = [
 </style>
 
 <script>
-  import { adaptClockInk } from "./scene-clock-ink";
-  import { Timeline, centerOf, clickCursor, moveCursor, playOnView, prefersReducedMotion, selectTab, setActive } from "./scene-runtime";
+  import { Timeline, centerOf, clickCursor, hideCursor, moveCursor, playOnView, prefersReducedMotion, selectTab } from "./scene-runtime";
 
   document.querySelectorAll<HTMLElement>("[data-dark-scene]").forEach((root) => {
-    adaptClockInk(root);
     if (prefersReducedMotion()) return;
+    const card = root.closest<HTMLElement>("article")!;
+    const clock = root.querySelector<HTMLElement>("[data-clock]")!;
     const tabsEl = root.querySelector<HTMLElement>("[data-tabs]")!;
     const tabs = Array.from(root.querySelectorAll<HTMLElement>("[data-tab]"));
     const cursor = root.querySelector<HTMLElement>("[data-cursor]")!;
-    const day = Array.from(root.querySelectorAll<HTMLElement>('[data-layer="light"] [data-wall]'));
-    const night = Array.from(root.querySelectorAll<HTMLElement>('[data-layer="dark"] [data-wall]'));
-    let pair = 0;
-    let passes = 0;
+    const walls = Array.from(card.querySelectorAll<HTMLElement>("[data-wall]"));
+
+    const show = (theme: "light" | "dark") => {
+      card.dataset.theme = theme;
+      clock.textContent = theme === "dark" ? "23:30" : "09:41";
+      walls.forEach((wall) => (wall.dataset.active = String(wall.dataset.wall === theme)));
+    };
 
     selectTab(tabsEl, tabs.findIndex((tab) => tab.dataset.active === "true"), false);
 
-    // A pass rewinds to day, then flips to night. Replays move on to the next day/night pair.
+    // A pass goes back to day, then turns to night.
     playOnView(root, {
       reset() {
-        if (passes++ > 0) pair = (pair + 1) % day.length;
-        setActive(day, pair);
-        setActive(night, pair);
-        root.dataset.instant = "";
-        root.dataset.mode = "light";
-        selectTab(tabsEl, 0, false);
-        requestAnimationFrame(() => root.removeAttribute("data-instant"));
+        hideCursor(cursor);
+        selectTab(tabsEl, 0);
+        show("light");
       },
       play(timeline: Timeline) {
-        timeline.at(500, () => moveCursor(cursor, centerOf(root, tabs[1], 6, 4), 700));
-        clickCursor(timeline, cursor, 1300);
-        timeline.at(1300, () => {
+        timeline.at(1000, () => moveCursor(cursor, centerOf(root, tabs[1], 6, 4), 700));
+        clickCursor(timeline, cursor, 1800);
+        timeline.at(1800, () => {
           selectTab(tabsEl, 1);
-          root.dataset.mode = "dark";
+          show("dark");
         });
-        return 2600;
+        return 3100;
       },
     });
   });

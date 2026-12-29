@@ -3,6 +3,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { SupportedLocale } from "@/lib/locales";
 import { LUMNO_SITE_SEARCH_ICON_ROOT } from "@/lib/lumno-search-providers";
 
+import { whenArrived } from "@/scripts/reveal-arrival";
+
 import { SettingsTabs } from "../extension-settings/SettingsKit";
 import "./ai-intent-demo.css";
 
@@ -81,9 +83,8 @@ interface DemoCopy {
 }
 
 /*
- * The article is per page language. Toolbar labels, the tab group and the status pill
- * are the extension's own UI, so languages it doesn't ship (getExtensionLocale) show
- * them in English, as installed users would see them.
+ * The article is the site's own. Toolbar labels, the tab group and the status pill
+ * are the extension's words, from lumno-extension/_locales.
  */
 const COPY: Record<SupportedLocale, DemoCopy> = {
   "zh-CN": {
@@ -184,12 +185,12 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
   },
   ko: {
     actionLabels: {
-      ask: "Answer",
-      explain: "Explain",
-      search: "Research",
-      translate: "Translate",
+      ask: "답변",
+      explain: "설명",
+      search: "조사",
+      translate: "번역",
     },
-    groupLabel: "AI Search",
+    groupLabel: "AI 검색",
     kicker: "1분 광학 상식",
     kinds: ["질문", "용어", "외국어"],
     pageTitle: "햇빛 한 줄기의 짧은 여행",
@@ -202,18 +203,18 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       { text: ")이라고 합니다. 일본어 교과서에는 이렇게 나옵니다: " },
       { text: "青い光は波長が短いため、赤い光よりも強く散乱されます。", scenario: 2 },
     ],
-    sendingLabel: "Opening in the background…",
+    sendingLabel: "백그라운드에서 여는 중…",
     toolbarLabel: "선택한 텍스트에 쓸 수 있는 Lumno 작업",
     useLumnoLabel: "선택한 텍스트를 Lumno로 처리",
   },
   de: {
     actionLabels: {
-      ask: "Answer",
-      explain: "Explain",
-      search: "Research",
-      translate: "Translate",
+      ask: "Beantworten",
+      explain: "Erklären",
+      search: "Recherchieren",
+      translate: "Übersetzen",
     },
-    groupLabel: "AI Search",
+    groupLabel: "KI-Suche",
     kicker: "Optik, kurz erklärt",
     kinds: ["Frage", "Fachbegriff", "Fremdsprache"],
     pageTitle: "Die kurze Reise eines Sonnenstrahls",
@@ -226,18 +227,18 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       { text: ". In einem japanischen Schulbuch heißt es: " },
       { text: "青い光は波長が短いため、赤い光よりも強く散乱されます。", scenario: 2 },
     ],
-    sendingLabel: "Opening in the background…",
+    sendingLabel: "Wird im Hintergrund geöffnet…",
     toolbarLabel: "Lumno-Aktionen für den markierten Text",
     useLumnoLabel: "Markierten Text mit Lumno verwenden",
   },
   fr: {
     actionLabels: {
-      ask: "Answer",
-      explain: "Explain",
-      search: "Research",
-      translate: "Translate",
+      ask: "Répondre",
+      explain: "Expliquer",
+      search: "Approfondir",
+      translate: "Traduire",
     },
-    groupLabel: "AI Search",
+    groupLabel: "Recherche IA",
     kicker: "L’optique en bref",
     kinds: ["Question", "Terme", "Langue étrangère"],
     pageTitle: "Le court voyage d’un rayon de soleil",
@@ -250,18 +251,18 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       { text: ". Un manuel japonais l’explique ainsi\\u00A0: " },
       { text: "青い光は波長が短いため、赤い光よりも強く散乱されます。", scenario: 2 },
     ],
-    sendingLabel: "Opening in the background…",
+    sendingLabel: "Ouverture en arrière-plan…",
     toolbarLabel: "Actions Lumno pour le texte sélectionné",
     useLumnoLabel: "Utiliser Lumno avec le texte sélectionné",
   },
   es: {
     actionLabels: {
-      ask: "Answer",
-      explain: "Explain",
-      search: "Research",
-      translate: "Translate",
+      ask: "Responder",
+      explain: "Explicar",
+      search: "Investigar",
+      translate: "Traducir",
     },
-    groupLabel: "AI Search",
+    groupLabel: "Búsqueda IA",
     kicker: "Óptica en pocas palabras",
     kinds: ["Pregunta", "Término", "Idioma extranjero"],
     pageTitle: "El breve viaje de un rayo de sol",
@@ -274,18 +275,18 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       { text: ". Un libro de texto japonés lo explica así: " },
       { text: "青い光は波長が短いため、赤い光よりも強く散乱されます。", scenario: 2 },
     ],
-    sendingLabel: "Opening in the background…",
+    sendingLabel: "Abriendo en segundo plano…",
     toolbarLabel: "Acciones de Lumno para el texto seleccionado",
     useLumnoLabel: "Usar Lumno con el texto seleccionado",
   },
   "pt-BR": {
     actionLabels: {
-      ask: "Answer",
-      explain: "Explain",
-      search: "Research",
-      translate: "Translate",
+      ask: "Responder",
+      explain: "Explicar",
+      search: "Pesquisar a fundo",
+      translate: "Traduzir",
     },
-    groupLabel: "AI Search",
+    groupLabel: "Pesquisa com IA",
     kicker: "Óptica em poucas palavras",
     kinds: ["Pergunta", "Termo", "Idioma estrangeiro"],
     pageTitle: "A curta viagem de um raio de sol",
@@ -298,18 +299,18 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       { text: ". Um livro didático japonês explica assim: " },
       { text: "青い光は波長が短いため、赤い光よりも強く散乱されます。", scenario: 2 },
     ],
-    sendingLabel: "Opening in the background…",
+    sendingLabel: "Abrindo em segundo plano…",
     toolbarLabel: "Ações do Lumno para o texto selecionado",
     useLumnoLabel: "Usar o Lumno com o texto selecionado",
   },
   ru: {
     actionLabels: {
-      ask: "Answer",
-      explain: "Explain",
-      search: "Research",
-      translate: "Translate",
+      ask: "Ответить",
+      explain: "Объяснить",
+      search: "Исследовать",
+      translate: "Перевести",
     },
-    groupLabel: "AI Search",
+    groupLabel: "Поиск ИИ",
     kicker: "Оптика в двух словах",
     kinds: ["Вопрос", "Термин", "Иностранный текст"],
     pageTitle: "Короткий путь солнечного луча",
@@ -322,7 +323,7 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       { text: "). В японском учебнике сказано так: " },
       { text: "青い光は波長が短いため、赤い光よりも強く散乱されます。", scenario: 2 },
     ],
-    sendingLabel: "Opening in the background…",
+    sendingLabel: "Открывается в фоне…",
     toolbarLabel: "Действия Lumno для выделенного текста",
     useLumnoLabel: "Обработать выделенный текст в Lumno",
   },
@@ -435,9 +436,15 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       setVisible(true);
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      threshold: 0.35,
-    });
+    let onScreen = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen) whenArrived(demo, () => setVisible(onScreen));
+        else setVisible(false);
+      },
+      { threshold: 0.35 },
+    );
     observer.observe(demo);
     return () => observer.disconnect();
   }, []);
@@ -702,7 +709,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       {/* One Lumno tab bar, like the hero's page switcher; the toolbar above already shows the action. */}
       <SettingsTabs
         ariaLabel={copy.scenariosLabel}
-        className="lumno-settings-kit ai-intent-demo__scenarios"
+        className="lumno-settings-kit home-switch ai-intent-demo__scenarios"
         itemClassName="ai-intent-demo__scenario"
         items={SCENARIO_ACTIONS.map((action, index) => ({ value: action, label: copy.kinds[index] }))}
         onValueChange={(action) => jumpTo(SCENARIO_ACTIONS.indexOf(action))}

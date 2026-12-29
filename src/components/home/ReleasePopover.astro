@@ -212,14 +212,14 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
   .release-popover {
     --release-popover-inset: 24px;
     --release-popover-ease: cubic-bezier(0.2, 1, 0.36, 1);
-    --release-popover-bg: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
-    --release-popover-shadow: 0 16px 36px rgba(17, 24, 39, 0.08), 0 3px 10px rgba(17, 24, 39, 0.05);
+    --release-popover-bg: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-50) 100%);
+    --release-popover-shadow: 0 16px 36px rgba(var(--ui-shade), 0.08), 0 3px 10px rgba(var(--ui-shade), 0.05);
     /* The pill has no border of its own: a faint ring in the shadow keeps its edge on white. */
-    --release-popover-pill-shadow: 0 0 0 1px rgba(17, 24, 39, 0.05), var(--release-popover-shadow);
-    --release-popover-text: #556070;
-    --release-popover-strong: #3c4455;
-    --release-popover-chip: rgba(75, 84, 95, 0.045);
-    --release-popover-hairline: rgba(75, 84, 95, 0.09);
+    --release-popover-pill-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.05), var(--release-popover-shadow);
+    --release-popover-text: var(--ui-600);
+    --release-popover-strong: var(--ui-700);
+    --release-popover-chip: rgba(var(--ui-tint), 0.045);
+    --release-popover-hairline: rgba(var(--ui-tint), 0.09);
   }
 
   .release-popover-trigger {
@@ -260,7 +260,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
 
   .release-popover-trigger:focus-visible,
   .release-popover-link:focus-visible {
-    outline: 2px solid rgba(75, 84, 95, 0.22);
+    outline: 2px solid rgba(var(--ui-tint), 0.22);
     outline-offset: 2px;
   }
 
@@ -290,7 +290,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     inset: -45% 18.75%;
     content: "";
     /* Stops only at 0, 50 and 100%: more of them need a slower GPU program. */
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    background: linear-gradient(90deg, transparent, rgba(var(--ui-surface-rgb), 0.7), transparent);
     transform: translate3d(-136%, 0, 0) skewX(-29deg);
     /* A few passes, then rest: an endless sweep keeps the GPU busy for as long as the page is open. */
     animation: release-popover-sweep 4.8s linear 6 forwards;

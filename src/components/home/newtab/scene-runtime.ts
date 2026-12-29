@@ -5,6 +5,7 @@
  */
 
 import { isPhone } from "../../../scripts/home-phone";
+import { beforeArrival, whenArrived } from "../../../scripts/reveal-arrival";
 
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -31,6 +32,8 @@ export type Scene = {
 // Scenes that come into view together start a beat apart, in reading order,
 // so only one thing is moving when the eye lands on it.
 const STAGGER = 900;
+/** How long a pointer rests on a card before it replays. */
+export const HOVER_INTENT = 140;
 let nextStart = 0;
 
 /**
@@ -87,15 +90,20 @@ export function playOnView(
     });
   };
 
+  // The card comes in on the first frame of the pass it is about to play.
+  beforeArrival(root, () => !timeline && scene.reset());
+
   new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting;
       if (entry.isIntersecting) {
-        if (timeline || (finished && !isPhone())) return;
-        const now = performance.now();
-        const delay = Math.max(0, nextStart - now);
-        nextStart = now + delay + STAGGER;
-        run(delay);
+        whenArrived(root, () => {
+          if (!inView || timeline || (finished && !isPhone())) return;
+          const now = performance.now();
+          const delay = Math.max(0, nextStart - now);
+          nextStart = now + delay + STAGGER;
+          run(delay);
+        });
       } else if (timeline) {
         timeline.stop();
         timeline = null;
@@ -126,9 +134,13 @@ export function playOnView(
 
   if (replayOnHover) {
     const card = root.closest("article") || root;
+    // Only for a pointer that rests on the card, not one that crosses it.
+    let intent: number | undefined;
     card.addEventListener("pointerenter", (event) => {
-      if ((event as PointerEvent).pointerType === "mouse" && finished) run(0);
+      if ((event as PointerEvent).pointerType !== "mouse") return;
+      intent = window.setTimeout(() => finished && run(0), HOVER_INTENT);
     });
+    card.addEventListener("pointerleave", () => window.clearTimeout(intent));
     // On phones a tap stands in for hover; the card's own controls keep their clicks.
     card.addEventListener("click", (event) => {
       if (finished && isPhone() && !(event.target as Element).closest("a, button")) run(0);

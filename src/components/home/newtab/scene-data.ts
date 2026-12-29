@@ -8,15 +8,29 @@ const WALLPAPER_ROOT = "/assets/feature-newtab/wallpapers";
 export const wallpaper = (name: string) => `${WALLPAPER_ROOT}/${name}.webp`;
 export const wallpaperThumb = (name: string) => `${WALLPAPER_ROOT}/${name}-thumb.webp`;
 
-/** Built-in light wallpapers the appearance panel clicks through. */
-export const PANEL_WALLPAPERS = ["impressionist-orchard-white", "white-3d-observatory", "white-risograph-collage"];
+/** The painting behind each card, and the part of it to keep across (0 left, 1 right). */
+export type CardPainting = { name: string; x: number };
 
-/** Built-ins that ship as a day and night pair. */
-export const DAY_NIGHT_PAIRS: Array<[string, string]> = [
-  ["white-shanshui", "dark-shanshui-moonlit"],
-  ["monet-lily-pond-white", "dark-monet-lily-nocturne"],
-  ["white-linocut-topographic", "dark-linocut-topographic"],
+
+export const CARD_PAINTINGS = {
+  bookmarks: { name: "seurat-park-white", x: 0 },
+  dock: { name: "monet-coastal-white", x: 1 },
+  clock: { name: "white-shanshui", x: 0 },
+  zen: { name: "white-3d-architecture", x: 1 },
+} satisfies Record<string, CardPainting>;
+
+/** Built-in light wallpapers the appearance panel clicks through. */
+export const PANEL_WALLPAPERS: CardPainting[] = [
+  { name: "impressionist-orchard-white", x: 1 },
+  { name: "pointillist-lakeside-white", x: 0 },
+  { name: "seurat-riverside-white", x: 0.12 },
 ];
+
+/** More built-ins under them in the panel. */
+export const MORE_WALLPAPERS = ["monet-coastal-white", "monet-lily-pond-white", "white-risograph-collage"];
+
+/** A built-in that ships as a day and night pair. */
+export const DAY_NIGHT = { light: "monet-lily-pond-white", dark: "dark-monet-lily-nocturne" };
 
 export type Shortcut = {
   name: string;
@@ -27,8 +41,6 @@ export type Shortcut = {
   mono?: boolean;
   /** Bare glyph on the tile, without the favicon's own white rounded backing. */
   bare?: boolean;
-  /** Drawn size in px when the artwork has extra padding around the glyph. */
-  size?: number;
 };
 
 const SHORTCUT_ROOT = "/assets/feature-newtab/shortcuts";
@@ -37,9 +49,9 @@ const SHORTCUT_ROOT = "/assets/feature-newtab/shortcuts";
 // ChatGPT stays fifth: it's the tile the pointer rests on (DockScene).
 export const SHORTCUTS: Shortcut[] = [
   { name: "YouTube", src: `${SHORTCUT_ROOT}/youtube.svg`, tint: "255, 216, 216", bare: true },
-  { name: "Dribbble", src: `${SHORTCUT_ROOT}/dribbble.svg`, tint: "251, 225, 235", bare: true, size: 28 },
-  { name: "Hugeicons", src: `${SHORTCUT_ROOT}/hugeicons.svg`, tint: "233, 246, 218", bare: true, size: 28 },
-  { name: "Twitch", src: `${SHORTCUT_ROOT}/twitch.svg`, tint: "236, 225, 255", bare: true, size: 24 },
+  { name: "Dribbble", src: `${SHORTCUT_ROOT}/dribbble.svg`, tint: "251, 225, 235", bare: true },
+  { name: "Hugeicons", src: `${SHORTCUT_ROOT}/hugeicons.svg`, tint: "233, 246, 218", bare: true },
+  { name: "Twitch", src: `${SHORTCUT_ROOT}/twitch.svg`, tint: "236, 225, 255", bare: true },
   { name: "ChatGPT", src: `${SHORTCUT_ROOT}/chatgpt.svg`, tint: "212, 238, 232", mono: true, bare: true },
   { name: "Claude", src: `${SHORTCUT_ROOT}/claude.png`, tint: "249, 234, 229" },
   { name: "Google", src: `${SHORTCUT_ROOT}/google.png`, tint: "221, 233, 253" },

@@ -12,7 +12,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: var(--home-radius-xl, 28px);
-  background: #f7f8ef;
+  background: var(--art-ground);
   filter: none;
 }
 
@@ -224,6 +224,7 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
     var(--hero-art-placeholder, none) center / cover no-repeat;
 }
 
+
 .hero-safari-dither canvas {
   display: block;
   width: 100%;
@@ -284,7 +285,7 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
   position: absolute;
   inset: 0;
   overflow: visible;
-  color: #111827;
+  color: var(--ui-900);
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 16px;
   line-height: 1;
@@ -303,13 +304,9 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
      one ("Run Commands"), padding the short ones and pushing past phone width. */
   grid-auto-columns: auto;
   grid-auto-flow: column;
-  gap: 4px;
   max-width: none;
   margin: 0;
   overflow: visible;
-  /* Opaque so it holds up over the painted hero; the hue of the settings kit's tab track. */
-  background: #f4f5f7;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
   transform: translateX(-50%);
 }
 
@@ -347,26 +344,22 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
 }
 
 .hero-demo-page-switcher .hero-demo-page-button {
-  min-height: 30px;
-  padding: 0 14px;
-  font-size: 12.5px;
+  min-height: 32px;
+  padding: 0 15px;
+  font-size: 13px;
 }
 
 /*
- * Touch screens: the compact 30px tabs get an invisible 44px-tall hit area. The
+ * Touch screens: the compact 32px tabs get an invisible 44px-tall hit area. The
  * switcher doesn't clip (overflow: visible), so it reaches past the bar; the
- * 2px sides stop at the middle of the 4px gap between tabs.
+ * 1px sides stop at the middle of the 2px gap between tabs.
  */
 @media (pointer: coarse) {
   .hero-demo-page-switcher .hero-demo-page-button::after {
     content: "";
     position: absolute;
-    inset: -7px -2px;
+    inset: -6px -1px;
   }
-}
-
-.hero-demo-page-button:active {
-  transform: scale(0.97);
 }
 
 .hero-demo-page-button:focus-visible {
@@ -582,12 +575,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
 
       #_x_extension_onboarding_overlay_demo_2026_unique_ .lumno-overlay-result .x-ov-suggestion-icon-slot[data-emphasis="true"][data-favicon="false"] {
         background-color: #ffffff;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        #_x_extension_onboarding_overlay_demo_2026_unique_ .lumno-overlay-result .x-ov-suggestion-icon-slot[data-emphasis="true"][data-favicon="false"] {
-          background-color: rgba(255, 255, 255, 0.12);
-        }
       }
 
       @keyframes onboarding-overlay-enter {
@@ -972,8 +959,8 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
 
       .site-search-demo-scope-menu {
         --x-lumno-search-mode-menu-result-offset: 76px;
-        --x-extension-menu-surface-closed-transform: translateY(calc(var(--x-lumno-search-mode-menu-result-offset) - 6px)) scale(0.96, 0.86);
-        --x-extension-menu-surface-open-transform: translateY(var(--x-lumno-search-mode-menu-result-offset)) scale(1, 1);
+        --x-extension-menu-surface-closed-transform: translateY(calc(var(--x-lumno-search-mode-menu-result-offset) - 4px));
+        --x-extension-menu-surface-open-transform: translateY(var(--x-lumno-search-mode-menu-result-offset));
         --x-extension-menu-surface-transform-origin: top center;
         position: absolute;
         left: -1px;
@@ -994,7 +981,7 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
         opacity: 0;
         transform: var(--x-extension-menu-surface-closed-transform);
         z-index: 40;
-        animation: site-search-demo-scope-menu-open 420ms cubic-bezier(0.2, 1.45, 0.35, 1) calc(var(--case-delay, 0ms) + 5900ms) both;
+        animation: site-search-demo-scope-menu-open 260ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--case-delay, 0ms) + 5900ms) both;
       }
 
       .site-search-demo-result {
@@ -1419,8 +1406,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
     /* Absolutely placed from the centre, it would otherwise shrink to half the card. */
     width: max-content;
     max-width: calc(100vw - 32px);
-    background: rgba(var(--home-edge, 32, 38, 46), 0.04);
-    box-shadow: none;
   }
 
   .hero-demo-page-switcher .hero-demo-page-button {
@@ -1553,9 +1538,9 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
   border: 1px solid color-mix(in srgb, var(--green-ink, #4d6653) 10%, transparent);
   border-radius: 999px;
   --lumno-corner-shape: round;
-  background: color-mix(in srgb, #ffffff 84%, transparent);
+  background: color-mix(in srgb, var(--ui-surface) 84%, transparent);
   box-shadow: 0 1px 4px color-mix(in srgb, var(--green-ink, #4d6653) 8%, transparent);
-  color: color-mix(in srgb, #111827 64%, transparent);
+  color: color-mix(in srgb, var(--ui-900) 64%, transparent);
   font: 500 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -1567,8 +1552,8 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
 
 .hero-intro-skip-hint:hover,
 .hero-intro-skip-hint:focus-visible {
-  color: #111827;
-  background: color-mix(in srgb, #ffffff 94%, transparent);
+  color: var(--ui-900);
+  background: color-mix(in srgb, var(--ui-surface) 94%, transparent);
 }
 
 .hero-intro-skip-hint:focus-visible {

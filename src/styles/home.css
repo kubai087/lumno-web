@@ -52,19 +52,16 @@
   --home-grid-gap: var(--home-space-4);
   --home-card-pad: var(--home-space-8);
   --home-art-gap: var(--home-space-6);
+  /* Everything that comes in on the homepage lands on this curve, the extension's own. */
+  --home-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --home-card-inset: var(--home-space-2);
   --home-eyebrow-gap: var(--home-space-4);
   --home-lead-gap: var(--home-space-5);
   --home-actions-gap: 28px;
   --home-control-gap: var(--home-space-3);
 
-  /* One ink for the whole site: the same two values as the body copy (site.css). */
-  --home-ink: #15171a;
-  --home-ink-soft: #626870;
   --home-olive: #6d7f63;
   --home-olive-soft: #eef2ea;
-  --home-card: #ffffff;
-  --home-card-border: rgba(var(--home-edge), 0.08);
 
   /*
    * Radius. The bigger the object, the rounder its corner, and anything
@@ -99,26 +96,6 @@
   --home-z-nav: 50;
 
   /*
-   * Surface system: a little depth, one level at a time. There is one card
-   * (.home-card): a pale grey lifted off the page by a faint outline and a tight
-   * shadow (a few px of blur, never a wide glow), for demos, text and lists alike. Pictures (.home-media) take the
-   * same edge (--home-shadow-raised), and so do the page's white controls, at
-   * their own size (--home-shadow-control). Inside a card nothing is outlined
-   * again: chips and windows are white with a shadow only. Hairlines divide
-   * rows (the FAQ, the footer). Drawings of the extension keep its own borders.
-   */
-  --home-edge: 32, 38, 46;
-  --home-paper: #f7f8f9;
-  --home-paper-hover: #f1f2f4;
-  --home-hairline: rgba(var(--home-edge), 0.1);
-  --home-shadow-raised:
-    0 0 0 1px rgba(var(--home-edge), 0.05),
-    0 1px 2px rgba(var(--home-edge), 0.05);
-  --home-shadow-control: 0 0 0 1px rgba(var(--home-edge), 0.07), 0 1px 2px rgba(var(--home-edge), 0.05);
-  --home-shadow-chip: 0 1px 2px rgba(var(--home-edge), 0.07);
-  --home-shadow-window: 0 1px 2px rgba(var(--home-edge), 0.07), 0 2px 6px -1px rgba(var(--home-edge), 0.07);
-
-  /*
    * Extension UI scale. Illustrations draw the extension at its real sizes
    * (56px search input, 28px panel radius) and scale the drawing, never the
    * numbers. This factor is for the command bar panels (hero, command bar
@@ -150,14 +127,39 @@
   --home-body: 15px;
   --home-body-leading: 1.65;
   --home-title-gap: var(--home-space-2);
-  /* Popovers and sheets that float over the page. */
-  --home-shadow-card:
-    0 1px 2px rgba(var(--home-edge), 0.04),
-    0 2px 8px -2px rgba(var(--home-edge), 0.04),
-    0 14px 32px -16px rgba(var(--home-edge), 0.14);
-  --home-select-ink: #1f5fbf;
   /* How short copy wraps: full lines on wide screens, even ones on phones (below). */
   --home-copy-wrap: pretty;
+}
+
+:root,
+[data-theme] {
+  /*
+   * Surface system: cards are flat. No outline, shadow or highlight: a card
+   * (.home-card) is a near-neutral white one step off the page, and colour comes from
+   * the paintings and from what the cards show. Only the extension's panels and
+   * windows float, and only the page's controls (--home-shadow-control) have an
+   * edge. Neighbouring sections don't repeat each other's cards:
+   *   command bar  paper; the lead card's panel stands on a painting
+   *   tabs, new tab  the painting edge to edge
+   *   page tools   no card: the picture is the panel, the copy is on the page
+   *   reviews      a hairline, no fill
+   *   open source  paper
+   * Pictures keep a faint inner edge (--home-shadow-picture), since their skies
+   * are as pale as the page. Hairlines divide rows (the FAQ, the footer).
+   */
+  --home-star: #f7b500;
+  --home-hairline: rgba(var(--home-edge), 0.14);
+  --home-shadow-picture: inset 0 0 0 1px rgba(var(--home-edge), 0.07);
+  --home-shadow-control: 0 0 0 1px rgba(var(--home-edge), 0.1), 0 1px 2px rgba(var(--ui-shade), 0.07);
+  --home-shadow-chip: 0 1px 2px rgba(var(--ui-shade), 0.12);
+  --home-shadow-window: 0 1px 2px rgba(var(--ui-shade), 0.1), 0 2px 6px -1px rgba(var(--ui-shade), 0.12);
+  --home-card: var(--ui-surface);
+  --home-card-border: rgba(var(--home-edge), 0.08);
+  /* Popovers and sheets that float over the page. */
+  --home-shadow-card:
+    0 1px 2px rgba(var(--ui-shade), 0.04),
+    0 2px 8px -2px rgba(var(--ui-shade), 0.04),
+    0 14px 32px -16px rgba(var(--ui-shade), 0.14);
 }
 
 .home-section {
@@ -295,7 +297,7 @@ html[data-platform="other"] [data-key-mac] {
 .home-lead {
   margin: var(--home-lead-gap) 0 0;
   max-width: 780px;
-  color: var(--text-sub, #626870);
+  color: var(--text-sub);
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.72;
   text-wrap: var(--home-copy-wrap);
@@ -311,7 +313,7 @@ html[data-platform="other"] [data-key-mac] {
   border: 1px solid rgba(var(--home-edge), 0.12);
   border-bottom-width: 2px;
   border-radius: var(--home-radius-xs);
-  background: #fff;
+  background: var(--ui-surface);
   color: var(--home-ink);
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 0.82em;
@@ -330,26 +332,29 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 .home-h2 > .home-title-accent {
-  /* Pull the accent up under the lead. */
-  margin: -0.1em 0 0;
+  /* Its capitals start a little further in than the roman's. */
+  margin: 0 0 0 -0.02em;
   color: var(--home-ink-soft);
   font-family: "Cormorant Garamond", "EB Garamond", "Iowan Old Style", Georgia, serif;
   /* Cormorant's small x-height needs a larger size to balance the roman lead. */
-  font-size: 1.24em;
+  font-size: 1.18em;
   font-style: italic;
   font-weight: 600;
-  line-height: 1;
-  /* The italic's narrow forms crowd at the roman's -5%. */
-  letter-spacing: -0.02em;
+  /* Room between the lead's descenders and the accent's capitals and ascenders. */
+  line-height: 1.08;
+  letter-spacing: -0.005em;
 }
 
-/* Alphabetic languages (Latin, Cyrillic) use the hero's editorial serif for section titles. */
+/*
+ * Alphabetic languages (Latin, Cyrillic) use the hero's editorial serif for
+ * section titles. Its medium is as heavy as Cormorant's semibold beside it.
+ */
 [data-script="alphabetic"] .home-h2 {
   font-family: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  font-size: clamp(38px, 4.2vw, 56px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.05em;
+  font-size: clamp(38px, 4.1vw, 56px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 
@@ -408,14 +413,14 @@ html[data-platform="other"] [data-key-mac] {
 
   /*
    * One title size per script, set by the longest line that has to fit: 11
-   * characters in Japanese, about 10.5em in Latin (German, Spanish).
+   * characters in Japanese, about 11em in Latin (German, Spanish).
    */
   [data-script="cjk"] .home-h2 {
     font-size: min(32px, 8.3vw);
   }
 
   [data-script="alphabetic"] .home-h2 {
-    font-size: clamp(27px, 8.6vw, 38px);
+    font-size: clamp(26px, 8.2vw, 38px);
   }
 }
 
@@ -459,7 +464,7 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 .home-part-head__lead {
-  color: var(--text-soft, #89919a);
+  color: var(--text-soft);
   font-weight: 400;
 }
 
@@ -474,10 +479,44 @@ html[data-platform="other"] [data-key-mac] {
 .home-card {
   border-radius: var(--home-radius-xl);
   background: var(--home-paper);
-  box-shadow: var(--home-shadow-raised), inset 0 1px 0 #fff;
 }
 
-/* A grid of small cards, each with an icon chip, a title and a line of text (utilities). */
+/*
+ * The page's own tab bars (demo scenes, wallpaper filters, bookmark layouts):
+ * the settings kit's tabs without a track, the active one on paper. On a
+ * picture (.home-switch--on-art) a white capsule holds them.
+ */
+.lumno-settings-kit.home-switch {
+  --lumno-settings-tabs-radius: var(--home-radius-pill);
+  --lumno-corner-shape: round;
+  --lumno-tab-bg: transparent;
+  --lumno-tab-inactive-text: var(--text-soft);
+  --lumno-tab-active-bg: var(--home-paper-deep);
+  --lumno-tab-active-text: var(--home-ink);
+  --lumno-settings-tabs-border-width: 0px;
+  --lumno-settings-tabs-padding: 0px;
+  gap: 2px;
+  background: var(--lumno-tab-bg);
+}
+
+.lumno-settings-kit.home-switch--on-art {
+  --lumno-tab-bg: var(--ui-surface);
+  --lumno-settings-tabs-padding: 4px;
+  box-shadow: var(--home-shadow-control);
+}
+
+.home-switch .lumno-settings-tab,
+.home-switch > .lumno-tabs-indicator {
+  --lumno-corner-shape: round;
+  box-shadow: none;
+}
+
+.home-switch .lumno-settings-tab i {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* A grid of small cards, each with a title and a line of text (utilities). */
 .home-cells {
   display: grid;
   gap: var(--home-grid-gap);
@@ -497,53 +536,9 @@ html[data-platform="other"] [data-key-mac] {
  */
 .home-media {
   border-radius: var(--home-radius-xl);
-  box-shadow: var(--home-shadow-raised);
 }
 
-/*
- * Small text card: icon chip, small title, body. The chip is
- * the same white material as the feature cards' label pills, so everything
- * that sits on the grey paper is one kind of object.
- */
-.home-cell__icon {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--home-radius-sm);
-  background: #fff;
-  /* The second shadow is the hover's, still clear: only its colour changes, since every softness on the way would be a separate GPU program. */
-  box-shadow:
-    var(--home-shadow-chip),
-    0 6px 14px -6px rgba(15, 23, 42, 0);
-  color: #4b5563;
-  transform-origin: top left;
-  transition:
-    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 240ms ease,
-    color 240ms ease;
-}
-
-.home-cell__icon svg {
-  display: block;
-  overflow: visible;
-}
-
-/*
- * The icon plays its own motion (UtilitiesSection); under a pointer the chip
- * also grows from its corner (1.125 keeps it on whole pixels, 32px → 36px).
- */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-cells > li:hover .home-cell__icon {
-    transform: scale(1.125);
-    color: var(--home-ink);
-    box-shadow:
-      var(--home-shadow-chip),
-      0 6px 14px -6px rgba(15, 23, 42, 0.18);
-  }
-}
-
+/* Small text card: a small title and a line under it. */
 .home-cell__title {
   margin: 0;
   color: var(--home-ink);
@@ -555,7 +550,7 @@ html[data-platform="other"] [data-key-mac] {
 
 .home-cell__text {
   margin: var(--home-title-gap) 0 0;
-  color: var(--text-sub, #626870);
+  color: var(--text-sub);
   font-size: var(--home-body);
   line-height: var(--home-body-leading);
   text-wrap: var(--home-copy-wrap);
@@ -576,11 +571,12 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 /*
- * Scroll entrance: anything marked [data-reveal] rises into place the first
- * time it scrolls into view (scripts/home-reveal.ts); things that arrive
- * together follow each other in document order. Headings and leads rise less
- * than pictures and cards, like the hero copy. No animated blur: every radius it
- * passes through is a separate GPU program, compiled mid-scroll on a first visit.
+ * Scroll entrance: anything marked [data-reveal] comes in the first time it
+ * scrolls into view (scripts/home-reveal.ts, which also sets the pace between
+ * neighbours). Copy rises a little, cards rise further, and a full-width panel
+ * opens out to its frame while the picture inside it keeps still. No animated
+ * blur or scale: every blur radius is a separate GPU program, compiled
+ * mid-scroll on a first visit, and scaling makes the dither shimmer.
  *
  * Nothing is hidden until a script arms html[data-home-reveal]: the homepage's
  * head script when the intro doesn't play, before the first paint, or else
@@ -592,26 +588,53 @@ html[data-home-reveal] [data-reveal]:not([data-revealed]) {
   opacity: 0;
 }
 
-html[data-home-reveal] [data-revealed="in"] {
-  animation: home-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+html[data-home-reveal] [data-revealed="in"],
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > * {
+  animation: home-reveal 800ms var(--home-ease-enter) var(--reveal-delay, 0ms) backwards;
 }
 
 html[data-home-reveal] [data-reveal="text"][data-revealed="in"] {
   animation-name: home-reveal-text;
-  animation-duration: 760ms;
+  animation-duration: 640ms;
 }
+
+html[data-home-reveal] [data-reveal="panel"][data-revealed="in"] {
+  animation-name: home-reveal-panel;
+  animation-duration: 1100ms;
+}
+
+/* The track itself holds still; its cards come in from the left. */
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] {
+  animation: none;
+}
+
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > :nth-child(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 100ms); }
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > :nth-child(n + 3) { animation-delay: calc(var(--reveal-delay, 0ms) + 200ms); }
 
 @keyframes home-reveal {
   from {
     opacity: 0;
-    translate: 0 40px;
+    translate: 0 32px;
   }
 }
 
 @keyframes home-reveal-text {
   from {
     opacity: 0;
-    translate: 0 18px;
+    translate: 0 14px;
+  }
+}
+
+/* Ends outside the panel, so its shadow and corners are never cut. */
+@keyframes home-reveal-panel {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    clip-path: inset(0 7% 14% round var(--home-radius-xl));
+  }
+
+  to {
+    clip-path: inset(-40px round var(--home-radius-xl));
   }
 }
 
@@ -622,7 +645,7 @@ body .lumno-settings-tabs {
 
 body .lumno-settings-button-secondary {
   border-color: transparent;
-  background: #fff;
+  background: var(--ui-surface);
   box-shadow: var(--home-shadow-control);
 }
 

@@ -23,7 +23,7 @@
   flex: 0 0 18px;
   /* Compensate for the animated SVG's transparent trailing canvas. */
   margin-inline-end: -6px;
-  color: #f4f7fb;
+  color: var(--ui-primary-text);
   contain: layout size style;
   overflow: visible;
 }

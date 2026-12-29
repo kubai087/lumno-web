@@ -1,4 +1,5 @@
 ---
+import SourceLink from "./SourceLink.astro";
 import TitlePair from "./TitlePair.astro";
 import type { ChromeStoreReview } from "../../lib/chrome-store-reviews";
 
@@ -9,7 +10,6 @@ interface Props {
   title: string;
   storeUrl: string;
   storeLinkLabel: string;
-  press?: { label: string; href: string; icon: string };
   ariaLabel: string;
   avatarLabel: string;
   quotes: readonly [string, string];
@@ -22,7 +22,6 @@ const {
   title,
   storeUrl,
   storeLinkLabel,
-  press,
   ariaLabel,
   avatarLabel,
   quotes: [quoteOpen, quoteClose],
@@ -41,44 +40,15 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
 >
   <header class="home-section__head chrome-review-marquee__header">
     <!-- Eyebrow like the feature sections': where the reviews live, then the rating as a chip. -->
-    <div class="chrome-review-marquee__sources">
-      <a
-        class="home-eyebrow chrome-review-marquee__store"
-        href={storeUrl}
-        target="_blank"
-        rel="noreferrer noopener"
-        title={storeLinkLabel}
-        data-analytics-event="open_chrome_web_store_reviews"
-        data-analytics-category="navigation"
-        data-analytics-label="home_reviews_store"
-      >
-        <img src="/assets/browser-logos/chrome.webp" width="18" height="18" alt="" loading="lazy" decoding="async" />
-        {eyebrow}
-        <span class="chrome-review-marquee__rating">
-          <i class="ri-star-fill" aria-hidden="true"></i>
-          {rating}
-        </span>
-        <i class="ri-external-link-line chrome-review-marquee__arrow" aria-hidden="true"></i>
-      </a>
-      {press && (
-        <>
-          <span class="chrome-review-marquee__divider" aria-hidden="true"></span>
-          <a
-            class="home-eyebrow chrome-review-marquee__store"
-            href={press.href}
-            target="_blank"
-            rel="noreferrer noopener"
-            data-analytics-event="open_press_article"
-            data-analytics-category="navigation"
-            data-analytics-label="home_reviews_sspai"
-          >
-            <img src={press.icon} width="18" height="18" alt="" loading="lazy" decoding="async" />
-            {press.label}
-            <i class="ri-external-link-line chrome-review-marquee__arrow" aria-hidden="true"></i>
-          </a>
-        </>
-      )}
-    </div>
+    <SourceLink
+      href={storeUrl}
+      icon="/assets/browser-logos/chrome.webp"
+      label={eyebrow}
+      rating={rating}
+      title={storeLinkLabel}
+      analyticsEvent="open_chrome_web_store_reviews"
+      analyticsLabel="home_reviews_store"
+    />
     <h2 id="reviews-title" class="home-h2" data-reveal="text"><TitlePair title={title} /></h2>
   </header>
 
@@ -250,73 +220,8 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     margin-inline: auto;
   }
 
-  .chrome-review-marquee__sources {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 16px;
+  .chrome-review-marquee__header :global(.source-link) {
     margin-bottom: var(--home-eyebrow-gap);
-  }
-
-  .chrome-review-marquee__sources .home-eyebrow {
-    margin: 0;
-  }
-
-  .chrome-review-marquee__divider {
-    width: 1px;
-    height: 14px;
-    background: var(--home-card-border);
-  }
-
-  /* Phones fit only one link per line; a divider would dangle at the end of the first. */
-  @media (max-width: 480px) {
-    .chrome-review-marquee__divider {
-      display: none;
-    }
-  }
-
-  .chrome-review-marquee__store {
-    gap: 8px;
-    text-decoration: none;
-    transition: color 160ms ease;
-  }
-
-  .chrome-review-marquee__store:hover {
-    color: var(--home-ink);
-  }
-
-  .chrome-review-marquee__store img {
-    flex: none;
-    width: 18px;
-    height: 18px;
-  }
-
-  /* Sits in the eyebrow the way keycaps do in the feature sections. */
-  .chrome-review-marquee__rating {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    height: 22px;
-    padding: 0 7px 0 6px;
-    border-radius: var(--home-radius-xs);
-    background: #fff;
-    box-shadow: var(--home-shadow-control);
-    color: var(--home-ink);
-    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 13px;
-    font-style: normal;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .chrome-review-marquee__rating i {
-    color: #e0a526;
-    font-size: 13px;
-  }
-
-  .chrome-review-marquee__arrow {
-    margin-left: -2px;
-    font-size: 14px;
   }
 
   .chrome-review-marquee__rows {
@@ -373,13 +278,15 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     justify-content: space-between;
     gap: var(--home-space-5);
     border-radius: var(--home-radius-lg);
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--home-hairline);
   }
 
   .chrome-review-card__quote {
     margin: 0;
     display: -webkit-box;
     overflow: hidden;
-    color: var(--text-main, #15171a);
+    color: var(--text-main);
     font-size: 16px;
     font-weight: 400;
     line-height: 1.55;
@@ -404,12 +311,12 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     overflow: hidden;
     border-radius: 50%;
     --lumno-corner-shape: round;
-    background: var(--home-olive-soft, #eef2ea);
+    background: var(--home-olive-soft);
   }
 
   .chrome-review-card__avatar::before {
     content: attr(data-initial);
-    color: var(--home-olive, #6d7f63);
+    color: var(--home-olive);
     font-size: 13px;
     font-weight: 600;
   }
@@ -430,7 +337,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
   .chrome-review-card__identity strong {
     display: block;
     overflow: hidden;
-    color: var(--text-main, #15171a);
+    color: var(--text-main);
     font-size: 12px;
     line-height: 1.35;
     font-weight: 500;

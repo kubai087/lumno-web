@@ -1,32 +1,61 @@
+import { ARRIVED_EVENT } from "./reveal-arrival";
+
 /*
  * Scroll entrance for the homepage below the hero (styles in styles/home.css).
  * Every [data-reveal] element waits for the hero intro to finish, then plays
- * once, the first time it scrolls into view. Elements that come into view in
- * the same frame are staggered in document order, so a heading leads its lead
- * and a row of cards fills in left to right.
+ * once, the first time it scrolls into view. Its value says what it is, and so
+ * how it comes in:
+ *
+ *   text    a line of copy: a short rise
+ *   panel   a full-width picture: opens out to its frame, as the hero's does
+ *   row     a track of cards: the cards inside follow each other
+ *   (none)  a card
+ *
+ * Elements that come into view in the same frame follow each other in document
+ * order: lines close together, a breath before the picture they introduce, then
+ * card after card. Demos inside wait for ARRIVED_EVENT (reveal-arrival.ts).
  */
-const STAGGER_MS = 90;
-const MAX_STAGGER_STEPS = 5;
+const GAP_MS = { line: 70, picture: 140, card: 100 };
+const MAX_DELAY_MS = 420;
+/** How far into its entrance an element looks settled; the rest is the curve's tail. */
+const ARRIVED_AT = 0.6;
+// Kept with the durations in home.css.
+const DURATION_MS: Record<string, number> = { text: 640, panel: 1100, row: 1000, "": 800 };
 
 const root = document.documentElement;
 const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
 const pending = new Set(targets);
 
+const kindOf = (element: HTMLElement) => element.dataset.reveal || "";
+
+const arrive = (element: HTMLElement) => {
+  if ("arrived" in element.dataset) return;
+  element.dataset.arrived = "";
+  element.dispatchEvent(new Event(ARRIVED_EVENT));
+};
+
 const settle = (element: HTMLElement) => {
   element.dataset.revealed = "done";
   element.style.removeProperty("--reveal-delay");
+  arrive(element);
 };
 
-const play = (element: HTMLElement, step: number) => {
+const play = (element: HTMLElement, delay: number) => {
   pending.delete(element);
-  element.style.setProperty("--reveal-delay", `${Math.min(step, MAX_STAGGER_STEPS) * STAGGER_MS}ms`);
+  const duration = DURATION_MS[kindOf(element)] ?? DURATION_MS[""];
+  element.style.setProperty("--reveal-delay", `${delay}ms`);
   element.dataset.revealed = "in";
-  const onEnd = (event: AnimationEvent) => {
-    if (event.target !== element) return;
-    element.removeEventListener("animationend", onEnd);
-    settle(element);
-  };
-  element.addEventListener("animationend", onEnd);
+  window.setTimeout(() => arrive(element), delay + duration * ARRIVED_AT);
+  // The elements that move: a row's cards, or the element itself.
+  const animations = (kindOf(element) === "row" ? Array.from(element.children) : [element])
+    .flatMap((mover) => mover.getAnimations());
+  Promise.allSettled(animations.map((animation) => animation.finished)).then(() => settle(element));
+};
+
+/** The pause between one element and the one before it. */
+const gapAfter = (previous: HTMLElement, element: HTMLElement) => {
+  if (kindOf(element) === "text") return GAP_MS.line;
+  return kindOf(previous) === "text" ? GAP_MS.picture : GAP_MS.card;
 };
 
 const start = () => {
@@ -36,9 +65,11 @@ const start = () => {
         .filter((entry) => entry.isIntersecting && pending.has(entry.target as HTMLElement))
         .map((entry) => entry.target as HTMLElement)
         .sort((a, b) => targets.indexOf(a) - targets.indexOf(b));
-      arrived.forEach((element, step) => {
+      let delay = 0;
+      arrived.forEach((element, index) => {
         observer.unobserve(element);
-        play(element, step);
+        if (index) delay = Math.min(MAX_DELAY_MS, delay + gapAfter(arrived[index - 1], element));
+        play(element, delay);
       });
 
       // A jump (anchor link, restored scroll) skips whatever lies above the viewport;
@@ -50,7 +81,7 @@ const start = () => {
         settle(element);
       });
     },
-    { rootMargin: "0px 0px -8% 0px" },
+    { rootMargin: "0px 0px -10% 0px" },
   );
   pending.forEach((element) => observer.observe(element));
 };

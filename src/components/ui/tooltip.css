@@ -1,11 +1,11 @@
 .lumno-tooltip-content {
-  --lumno-tooltip-bg-top: #ffffff;
-  --lumno-tooltip-bg-bottom: #f7f9fc;
-  --lumno-tooltip-text: #556070;
-  --lumno-tooltip-border: rgba(214, 219, 227, 0.95);
+  --lumno-tooltip-bg-top: var(--ui-surface);
+  --lumno-tooltip-bg-bottom: var(--ui-50);
+  --lumno-tooltip-text: var(--ui-600);
+  --lumno-tooltip-border: rgba(var(--ui-tint), 0.1);
   --lumno-tooltip-shadow:
-    0 16px 36px rgba(17, 24, 39, 0.08),
-    0 3px 10px rgba(17, 24, 39, 0.05);
+    0 16px 36px rgba(var(--ui-shade), 0.08),
+    0 3px 10px rgba(var(--ui-shade), 0.05);
   position: relative;
   z-index: 10000;
   display: inline-flex;

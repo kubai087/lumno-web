@@ -15,51 +15,26 @@ interface Props {
 const { content, githubUrl } = Astro.props;
 
 const POINTS: HomeTrustId[] = ["local", "source", "optional"];
-
-// Logos we ship (see HeroInstallTooltip); the caption covers the rest.
-const BROWSER_LOGOS: Record<string, string> = {
-  Chrome: "/assets/browser-logos/chrome.webp",
-  Edge: "/assets/browser-logos/edge.webp",
-  Firefox: "/assets/browser-logos/firefox.webp",
-  Dia: "/assets/browser-logos/dia.webp",
-  Brave: "/assets/browser-logos/brave.webp",
-  Comet: "/assets/browser-logos/comet.webp",
-  Helium: "/assets/browser-logos/helium.webp",
-};
-const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[name]);
 ---
 
 <section id="open-source" class="home-section open-source" aria-labelledby="open-source-title">
   <header class="open-source__head">
     <h2 id="open-source-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
-    <!-- Under the heading: which browsers it runs in on the left, the source on the right. -->
-    <div class="open-source__row">
-      <div class="open-source__browsers" data-reveal="text">
-        <p>{content.browsersLabel}</p>
-        <ul class="os-logos" aria-label={content.browserNames.join(", ")}>
-          {browsersWithLogo.map((name) => (
-            <li data-name={name}>
-              <img src={BROWSER_LOGOS[name]} width="20" height="20" alt={name} loading="lazy" decoding="async" />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <SettingsButton
-        as="a"
-        variant="secondary"
-        className="hero-actions-button open-source__github"
-        iconSvg={githubIcon}
-        href={githubUrl}
-        target="_blank"
-        rel="noreferrer noopener"
-        data-analytics-event="open_github_repo"
-        data-analytics-category="cta"
-        data-analytics-label="home_open_source_github"
-        data-reveal
-      >
-        {content.githubLabel}
-      </SettingsButton>
-    </div>
+    <SettingsButton
+      as="a"
+      variant="secondary"
+      className="hero-actions-button open-source__github"
+      iconSvg={githubIcon}
+      href={githubUrl}
+      target="_blank"
+      rel="noreferrer noopener"
+      data-analytics-event="open_github_repo"
+      data-analytics-category="cta"
+      data-analytics-label="home_open_source_github"
+      data-reveal
+    >
+      {content.githubLabel}
+    </SettingsButton>
   </header>
 
   <!--
@@ -91,40 +66,14 @@ const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[nam
 
 </section>
 
-<script>
-  /*
-   * Phones (home-phone) have no hover to show a logo's name with, so a tap
-   * shows it for a moment instead; tapping another logo moves it there.
-   */
-  import { isPhone } from "../../../scripts/home-phone";
-
-  const logos = Array.from(document.querySelectorAll<HTMLElement>(".os-logos li"));
-  let timer: number | undefined;
-  const hide = () => logos.forEach((logo) => delete logo.dataset.tip);
-
-  logos.forEach((logo) => {
-    logo.addEventListener("click", () => {
-      if (!isPhone()) return;
-      hide();
-      logo.dataset.tip = "";
-      window.clearTimeout(timer);
-      timer = window.setTimeout(hide, 1800);
-    });
-  });
-</script>
-
 <style>
   .open-source__head {
-    margin-bottom: var(--home-head-gap);
-  }
-
-  .open-source__row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--home-space-5) var(--home-space-12);
-    margin-top: var(--home-lead-gap);
+    margin-bottom: var(--home-head-gap);
   }
 
   .open-source__cards {
@@ -178,106 +127,9 @@ const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[nam
     inset: var(--home-art-gap) var(--pad) 0;
     overflow: hidden;
     border-radius: var(--home-radius-md) var(--home-radius-md) 0 0;
-    background: #fff;
+    background: var(--ui-surface);
     container-type: inline-size;
     box-shadow: var(--home-shadow-window);
-  }
-
-  /* A quiet line under the heading: small logos and a caption, no container. */
-  .open-source__browsers {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--home-space-2) var(--home-space-3);
-  }
-
-  .open-source__browsers p {
-    order: 2;
-    margin: 0;
-    color: var(--text-sub, #626870);
-    font-size: 14px;
-    text-wrap: var(--home-copy-wrap);
-  }
-
-  .os-logos {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .os-logos li {
-    position: relative;
-    display: grid;
-    place-items: center;
-    min-width: 20px;
-    height: 20px;
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .os-logos img {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
-    object-fit: contain;
-  }
-
-  /* Name tag above each logo on hover, or for a moment after a tap on touch screens. */
-  .os-logos li::after {
-    content: attr(data-name);
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    padding: 4px 8px;
-    border-radius: var(--home-radius-xs);
-    background: #1f2328;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-    opacity: 0;
-    translate: -50% 4px;
-    pointer-events: none;
-    transition:
-      opacity 160ms ease,
-      translate 160ms ease;
-  }
-
-  @media (hover: hover) {
-    .os-logos li:hover {
-      z-index: 1;
-      transform: translateY(-3px);
-    }
-
-    .os-logos li:hover::after {
-      opacity: 1;
-      translate: -50% 0;
-    }
-  }
-
-  .os-logos li[data-tip] {
-    z-index: 1;
-    transform: translateY(-3px);
-  }
-
-  .os-logos li[data-tip]::after {
-    opacity: 1;
-    translate: -50% 0;
-  }
-
-  /* On a phone the first tag hangs right from its logo, so it never runs past the page edge. */
-  @media (max-width: 760px) {
-    .os-logos li:first-child::after {
-      left: 0;
-      translate: 0 4px;
-    }
-
-    .os-logos li:first-child:is(:hover, [data-tip])::after {
-      translate: 0 0;
-    }
   }
 
   /* Too narrow for three across: one card per row, copy beside its panel. */
@@ -315,13 +167,6 @@ const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[nam
 
     .os-card__panel {
       left: var(--pad);
-    }
-  }
-
-
-  @media (prefers-reduced-motion: reduce) {
-    .os-logos li {
-      transition: none;
     }
   }
 </style>

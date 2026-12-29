@@ -11,6 +11,7 @@ interface Props {
 }
 
 const { scene, alt } = Astro.props;
+const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-line", "ri-more-line"];
 ---
 
 <!--
@@ -22,9 +23,9 @@ const { scene, alt } = Astro.props;
   <div class="zen-page" aria-hidden="true">
     <div class="zen-tuck zen-tiles" style="--order: 1"><SceneShortcuts /></div>
     <div class="zen-tuck zen-bookmarks" style="--order: 0">
-      <div class="zen-head">
+      <div class="nts-head">
         <span>{scene.bookmarksHeading}</span>
-        <span class="zen-pager"><i class="ri-arrow-left-s-line"></i><i class="ri-arrow-right-s-line"></i></span>
+        <span class="nts-head__tools">{TOOLS.map((icon) => <i class={icon}></i>)}</span>
       </div>
       <div class="zen-cards">
         <SceneBookmark name={scene.folders[0]} />
@@ -54,17 +55,16 @@ const { scene, alt } = Astro.props;
   /* Same order as the new tab: search, then shortcuts under it, then bookmarks. */
   .zen-search {
     position: absolute;
-    top: 30px;
-    left: 50%;
-    width: min(640px, 90%);
-    translate: -50% 0;
+    top: 0;
+    right: 0;
+    left: 0;
     /* Leaving Zen: the box rises first, the page fills back in under it. */
     transition: top 620ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   /* Once everything else has gone, the search box settles in the middle. */
   .zen[data-zen="on"] .zen-search {
-    top: calc(50% - 28px);
+    top: 76px;
     transition: top 760ms cubic-bezier(0.65, 0, 0.35, 1) 160ms;
   }
 
@@ -87,49 +87,20 @@ const { scene, alt } = Astro.props;
 
   .zen-tiles {
     position: absolute;
-    top: 98px;
+    top: 68px;
     right: 0;
     left: 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
 
   .zen-bookmarks {
     position: absolute;
-    top: 178px;
-    right: 22px;
-    left: 22px;
+    top: 148px;
+    right: 0;
+    left: 0;
   }
 
-  /* newtab.css bookmarks header: 14px heading, 24px pager buttons. */
-  .zen-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 24px;
+  .zen-bookmarks .nts-head {
     margin-bottom: 10px;
-    padding-left: 2px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .zen-pager {
-    display: flex;
-    gap: 4px;
-  }
-
-  .zen-pager i {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
-    color: #000;
-    font-size: 16px;
-  }
-
-  .zen-pager i:first-child {
-    opacity: 0.34;
   }
 
   .zen-cards {
@@ -149,10 +120,10 @@ const { scene, alt } = Astro.props;
     left: 0;
     box-sizing: border-box;
     padding: 56px 8px 8px;
-    border: 1px solid rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(var(--ui-tint), 0.14);
     border-radius: 26px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+    background: rgba(var(--ui-surface-rgb), 0.96);
+    box-shadow: 0 14px 34px rgba(var(--ui-shade), 0.1);
     opacity: 0;
     clip-path: inset(0 0 calc(100% - 56px) 0 round 26px);
     transition:
@@ -172,17 +143,14 @@ const { scene, alt } = Astro.props;
     height: 52px;
     padding: 0 16px;
     border-radius: 13px;
-    background: #f3f4f6;
-    color: #111827;
+    background: var(--ui-100);
+    color: var(--ui-900);
     font-size: 16px;
-    transition:
-      transform 140ms ease,
-      background-color 140ms ease;
+    transition: background-color 140ms ease;
   }
 
   .zen-suggest__row[data-pressed="true"] {
-    background: #e5e7eb;
-    transform: scale(0.985);
+    background: var(--ui-200);
   }
 
   .zen-suggest__row img {
@@ -201,7 +169,7 @@ const { scene, alt } = Astro.props;
 
   .zen-suggest__row i {
     flex: none;
-    color: #9ca3af;
+    color: var(--ui-400);
     font-size: 17px;
   }
 

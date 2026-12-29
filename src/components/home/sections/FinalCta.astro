@@ -19,7 +19,7 @@ const { title, description } = Astro.props;
 ---
 
 <section class="home-section final-cta" aria-labelledby="final-title">
-  <div class="final-cta__panel home-media" data-reveal>
+  <div class="final-cta__panel home-media" data-reveal="panel">
     <DitherShader
       className="final-cta__wallpaper"
       src="/assets/settings-bg-light-monet-newtab.webp"
@@ -42,7 +42,7 @@ const { title, description } = Astro.props;
     min-height: clamp(460px, 44vw, 620px);
     overflow: hidden;
     padding: clamp(48px, 6vw, 80px) clamp(24px, 6vw, 80px);
-    background: #f7f8ef;
+    background: var(--art-ground);
     place-items: center;
     text-align: center;
   }
@@ -64,7 +64,7 @@ const { title, description } = Astro.props;
 
   /* The copy follows the painting in, a line at a time, as the hero's does. */
   :global(html[data-home-reveal]) .final-cta__copy > [data-revealed="in"] {
-    animation-delay: calc(220ms + var(--reveal-delay, 0ms) * 1.4);
+    animation-delay: calc(260ms + var(--reveal-delay, 0ms));
   }
 
   .final-cta .home-lead {

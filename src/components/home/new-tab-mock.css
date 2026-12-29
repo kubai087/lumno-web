@@ -12,7 +12,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  color: #111827;
+  color: var(--ui-900);
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", var(--font-cjk, "PingFang SC", "Microsoft YaHei"), sans-serif;
   pointer-events: none;
   -webkit-font-smoothing: antialiased;
@@ -48,10 +48,10 @@
   width: calc(640 * var(--u));
   height: calc(56 * var(--u));
   padding: 0 calc(20 * var(--u));
-  border: 1px solid rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(var(--ui-tint), 0.14);
   border-radius: calc(26 * var(--u));
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.01);
+  background: rgba(var(--ui-surface-rgb), 0.9);
+  box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) rgba(var(--ui-shade), 0.01);
   -webkit-backdrop-filter: blur(calc(18 * var(--u))) saturate(1.65);
   backdrop-filter: blur(calc(18 * var(--u))) saturate(1.65);
 }
@@ -64,18 +64,18 @@
 }
 
 .nt-mock__search-icon {
-  color: #6b7280;
+  color: var(--ui-500);
 }
 
 .nt-mock__settings {
   margin-left: auto;
-  color: #9ca3af;
+  color: var(--ui-400);
 }
 
 .nt-mock__placeholder {
   overflow: hidden;
   margin-left: calc(14 * var(--u));
-  color: #9ca3af;
+  color: var(--ui-400);
   font-size: calc(16 * var(--u));
   line-height: 1.4;
   white-space: nowrap;

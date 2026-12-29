@@ -26,9 +26,9 @@
   overflow: visible;
   border: 0;
   border-radius: 20px 0 0 20px;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(32, 38, 46, 0.05), 0 16px 48px -12px rgba(32, 38, 46, 0.22);
-  color: #15171a;
+  background: var(--ui-surface);
+  box-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.05), 0 16px 48px -12px rgba(var(--ui-shade), 0.22);
+  color: var(--text-main);
 }
 
 dialog.site-drawer:not([open]) {
@@ -47,7 +47,7 @@ dialog.site-drawer:not([open]) {
 
 .site-drawer__backdrop,
 .site-drawer::backdrop {
-  background: rgba(17, 24, 39, 0.16);
+  background: rgba(var(--ui-tint), 0.16);
 }
 
 .site-drawer__backdrop {
@@ -68,7 +68,7 @@ dialog.site-drawer:not([open]) {
 
 .site-drawer__title {
   margin: 0;
-  color: #15171a;
+  color: var(--text-main);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
@@ -81,7 +81,7 @@ dialog.site-drawer:not([open]) {
   overscroll-behavior: contain;
   padding: 0 var(--drawer-pad) var(--drawer-pad);
   scrollbar-width: thin;
-  scrollbar-color: rgba(75, 84, 95, 0.18) transparent;
+  scrollbar-color: rgba(var(--ui-tint), 0.18) transparent;
 }
 
 /* SettingsIconButton's look, for the drawer that can't load the settings kit (CommunityPanel.tsx). */
@@ -95,9 +95,9 @@ dialog.site-drawer:not([open]) {
   border: 0;
   border-radius: 50%;
   --lumno-corner-shape: round;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(32, 38, 46, 0.07), 0 1px 2px rgba(32, 38, 46, 0.05);
-  color: #1f2937;
+  background: var(--ui-surface);
+  box-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.07), 0 1px 2px rgba(var(--ui-shade), 0.05);
+  color: var(--ui-800);
   cursor: pointer;
   transition: background-color 160ms ease;
 }
@@ -113,7 +113,7 @@ dialog.site-drawer:not([open]) {
 
 @media (hover: hover) {
   .site-drawer__close:hover {
-    background: #f7f8f9;
+    background: var(--ui-100);
   }
 }
 
@@ -130,7 +130,7 @@ dialog.site-drawer:not([open]) {
   height: auto;
   max-height: 100%;
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgba(32, 38, 46, 0.08);
+  box-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.08);
 }
 
 .site-drawer[data-state="open"] {
@@ -195,7 +195,7 @@ html[data-drawer-open]:root body {
     max-height: 92dvh;
     padding-bottom: max(8px, env(safe-area-inset-bottom));
     border-radius: 20px 20px 0 0;
-    box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 -8px 32px rgba(var(--ui-shade), 0.12);
   }
 
   /* The handle the swipe pulls on. */
@@ -207,7 +207,7 @@ html[data-drawer-open]:root body {
     height: 4px;
     margin-left: -18px;
     border-radius: 999px;
-    background: rgba(32, 38, 46, 0.16);
+    background: rgba(var(--ui-tint), 0.16);
     content: "";
   }
 
@@ -218,7 +218,7 @@ html[data-drawer-open]:root body {
     right: 0;
     left: 0;
     height: 50vh;
-    background: #fff;
+    background: var(--ui-surface);
     content: "";
   }
 

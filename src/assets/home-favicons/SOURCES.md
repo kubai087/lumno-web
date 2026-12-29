@@ -8,4 +8,4 @@ Stand-ins for the real site favicons the extension shows on bookmark cards and m
   - Remix Icon: `https://www.remixicon.com/img/remixicon-logo.svg`.
   - Tailwind CSS: the `tailwindcss-mark.svg` from `https://tailwindcss.com/brand`.
   - React: the atom from the react.dev header, in its light-theme brand colour `#087EA4`.
-- Iconify `logos` collection (`https://api.iconify.design/logos/<name>.svg`), with the fixed width/height removed: `apple`, `google-icon`, `figma`, `nextjs-icon`, `vercel-icon`, `supabase-icon`, `github-icon`, `stackoverflow-icon`, `npm-icon`, `medium-icon`, `youtube-icon`, `dribbble-icon`, and `openai-icon`.
+- Iconify `logos` collection (`https://api.iconify.design/logos/<name>.svg`), with the fixed width/height removed: `apple`, `google-icon`, `figma`, `nextjs-icon`, `vercel-icon`, `supabase-icon`, `github-icon`, `stackoverflow-icon`, `npm-icon`, `medium-icon`, `youtube-icon`, `dribbble-icon`, `openai-icon`, and `arc`.

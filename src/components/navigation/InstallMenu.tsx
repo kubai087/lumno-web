@@ -30,9 +30,15 @@ function formatVersionTag(version?: string) {
 }
 
 function renderOptionDetail(...parts: Array<string | null>) {
-  const text = parts.filter(Boolean).join(" · ");
-  return text ? <span className="install-menu-option-detail">{text}</span> : null;
+  const shown = parts.filter(Boolean);
+  return shown.length ? (
+    <span className="install-menu-option-detail">{shown.map((part) => <span key={part}>{part}</span>)}</span>
+  ) : null;
 }
+
+const storeLogo = (browser: "chrome" | "edge" | "firefox") => (
+  <img className="install-menu-store-logo" src={`/assets/browser-logos/${browser}.webp`} width="28" height="28" alt="" decoding="async" />
+);
 
 export default function InstallMenu({
   label,
@@ -58,7 +64,7 @@ export default function InstallMenu({
       value: "chrome",
       label: chromeLabel,
       labelSuffix: renderOptionDetail(chromeVersionTag, chromeRecommendationNote),
-      iconClass: "ri-chrome-fill install-menu-store-icon install-menu-store-icon-chrome",
+      icon: storeLogo("chrome"),
       meta: <SettingsBadge tone="accent">{chromeRecommendation}</SettingsBadge>,
       href: chromeUrl,
       target: "_blank",
@@ -71,7 +77,7 @@ export default function InstallMenu({
       value: "edge",
       label: edgeLabel,
       labelSuffix: renderOptionDetail(edgeVersionTag),
-      iconClass: "ri-edge-new-fill install-menu-store-icon install-menu-store-icon-edge",
+      icon: storeLogo("edge"),
       href: edgeUrl,
       target: "_blank",
       rel: "noreferrer noopener",
@@ -85,7 +91,7 @@ export default function InstallMenu({
             value: "firefox" as const,
             label: firefoxLabel,
             labelSuffix: renderOptionDetail(firefoxVersionTag),
-            iconClass: "ri-firefox-fill install-menu-store-icon install-menu-store-icon-firefox",
+            icon: storeLogo("firefox"),
             href: firefoxUrl,
             target: "_blank",
             rel: "noreferrer noopener",

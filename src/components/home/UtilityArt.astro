@@ -1,1171 +1,1222 @@
 ---
 import type { HomeUtilityId } from "../../lib/home-content";
+import { MOD_KEY, SHIFT_KEY, TAB_SWITCHER_KEYS, type PlatformKey } from "../../lib/shortcut-keys";
 import SceneFavicon from "./newtab/SceneFavicon.astro";
+import { wallpaper, wallpaperThumb } from "./newtab/scene-data";
+import Painting from "./Painting.astro";
+import { UTILITY_GROUND } from "./utility-grounds";
 
 /*
- * Art for a utilities cell: a small scene in the cell's empty right side (or
- * along its bottom, four cells across), showing the feature. Hidden until the
- * cell has scrolled into view; then UtilitiesSection marks it [data-played]:
- * it fades in, the scene plays once and stays on its last frame. Hovering the
- * cell replays it.
+ * Art for a utilities cell: the feature at work on one of Lumno's paintings, as
+ * in the hero. Every scene is one whole browser window or page, and what the
+ * feature adds happens inside it or against its edge; nothing floats on the
+ * painting by itself. A scene is laid out 400px wide and scaled as one drawing
+ * (.home-art); the painting behind it keeps its own grain and isn't scaled.
  *
- * Every element's resting style is the scene's final frame, so reduced
- * motion simply shows the result, and leaving mid-play never snaps.
- * Nothing here is language-specific (the language menu lists endonyms).
+ * Each scene leads with what the reader does (a key, a click) and then shows
+ * what comes of it. Every element's resting style is the last frame, so
+ * without scripts or motion the art simply shows the result. UtilityCells
+ * holds a scene on its first frame ([data-armed]), then plays it ([data-played]).
  */
 interface Props {
   id: HomeUtilityId;
+  /** A picture of its own, with its painting; otherwise the scene stands on the card's. */
+  framed: boolean;
+  /** What each row of Arc's table is about (ARC_ROWS), in the page's language. */
+  arcNames: string[];
 }
 
-const { id } = Astro.props;
+const { id, framed, arcNames } = Astro.props;
 
-// The extension's language menu, in its order.
-const LANGUAGES = [
-  "简体中文",
-  "繁體中文",
-  "日本語",
-  "English",
-  "한국어",
-  "Deutsch",
-  "Español",
-  "Français",
-  "Português (Brasil)",
-  "Русский",
+const same = (key: string): PlatformKey => ({ mac: key, other: key });
+
+/*
+ * What carries over from Arc (help center, arc-command-bar#mapping): the
+ * command bar and the tab switcher by shortcut, pinned tabs and automatic
+ * picture-in-picture as they are.
+ */
+const ARC_ROWS: Array<{ arc?: PlatformKey[]; lumno?: PlatformKey[] }> = [
+  { arc: [MOD_KEY, same("T")], lumno: [MOD_KEY, SHIFT_KEY, same("K")] },
+  { arc: [{ mac: "⌃", other: "Ctrl" }, same("Tab")], lumno: TAB_SWITCHER_KEYS },
+  {},
 ];
+
 const SWITCHER_TABS = [
-  { icon: "github", thumb: "repo" },
-  { icon: "youtube", thumb: "video" },
-  { icon: "figma", thumb: "canvas" },
+  { icon: "github", name: "GitHub", host: "github.com", page: "repo" },
+  { icon: "youtube", name: "YouTube", host: "youtube.com", page: "video" },
+  { icon: "figma", name: "Figma", host: "figma.com", page: "canvas" },
 ];
-const BARS = [42, 64, 50, 78, 36];
+const PINNED = ["github", "figma", "youtube", "dribbble"];
+
+const picture = (name: string) => `--picture: url("${wallpaperThumb(name)}")`;
+/** The clipped chart: its last stretch is the part that keeps moving. */
+const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
 ---
 
-<div class={`util-art home-art util-art--${id}`} aria-hidden="true">
+<div class:list={["util-art home-art", `util-art--${id}`, { "util-art--framed": framed }]} aria-hidden="true">
+  {framed && <Painting {...UTILITY_GROUND[id]} y={1} />}
   <div class="util-art__stage">
-    {id === "clip" && (
-      <>
-        <div class="ua-page">
-          <span class="ua-line ua-line--strong" style="--w: 40px" />
-          <span class="ua-line" style="--w: 62px" />
-          <span class="ua-chart">
-            {BARS.map((h, i) => <i class={i === BARS.length - 1 ? "ua-clip__live" : undefined} style={`--h: ${h}%`} />)}
-          </span>
-          <span class="ua-line" style="--w: 54px" />
-          <span class="ua-line" style="--w: 34px" />
-          <span class="ua-clip__marquee" />
+    {id === "tabSwitcher" && (
+      <div class="ua-window">
+        <div class="ua-tabs">
+          <span class="ua-lights"><i /><i /><i /></span>
+          {SWITCHER_TABS.map(({ icon, name }, i) => (
+            <span class:list={["ua-tab", { "ua-tab--active": i === 0 }]}><SceneFavicon icon={icon} />{name}</span>
+          ))}
         </div>
-        <div class="ua-clip__float">
-          <span class="ua-clip__grip" />
-          <span class="ua-chart">
-            {BARS.map((h, i) => <i class={i === BARS.length - 1 ? "ua-clip__live" : undefined} style={`--h: ${h}%`} />)}
-          </span>
-        </div>
-      </>
-    )}
-
-    {id === "autoPip" && (
-      <>
-        <div class="ua-win ua-pip">
-          <div class="ua-win__tabs">
-            <span class="ua-tab ua-pip__tab ua-pip__tab--video"><SceneFavicon icon="youtube" /><i class="ua-tab__label" /></span>
-            <span class="ua-tab ua-pip__tab ua-pip__tab--next"><SceneFavicon icon="github" /><i class="ua-tab__label" /></span>
-          </div>
-          <div class="ua-win__body ua-pip__page">
-            <span class="ua-line ua-line--strong" style="--w: 46px" />
-            <span class="ua-line" style="--w: 84px" />
-            <span class="ua-line" style="--w: 70px" />
-            <span class="ua-line" style="--w: 40px" />
-          </div>
-        </div>
-        <div class="ua-pip__video">
-          <i class="ri-play-fill" />
-          <span class="ua-pip__track"><span class="ua-pip__played" /></span>
-        </div>
-      </>
-    )}
-
-    {id === "progress" && (
-      <>
-        <div class="ua-card ua-card--behind" />
-        <div class="ua-card">
-          <div class="ua-card__head">
-            <SceneFavicon icon="youtube" />
-            <span class="ua-line ua-line--strong" style="--w: 46px" />
-            <i class="ri-pushpin-fill ua-card__pin" />
-          </div>
-          <div class="ua-card__foot">
-            <span class="ua-ep">
-              EP
-              <span class="ua-ep__window"><span class="ua-ep__reel"><span>12</span><span>13</span></span></span>
-            </span>
-            <span class="ua-radar"><i class="ri-radar-line" /></span>
-          </div>
-          <span class="ua-card__track"><span class="ua-card__watched" /></span>
-        </div>
-      </>
-    )}
-
-    {id === "sync" && (
-      <>
-        {["from", "to"].map((side) => (
-          <div class={`ua-nt ua-sync__${side}`}>
-            <span class="ua-nt__wall" />
-            <span class="ua-nt__wall ua-nt__wall--new" />
-            <span class="ua-nt__search" />
-            <span class="ua-nt__icons"><i /><i /><i /><i class="ua-nt__added" /></span>
-          </div>
-        ))}
-        <span class="ua-sync__badge">
-          <i class="ri-refresh-line ua-sync__spin" />
-          <i class="ri-check-line ua-sync__done" />
-        </span>
-      </>
-    )}
-
-    {id === "pinned" && (
-      <div class="ua-win ua-pin">
-        <div class="ua-win__tabs">
-          {["github", "figma", "youtube"].map((icon, i) => (
-            <span class:list={["ua-tab", "ua-tab--pinned", "ua-pin__tab", { "ua-tab--active": i === 0 }]} style={`--i: ${i}`}>
-              <SceneFavicon icon={icon} />
+        <span class="ua-text">{[42, 92, 84, 96, 70, 88, 94, 62, 90, 78].map((w) => <i style={`--w: ${w}%`} />)}</span>
+        <div class="ua-sw">
+          <span class="ua-sw__mark" />
+          {SWITCHER_TABS.map(({ icon, name, host, page }) => (
+            <span class="ua-sw__card">
+              <span class={`ua-sw__thumb ua-sw__thumb--${page}`}>
+                {page === "repo" && [44, 78, 60, 70].map((w) => <i style={`--w: ${w}%`} />)}
+                {page === "video" && ["monet-coastal-white", "monet-field-white", "seurat-riverside-white", "impressionist-orchard-white"].map((name) => <i style={picture(name)} />)}
+                {page === "canvas" && ["seurat-park-white", "monet-lily-pond-white"].map((name) => <i style={picture(name)} />)}
+              </span>
+              <span class="ua-sw__name"><SceneFavicon icon={icon} />{name}</span>
+              <span class="ua-sw__host">{host}</span>
             </span>
           ))}
-          <span class="ua-tab ua-pin__tab" style="--i: 3"><i class="ua-tab__label" /></span>
-        </div>
-        <div class="ua-win__body">
-          <span class="ua-pin__lines">
-            <span class="ua-line ua-line--strong" style="--w: 50px" />
-            <span class="ua-line" style="--w: 86px" />
-            <span class="ua-line" style="--w: 64px" />
-          </span>
-          <i class="ri-restart-line ua-pin__restart" />
         </div>
       </div>
     )}
 
-    {id === "linkPreview" && (
-      <div class="ua-lp">
-        <div class="ua-lp__page">
-          <span class="ua-line ua-line--strong" style="--w: 44px" />
-          <span class="ua-line" style="--w: 92px" />
-          <span class="ua-line" style="--w: 78px" />
-          <span class="ua-lp__link" />
-          <span class="ua-line" style="--w: 86px" />
-          <span class="ua-line" style="--w: 60px" />
+    {id === "pinned" && (
+      <div class="ua-window">
+        <div class="ua-tabs ua-tabs--tall">
+          <span class="ua-lights"><i /><i /><i /></span>
+          <span class="ua-pins">
+            {PINNED.map((icon, i) => (
+              <span class="ua-pins__tab" style={`--i: ${i}`}><SceneFavicon icon={icon} /></span>
+            ))}
+          </span>
+          <span class="ua-tab ua-tab--active ua-pins__new"><i class="ua-pins__mark" />Lumno</span>
         </div>
+        <div class="ua-newtab ua-newtab--wallpaper" style={`--picture: url("${wallpaper("monet-coastal-white")}")`}>
+          <span class="ua-newtab__clock">09:41</span>
+          <span class="ua-newtab__search"><i class="ri-search-line" /><i class="ri-settings-line" /></span>
+        </div>
+      </div>
+    )}
+
+    {id === "arc" && (
+      <div class="ua-window ua-map">
+        <div class="ua-map__row ua-map__row--head">
+          <span />
+          <span class="ua-map__brand"><SceneFavicon icon="arc" />Arc</span>
+          <span class="ua-map__brand"><img src="/assets/app-icon-192.png" width="18" height="18" alt="" loading="lazy" decoding="async" />Lumno</span>
+        </div>
+        {ARC_ROWS.map(({ arc, lumno }, i) => (
+          <div class="ua-map__row" style={`--i: ${i}`}>
+            <span class="ua-map__what">{arcNames[i]}</span>
+            <span class="ua-keys ua-map__from">
+              {arc ? arc.map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>) : <i class="ri-check-line" />}
+            </span>
+            <span class="ua-keys ua-map__to">
+              {lumno ? lumno.map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>) : <i class="ri-check-line" />}
+            </span>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {id === "clip" && (
+      <>
+        <div class="ua-window ua-clip__page">
+          <span class="ua-clip__site"><SceneFavicon icon="github" />GitHub</span>
+          <div class="ua-chart ua-clip__source">
+            <span class="ua-chart__value"><span class="ua-chart__reel"><b>1284</b><b>1302</b></span></span>
+            <svg viewBox="0 0 156 56">
+              <path class="ua-chart__line" d={CHART} />
+              <path class="ua-chart__line ua-chart__line--live" d="M132 23 L156 8" pathLength="1" />
+            </svg>
+            <span class="ua-clip__mark" />
+          </div>
+          <span class="ua-text">{[92, 100, 74].map((w) => <i style={`--w: ${w}%`} />)}</span>
+        </div>
+        <div class="ua-clip__window">
+          <span class="ua-clip__bar"><SceneFavicon icon="github" />github.com<i class="ri-close-line" /></span>
+          <div class="ua-chart">
+            <span class="ua-chart__value"><span class="ua-chart__reel"><b>1284</b><b>1302</b></span></span>
+            <svg viewBox="0 0 156 56">
+              <path class="ua-chart__line" d={CHART} />
+              <path class="ua-chart__line ua-chart__line--live" d="M132 23 L156 8" pathLength="1" />
+            </svg>
+          </div>
+        </div>
+      </>
+    )}
+
+    {id === "linkPreview" && (
+      <>
+        <div class="ua-window ua-lp__page">
+          <span class="ua-text">{[46, 96, 88].map((w) => <i style={`--w: ${w}%`} />)}</span>
+          <span class="ua-lp__link"><SceneFavicon icon="medium" /><u>medium.com</u></span>
+          <span class="ua-text">{[94, 82, 90, 60].map((w) => <i style={`--w: ${w}%`} />)}</span>
+        </div>
+        <span class="ua-keys ua-lp__key"><kbd><span data-key-mac>⇧</span><span data-key-other>Shift</span></kbd></span>
         <span class="ua-lp__scrim" />
-        <span class="ua-lp__key">⇧</span>
-        <div class="ua-lp__window">
-          <span class="ua-lp__hero" />
-          <span class="ua-line ua-line--strong" style="--w: 38px" />
-          <span class="ua-line" style="--w: 58px" />
-          <span class="ua-line" style="--w: 46px" />
+        <div class="ua-lp__panel">
+          <span class="ua-lp__site"><SceneFavicon icon="medium" />Medium</span>
+          <span class="ua-lp__picture" style={`--picture: url("${wallpaper("white-linocut-topographic")}")`} />
         </div>
         <span class="ua-lp__controls">
           <i class="ri-close-line" />
           <i class="ri-external-link-line" />
           <i class="ri-link" />
         </span>
-      </div>
+      </>
     )}
 
-    {id === "tabSwitcher" && (
+    {id === "autoPip" && (
       <>
-        <div class="ua-win ua-sw__win">
-          <div class="ua-win__tabs">
-            {SWITCHER_TABS.map(({ icon }, i) => (
-              <span class:list={["ua-tab", { "ua-tab--active": i === 0 }]}><SceneFavicon icon={icon} /><i class="ua-tab__label" /></span>
-            ))}
+        <div class="ua-win">
+          <div class="ua-tabs">
+            <span class="ua-lights"><i /><i /><i /></span>
+            <span class="ua-tab ua-pip__from"><SceneFavicon icon="youtube" />YouTube</span>
+            <span class="ua-tab ua-pip__to"><i class="ua-pins__mark" />Lumno</span>
           </div>
-          <div class="ua-win__body">
-            <span class="ua-line ua-line--strong" style="--w: 46px" />
-            <span class="ua-line" style="--w: 88px" />
-          </div>
+          <div class="ua-newtab"><span class="ua-newtab__search"><i class="ri-search-line" /><i class="ri-settings-line" /></span></div>
         </div>
-        <div class="ua-sw">
-          <span class="ua-sw__mark" />
-          {SWITCHER_TABS.map(({ icon, thumb }) => (
-            <span class="ua-sw__card">
-              <span class={`ua-sw__thumb ua-sw__thumb--${thumb}`} />
-              <span class="ua-sw__title"><SceneFavicon icon={icon} /><i /></span>
-              <i class="ua-sw__host" />
-            </span>
-          ))}
+        <div class="ua-pip" style={`--picture: url("${wallpaper("white-3d-observatory")}")`}>
+          <span class="ua-pip__pause" />
+          <span class="ua-pip__track"><span class="ua-pip__played" /></span>
         </div>
       </>
     )}
 
-    {id === "languages" && (
-      <div class="ua-menu">
-        <span class="ua-menu__mark"><i class="ri-check-line" /></span>
-        <span class="ua-menu__list">
-          {LANGUAGES.map((language) => <span class="ua-menu__row">{language}</span>)}
-        </span>
+    {id === "progress" && (
+      <div class="ua-newtab ua-newtab--cards">
+        <span class="ua-newtab__search"><i class="ri-search-line" /><i class="ri-settings-line" /></span>
+        <div class="ua-recent">
+          <div class="ua-card ua-card--watching">
+            <div class="ua-card__inner">
+              <span class="ua-card__name"><SceneFavicon icon="youtube" />YouTube</span>
+              <span class="ua-card__title">S2 E<span class="ua-card__window"><span class="ua-card__reel"><span>12</span><span>13</span></span></span></span>
+            </div>
+            <span class="ua-card__foot">
+              youtube.com
+              <i class="ri-radar-line" />
+              <i class="ri-pushpin-fill" />
+            </span>
+          </div>
+          <div class="ua-card">
+            <div class="ua-card__inner">
+              <span class="ua-card__name"><SceneFavicon icon="figma" />Figma</span>
+              <span class="ua-card__title">Design file</span>
+            </div>
+            <span class="ua-card__foot">figma.com</span>
+          </div>
+        </div>
       </div>
+    )}
+
+    {(id === "clip" || id === "linkPreview" || id === "autoPip") && (
+      <svg class="ua-cursor" viewBox="0 0 48 58" focusable="false">
+        <g transform="rotate(-6 8.5 6.5)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.5 6.5 L43.5 28.7 L29.3 33 L20.8 50 Z" fill="none" stroke="#fff" stroke-width="10" />
+          <path d="M8.5 6.5 L43.5 28.7 L29.3 33 L20.8 50 Z" fill="#303030" stroke="#303030" stroke-width="2" />
+        </g>
+      </svg>
     )}
   </div>
 </div>
 
 <style>
-  /* ---------- Tile ---------- */
+  /* ---------- Frame ---------- */
 
   .util-art {
-    --ua-shadow: 47, 42, 34;
-    --ua-accent: #3462ad;
+    --ua-accent: var(--ui-accent);
     --ua-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --ua-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-    /* Inset like a panel in a card, so its corners stay concentric with the card's. */
-    position: absolute;
-    top: var(--home-card-inset);
-    right: var(--home-card-inset);
-    bottom: var(--home-card-inset);
-    display: none;
-    width: 144px;
-    overflow: hidden;
-    border-radius: var(--home-radius-inner);
-    isolation: isolate;
-    opacity: 0;
-    transform: translateY(6px) scale(0.97);
-    transform-origin: right center;
-    transition:
-      opacity 220ms ease,
-      transform 420ms var(--ua-ease);
+    --ua-float:
+      0 0 0 0.5px rgba(var(--ui-tint), 0.14),
+      0 1px 2px rgba(var(--ui-shade), 0.08),
+      0 8px 20px -6px rgba(var(--ui-shade), 0.2);
+    --ua-h: 224px;
+    --art-min: 400px;
+    --art-max: 1.2;
+    position: relative;
+    flex: none;
+    height: calc(var(--ua-h) * var(--art-scale));
     pointer-events: none;
   }
 
-  /* Beside the text (the cell sets the matching text width). On narrower
-     phones the tile and its drawing shrink together (.home-art). */
-  @container utility (min-width: 260px) {
-    .util-art {
-      --art-w: 100cqw;
-      --art-min: 300px;
-      --art-max: 1;
-      display: block;
-      width: calc(144px * var(--art-scale));
-    }
+  .util-art--framed {
+    --ua-h: 256px;
+    overflow: hidden;
+    border-radius: var(--home-radius-lg);
   }
 
-  /* Cells too narrow for that (UtilitiesSection): a panel along the bottom of
-     the cell instead, inset like the side tile, so a row's art lines up. */
-  @media (min-width: 1280px), (min-width: 621px) and (max-width: 860px) {
-    .util-art {
-      --art-scale: 1;
-      position: relative;
-      top: auto;
-      right: auto;
-      bottom: auto;
-      display: block;
-      align-self: stretch;
-      width: auto;
-      height: 148px;
-      margin: auto calc(var(--home-card-inset) - var(--home-card-pad)) calc(var(--home-card-inset) - var(--home-card-pad));
-      transform-origin: center bottom;
-    }
-  }
-
-  .util-art[data-played] {
-    opacity: 1;
-    transform: none;
+  /* The picture's edge, over everything that runs up to it. */
+  .util-art--framed::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(var(--ui-tint), 0.08);
   }
 
   .util-art__stage {
     position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 50%;
-    width: 126px;
-    height: 118px;
-    transform: translate(-50%, -50%) scale(var(--art-scale, 1));
-    transition:
-      filter 260ms ease,
-      opacity 260ms ease;
+    top: 0;
+    left: 0;
+    width: calc(100% / var(--art-scale));
+    height: var(--ua-h);
+    transform: scale(var(--art-scale));
+    transform-origin: 0 0;
+    color: var(--ui-800);
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Before a replay (UtilitiesSection): the finished scene blurs away, the
-     scene restarts underneath, and the blur clears into its first frame. */
-  .util-art[data-rewind] .util-art__stage {
-    filter: blur(6px);
-    opacity: 0;
-    transition-duration: 160ms;
-  }
+  /* ---------- Shared: the window ---------- */
 
-  .util-art :global(.nts-fav) {
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    border-radius: 0;
-    background: none;
-  }
-
-  /* ---------- Shared bits ---------- */
-
-  .ua-line {
-    display: block;
-    flex: none;
-    width: var(--w);
-    height: 4px;
-    border-radius: 2px;
-    background: #e5e9ef;
-  }
-
-  .ua-line--strong {
-    height: 5px;
-    background: #cdd4de;
-  }
-
-  .ua-chart {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    box-sizing: border-box;
-    padding: 4px 5px;
-    border-radius: 5px;
-    background: #f4f6fa;
-  }
-
-  .ua-chart i {
-    flex: 1;
-    height: var(--h);
-    border-radius: 1.5px;
-    background: #b9c9e0;
-  }
-
-  .ua-chart .ua-clip__live {
-    background: var(--ua-accent);
-  }
-
+  /* The whole frame is the window's inside. */
   .ua-win {
     position: absolute;
-    overflow: hidden;
-    border-radius: 9px;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px rgba(var(--ua-shadow), 0.06),
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.14);
+    inset: 0;
   }
 
-  .ua-win__tabs {
+  /* A window on the painting, running off the foot. On a painted card its sides stand on the copy's lines. */
+  .ua-window {
+    position: absolute;
+    inset: 28px 28px 0;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    background: var(--ui-surface);
+    box-shadow: var(--ua-float);
+  }
+
+  .util-art:not(.util-art--framed) .ua-window {
+    inset: 0;
+  }
+
+  .ua-window > .ua-tabs {
+    background: var(--ui-100);
+  }
+
+  /* Copy on a page, as lines. */
+  .ua-text {
     display: flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 20px;
-    padding: 0 5px;
-    background: #eef1f5;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .ua-text i {
+    width: var(--w);
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ui-200);
+  }
+
+  .ua-window > .ua-tabs + .ua-text {
+    padding: 20px 20px 0;
+  }
+
+  .ua-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 8px 0 14px;
+    background: rgba(var(--ui-surface-rgb), 0.56);
+  }
+
+  .ua-lights {
+    display: flex;
+    gap: 6px;
+    margin-right: 10px;
+  }
+
+  .ua-lights i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    --lumno-corner-shape: round;
+    background: rgba(var(--ui-tint), 0.16);
   }
 
   .ua-tab {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 7px;
     box-sizing: border-box;
-    width: 46px;
-    height: 16px;
-    padding: 0 6px;
-    border-radius: 6px 6px 0 0;
-  }
-
-  .ua-tab--pinned {
-    justify-content: center;
-    width: 22px;
-    padding: 0;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 9px;
+    color: var(--ui-500);
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .ua-tab--active {
-    background: #fff;
+    background: var(--ui-surface);
+    box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07);
+    color: var(--ui-800);
   }
 
-  .ua-tab__label {
-    flex: 1;
-    height: 3px;
-    border-radius: 2px;
-    background: #cdd4de;
-  }
-
-  .ua-win__body {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 9px 8px;
-  }
-
-  /* ---------- Web clip: drag a selection, the piece floats out, keeps updating ---------- */
-
-  .ua-page {
-    position: absolute;
-    top: 6px;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    box-sizing: border-box;
-    width: 94px;
-    height: 92px;
-    padding: 9px;
-    border-radius: 9px;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px rgba(var(--ua-shadow), 0.06),
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.14);
-  }
-
-  .ua-page .ua-chart {
-    width: 60px;
-    height: 30px;
-  }
-
-  .ua-clip__marquee {
-    position: absolute;
-    top: 27px;
-    left: 6px;
-    width: 66px;
-    height: 36px;
-    box-sizing: border-box;
-    border: 1.5px dashed var(--ua-accent);
-    border-radius: 7px;
-    background: rgba(52, 98, 173, 0.06);
-  }
-
-  .ua-clip__float {
-    position: absolute;
-    top: 52px;
-    left: 54px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    box-sizing: border-box;
-    width: 72px;
-    height: 58px;
-    padding: 5px 6px 6px;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px rgba(var(--ua-shadow), 0.06),
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.17);
-  }
-
-  .ua-clip__grip {
-    width: 16px;
-    height: 3px;
-    border-radius: 2px;
-    background: #dde2ea;
-  }
-
-  .ua-clip__float .ua-chart {
-    align-self: stretch;
-    flex: 1;
-  }
-
-  /* ---------- Auto PiP: switch tabs, the video shrinks into a corner and plays on ---------- */
-
-  .ua-pip__tab--next {
-    background: #fff;
-  }
-
-  .ua-pip {
-    top: 6px;
-    left: 0;
-    width: 118px;
-    height: 92px;
-  }
-
-  .ua-pip__video {
-    position: absolute;
-    top: 68px;
-    left: 62px;
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 40px;
-    overflow: hidden;
-    border-radius: 7px;
-    background: linear-gradient(180deg, #404859, #273042);
-    box-shadow:
-      0 0 0 1px rgba(var(--ua-shadow), 0.1),
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.26);
-    color: #fff;
-    font-size: 14px;
-  }
-
-  .ua-pip__track {
-    position: absolute;
-    right: 6px;
-    bottom: 5px;
-    left: 6px;
-    height: 2px;
-    border-radius: 1px;
-    background: rgba(255, 255, 255, 0.3);
-  }
-
-  .ua-pip__played {
+  .util-art :global(.nts-fav) {
     display: block;
-    width: 72%;
-    height: 100%;
-    border-radius: inherit;
-    background: #e07a5f;
-  }
-
-  /* ---------- Progress card: the next episode replaces the pinned one ---------- */
-
-  .ua-card {
-    position: absolute;
-    top: 30px;
-    left: 3px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    box-sizing: border-box;
-    width: 120px;
-    height: 66px;
-    padding: 10px 10px 0;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px rgba(var(--ua-shadow), 0.06),
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.17);
-  }
-
-  .ua-card--behind {
-    top: 22px;
-    left: 13px;
-    width: 100px;
-    background: #f3f3f4;
-    box-shadow: 0 0 0 1px rgba(var(--ua-shadow), 0.07);
-  }
-
-  .ua-card__head {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .ua-card :global(.nts-fav) {
+    flex: none;
     width: 14px;
     height: 14px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
   }
 
-  .ua-card__pin {
-    margin-left: auto;
-    color: #9aa3af;
-    font-size: 10px;
+  .util-art :global(.nts-fav svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ua-keys {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .ua-keys kbd {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 8px;
+    background: var(--ui-surface);
+    box-shadow:
+      0 0 0 1px rgba(var(--ui-tint), 0.09),
+      0 1.5px 0 rgba(var(--ui-shade), 0.09);
+    color: var(--ui-600);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
     line-height: 1;
   }
 
-  .ua-card__foot {
+  .ua-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: 22px;
+    height: 26px;
+    margin: -3px 0 0 -4px;
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgba(var(--ui-shade), 0.2));
+  }
+
+  /* ---------- Shared: the new tab ---------- */
+
+  .ua-newtab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* The page under the strip, down to the card's foot. */
+  .ua-newtab--wallpaper {
+    height: 100%;
+    background: var(--picture) 100% 100% / cover no-repeat;
+  }
+
+  .ua-newtab__clock {
+    margin-top: 34px;
+    color: var(--clock-ink);
+    font-size: 46px;
+    font-weight: 320;
+    font-variation-settings: "wdth" 86;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.055em;
+    line-height: 0.86;
+  }
+
+  .ua-newtab__search {
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-
-  .ua-ep {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: #9aa3af;
-    font-size: 9px;
-    font-weight: 650;
-    letter-spacing: 0.04em;
-  }
-
-  .ua-ep__window {
-    display: block;
-    height: 18px;
-    overflow: hidden;
-    color: var(--home-ink);
-    font-size: 15px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-    line-height: 18px;
-  }
-
-  .ua-ep__reel {
-    display: flex;
-    flex-direction: column;
-    transform: translateY(-18px);
-  }
-
-  .ua-radar {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    --lumno-corner-shape: round;
-    background: #f3ead6;
-    color: #9a7435;
-    font-size: 12px;
-  }
-
-  .ua-radar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    border: 1.5px solid #c9a35e;
-    opacity: 0;
-  }
-
-  .ua-card__track {
-    position: absolute;
-    right: 10px;
-    bottom: 8px;
-    left: 10px;
-    height: 3px;
-    border-radius: 2px;
-    background: #f1f3f6;
-  }
-
-  .ua-card__watched {
-    display: block;
-    width: 12%;
-    height: 100%;
-    border-radius: inherit;
-    background: #c9a35e;
-  }
-
-  /* ---------- Sync: one browser changes, the other follows ---------- */
-
-  .ua-nt {
-    position: absolute;
-    width: 78px;
-    height: 56px;
-    overflow: hidden;
-    border-radius: 8px;
-    box-shadow:
-      0 0 0 1.5px #fff,
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.19);
-  }
-
-  .ua-sync__from {
-    top: 4px;
-    left: 0;
-  }
-
-  .ua-sync__to {
-    top: 58px;
-    left: 48px;
-  }
-
-  .ua-nt__wall {
-    position: absolute;
-    inset: 0;
-    background: #e8eef2 url("/assets/feature-newtab/wallpapers/monet-coastal-white-thumb.webp") center 80% / cover;
-  }
-
-  .ua-nt__wall--new {
-    background-color: #f1e9df;
-    background-image: url("/assets/feature-newtab/wallpapers/monet-lily-pond-white-thumb.webp");
-  }
-
-  .ua-nt__search {
-    position: absolute;
-    top: 15px;
-    left: 50%;
-    width: 44px;
-    height: 8px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 0 0 0.5px rgba(var(--ua-shadow), 0.14);
-    transform: translateX(-50%);
-  }
-
-  .ua-nt__icons {
-    position: absolute;
-    top: 30px;
-    left: 50%;
-    display: flex;
-    gap: 4px;
-    transform: translateX(-50%);
-  }
-
-  .ua-nt__icons i {
-    width: 9px;
-    height: 9px;
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 0 0 0.5px rgba(var(--ua-shadow), 0.12);
-  }
-
-  .ua-sync__badge {
-    position: absolute;
-    top: 46px;
-    left: 50px;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    --lumno-corner-shape: round;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px rgba(var(--ua-shadow), 0.06),
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.19);
+    box-sizing: border-box;
+    width: 70%;
+    height: 34px;
+    margin-top: 24px;
+    padding: 0 13px;
+    border: 1px solid rgba(var(--ui-tint), 0.12);
+    border-radius: 17px;
+    background: rgba(var(--ui-surface-rgb), 0.92);
+    color: var(--ui-400);
     font-size: 14px;
-    line-height: 1;
   }
 
-  .ua-sync__badge i {
-    grid-area: 1 / 1;
-  }
+  /* ---------- Tab switcher: ⌥ Q brings up the recent tabs, Q steps through them ---------- */
 
-  .ua-sync__spin {
-    color: var(--ua-accent);
-    opacity: 0;
-  }
-
-  .ua-sync__done {
-    color: #6d7f63;
-  }
-
-  /* ---------- Pinned tabs: restart, and they come back one by one ---------- */
-
-  .ua-pin {
-    top: 12px;
-    left: 2px;
-    width: 122px;
-    height: 94px;
-  }
-
-  .ua-pin .ua-win__body {
-    position: relative;
-    height: 74px;
-    box-sizing: border-box;
-  }
-
-  .ua-pin__lines {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .ua-pin__restart {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin: -9px 0 0 -9px;
-    color: #6d7f63;
-    font-size: 18px;
-    line-height: 1;
-    opacity: 0;
-  }
-
-  /* ---------- Languages: the list rolls through every language under the check, and back ---------- */
-
-  .ua-menu {
-    position: absolute;
-    top: 4px;
-    left: 9px;
-    box-sizing: border-box;
-    width: 108px;
-    height: 110px;
-    overflow: hidden;
-    padding: 5px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow:
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.14),
-      0 2px 4px rgba(var(--ua-shadow), 0.05);
-  }
-
-  .ua-menu__list {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .ua-menu__row {
-    overflow: hidden;
-    height: 23px;
-    padding: 0 22px 0 8px;
-    color: #374151;
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 23px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .ua-menu__mark {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    left: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    height: 23px;
-    padding-right: 6px;
-    border-radius: 7px;
-    background: rgba(17, 24, 39, 0.06);
-    color: var(--ua-accent);
-    font-size: 12px;
-  }
-
-  /* ---------- Link preview: ⇧ + click, the page recedes, the link opens in a small window ---------- */
-
-  .ua-lp {
-    position: absolute;
-    top: 9px;
-    left: 2px;
-    width: 122px;
-    height: 100px;
-    overflow: hidden;
-    border-radius: 9px;
-    isolation: isolate;
-    background: #aab0b9;
-    box-shadow:
-      0 0 0 1px rgba(var(--ua-shadow), 0.06),
-      0 2px 6px -1px rgba(var(--ua-shadow), 0.14);
-  }
-
-  .ua-lp__page {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px 9px;
-    border-radius: 6px;
-    background: #fff;
-    filter: blur(0.6px);
-    transform: scale(0.95);
-  }
-
-  .ua-lp__link {
-    display: block;
-    width: 40px;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--ua-accent);
-  }
-
-  .ua-lp__scrim {
-    position: absolute;
-    inset: 0;
-    background: rgba(8, 8, 12, 0.2);
-  }
-
-  .ua-lp__key {
-    position: absolute;
-    top: 33px;
-    left: 52px;
-    display: grid;
-    place-items: center;
-    width: 16px;
-    height: 15px;
-    border-radius: 4px;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px rgba(var(--ua-shadow), 0.14),
-      0 1.5px 0 rgba(var(--ua-shadow), 0.14);
-    color: #374151;
-    font-size: 9px;
-    line-height: 1;
-    opacity: 0;
-  }
-
-  /* Springs out of the link that was clicked. */
-  .ua-lp__window {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    box-sizing: border-box;
-    width: 80px;
-    height: 76px;
-    padding: 6px;
-    border-radius: 7px;
-    background: #fff;
-    box-shadow:
-      0 0 0 0.5px rgba(0, 0, 0, 0.12),
-      0 3px 8px rgba(0, 0, 0, 0.16),
-      0 1px 2px rgba(0, 0, 0, 0.1);
-    transform-origin: 18px 31px;
-  }
-
-  .ua-lp__hero {
-    display: block;
-    height: 24px;
-    margin-bottom: 1px;
-    border-radius: 4px;
-    background: #eef1f5;
-  }
-
-  .ua-lp__controls {
-    position: absolute;
-    top: 12px;
-    left: 98px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .ua-lp__controls i {
-    display: grid;
-    place-items: center;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    --lumno-corner-shape: round;
-    background: rgba(255, 255, 255, 0.24);
-    box-shadow:
-      inset 0 0 0 0.5px rgba(255, 255, 255, 0.34),
-      0 3px 8px rgba(0, 0, 0, 0.18);
-    color: #fff;
-    font-size: 8px;
-    line-height: 1;
-  }
-
-  /* ---------- Tab switcher: the recent tabs appear over the page, the selection steps through them ---------- */
-
-  .ua-sw__win {
-    top: 2px;
-    left: 4px;
-    width: 118px;
-    height: 74px;
-  }
-
-  .ua-sw__win .ua-tab {
-    width: 34px;
-  }
-
-  /* The extension's panel and cards, at a tenth of the size: the card and
-     thumbnail corners stay concentric with the panel's. */
+  /* The extension's panel at its own proportions: concentric corners, 16:9 thumbnails. */
   .ua-sw {
     position: absolute;
-    top: 58px;
-    left: 0;
+    top: 66px;
+    left: 50%;
     display: flex;
-    gap: 2px;
-    box-sizing: border-box;
-    width: 126px;
-    padding: 4px;
-    border-radius: 11px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(245, 247, 250, 0.88));
+    gap: 5px;
+    padding: 5px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, var(--ui-surface), var(--ui-50));
     box-shadow:
-      0 0 0 0.5px rgba(15, 23, 42, 0.1),
-      0 1px 2px rgba(15, 23, 42, 0.06),
-      0 2px 6px -1px rgba(15, 23, 42, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(8px) saturate(120%);
+      0 0 0 0.5px rgba(var(--ui-tint), 0.14),
+      0 1px 2px rgba(var(--ui-shade), 0.08),
+      0 6px 16px -4px rgba(var(--ui-shade), 0.18);
+    translate: -50% 0;
   }
 
   .ua-sw__mark {
     position: absolute;
-    top: 4px;
-    left: 4px;
+    top: 5px;
+    left: 5px;
     box-sizing: border-box;
-    width: 38px;
-    height: 39px;
-    border: 1px solid color-mix(in srgb, #2563eb 32%, rgba(15, 23, 42, 0.08));
-    border-radius: 7px;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, #2563eb 16%, rgba(255, 255, 255, 0.88)),
-      color-mix(in srgb, #2563eb 8%, rgba(255, 255, 255, 0.78))
-    );
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
-    transform: translateX(40px);
+    width: 114px;
+    height: calc(100% - 10px);
+    border: 1px solid color-mix(in srgb, var(--ui-accent) 32%, rgba(var(--ui-tint), 0.08));
+    border-radius: 15px;
+    background: var(--ui-accent-soft);
+    transform: translateX(238px);
   }
 
   .ua-sw__card {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 3px;
     box-sizing: border-box;
-    width: 38px;
-    height: 39px;
-    padding: 4px;
+    width: 114px;
+    padding: 5px 5px 8px;
   }
 
   .ua-sw__thumb {
     position: relative;
     display: block;
-    height: 17px;
-    border-radius: 3px;
-    background-color: #fff;
-    background-repeat: no-repeat;
-    box-shadow: inset 0 0 0 0.5px rgba(15, 23, 42, 0.2);
+    height: 58px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 0.5px rgba(var(--ui-tint), 0.16);
+  }
+
+  .ua-sw__thumb i {
+    display: block;
+    background: var(--ui-200);
   }
 
   .ua-sw__thumb--repo {
-    background-image:
-      linear-gradient(#24292f, #24292f),
-      linear-gradient(#cdd4de, #cdd4de),
-      linear-gradient(#e5e9ef, #e5e9ef),
-      linear-gradient(#e5e9ef, #e5e9ef);
-    background-position: 0 0, 4px 7px, 4px 10.5px, 4px 13px;
-    background-size: 100% 4px, 12px 2px, 20px 1.5px, 16px 1.5px;
+    box-sizing: border-box;
+    padding: 17px 9px 0;
+  }
+
+  .ua-sw__thumb--repo::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 9px;
+    background: #24292f;
+  }
+
+  .ua-sw__thumb--repo i {
+    width: var(--w);
+    height: 4px;
+    margin-bottom: 5px;
+    border-radius: 2px;
+  }
+
+  .ua-sw__thumb--repo i:first-of-type {
+    background: var(--ui-300);
   }
 
   .ua-sw__thumb--video {
-    background-image:
-      linear-gradient(180deg, #404859, #273042),
-      linear-gradient(#cdd4de, #cdd4de),
-      linear-gradient(#e5e9ef, #e5e9ef);
-    background-position: 3px 3px, 21px 4px, 21px 7.5px;
-    background-size: 16px 11px, 6px 2px, 5px 1.5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    box-sizing: border-box;
+    padding: 8px 8px 0;
+  }
+
+  .ua-sw__thumb--video i,
+  .ua-sw__thumb--canvas i {
+    height: 24px;
+    border-radius: 4px;
+    background: var(--ui-200) var(--picture) 100% 100% / 170% no-repeat;
+  }
+
+  .ua-sw__thumb--video i:nth-of-type(1),
+  .ua-sw__thumb--video i:nth-of-type(4) {
+    background-position: 0 100%;
   }
 
   .ua-sw__thumb--canvas {
-    background-color: #f4f5f7;
-    background-image:
-      linear-gradient(#fff, #fff),
-      linear-gradient(#b9c9e0, #b9c9e0),
-      linear-gradient(#e07a5f, #e07a5f);
-    background-position: 5px 3px, 8px 6px, 18px 9px;
-    background-size: 20px 11px, 7px 5px, 5px 4px;
+    background: var(--ui-100);
   }
 
-  .ua-sw__title {
+  .ua-sw__thumb--canvas i {
+    position: absolute;
+    top: 10px;
+    left: 11px;
+    width: 34px;
+    height: 38px;
+    border-radius: 3px;
+    background-size: 340%;
+  }
+
+  .ua-sw__thumb--canvas i:last-of-type {
+    left: 52px;
+    width: 40px;
+    height: 26px;
+    background-size: 220%;
+    box-shadow: 0 0 0 1px #0d99ff;
+  }
+
+  .ua-sw__name {
     display: flex;
     align-items: center;
-    gap: 2px;
-    height: 6px;
+    gap: 5px;
+    margin-top: 7px;
+    padding-inline: 3px;
+    color: var(--ui-800);
+    font-size: 11px;
+    font-weight: 500;
   }
 
   .ua-sw :global(.nts-fav) {
-    width: 6px;
-    height: 6px;
-  }
-
-  .ua-sw__title i {
-    flex: 1;
-    height: 2.5px;
-    border-radius: 1px;
-    background: #9aa3af;
+    width: 13px;
+    height: 13px;
   }
 
   .ua-sw__host {
-    display: block;
-    width: 60%;
-    height: 2px;
-    border-radius: 1px;
-    background: #cdd4de;
+    margin-top: 5px;
+    padding-inline: 3px;
+    color: rgba(var(--ui-tint), 0.58);
+    font-size: 10px;
   }
 
-  /* ---------- Motion (once in view, and again on a replay; every resting style above is the last frame) ---------- */
+  /* ---------- Pinned tabs: the browser opens again, and they are back in their places ---------- */
+
+  .ua-tabs--tall {
+    height: 46px;
+  }
+
+  .ua-tabs--tall .ua-tab {
+    height: 32px;
+  }
+
+  .ua-pins {
+    display: flex;
+    margin-right: 4px;
+    padding-right: 5px;
+    border-right: 1px solid rgba(var(--ui-tint), 0.12);
+  }
+
+  .ua-pins__tab {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 32px;
+  }
+
+  .ua-pins__tab :global(.nts-fav) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ua-pins__mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: url("/assets/app-icon-192.png") center / contain no-repeat;
+  }
+
+  /* ---------- Coming from Arc: the old shortcut on the left, Lumno's on the right ---------- */
+
+  .ua-map {
+    padding: 0 20px;
+  }
+
+  .ua-map__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 84px 92px;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    border-top: 1px solid var(--ui-200);
+  }
+
+  .ua-map__row--head {
+    border-top: 0;
+  }
+
+  .ua-map__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .ua-map__brand img {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    object-fit: contain;
+  }
+
+  .ua-map__brand :global(.nts-fav) {
+    width: 19px;
+    height: 17px;
+  }
+
+  .ua-map__what {
+    color: var(--ui-600);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .ua-map__from > i,
+  .ua-map__to > i {
+    padding-left: 4px;
+    color: var(--ui-400);
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  .ua-map__to > i {
+    color: var(--ua-accent);
+  }
+
+  .ua-map__to kbd {
+    background: var(--ui-accent-soft);
+    box-shadow:
+      0 0 0 1px var(--ui-accent-line),
+      0 1.5px 0 var(--ui-accent-line);
+    color: var(--ui-accent);
+  }
+
+  /* ---------- Web clip: pick a block on the page, and it stays in a window of its own, still live ---------- */
+
+  .ua-chart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 158px;
+    padding: 12px 10px 10px;
+  }
+
+  .ua-chart svg {
+    display: block;
+    width: 138px;
+    height: 50px;
+    overflow: visible;
+  }
+
+  .ua-chart__value {
+    display: block;
+    height: 20px;
+    overflow: hidden;
+    font-size: 17px;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ua-chart__reel {
+    display: block;
+    transform: translateY(-20px);
+  }
+
+  .ua-chart__reel b {
+    display: block;
+    height: 20px;
+    font-weight: 600;
+  }
+
+  .ua-chart__line {
+    fill: none;
+    stroke: var(--ua-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+  }
+
+  .ua-chart__line--live {
+    stroke-dasharray: 1;
+  }
+
+  .ua-clip__page {
+    inset: 24px 52px 0 24px;
+    box-sizing: border-box;
+    padding: 16px;
+  }
+
+  .ua-clip__page .ua-text {
+    margin-top: 18px;
+  }
+
+  .ua-clip__site {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 16px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .ua-clip__mark {
+    position: absolute;
+    inset: 0;
+    border: 2px dashed rgba(37, 99, 235, 0.72);
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.07);
+  }
+
+  .ua-clip__window {
+    position: absolute;
+    right: 20px;
+    top: 92px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: var(--ui-surface);
+    box-shadow:
+      0 0 0 0.5px rgba(var(--ui-tint), 0.16),
+      0 2px 4px rgba(var(--ui-shade), 0.08),
+      0 8px 20px -6px rgba(var(--ui-shade), 0.24);
+  }
+
+  .ua-clip__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px;
+    background: var(--ui-100);
+    color: var(--ui-500);
+    font-size: 10.5px;
+  }
+
+  .ua-clip__bar i {
+    margin-left: auto;
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .ua-clip__bar :global(.nts-fav) {
+    width: 12px;
+    height: 12px;
+  }
+
+  .util-art--clip .ua-cursor {
+    transform: translate(176px, 142px);
+    opacity: 0;
+  }
+
+  /* ---------- Link preview: ⇧ and a click on a link, and it opens over the page ---------- */
+
+  .ua-lp__page {
+    inset: 14px 14px 0;
+    padding: 20px 24px 0;
+  }
+
+  .ua-lp__link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-block: 18px;
+    color: var(--ua-accent);
+    font-size: 14px;
+  }
+
+  .ua-lp__link u {
+    text-underline-offset: 3px;
+  }
+
+  .ua-lp__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(24, 25, 27, 0.36);
+  }
+
+  /* The extension's window: 1180 by 820 on a laptop screen, its buttons outside the top right corner. */
+  .ua-lp__panel {
+    position: absolute;
+    top: 28px;
+    left: 36px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 294px;
+    height: 204px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ui-surface);
+    box-shadow: 0 6px 20px -4px rgba(var(--ui-shade), 0.28);
+    transform-origin: 90px 90px;
+  }
+
+  .ua-lp__picture {
+    display: block;
+    flex: 1;
+    background: var(--ui-100) var(--picture) 0 100% / cover no-repeat;
+  }
+
+  .ua-lp__site {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding-left: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .ua-lp__controls {
+    position: absolute;
+    top: 28px;
+    left: 338px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ua-lp__controls i {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    --lumno-corner-shape: round;
+    background: rgba(var(--ui-surface-rgb), 0.24);
+    box-shadow: inset 0 0 0 0.5px rgba(var(--ui-gloss), 0.4);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .ua-lp__key {
+    position: absolute;
+    top: 80px;
+    left: 178px;
+    opacity: 0;
+  }
+
+  .util-art--linkPreview .ua-cursor {
+    transform: translate(104px, 100px);
+    opacity: 0;
+  }
+
+  /* ---------- Automatic picture-in-picture: change tabs, and the video comes along ---------- */
+
+  .ua-pip__to {
+    background: var(--ui-surface);
+    box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07);
+    color: var(--ui-800);
+  }
+
+  .ua-pip {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 176px;
+    height: 99px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #dfe7ee var(--picture) 100% 100% / 124% no-repeat;
+    box-shadow:
+      0 0 0 0.5px rgba(var(--ui-tint), 0.16),
+      0 2px 4px rgba(var(--ui-shade), 0.08),
+      0 8px 20px -6px rgba(var(--ui-shade), 0.28);
+    transform-origin: 100% 100%;
+  }
+
+  .ua-pip::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 40px;
+    background: linear-gradient(180deg, rgba(var(--ui-tint), 0), rgba(var(--ui-tint), 0.5));
+  }
+
+  .ua-pip__pause {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border-radius: 50%;
+    --lumno-corner-shape: round;
+    background: rgba(var(--ui-tint), 0.56);
+  }
+
+  .ua-pip__pause::before,
+  .ua-pip__pause::after {
+    content: "";
+    width: 3.5px;
+    height: 12px;
+    border-radius: 1.5px;
+    background: var(--ui-surface);
+  }
+
+  .ua-pip__track {
+    position: absolute;
+    right: 12px;
+    bottom: 11px;
+    left: 12px;
+    z-index: 1;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgba(var(--ui-surface-rgb), 0.4);
+  }
+
+  .ua-pip__played {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #ff3b30;
+    transform: scaleX(0.62);
+    transform-origin: 0 50%;
+  }
+
+  .util-art--autoPip .ua-cursor {
+    transform: translate(224px, 24px);
+  }
+
+  /* ---------- Progress cards: the next episode replaces the one on the card ---------- */
+
+  .ua-newtab--cards .ua-newtab__search {
+    width: calc(100% - 40px);
+    margin-top: 20px;
+  }
+
+  .ua-recent {
+    --u: 0.7px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    width: calc(100% - 40px);
+    margin-top: 14px;
+  }
+
+  /*
+   * newtab recent-cards.css: a tinted card holding a white one, 28px and 20px corners, 7px apart.
+   * The extension's four columns are about 250px wide, so its numbers are drawn at that scale (--u).
+   */
+  .ua-card {
+    --card: 235, 228, 252;
+    --card-ink: 118, 74, 200;
+    box-sizing: border-box;
+    padding: calc(7 * var(--u)) calc(7 * var(--u)) calc(12 * var(--u));
+    border: 1px solid rgba(var(--card-ink), 0.22);
+    border-radius: calc(28 * var(--u));
+    background: rgb(var(--card));
+  }
+
+  .ua-card--watching {
+    --card: 252, 219, 219;
+    --card-ink: 205, 50, 50;
+  }
+
+  .ua-card__inner {
+    box-sizing: border-box;
+    height: calc(104 * var(--u));
+    padding: calc(13 * var(--u)) calc(13 * var(--u)) calc(14 * var(--u)) calc(15 * var(--u));
+    border-radius: calc(20 * var(--u));
+    background: var(--ui-surface);
+    box-shadow: 0 0 0 1px rgba(var(--card-ink), 0.14);
+  }
+
+  .ua-card__name {
+    display: flex;
+    align-items: center;
+    gap: calc(7 * var(--u));
+    font-size: calc(14 * var(--u));
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .ua-card__name :global(.nts-fav) {
+    width: calc(25 * var(--u));
+    height: calc(25 * var(--u));
+  }
+
+  .ua-card__title {
+    display: flex;
+    margin: calc(7 * var(--u)) 0 0 calc(32 * var(--u));
+    font-size: calc(12 * var(--u));
+    font-variant-numeric: tabular-nums;
+    line-height: calc(16 * var(--u));
+  }
+
+  .ua-card__window {
+    display: block;
+    height: calc(16 * var(--u));
+    overflow: hidden;
+  }
+
+  .ua-card__reel {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(calc(-16 * var(--u)));
+  }
+
+  .ua-card__foot {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--u));
+    height: calc(20 * var(--u));
+    margin: calc(9 * var(--u)) calc(5 * var(--u)) 0 calc(10 * var(--u));
+    color: rgba(var(--ui-tint), 0.72);
+    font-size: calc(14 * var(--u));
+  }
+
+  .ua-card__foot i {
+    display: grid;
+    place-items: center;
+    width: calc(24 * var(--u));
+    height: calc(20 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: rgba(var(--card-ink), 0.12);
+    color: rgb(var(--card-ink));
+    font-size: calc(13 * var(--u));
+    line-height: 1;
+  }
+
+  .ua-card__foot i:first-of-type {
+    margin-left: auto;
+  }
+
+  /*
+   * ---------- Motion ----------
+   * A key or a click first (about 300ms in), its result next, and a rest by
+   * about 1700ms; one thing moves at a time. Every style above is the last frame.
+   * Keyframes named ua-cue-* start and end on the same look; UtilityCells passes
+   * over them when it takes a scene back to its first frame.
+   */
 
   @media (prefers-reduced-motion: no-preference) {
-    .util-art[data-played] .ua-clip__marquee {
-      animation: ua-marquee 420ms var(--ua-ease) 220ms both;
+    .util-art[data-armed] {
+      --ua-state: paused;
     }
 
-    .util-art[data-played] .ua-clip__float {
-      animation: ua-float-out 560ms var(--ua-spring) 700ms both;
+    .util-art[data-armed][data-played] {
+      --ua-state: running;
     }
 
-    .util-art[data-played] .ua-chart .ua-clip__live {
-      animation: ua-live 520ms var(--ua-spring) 1350ms both;
+    .util-art[data-armed] .ua-sw {
+      animation: ua-rise 320ms var(--ua-ease) 440ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-pip__tab--video {
-      animation: ua-tab-leave 1ms linear 520ms both;
+    .util-art[data-armed] .ua-sw__mark {
+      animation: ua-sw-step 280ms var(--ua-ease) 1320ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-pip__tab--next {
-      animation: ua-tab-enter 1ms linear 520ms both;
+    .util-art[data-armed] .ua-pins {
+      animation: ua-fade-in 200ms ease 420ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-pip__page {
-      animation: ua-fade-in 260ms ease 560ms both;
+    .util-art[data-armed] .ua-pins__new {
+      animation: ua-pins-make-room 520ms var(--ua-ease) 420ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-pip__video {
-      animation: ua-pip-shrink 620ms var(--ua-spring) 620ms both;
+    .util-art[data-armed] .ua-pins__tab {
+      animation: ua-pin-back 360ms var(--ua-ease) calc(620ms + var(--i) * 150ms) both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-pip__played {
-      animation: ua-played 2400ms linear 200ms both;
+    .util-art[data-armed] .ua-map__from > * {
+      animation: ua-cue-press 300ms ease calc(260ms + var(--i) * 360ms) both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-card__watched {
-      animation: ua-watched 1500ms var(--ua-ease) 250ms both;
+    .util-art[data-armed] .ua-map__to > i {
+      animation: ua-check-lit 240ms ease calc(440ms + var(--i) * 360ms) both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-ep__reel {
-      animation: ua-roll 480ms var(--ua-spring) 1150ms both;
+    .util-art[data-armed] .ua-map__to > kbd {
+      animation:
+        ua-map-lit 240ms ease calc(440ms + var(--i) * 360ms) both var(--ua-state),
+        ua-cue-press 300ms ease calc(440ms + var(--i) * 360ms) both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-radar::after {
-      animation: ua-ping 900ms var(--ua-ease) 1050ms 2 both;
+    .util-art[data-armed] .ua-clip__mark {
+      animation: ua-fade-in 200ms ease 420ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-sync__from .ua-nt__wall--new {
-      animation: ua-fade-in 420ms ease 300ms both;
+    .util-art[data-armed].util-art--clip .ua-cursor {
+      animation: ua-cue-clip-cursor 1000ms var(--ua-ease) both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-sync__from .ua-nt__added {
-      animation: ua-pop 420ms var(--ua-spring) 520ms both;
+    .util-art[data-armed] .ua-clip__window {
+      animation: ua-clip-out 480ms var(--ua-ease) 780ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-sync__spin {
-      animation: ua-spin 640ms var(--ua-ease) 760ms both;
+    .util-art[data-armed] .ua-chart__line--live {
+      animation: ua-draw 420ms var(--ua-ease) 1500ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-sync__done {
-      animation: ua-pop 360ms var(--ua-spring) 1360ms both;
+    .util-art[data-armed] .ua-chart__reel {
+      animation: ua-roll 420ms var(--ua-ease) 1500ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-sync__to .ua-nt__wall--new {
-      animation: ua-fade-in 420ms ease 1400ms both;
+    .util-art[data-armed] .ua-lp__key {
+      animation: ua-cue-lp-key 960ms ease both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-sync__to .ua-nt__added {
-      animation: ua-pop 420ms var(--ua-spring) 1560ms both;
+    .util-art[data-armed].util-art--linkPreview .ua-cursor {
+      animation: ua-cue-lp-cursor 960ms var(--ua-ease) both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-pin__restart {
-      animation: ua-restart 760ms var(--ua-ease) 160ms both;
+    .util-art[data-armed] .ua-lp__scrim {
+      animation: ua-fade-in 280ms ease 820ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-pin__lines {
-      animation: ua-fade-in 300ms ease 900ms both;
+    .util-art[data-armed] .ua-lp__panel {
+      animation: ua-lp-open 480ms var(--ua-ease) 820ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-pin__tab {
-      animation: ua-pop 440ms var(--ua-spring) calc(860ms + var(--i) * 120ms) both;
+    .util-art[data-armed] .ua-lp__controls {
+      animation: ua-slide-in 320ms var(--ua-ease) 1180ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-menu__list {
-      animation: ua-menu-roll 2400ms var(--ua-ease) 300ms both;
+    .util-art[data-armed].util-art--autoPip .ua-cursor {
+      animation: ua-pip-cursor 700ms var(--ua-ease) 120ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-lp__key {
-      animation: ua-lp-key 900ms var(--ua-ease) 150ms both;
+    .util-art[data-armed] .ua-pip__from {
+      animation: ua-tab-active 1ms linear 720ms both reverse var(--ua-state);
     }
 
-    .util-art[data-played] .ua-lp__page {
-      animation: ua-lp-recede 360ms cubic-bezier(0.2, 0.9, 0.1, 1) 820ms both;
+    .util-art[data-armed] .ua-pip__to {
+      animation: ua-tab-active 1ms linear 720ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-lp__scrim {
-      animation: ua-fade-in 260ms cubic-bezier(0.3, 0.7, 0.2, 1) 820ms both;
+    .util-art[data-armed] .ua-pip {
+      animation: ua-pip-shrink 620ms var(--ua-ease) 760ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-lp__window {
-      animation: ua-lp-open 560ms var(--ua-spring) 820ms both;
+    .util-art[data-armed] .ua-pip__played {
+      animation: ua-pip-played 2000ms linear both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-lp__controls {
-      animation: ua-lp-controls 360ms var(--ua-ease) 1060ms both;
+    .util-art[data-armed] .ua-card__reel {
+      animation: ua-card-roll 460ms var(--ua-ease) 860ms both var(--ua-state);
     }
 
-    .util-art[data-played] .ua-sw {
-      animation: ua-sw-show 320ms var(--ua-ease) 200ms both;
-    }
-
-    .util-art[data-played] .ua-sw__mark {
-      animation: ua-sw-walk 2200ms linear 500ms both;
+    .util-art[data-armed] .ua-card__foot i:first-of-type {
+      animation: ua-cue-press 420ms var(--ua-ease) 420ms both var(--ua-state);
     }
   }
 
@@ -1175,85 +1226,103 @@ const BARS = [42, 64, 50, 78, 36];
     }
   }
 
-  @keyframes ua-pop {
-    from {
-      opacity: 0;
-      transform: scale(0.3);
+  @keyframes ua-cue-press {
+    45% {
+      opacity: 0.6;
     }
   }
 
-  @keyframes ua-marquee {
+  @keyframes ua-rise {
     from {
-      clip-path: inset(0 100% 100% 0 round 7px);
-    }
-    to {
-      clip-path: inset(0 0 0 0 round 7px);
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
     }
   }
 
-  @keyframes ua-float-out {
+  @keyframes ua-slide-in {
     from {
       opacity: 0;
-      transform: translate(-46px, -26px) scale(0.85);
+      transform: translateX(-8px);
+    }
+  }
+
+  @keyframes ua-sw-step {
+    from {
+      transform: translateX(119px);
+    }
+  }
+
+  @keyframes ua-pin-back {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.7);
+    }
+  }
+
+  /* The four pins and their divider take 154px. */
+  @keyframes ua-pins-make-room {
+    from {
+      transform: translateX(-154px);
+    }
+  }
+
+  /* Lumno's keys wait in grey and light up in turn. */
+  @keyframes ua-map-lit {
+    from {
+      background: var(--ui-surface);
+      box-shadow:
+        0 0 0 1px rgba(var(--ui-tint), 0.09),
+        0 1.5px 0 rgba(var(--ui-shade), 0.09);
+      color: var(--ui-300);
+    }
+  }
+
+  @keyframes ua-check-lit {
+    from {
+      color: var(--ui-300);
+    }
+  }
+
+  @keyframes ua-cue-clip-cursor {
+    0% {
+      opacity: 0;
+      transform: translate(250px, 214px);
+    }
+    20% {
+      opacity: 1;
+    }
+    55%,
+    66% {
+      opacity: 1;
+      transform: translate(176px, 142px);
+    }
+    72% {
+      opacity: 1;
+      transform: translate(176px, 142px) scale(0.86);
+    }
+    80% {
+      opacity: 1;
+      transform: translate(176px, 142px);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(176px, 142px);
+    }
+  }
+
+  @keyframes ua-clip-out {
+    from {
+      opacity: 0;
+      transform: translate(-150px, -40px) scale(0.92);
     }
     30% {
       opacity: 1;
     }
   }
 
-  @keyframes ua-live {
+  @keyframes ua-draw {
     from {
-      height: 34%;
-    }
-  }
-
-  @keyframes ua-tab-leave {
-    from {
-      background: #fff;
-    }
-    to {
-      background: transparent;
-    }
-  }
-
-  @keyframes ua-tab-enter {
-    from {
-      background: transparent;
-    }
-    to {
-      background: #fff;
-    }
-  }
-
-  @keyframes ua-pip-shrink {
-    from {
-      top: 32px;
-      left: 6px;
-      width: 106px;
-      height: 62px;
-      border-radius: 4px;
-      box-shadow:
-        0 0 0 0 rgba(var(--ua-shadow), 0),
-        0 0 0 0 rgba(var(--ua-shadow), 0);
-    }
-  }
-
-  @keyframes ua-played {
-    from {
-      width: 28%;
-    }
-  }
-
-  @keyframes ua-watched {
-    0% {
-      width: 58%;
-    }
-    55%,
-    62% {
-      width: 100%;
-    }
-    72% {
-      width: 4%;
+      stroke-dashoffset: 1;
     }
   }
 
@@ -1263,88 +1332,45 @@ const BARS = [42, 64, 50, 78, 36];
     }
   }
 
-  @keyframes ua-ping {
-    from {
-      opacity: 0.9;
-      transform: scale(1);
-    }
-    to {
-      opacity: 0;
-      transform: scale(2.1);
-    }
-  }
-
-  @keyframes ua-spin {
+  /* ⇧ is held by the link, goes down with the click, and gives way to the window. */
+  @keyframes ua-cue-lp-key {
     0% {
       opacity: 0;
-      transform: rotate(-90deg);
     }
-    20%,
-    80% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes ua-restart {
-    0% {
-      opacity: 0;
-      transform: rotate(0);
-    }
-    20%,
-    75% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: rotate(-360deg);
-    }
-  }
-
-  /* Six rows up, so the last four (to Русский) show, then back. */
-  @keyframes ua-menu-roll {
-    0%,
-    8% {
-      transform: none;
-    }
-    52%,
-    64% {
-      transform: translateY(-150px);
-    }
-    100% {
-      transform: none;
-    }
-  }
-
-  /* ⇧ appears by the link, goes down with the click, and gives way to the window. */
-  @keyframes ua-lp-key {
-    0% {
-      opacity: 0;
-      transform: scale(0.6);
-    }
-    22%,
-    55% {
+    30%,
+    66% {
       opacity: 1;
       transform: none;
     }
-    64%,
     78% {
       opacity: 1;
-      transform: translateY(1px) scale(0.92);
+      transform: none;
     }
     100% {
       opacity: 0;
-      transform: translateY(1px) scale(0.92);
     }
   }
 
-  @keyframes ua-lp-recede {
-    from {
-      filter: none;
-      transform: none;
+  @keyframes ua-cue-lp-cursor {
+    0% {
+      opacity: 0;
+      transform: translate(230px, 214px);
+    }
+    20% {
+      opacity: 1;
+    }
+    60%,
+    70% {
+      opacity: 1;
+      transform: translate(104px, 100px);
+    }
+    78% {
+      opacity: 1;
+      transform: translate(104px, 100px) scale(0.86);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(104px, 100px);
     }
   }
 
@@ -1353,42 +1379,52 @@ const BARS = [42, 64, 50, 78, 36];
       opacity: 0;
       transform: scale(0.4);
     }
-    25% {
+    35% {
       opacity: 1;
     }
   }
 
-  @keyframes ua-lp-controls {
+  @keyframes ua-pip-cursor {
     from {
-      opacity: 0;
-      transform: translateX(-4px);
+      transform: translate(300px, 150px);
+    }
+    72%,
+    84% {
+      transform: translate(224px, 24px);
+    }
+    90% {
+      transform: translate(224px, 24px) scale(0.86);
     }
   }
 
-  @keyframes ua-sw-show {
+  @keyframes ua-tab-active {
     from {
-      opacity: 0;
-      transform: scale(0.94);
+      background: transparent;
+      box-shadow: none;
+      color: var(--ui-500);
+    }
+    to {
+      background: var(--ui-surface);
+      box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07);
+      color: var(--ui-800);
     }
   }
 
-  /* The selection opens on the previous tab, steps right, wraps to the first, and comes back. */
-  @keyframes ua-sw-walk {
-    0%,
-    18% {
-      transform: translateX(40px);
+  @keyframes ua-pip-shrink {
+    from {
+      transform: translate(0, 24px) scale(2);
     }
-    26%,
-    46% {
-      transform: translateX(80px);
+  }
+
+  @keyframes ua-pip-played {
+    from {
+      transform: scaleX(0.48);
     }
-    54%,
-    74% {
+  }
+
+  @keyframes ua-card-roll {
+    from {
       transform: none;
-    }
-    82%,
-    100% {
-      transform: translateX(40px);
     }
   }
 </style>

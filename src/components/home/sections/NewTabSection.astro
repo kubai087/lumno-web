@@ -2,19 +2,18 @@
 import "../../extension-settings/settings-kit.css";
 import { NewTabMock } from "../NewTabMock";
 import type { HOME_CONTENT, HomeNewTabFilterId } from "../../../lib/home-content";
+import type { SupportedLocale } from "../../../lib/locales";
 import NewTabCarousel from "../newtab/NewTabCarousel.astro";
-import NewTabFeatureCard from "../newtab/NewTabFeatureCard.astro";
 import NewTabPartHead from "../newtab/NewTabPartHead.astro";
 
 type Content = (typeof HOME_CONTENT)["en"]["newTab"];
 
 interface Props {
   content: Content;
-  locale: string;
+  locale: SupportedLocale;
 }
 
-// `locale` stays in Props for the page; every image here is now shared across locales.
-const { content } = Astro.props;
+const { content, locale } = Astro.props;
 
 // Filter renders are wallpaper only (the chrome on top is NewTabMock), so all locales share them.
 const fxShot = (id: HomeNewTabFilterId) => `/assets/feature-newtab/fx/fx-${id}.webp`;
@@ -36,12 +35,12 @@ const START_FILTER = "blocks";
   Switches use the extension's settings tabs (extension-settings/settings-kit.css).
 -->
 <div class="nt-features">
-  <!-- Part one: wallpapers. The filter lab, then the daily and night pictures. -->
+  <!-- Part one: wallpapers, shown by the filter lab. -->
   <div class="nt-part">
     <NewTabPartHead title={content.wallpaperPart.title} lead={content.wallpaperPart.lead} />
   </div>
 
-  <article class="nt-showcase" data-reveal data-nt-switcher data-autoplay="2600" data-start={FILTERS.indexOf(START_FILTER)}>
+  <article class="nt-showcase" data-reveal="panel" data-nt-switcher data-autoplay="2600" data-start={FILTERS.indexOf(START_FILTER)}>
     <!-- Before/after: the original underneath, the picked filter clipped to the right of the divider. -->
     <div class="nt-stage nt-compare" data-nt-compare>
       <div class="nt-screen nt-screen--lab" id="nt-filter-panel" role="tabpanel" aria-label={content.filters.alt}>
@@ -50,7 +49,7 @@ const START_FILTER = "blocks";
             src={fxShot("none")}
             srcset={fxSrcSet("none")}
             sizes={FX_SIZES}
-            alt={`${content.filters.items.none.name} · ${content.filters.alt}`}
+            alt={`${content.filters.items.none.name}: ${content.filters.alt}`}
             width="1600"
             height="1000"
             loading="lazy"
@@ -65,7 +64,7 @@ const START_FILTER = "blocks";
               src={fxShot(id)}
               srcset={fxSrcSet(id)}
               sizes={FX_SIZES}
-              alt={`${content.filters.items[id].name} · ${content.filters.alt}`}
+              alt={`${content.filters.items[id].name}: ${content.filters.alt}`}
               width="1600"
               height="1000"
               loading="lazy"
@@ -97,7 +96,7 @@ const START_FILTER = "blocks";
     <!-- The part heading above already names this card, so the footer is only the switch:
          tabs on the left, the active filter's line on the right. -->
     <div class="nt-copy nt-switch">
-      <div class="lumno-settings-kit lumno-settings-tabs nt-tabs" role="tablist" aria-label={content.filters.tablistLabel}>
+      <div class="lumno-settings-kit lumno-settings-tabs home-switch nt-tabs" role="tablist" aria-label={content.filters.tablistLabel}>
         {FILTERS.map((id) => (
           <button
             type="button"
@@ -120,11 +119,8 @@ const START_FILTER = "blocks";
     </div>
   </article>
 
-  <div class="nt-pair" data-reveal><NewTabFeatureCard id="wallpapers" content={content} /></div>
-  <div class="nt-pair" data-reveal><NewTabFeatureCard id="dark" content={content} /></div>
-
-  <!-- Part two: everyday tools, as a carousel of animated cards (components/home/newtab). -->
-  <NewTabCarousel content={content} />
+  <!-- Part two: everything on the page, as a carousel of animated cards (components/home/newtab). -->
+  <NewTabCarousel content={content} locale={locale} />
 </div>
 
 <style>
@@ -143,28 +139,21 @@ const START_FILTER = "blocks";
   }
 
   /* ---------- Showcase: the filter lab, frameless ----------
-     The feature cards below are paper cards; this one is not a card at all, just
+     The carousel's cards below are paper cards; this one is not a card at all, just
      the screen on the page with its switch underneath, so it reads as the lead
-     picture of the part rather than a third card in the row. */
+     picture of the part rather than one more card. */
 
   .nt-showcase {
     grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    /* The lead picture sets off the pair of cards like a heading: head-gap in all, grid gap included. */
-    margin-bottom: calc(var(--home-head-gap) - var(--home-grid-gap));
   }
 
   .nt-part {
     grid-column: 1 / -1;
     /* Clear air under the parallax windows that settle just above. */
     margin-top: var(--home-head-gap);
-  }
-
-  .nt-pair {
-    display: flex;
-    grid-column: span 3;
   }
 
   .nt-copy {
@@ -185,12 +174,11 @@ const START_FILTER = "blocks";
     flex: none;
     max-width: 100%;
     margin-bottom: 0;
-    background: rgba(var(--card-edge), 0.05);
   }
 
   .nt-caption {
     margin: 0;
-    color: var(--text-soft, #89919a);
+    color: var(--text-soft);
     font-size: 14px;
     line-height: 1.5;
     text-align: right;
@@ -212,8 +200,7 @@ const START_FILTER = "blocks";
     overflow: hidden;
     height: 340px;
     border-radius: var(--home-radius-xl);
-    background: #e8eaee;
-    box-shadow: var(--home-shadow-raised);
+    background: var(--ui-200);
   }
 
   .nt-screen img {
@@ -274,9 +261,9 @@ const START_FILTER = "blocks";
     z-index: 2;
     width: 2px;
     margin-left: -1px;
-    background: #fff;
+    background: var(--ui-surface);
     /* Pale wallpapers: a soft shadow keeps the white line visible. */
-    box-shadow: 0 0 0 0.5px rgba(32, 38, 46, 0.14), 0 0 12px rgba(60, 72, 96, 0.22);
+    box-shadow: 0 0 0 0.5px rgba(var(--ui-tint), 0.14), 0 0 12px rgba(var(--ui-shade), 0.22);
     outline: none;
   }
 
@@ -291,17 +278,17 @@ const START_FILTER = "blocks";
     height: 40px;
     border-radius: 50%;
     --lumno-corner-shape: round;
-    background: #fff;
+    background: var(--ui-surface);
     color: var(--home-ink);
     font-size: 18px;
-    box-shadow: 0 4px 14px rgba(20, 22, 26, 0.18), 0 0 0 1px rgba(20, 22, 26, 0.06);
+    box-shadow: 0 4px 14px rgba(var(--ui-shade), 0.18), 0 0 0 1px rgba(var(--ui-tint), 0.06);
     transform: translate(-50%, -50%);
-    transition: transform 160ms ease;
+    transition: background-color 160ms ease;
   }
 
   .nt-screen--lab:active .nt-compare__knob,
   .nt-compare__divider:hover .nt-compare__knob {
-    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--home-paper);
   }
 
   .nt-compare__divider:focus-visible .nt-compare__knob {
@@ -310,10 +297,6 @@ const START_FILTER = "blocks";
   }
 
   @media (max-width: 980px) {
-    .nt-pair {
-      grid-column: 1 / -1;
-    }
-
     .nt-switch {
       flex-direction: column;
       align-items: flex-start;
@@ -350,6 +333,7 @@ const START_FILTER = "blocks";
 </style>
 
 <script>
+  import { whenArrived } from "../../../scripts/reveal-arrival";
   import { attachTabsIndicator } from "../../extension-settings/tabs-indicator";
 
   /*
@@ -482,11 +466,14 @@ const START_FILTER = "blocks";
       ([entry]) => {
         if (!entry.isIntersecting || root.dataset.intro !== "pending") return;
         observer.disconnect();
-        root.dataset.intro = "running";
-        requestAnimationFrame(() => setSplit(50));
-        window.setTimeout(() => {
-          if (root.dataset.intro === "running") root.dataset.intro = "done";
-        }, 1200);
+        whenArrived(root, () => {
+          if (root.dataset.intro !== "pending") return;
+          root.dataset.intro = "running";
+          requestAnimationFrame(() => setSplit(50));
+          window.setTimeout(() => {
+            if (root.dataset.intro === "running") root.dataset.intro = "done";
+          }, 1200);
+        });
       },
       { threshold: 0.5 },
     );

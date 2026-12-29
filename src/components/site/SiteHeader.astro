@@ -2,6 +2,7 @@
 import { getGuideContent, getGuidePath } from "../../lib/guides";
 import HomeNavGhostLinks from "../navigation/HomeNavGhostLinks";
 import InstallMenu from "../navigation/InstallMenu";
+import xiaohongshuIconSvg from "../../assets/home-icons/xiaohongshu-line.svg?raw";
 import LanguageMenu from "../onboarding/LanguageMenu";
 import { COMMUNITY_LINKS } from "../../lib/community";
 import { getCommunityPanel } from "../../lib/community-panel";
@@ -53,7 +54,7 @@ const helpLabel = getGuideContent(locale).ui.navLabel;
 const { community } = content;
 const contactItems = [
   ...(community.kind === "group"
-    ? [{ value: "author_xiaohongshu", label: community.xiaohongshuLabel, href: COMMUNITY_LINKS.xiaohongshuUrl, iconClass: "ri-book-open-line", analyticsEvent: "open_author_xiaohongshu" }]
+    ? [{ value: "author_xiaohongshu", label: community.xiaohongshuLabel, href: COMMUNITY_LINKS.xiaohongshuUrl, iconSvg: xiaohongshuIconSvg, analyticsEvent: "open_author_xiaohongshu" }]
     : []),
   { value: "author_x", label: "X", href: COMMUNITY_LINKS.xUrl, iconClass: "ri-twitter-x-line", analyticsEvent: "open_author_x" },
 ];
@@ -421,9 +422,9 @@ const {
   body.has-nav-install .top-nav {
     position: fixed;
     top: 6px;
-    border-color: rgba(211, 217, 226, 0.78);
-    background: rgba(255, 255, 255, 0.84);
-    box-shadow: 0 2px 8px -1px rgba(35, 43, 52, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-color: rgba(var(--ui-tint), 0.12);
+    background: rgba(var(--ui-surface-rgb), 0.84);
+    box-shadow: 0 2px 8px -1px rgba(var(--ui-shade), 0.08), inset 0 1px 0 rgba(var(--ui-gloss), 0.9);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
   }
@@ -521,8 +522,8 @@ const {
 
   .top-nav-ghost-links {
     --lumno-panel-text: var(--text-main);
-    --lumno-panel-subtext: #68717c;
-    --lumno-control-hover-bg: rgba(29, 32, 36, 0.06);
+    --lumno-panel-subtext: var(--ui-500);
+    --lumno-control-hover-bg: rgba(var(--ui-tint), 0.06);
     display: flex;
     position: absolute;
     top: 50%;
@@ -548,16 +549,61 @@ const {
     font-size: 14px;
   }
 
+  /*
+   * The header's menus share one row: an icon column, the name, and at the end
+   * what the row leads to. The current language rests on the hover grey.
+   */
+  .top-nav .lumno-settings-select-menu {
+    --lumno-selected-bg: rgba(var(--ui-tint), 0.06);
+    --lumno-selected-text: var(--lumno-panel-text, var(--ui-900));
+    gap: 2px;
+  }
+
+  .top-nav .lumno-settings-select-option {
+    min-height: 40px;
+    padding: 0 12px 0 10px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  .top-nav .lumno-settings-select-option-label {
+    gap: 12px;
+  }
+
+  .top-nav .lumno-settings-select-option-label > :is(i, .top-nav-option-svg) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    color: var(--text-sub);
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .top-nav-option-svg svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+
+  .top-nav .lumno-settings-select-option-meta > i {
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .top-nav .lumno-settings-select-option[data-selected="true"] .lumno-settings-select-option-meta > i {
+    color: inherit;
+  }
+
   .top-nav-more-menu {
     display: none;
   }
 
   .top-nav-more-dropdown {
-    min-width: 168px;
-  }
-
-  .top-nav-more-option {
-    white-space: nowrap;
+    min-width: 220px;
   }
 
   .install-menu {
@@ -589,23 +635,12 @@ const {
   body.has-nav-install .top-nav-install-slot {
     grid-template-columns: 1fr;
     margin-left: 0;
+    /* At full width nothing needs masking: the button keeps its shadow and its menu opens past the slot. */
+    overflow: visible;
+    clip-path: none;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-  }
-
-  .top-nav-install-slot:has(.install-menu[data-open="true"]) {
-    overflow: visible;
-    clip-path: none;
-  }
-
-  /*
-   * The clip only masks the button while it grows in. Once it has settled,
-   * let the primary button's drop shadow show, as it does on the hero.
-   */
-  body.has-nav-install.is-nav-install-settled:not(.is-nav-install-exiting) .top-nav-install-slot {
-    overflow: visible;
-    clip-path: none;
   }
 
   .lang-control {
@@ -613,8 +648,13 @@ const {
     z-index: 1;
   }
 
+  /* Ten languages in two columns, as in the footer. */
   .lang-control .lumno-settings-select-menu {
-    min-width: 180px;
+    display: grid;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(148px, auto);
+    column-gap: 4px;
   }
 
   /*
@@ -624,7 +664,7 @@ const {
    * so the links stay on the page's centre line, where they were while the bar
    * rested at the top. A narrow window simply caps it at the column.
    */
-  @media (min-width: 901px) {
+  @media (min-width: 961px) {
     body.has-nav-install .top-nav:not([data-nav-surface="hero"]) {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -662,7 +702,7 @@ const {
   }
 
   /* Below this the four entries (longest in English) would run into the language and install buttons. */
-  @media (min-width: 761px) and (max-width: 900px) {
+  @media (min-width: 761px) and (max-width: 960px) {
     body.has-nav-install .top-nav-ghost-links {
       display: none;
     }
@@ -746,7 +786,8 @@ const {
     .top-nav-more-dropdown,
     .top-nav .lang-control .lumno-settings-select-menu,
     .top-nav .install-menu .lumno-settings-select-menu {
-      --lumno-settings-menu-padding: 10px;
+      --lumno-settings-menu-radius: 24px;
+      --lumno-settings-menu-padding: 8px;
       top: calc(100% + 8px);
       left: 0;
       right: 0;
@@ -755,28 +796,32 @@ const {
       max-height: calc(100dvh - 96px);
       overflow-y: auto;
       overscroll-behavior: contain;
-      gap: 2px;
-      background: var(--lumno-menu-bg, #fff);
+      background: var(--lumno-menu-bg, var(--ui-surface));
       box-shadow:
-        0 18px 48px rgba(35, 43, 52, 0.16),
-        0 3px 12px rgba(35, 43, 52, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        0 18px 48px rgba(var(--ui-shade), 0.16),
+        0 3px 12px rgba(var(--ui-shade), 0.08),
+        inset 0 1px 0 rgba(var(--ui-gloss), 0.92);
       transform-origin: top center;
     }
 
-    .top-nav-more-option,
-    .top-nav .lang-control .lumno-settings-select-option {
-      min-height: 50px;
-      padding: 13px 15px;
-      font-size: 14px;
-      line-height: 1.4;
+    .top-nav .lang-control .lumno-settings-select-menu {
+      grid-auto-columns: minmax(max-content, 1fr);
+    }
+
+    .top-nav .lumno-settings-select-option {
+      min-height: 48px;
+      padding: 0 14px 0 12px;
+      font-size: 15px;
       touch-action: manipulation;
     }
 
     .top-nav .install-menu .lumno-settings-select-option {
-      min-height: 58px;
-      padding: 10px 15px 10px 10px;
-      touch-action: manipulation;
+      min-height: 60px;
+    }
+
+    .top-nav .lumno-settings-select-group {
+      margin-inline: 12px;
+      font-size: 13px;
     }
 
     .top-nav-install {
@@ -809,6 +854,22 @@ const {
       min-height: 36px;
       padding-left: 10px;
       padding-right: 10px;
+    }
+
+    /* Long store names take a second line, and the two language columns sit closer. */
+    .top-nav .install-menu .lumno-settings-select-option {
+      padding-block: 8px;
+      white-space: normal;
+    }
+
+    .top-nav .install-menu .install-menu-option-detail {
+      flex-wrap: wrap;
+      gap: 0 8px;
+    }
+
+    .top-nav .lang-control .lumno-settings-select-option {
+      gap: 8px;
+      padding: 0 8px;
     }
   }
 

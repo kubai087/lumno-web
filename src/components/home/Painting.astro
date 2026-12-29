@@ -1,0 +1,126 @@
+---
+/*
+ * A wallpaper as the ground of a card or a drawing, in the hero painting's
+ * ordered dither (lib/ordered-dither.ts). It fills its positioned parent. The
+ * picture shows until the canvas over it is painted, and without scripts.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+export interface Picture {
+  src: string;
+  /** The part to keep when the box crops it, 0 (left, top) to 1 (right, bottom). The scenery is at the foot. */
+  x?: number;
+  y?: number;
+}
+
+interface Props extends HTMLAttributes<"span">, Picture {
+  /** Set on a night picture, for the finer dither its dark range needs. */
+  tone?: "night";
+}
+
+const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
+---
+
+<span class:list={["painting", className]} data-painting data-x={x} data-y={y} data-tone={tone} aria-hidden="true" {...rest}>
+  <img src={src} alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false" style={`object-position: ${x * 100}% ${y * 100}%`} />
+  <canvas></canvas>
+</span>
+
+<style>
+  .painting {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: inherit;
+    background: var(--home-paper-deep);
+    pointer-events: none;
+  }
+
+  .painting img,
+  .painting canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .painting img {
+    object-fit: cover;
+  }
+
+  .painting canvas {
+    image-rendering: pixelated;
+    opacity: 0;
+  }
+
+  .painting[data-ready] canvas {
+    opacity: 1;
+  }
+
+  /* The skies are as pale as the page: a faint edge closes the picture. */
+  .painting::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--home-shadow-picture);
+  }
+</style>
+
+<script>
+  import { NIGHT_TONE, buildDitherTable, paintDitheredImage } from "../../lib/ordered-dither";
+
+  /*
+   * The hero painting's cells (DitherShader.tsx) in finer steps, since a card's
+   * sky lies under its copy. Brightness and contrast stay neutral: the picture
+   * keeps its own colours and its pale skies don't burn out.
+   */
+  const CELL = 2;
+  const dayTable = buildDitherTable({ brightness: 0, contrast: 1, grain: 0.2, levels: 28 });
+  const nightTable = buildDitherTable(NIGHT_TONE);
+  const RESIZE_DEBOUNCE_MS = 90;
+
+  // Cards side by side load their pictures together: one is drawn per frame, so a scroll never waits for the lot.
+  const queue = new Set<() => void>();
+  const drawNext = () => {
+    const [draw] = queue;
+    if (!draw) return;
+    queue.delete(draw);
+    draw();
+    if (queue.size) requestAnimationFrame(drawNext);
+  };
+  const enqueue = (draw: () => void) => {
+    if (!queue.size) requestAnimationFrame(drawNext);
+    queue.add(draw);
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-painting]").forEach((painting) => {
+    const image = painting.querySelector("img")!;
+    const canvas = painting.querySelector("canvas")!;
+    const table = painting.dataset.tone === "night" ? nightTable : dayTable;
+    const focus = { x: Number(painting.dataset.x), y: Number(painting.dataset.y) };
+    let timer: number | undefined;
+
+    const paint = () => {
+      if (paintDitheredImage(canvas, image, painting.offsetWidth, painting.offsetHeight, CELL, table, focus)) {
+        painting.dataset.ready = "";
+      }
+    };
+    // Decoded off the main thread first, so drawing doesn't stop to do it.
+    const ready = () => image.decode().then(() => enqueue(paint), () => enqueue(paint));
+    if (image.complete) ready();
+    else image.addEventListener("load", ready, { once: true });
+
+    let size = "";
+    new ResizeObserver(() => {
+      const next = `${painting.offsetWidth}x${painting.offsetHeight}`;
+      if (size && next !== size) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => enqueue(paint), RESIZE_DEBOUNCE_MS);
+      }
+      size = next;
+    }).observe(painting);
+  });
+</script>

@@ -2,16 +2,21 @@
 import { LUMNO_SITE_SEARCH_ICON_ROOT } from "../../../lib/lumno-search-providers";
 import type { HOME_CONTENT } from "../../../lib/home-content";
 import TitlePair from "../TitlePair.astro";
-import CopyLines from "../CopyLines.astro";
+import Painting from "../Painting.astro";
+import { wallpaper } from "../newtab/scene-data";
+import UtilityCells from "../UtilityCells.astro";
+import type { SupportedLocale } from "../../../lib/locales";
+import { MOD_KEY, SHIFT_KEY, type PlatformKey } from "../../../lib/shortcut-keys";
 
 type Content = (typeof HOME_CONTENT)["en"]["commandBar"];
 
 interface Props {
   content: Content;
-  locale: string;
+  utilities: (typeof HOME_CONTENT)["en"]["utilities"];
+  locale: SupportedLocale;
 }
 
-const { content } = Astro.props;
+const { content, utilities, locale } = Astro.props;
 
 /*
  * Illustrations are drawn here rather than imported from the onboarding demo, but
@@ -102,176 +107,223 @@ const highlight = (text: string, mark: string) => {
   return parts;
 };
 
-
 const { search, siteSearch, ai } = content;
-const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
+
+/** The result the search demo opens; it ends at the top of the list, so the resting frame starts there too. */
+const PICKED_RESULT = 2;
+
+type Provider = { key: string; name: string };
+
+// Site names are brand names, so only the choice of sites follows the reader.
+const CHINESE_SITES: Provider[] = [
+  { key: "yt", name: "YouTube" },
+  { key: "bb", name: "Bilibili" },
+  { key: "gh", name: "GitHub" },
+  { key: "zh", name: "知乎" },
+  { key: "xhs", name: "小红书" },
+  { key: "jd", name: "京东" },
+];
+const GLOBAL_SITES: Provider[] = [
+  { key: "yt", name: "YouTube" },
+  { key: "rd", name: "Reddit" },
+  { key: "gh", name: "GitHub" },
+  { key: "wk", name: "Wikipedia" },
+  { key: "mdn", name: "MDN" },
+  { key: "tw", name: "X" },
+];
+
+/*
+ * The two cards about search scopes. Both show the same panel: what is typed,
+ * then the menu that switches the scope, open on the one in use.
+ */
+const scopeCards = [
+  {
+    demo: "site",
+    copy: siteSearch,
+    key: "Tab",
+    query: siteSearch.query,
+    keyword: siteSearch.keyword,
+    tabHint: siteSearch.tabHint,
+    resultTitle: siteSearch.resultTitle,
+    actionLabel: siteSearch.actionLabel,
+    groupLabel: siteSearch.label,
+    providers: locale === "zh-CN" ? CHINESE_SITES : GLOBAL_SITES,
+    pick: 2,
+  },
+  {
+    demo: "ai",
+    copy: ai,
+    key: "Enter",
+    query: ai.prompt,
+    keyword: undefined,
+    tabHint: undefined,
+    resultTitle: ai.resultTitle,
+    actionLabel: ai.actionLabel,
+    groupLabel: ai.groupLabel,
+    providers: ai.providers,
+    pick: ai.providers[ai.pick] ? ai.pick : 0,
+  },
+];
+
+const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
 ---
 
 <section id="features" class="home-section command-bar" aria-labelledby="command-bar-title">
   <header class="home-section__head">
+    <p class="home-eyebrow" data-reveal="text">{content.eyebrow}</p>
     <h2 id="command-bar-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
-    <p class="home-lead" data-reveal="text"><CopyLines text={content.description} /></p>
   </header>
 
   <div class="bento">
     {/* ---------- Unified search: the lead card spans the sheet ---------- */}
-    <article class="bento-cell bento-cell--wide home-card" data-reveal>
-      <div class="stage" data-bento-demo="search" aria-hidden="true">
-        <div class="ov" data-rows="shown">
-          <div class="ov-input">
-            <i class="ri-search-line ov-input__icon"></i>
-            <span class="ov-field"><span class="ov-query" data-query data-text={search.query}>{search.query}</span><span class="ov-caret"></span></span>
-            <i class="ri-brush-2-line ov-input__tool ov-input__tool--second"></i>
-            <i class="ri-settings-line ov-input__tool"></i>
-            <span class="ov-divider"></span>
-          </div>
-          <div class="ov-reveal">
-            <div class="ov-rows">
-              {search.results.map((result, index) => (
-                <div class="ov-row" data-row data-active={index === 0 ? "true" : "false"} style={`--i:${index};${themeStyle(result.icon)}`}>
-                  <span class="ov-row__icon"><img src={glyph(result.icon)} width="16" height="16" alt="" loading="lazy" decoding="async" /></span>
-                  <span class="ov-row__text">
-                    <span class="ov-row__title">
-                      {highlight(result.title, search.mark).map((part) => (part.hit ? <mark>{part.text}</mark> : part.text))}
-                    </span>
-                    <span class="ov-row__detail">{result.detail}</span>
-                    <span class="ov-row__source" data-kind={result.kind}>{result.source}</span>
-                  </span>
-                  <span class="ov-row__right">
-                    <span class="ov-action">{result.kind === "tab" ? search.switchLabel : search.openLabel}</span>
-                    <span class="ov-visit">{result.kind === "tab" ? search.switchLabel : search.openLabel}<i class="ri-arrow-right-line"></i></span>
-                  </span>
+    <article class="bento-cell bento-cell--wide home-card" data-reveal="panel">
+      <div class="bento-media">
+        <Painting src={wallpaper("impressionist-orchard-white")} />
+        <div class="stage home-art" data-bento-demo="search" data-pick={PICKED_RESULT} aria-hidden="true">
+          <div class="ov-fit">
+            <div class="ov" data-rows="shown">
+              <div class="ov-input">
+                <i class="ri-search-line ov-input__icon"></i>
+                <span class="ov-field"><span class="ov-query" data-query data-text={search.query}>{search.query}</span><span class="ov-caret"></span></span>
+                <i class="ri-brush-2-line ov-input__tool ov-input__tool--second"></i>
+                <i class="ri-settings-line ov-input__tool"></i>
+                <span class="ov-divider"></span>
+              </div>
+              <div class="ov-reveal">
+                <div class="ov-rows">
+                  {search.results.map((result, index) => (
+                    <div
+                      class="ov-row"
+                      data-row
+                      data-active={index === PICKED_RESULT ? "true" : "false"}
+                      style={`--i:${index};${index === PICKED_RESULT ? "order:-1;" : ""}${themeStyle(result.icon)}`}
+                    >
+                      <span class="ov-row__icon"><img src={glyph(result.icon)} width="16" height="16" alt="" loading="lazy" decoding="async" /></span>
+                      <span class="ov-row__text">
+                        <span class="ov-row__title">
+                          {highlight(result.title, search.mark).map((part) => (part.hit ? <mark>{part.text}</mark> : part.text))}
+                        </span>
+                        <span class="ov-row__detail">{result.detail}</span>
+                        <span class="ov-row__source" data-kind={result.kind}>{result.source}</span>
+                      </span>
+                      <span class="ov-row__action">{result.kind === "tab" ? search.switchLabel : search.openLabel}</span>
+                    </div>
+                  ))}
+                  {/* The list always ends with a web search for what was typed. */}
+                  <div class="ov-row" data-row data-active="false" style={`--i:${search.results.length}`}>
+                    <span class="ov-row__icon ov-row__icon--inline"><i class="ri-search-line"></i></span>
+                    <span class="ov-row__text"><span class="ov-row__title">{siteSearch.fallbackTitle.replace(siteSearch.query, search.query)}</span></span>
+                    <span class="ov-row__action">{siteSearch.actionLabel}</span>
+                  </div>
                 </div>
-              ))}
-              {/* The list always ends with a web search for what was typed. */}
-              <div class="ov-row" data-row data-active="false" style={`--i:${search.results.length}`}>
-                <span class="ov-row__icon ov-row__icon--inline"><i class="ri-search-line"></i></span>
-                <span class="ov-row__text"><span class="ov-row__title">{siteSearch.fallbackTitle.replace(siteSearch.query, search.query)}</span></span>
-                <span class="ov-row__right">
-                  <span class="ov-visit">{siteSearch.actionLabel}<i class="ri-arrow-right-line"></i></span>
-                </span>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="bento-copy">
-        <p class="bento-label"><i class="ri-search-line" aria-hidden="true"></i>{search.label}</p>
-        <h3><TitlePair title={search.title} /></h3>
-        <p class="bento-text">{search.description}</p>
-      </div>
-    </article>
-
-    {/* ---------- Site search ---------- */}
-    <article class="bento-cell home-card" data-reveal>
-      <div class="stage" data-bento-demo="site" aria-hidden="true">
-        <div class="ov" data-rows="shown" data-chip="shown" data-hint="hidden" style={themeStyle("gh")}>
-          <div class="ov-input">
-            <i class="ri-search-line ov-input__icon"></i>
-            <span class="ov-chip">
-              <img src={glyph("gh")} width="20" height="20" alt="" loading="lazy" decoding="async" />
-              <span>{siteSearch.target}</span>
-              <i class="ri-arrow-down-s-line"></i>
-            </span>
-            <span class="ov-field">
-              <span class="ov-query" data-query data-keyword={siteSearch.keyword} data-text={siteSearch.query}>{siteSearch.query}</span><span class="ov-caret"></span>
-            </span>
-            <span class="ov-tabhint"><kbd>Tab</kbd>{siteSearch.tabHint}</span>
-            <i class="ri-settings-line ov-input__tool"></i>
-            <span class="ov-divider"></span>
-          </div>
-          <div class="ov-reveal">
-            <div class="ov-rows">
-              <div class="ov-row" data-row data-active="true" style={`--i:0;${themeStyle("gh")}`}>
-                <span class="ov-row__icon"><img src={glyph("gh")} width="16" height="16" alt="" loading="lazy" decoding="async" /></span>
-                <span class="ov-row__text">
-                  <span class="ov-row__title">{highlight(siteSearch.resultTitle, siteSearch.query).map((part) => (part.hit ? <mark>{part.text}</mark> : part.text))}</span>
-                </span>
-                <span class="ov-row__right">
-                  <span class="ov-action">{siteSearch.actionLabel}</span>
-                </span>
-              </div>
-              <div class="ov-row" data-row data-active="false" style="--i:1">
-                <span class="ov-row__icon ov-row__icon--inline"><i class="ri-search-line"></i></span>
-                <span class="ov-row__text"><span class="ov-row__title">{siteSearch.fallbackTitle}</span></span>
-                <span class="ov-row__right">
-                  <span class="ov-visit">{siteSearch.actionLabel}<i class="ri-arrow-right-line"></i></span>
-                </span>
-              </div>
-            </div>
-          </div>
+        <div class="bento-tags">
+          <p class="bento-label">{search.label}</p>
+          <span class="bento-keys" aria-hidden="true">
+            {OPEN_KEYS.map(({ mac, other }) => <kbd data-cue-key><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>)}
+          </span>
+        </div>
+        <div>
+          <h3><TitlePair title={search.title} /></h3>
+          <p class="bento-text">{search.description}</p>
         </div>
       </div>
-      <div class="bento-copy">
-        <p class="bento-label"><i class="ri-global-line" aria-hidden="true"></i>{siteSearch.label}</p>
-        <h3><TitlePair title={siteSearch.title} /></h3>
-        <p class="bento-text">{siteSearch.description}</p>
-      </div>
     </article>
 
-    {/* ---------- Ask AI: the search-scope menu ---------- */}
-    <article class="bento-cell home-card" data-reveal>
-      <div class="stage" data-bento-demo="ai" data-pick={ai.pick} aria-hidden="true">
-        <div class="ov" data-view="rows" data-chip="shown" style={themeStyle(pickedProvider.key)}>
-          <div class="ov-input">
-            <i class="ri-search-line ov-input__icon"></i>
-            <span class="ov-chip" data-ai-chip>
-              <img src={glyph(pickedProvider.key)} width="20" height="20" alt="" loading="lazy" decoding="async" />
-              <span>{pickedProvider.name}</span>
-              <i class="ri-arrow-down-s-line"></i>
-            </span>
-            <span class="ov-field"><span class="ov-query" data-query data-text={ai.prompt}>{ai.prompt}</span><span class="ov-caret"></span></span>
-            <i class="ri-settings-line ov-input__tool"></i>
-            <span class="ov-divider"></span>
-          </div>
-          <div class="ov-menu-wrap">
-            <div class="ov-menu">
-              <p class="ov-menu__group">{ai.groupLabel}</p>
-              <div class="ov-menu__grid">
-                {ai.providers.map((provider, index) => (
-                  <span
-                    class="ov-menu__item"
-                    data-menu-item
-                    data-checked={index === ai.pick ? "true" : "false"}
-                    data-name={provider.name}
-                    data-glyph={glyph(provider.key)}
-                    data-theme={themeStyle(provider.key)}
-                  >
-                    <span class="ov-menu__tile"><img src={tile(provider.key)} width="36" height="36" alt="" loading="lazy" decoding="async" /></span>
-                    <span class="ov-menu__label">{provider.name}</span>
+    {/* ---------- Site search and AI: the search-scope menu ---------- */}
+    {scopeCards.map((card) => {
+      const picked = card.providers[card.pick];
+      return (
+        <article class="bento-cell home-card" data-reveal>
+          <div class="stage home-art" data-bento-demo={card.demo} data-pick={card.pick} aria-hidden="true">
+            <div class="ov-fit">
+              <div class="ov" data-rows="shown" data-view="menu" data-chip="shown" data-hint="hidden" style={themeStyle(picked.key)}>
+                <div class="ov-input">
+                  <i class="ri-search-line ov-input__icon"></i>
+                  <span class="ov-chip" data-chip-label>
+                    <img src={glyph(picked.key)} width="20" height="20" alt="" loading="lazy" decoding="async" />
+                    <span>{picked.name}</span>
+                    <i class="ri-arrow-down-s-line"></i>
                   </span>
-                ))}
+                  <span class="ov-field"><span class="ov-query" data-query data-keyword={card.keyword} data-text={card.query}>{card.query}</span><span class="ov-caret"></span></span>
+                  {card.tabHint && <span class="ov-tabhint"><kbd>Tab</kbd>{card.tabHint}</span>}
+                  <i class="ri-settings-line ov-input__tool"></i>
+                  <span class="ov-divider"></span>
+                </div>
+                <div class="ov-reveal">
+                  <div class="ov-rows">
+                    <div class="ov-row" data-row data-active="true" style="--i:0">
+                      <span class="ov-row__icon"><img data-row-icon src={glyph(picked.key)} width="16" height="16" alt="" loading="lazy" decoding="async" /></span>
+                      <span class="ov-row__text">
+                        <span class="ov-row__title">{highlight(card.resultTitle, card.query).map((part) => (part.hit ? <mark data-live>{part.text}</mark> : <span data-names={picked.name}>{part.text}</span>))}</span>
+                      </span>
+                      <span class="ov-row__action"><span data-names={picked.name}>{card.actionLabel}</span></span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="ov-menu__footer">
-                <span><kbd class="ov-menu__key ov-menu__key--wide" data-nav-key>←↑↓→</kbd>{ai.navigateLabel}</span>
-                <span><kbd class="ov-menu__key" data-select-key>Enter</kbd>{ai.selectLabel}</span>
+              <div class="ov-menu">
+                <p class="ov-menu__group">{card.groupLabel}</p>
+                <div class="ov-menu__grid">
+                  {card.providers.map((provider, index) => (
+                    <span
+                      class="ov-menu__item"
+                      data-menu-item
+                      data-checked={index === card.pick ? "true" : "false"}
+                      data-name={provider.name}
+                      data-glyph={glyph(provider.key)}
+                      style={themeStyle(provider.key)}
+                    >
+                      <span class="ov-menu__tile"><img src={tile(provider.key)} width="36" height="36" alt="" loading="lazy" decoding="async" /></span>
+                      <span class="ov-menu__label">{provider.name}</span>
+                    </span>
+                  ))}
+                </div>
+                <div class="ov-menu__footer">
+                  <span><kbd class="ov-menu__key ov-menu__key--wide" data-nav-key>←↑↓→</kbd>{ai.navigateLabel}</span>
+                  <span><kbd class="ov-menu__key" data-select-key>Enter</kbd>{ai.selectLabel}</span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="ov-reveal">
-            <div class="ov-rows">
-              <div class="ov-row" data-row data-active="true" style="--i:0">
-                <span class="ov-row__icon"><img data-ai-row-icon src={glyph(pickedProvider.key)} width="16" height="16" alt="" loading="lazy" decoding="async" /></span>
-                <span class="ov-row__text"><span class="ov-row__title">{ai.resultTitle}</span></span>
-                <span class="ov-row__right">
-                  <span class="ov-action">{ai.actionLabel}</span>
-                </span>
-              </div>
+          <div class="bento-copy">
+            <div class="bento-tags">
+              <p class="bento-label">{card.copy.label}</p>
+              <span class="bento-keys" aria-hidden="true"><kbd data-cue-key>{card.key}</kbd></span>
+            </div>
+            <div>
+              <h3><TitlePair title={card.copy.title} /></h3>
+              <p class="bento-text">{card.copy.description}</p>
             </div>
           </div>
-        </div>
+        </article>
+      );
+    })}
+  </div>
+
+  {/* ---------- Tabs that are already open, and the way over from Arc ---------- */}
+  <div class="command-bar__tabs">
+    <header class="home-part-head">
+      <div class="home-part-head__copy">
+        <h3 class="home-part-head__title" data-reveal="text">{content.tabsPart.title}</h3>
+        <p class="home-part-head__lead" data-reveal="text">{content.tabsPart.lead}</p>
       </div>
-      <div class="bento-copy">
-        <p class="bento-label"><i class="ri-search-ai-line" aria-hidden="true"></i>{ai.label}</p>
-        <h3><TitlePair title={ai.title} /></h3>
-        <p class="bento-text">{ai.description}</p>
-      </div>
-    </article>
+    </header>
+    <UtilityCells ids={["tabSwitcher", "pinned", "arc"]} content={utilities} commandBarName={content.eyebrow} locale={locale} heading="h4" look="painted" />
   </div>
 </section>
 
 <style>
-  /* A wide lead card over two equal ones: the extension's real UI on top, the copy under it. */
+  /*
+   * A wide lead card over two equal ones. The lead's panel stands on a painting
+   * inset in the card, its copy beside it; the other two put the copy first and
+   * the panel under it, on the card itself.
+   */
   .bento {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -282,45 +334,97 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
   .bento-cell {
     position: relative;
     isolation: isolate;
+    container-type: inline-size;
     display: flex;
-    flex-direction: column;
-    /* The 1px ring is part of the inset, so copy lands --home-card-pad from the edge. */
-    padding: var(--home-card-inset) var(--home-card-inset) var(--home-card-pad);
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    gap: var(--home-card-pad);
+    padding: var(--home-card-pad);
   }
 
   .bento-cell--wide {
+    --media-pad: 48px;
     grid-column: 1 / -1;
+    gap: 0;
+    padding: var(--home-card-inset);
+  }
+
+  .bento-cell--wide .bento-copy {
+    padding: calc(var(--home-card-pad) - var(--home-card-inset));
+  }
+
+  .bento-cell--wide .bento-tags {
+    justify-content: flex-start;
+  }
+
+  .bento-media {
+    position: relative;
+    padding: var(--media-pad);
+    border-radius: var(--home-radius-inner);
+  }
+
+  .bento-cell--wide h3 {
+    font-size: var(--home-part-size);
+  }
+
+  .command-bar__tabs {
+    margin-top: var(--home-head-gap);
   }
 
   .bento-copy {
-    margin-top: var(--home-space-3);
-    padding-inline: calc(var(--home-card-pad) - var(--home-card-inset));
+    min-width: 0;
   }
 
-  /* Feature tag: a white pill that lifts off the grey card like the panel does. */
-  .bento-label {
-    display: inline-flex;
+  .bento-tags {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    height: 28px;
+    justify-content: space-between;
+    gap: var(--home-space-2) var(--home-space-3);
     margin: 0 0 var(--home-space-3);
-    padding: 0 11px 0 9px;
-    border-radius: var(--home-radius-pill);
-    --lumno-corner-shape: round;
-    background: #fff;
+  }
+
+  /* The keys the card is about: they go down as its demo uses them. */
+  .bento-keys {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .bento-keys kbd {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 9px;
+    background: var(--ui-surface);
     box-shadow: var(--home-shadow-chip);
-    color: #4b5563;
-    font-size: 12.5px;
+    color: var(--ui-500);
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 500;
     line-height: 1;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
   }
 
-  .bento-label i {
-    color: #9ca3af;
+  .bento-keys kbd[data-pressed="true"] {
+    background: var(--home-paper-deep);
+    color: var(--home-ink);
+  }
+
+  /* What the card is about, quietly over its title. */
+  .bento-label {
+    margin: 0;
+    color: var(--text-sub);
     font-size: 14px;
+    font-weight: 500;
+    line-height: 28px;
   }
 
-  h3 {
+  :where(.bento-cell) h3 {
     margin: 0;
     color: var(--home-ink);
     font-size: var(--home-title-lg);
@@ -332,7 +436,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 
   .bento-text {
     margin: var(--home-title-gap) 0 0;
-    color: var(--text-sub, #626870);
+    color: var(--text-sub);
     font-size: var(--home-body);
     line-height: var(--home-body-leading);
     text-wrap: var(--home-copy-wrap);
@@ -340,16 +444,37 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 
   /* ---------- Stage ---------- */
 
+  /*
+   * The panel at the extension's own size (--ov-h is its height at rest),
+   * scaled as one drawing once its column is narrower than 440px.
+   */
   .stage {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --art-w: 100cqw;
+    --art-min: 440px;
+    --art-max: 1;
+    --ov-h: 254px;
     position: relative;
     isolation: isolate;
-    /* Room for the AI scope menu (about 270px), little more for the resting frame. */
-    height: 300px;
-    /* Not clipped: the panel's soft shadow has to fall onto the card unbroken. */
-    container-type: inline-size;
+    flex: none;
+    height: calc(var(--ov-h) * var(--art-scale));
     font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", var(--font-cjk, "PingFang SC", "Microsoft YaHei"), sans-serif;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Five rows under the input. */
+  .bento-cell--wide .stage {
+    --ov-h: 358px;
+  }
+
+  .ov-fit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% / var(--art-scale));
+    transform: scale(var(--art-scale));
+    transform-origin: 0 0;
+    container-type: inline-size;
   }
 
   /* line-height: 1 keeps key labels inside short keycaps (the 18px Enter key) so grid centering holds. */
@@ -360,35 +485,18 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 
   /* ---------- Overlay panel (extension: 26px radius, 56px input) ---------- */
 
-  .ov {
-    position: absolute;
-    top: 28px;
-    left: 50%;
-    width: min(468px, calc(100% - 32px));
+  .ov,
+  .ov-menu {
+    box-sizing: border-box;
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(var(--ui-tint), 0.14);
     border-radius: 26px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
+    background: var(--ui-surface);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.7),
-      0 1px 2px rgba(15, 23, 42, 0.06),
-      0 3px 8px -2px rgba(15, 23, 42, 0.1);
-    color: #111827;
-    transform: translateX(-50%);
-    transition:
-      opacity 260ms ease,
-      transform 360ms var(--ease),
-      filter 260ms ease;
-  }
-
-  /* The lead card spans the column, so it shows the full five-row list and stands tall enough for its width. */
-  .bento-cell--wide .stage {
-    height: 464px;
-  }
-
-  .bento-cell--wide .ov {
-    top: 52px;
-    width: min(720px, calc(100% - 32px));
+      inset 0 1px 0 rgba(var(--ui-gloss), 0.7),
+      0 1px 2px rgba(var(--ui-shade), 0.06),
+      0 3px 8px -2px rgba(var(--ui-shade), 0.1);
+    color: var(--ui-900);
   }
 
   .ov-input {
@@ -403,7 +511,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     position: absolute;
     left: 20px;
     top: 50%;
-    color: #9ca3af;
+    color: var(--ui-400);
     font-size: 16px;
     line-height: 1;
     transform: translateY(-50%);
@@ -417,7 +525,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     place-items: center;
     width: 30px;
     height: 30px;
-    color: #9ca3af;
+    color: var(--ui-400);
     font-size: 16px;
   }
 
@@ -431,7 +539,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     right: 20px;
     bottom: 0;
     height: 1px;
-    background: #e5e7eb;
+    background: var(--ui-200);
     opacity: 0.55;
     transition: opacity 260ms ease;
   }
@@ -441,11 +549,18 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     align-items: center;
     min-width: 0;
     gap: 1px;
-    color: #1f2937;
+    color: var(--ui-800);
     font-size: 15px;
     font-weight: 500;
     line-height: 1.3;
     white-space: nowrap;
+    transition: opacity 180ms ease;
+  }
+
+  /* Before a replay: what was typed fades out while the rows fold away. */
+  .ov[data-rewind] .ov-field,
+  .ov[data-rewind] .ov-chip {
+    opacity: 0;
   }
 
   .ov-query {
@@ -480,12 +595,13 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     margin: 0 8px 0 -6px;
     padding: 0 6px;
     border-radius: 10px;
-    background: rgba(var(--accent, 59, 130, 246), 0.075);
+    background: color-mix(in srgb, rgb(var(--accent, 59, 130, 246)) 7.5%, transparent);
     color: rgb(var(--accent, 59, 130, 246));
     font-size: 13px;
     font-weight: 700;
     line-height: 18px;
     white-space: nowrap;
+    transition: opacity 180ms ease;
   }
 
   .ov[data-chip="shown"] .ov-chip {
@@ -512,7 +628,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     }
   }
 
-  /* "Tab · Search with GitHub" hint on the right of the input. */
+  /* "Tab, Search with GitHub" hint on the right of the input. */
   .ov-tabhint {
     position: absolute;
     right: 52px;
@@ -520,7 +636,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #6b7280;
+    color: var(--ui-500);
     font-size: 13px;
     white-space: nowrap;
     opacity: 0;
@@ -536,16 +652,14 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     min-width: 32px;
     height: 22px;
     padding: 0 6px;
-    border: 1px solid rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(var(--ui-tint), 0.14);
     border-radius: 7px;
-    background: #f3f4f6;
-    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
-    color: #6b7280;
+    background: var(--ui-100);
+    box-shadow: 0 1px 0 rgba(var(--ui-shade), 0.08);
+    color: var(--ui-500);
     font-size: 11px;
     font-weight: 700;
-    transition:
-      transform 120ms ease,
-      background-color 120ms ease;
+    transition: background-color 120ms ease;
   }
 
   .ov[data-hint="shown"] .ov-tabhint,
@@ -555,8 +669,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
   }
 
   .ov[data-hint="pressed"] .ov-tabhint kbd {
-    background: #e5e7eb;
-    transform: translateY(1px);
+    background: var(--ui-200);
   }
 
   /* ---------- Rows (extension: 52px, 12px 16px padding, 13px radius) ---------- */
@@ -564,7 +677,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
   .ov-reveal {
     display: grid;
     grid-template-rows: 1fr;
-    transition: grid-template-rows 300ms var(--ease);
+    transition: grid-template-rows 360ms var(--ease);
   }
 
   .ov-reveal > * {
@@ -572,11 +685,13 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     overflow: hidden;
   }
 
-  .ov[data-rows="hidden"] .ov-reveal {
+  .ov[data-rows="hidden"] .ov-reveal,
+  .ov[data-view="menu"] .ov-reveal {
     grid-template-rows: 0fr;
   }
 
-  .ov[data-rows="hidden"] .ov-divider {
+  .ov[data-rows="hidden"] .ov-divider,
+  .ov[data-view="menu"] .ov-divider {
     opacity: 0;
   }
 
@@ -584,7 +699,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     display: grid;
     gap: 4px;
     padding: 12px;
-    transition: padding-block 300ms var(--ease);
+    transition: padding-block 360ms var(--ease);
   }
 
   /* A 0fr track still keeps its child's padding; fold it so an empty panel ends at the input. */
@@ -603,16 +718,18 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     padding: 12px 16px;
     border-radius: 13px;
     /* Opaque, so a row sliding over another (riseToTop) never shows it through. */
-    background: #fff;
+    background: var(--ui-surface);
     line-height: 1.5;
-    transition: background-color 380ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 240ms ease;
     animation: ov-row-in 320ms var(--ease) both;
-    animation-delay: calc(40ms + var(--i, 0) * 60ms);
+    animation-delay: calc(var(--i, 0) * 45ms);
   }
 
-  .ov[data-rows="hidden"] .ov-row {
+  .ov[data-rows="hidden"] .ov-row,
+  .ov[data-view="menu"] .ov-row {
     animation: none;
     opacity: 0;
+    transition: opacity 140ms ease;
   }
 
   @keyframes ov-row-in {
@@ -648,11 +765,11 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
   }
 
   .ov-row__icon--inline {
-    color: #9ca3af;
+    color: var(--ui-400);
   }
 
   .ov-row[data-active="true"] .ov-row__icon--inline {
-    background: #fff;
+    background: var(--ui-surface);
   }
 
   .ov-row__text {
@@ -667,7 +784,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
   .ov-row__title {
     min-width: 0;
     overflow: hidden;
-    color: #111827;
+    color: var(--ui-900);
     font-size: 14px;
     font-weight: 400;
     text-overflow: ellipsis;
@@ -681,13 +798,13 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
   .ov-row__title mark {
     padding: 0 1px;
     border-radius: 2px;
-    background: #cfe8ff;
-    color: #1e3a8a;
+    background: var(--ui-200);
+    color: var(--ui-900);
   }
 
   .ov-row[data-active="true"] .ov-row__title mark {
-    background: var(--mark-bg, #cfe8ff);
-    color: #111827;
+    background: var(--mark-bg, #dbe6f7);
+    color: var(--ui-900);
   }
 
   .ov-row__detail {
@@ -695,7 +812,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     max-width: 40%;
     min-width: 0;
     overflow: hidden;
-    color: #2563eb;
+    color: var(--ui-accent);
     font-size: 12px;
     line-height: 1.4;
     text-overflow: ellipsis;
@@ -709,21 +826,16 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     padding: 4px 6px;
     border: 1px solid transparent;
     border-radius: 8px;
-    background: #f3f4f6;
-    color: #667085;
+    background: var(--ui-100);
+    color: var(--ui-500);
     font-size: 10px;
     line-height: 1.2;
-  }
-
-  .ov-row__source[data-kind="bookmark"] {
-    background: #fef3c7;
-    color: #d97706;
   }
 
   .ov-row[data-active="true"] .ov-row__source {
     border-color: var(--tag-border);
     background: var(--tag-bg);
-    color: #111827;
+    color: var(--ui-900);
   }
 
   /* Bookmark and history tags turn into accent text on the active row; only the open-tab tag keeps its fill. */
@@ -733,85 +845,53 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     color: rgb(var(--accent, 37, 99, 235));
   }
 
-  .ov-row__right {
-    display: inline-flex;
+  .ov-row__action {
     flex: 0 1 auto;
-    align-items: center;
-    justify-content: flex-end;
     min-width: 0;
     max-width: 56%;
-    min-height: 26px;
-  }
-
-  .ov-action,
-  .ov-visit {
-    display: none;
-    align-items: center;
-    min-width: 0;
-    height: 26px;
+    overflow: hidden;
+    color: var(--ui-500);
     font-size: 12px;
+    line-height: 26px;
+    text-overflow: ellipsis;
     white-space: nowrap;
+    transition: color 240ms ease;
   }
 
-  /* Extension: a flat label tag, no border and no key cap. */
-  .ov-action {
-    height: auto;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: var(--tag-bg, #eef6ff);
-    color: #111827;
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.35;
-    animation: ov-action-in 260ms ease-out both;
+  .ov-row[data-active="true"] .ov-row__action {
+    color: color-mix(in srgb, rgb(var(--accent, 75, 85, 99)) 72%, var(--ui-700));
   }
 
-  @keyframes ov-action-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  .ov-visit {
-    gap: 4px;
-    color: #9ca3af;
-  }
-
-  .ov-row[data-active="true"] .ov-action,
-  .ov-row:not([data-active="true"]) .ov-visit {
-    display: inline-flex;
+  /* Opening a result: the row answers the key. */
+  .ov-row[data-pressed="true"] {
+    background: var(--tag-bg, #dbe6f7);
   }
 
   /* ---------- Search-scope menu (extension: 52px tiles, 36px icons) ---------- */
 
-  .ov-menu-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 420ms var(--ease);
-  }
-
-  .ov-menu-wrap > * {
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .ov[data-view="menu"] .ov-menu-wrap {
-    grid-template-rows: 1fr;
-  }
-
-  .ov[data-view="menu"] .ov-reveal {
-    grid-template-rows: 0fr;
-  }
-
-  .ov[data-view="menu"] .ov-row {
-    animation: none;
+  /* Its own panel, 12px under the input. */
+  .ov-menu {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    left: 0;
     opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 180ms ease,
+      transform 320ms var(--ease);
+  }
+
+  .ov[data-view="menu"] + .ov-menu {
+    opacity: 1;
+    transform: none;
+    transition-delay: 120ms;
   }
 
   .ov-menu__group {
     margin: 0;
     padding: 16px 18px 6px;
-    color: #64748b;
+    color: var(--ui-500);
     font-size: 11px;
     font-weight: 600;
     line-height: 16px;
@@ -828,6 +908,9 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 
   .ov-menu__item {
     position: relative;
+    transition:
+      background-color 200ms ease,
+      border-color 120ms ease;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -838,7 +921,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     padding: 6px 4px;
     border: 2px solid transparent;
     border-radius: 10px;
-    color: #111827;
+    color: var(--ui-900);
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;
@@ -847,8 +930,8 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 
   /* Like the extension: a tint marks the current scope, arrow keys move a solid ring. */
   .ov-menu__item[data-checked="true"] {
-    border-color: rgba(var(--accent, 37, 99, 235), 0.32);
-    background: rgba(var(--accent, 37, 99, 235), 0.08);
+    border-color: color-mix(in srgb, rgb(var(--accent, 37, 99, 235)) 32%, transparent);
+    background: color-mix(in srgb, rgb(var(--accent, 37, 99, 235)) 8%, transparent);
   }
 
   .ov-menu__item[data-focused="true"] {
@@ -868,6 +951,18 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     border-radius: 9px;
   }
 
+  /* Below 480px the names need the gaps. */
+  @container (max-width: 480px) {
+    .ov-menu__grid {
+      gap: 6px 0;
+      padding-inline: 10px;
+    }
+
+    .ov-menu__item {
+      padding-inline: 0;
+    }
+  }
+
   .ov-menu__label {
     width: 100%;
     overflow: hidden;
@@ -881,8 +976,8 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     gap: 18px;
     min-height: 42px;
     padding: 8px 16px 9px;
-    border-top: 1px solid rgba(148, 163, 184, 0.2);
-    color: #64748b;
+    border-top: 1px solid rgba(var(--ui-tint), 0.2);
+    color: var(--ui-500);
     font-size: 12px;
     line-height: 18px;
   }
@@ -898,21 +993,18 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     place-items: center;
     min-height: 22px;
     padding: 0 7px;
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    border: 1px solid rgba(var(--ui-tint), 0.24);
     border-radius: 6px;
-    background: #f3f4f6;
-    color: #6b7280;
+    background: var(--ui-100);
+    color: var(--ui-500);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.02em;
-    transition:
-      transform 120ms ease,
-      background-color 120ms ease;
+    transition: background-color 120ms ease;
   }
 
   .ov-menu__key[data-pressed="true"] {
-    background: #e5e7eb;
-    transform: translateY(1px);
+    background: var(--ui-200);
   }
 
   .ov-menu__key--wide {
@@ -929,54 +1021,88 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     }
   }
 
-  @container (max-width: 440px) {
-    .ov-menu__grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* The lead: the painting takes the greater part, the copy stands at its middle. */
+  @media (min-width: 701px) {
+    .bento-cell--wide {
+      flex-direction: row-reverse;
+      align-items: center;
     }
 
-    .ov-menu__item:nth-child(n + 5) {
-      display: none;
+    .bento-cell--wide .stage {
+      --art-w: calc(64cqw - 2 * var(--media-pad));
+      width: var(--art-w);
+    }
+
+    .bento-cell--wide .bento-copy {
+      flex: 1;
     }
   }
 
-  @media (max-width: 980px) {
+  /* One column: the other two stand their copy beside the panel as well. */
+  @media (min-width: 701px) and (max-width: 900px) {
     .bento {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bento-cell {
+      flex-direction: row-reverse;
+      align-items: center;
+    }
+
+    .bento-cell--wide {
+      --media-pad: 28px;
+    }
+
+    .bento-cell:not(.bento-cell--wide) .stage {
+      --art-w: 58cqw;
+      width: var(--art-w);
+    }
+
+    .bento-copy {
+      flex: 1;
+    }
+
+    .bento-tags {
+      justify-content: flex-start;
     }
   }
 
   /*
-   * Phones and small tablets: rather than squeezing the titles, the panel
-   * draws at the shared extension scale (--home-ui-scale, styles/home.css)
-   * with its design width widened to fill the stage 16px in from each side
-   * (up to --home-ui-panel-max on tablets), so its input matches the hero and
-   * new tab illustrations.
+   * Phones: copy over panel, both as wide as the card allows. The panel draws
+   * at the shared extension scale (--home-ui-scale, styles/home.css), so its
+   * input matches the hero and new tab illustrations.
    */
-  @media (max-width: 760px) {
-    .ov,
-    .bento-cell--wide .ov {
-      top: 28px;
-      width: calc(min(100% - 32px, var(--home-ui-panel-max)) / var(--home-ui-scale));
-      transform: translateX(-50%) scale(var(--home-ui-scale));
-      transform-origin: top center;
+  @media (max-width: 700px) {
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bento-cell {
+      gap: var(--home-space-5);
+    }
+
+    .bento-cell--wide {
+      --media-pad: 16px;
+      gap: 0;
+    }
+
+    .stage {
+      --art-scale: var(--home-ui-scale);
     }
 
     /* Three results are enough on a phone. */
-    .bento-cell--wide .ov-row:nth-child(n + 4) {
-      display: none;
+    .bento-cell--wide .stage {
+      --ov-h: 246px;
     }
 
-    /* The scaled panel (and the AI scope menu) needs proportionally less room. */
-    .stage,
-    .bento-cell--wide .stage {
-      height: calc(300px * var(--home-ui-scale));
+    .bento-cell--wide .ov-row:nth-child(n + 4) {
+      display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ov-caret,
     .ov-row,
-    .ov-action,
     .ov-chip {
       animation: none !important;
     }
@@ -986,13 +1112,16 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 <script>
   /*
    * Each stage plays its short scripted demo once, the first time it is mostly
-   * on screen, and then rests on the finished frame so the copy below can be
-   * read without motion pulling the eye back. Hovering a card with a mouse
-   * replays it; on phones (home-phone) coming back into view or a tap does.
-   * The server markup is a finished frame too, so reduced-motion and no-JS
-   * visitors still see a complete illustration.
+   * on screen, and then rests on the finished frame so the copy beside it can
+   * be read without motion pulling the eye back. Cards on screen together take
+   * turns in reading order; one waiting for its turn shows its finished frame,
+   * never an empty panel. Hovering a card with a mouse replays it; on phones
+   * (home-phone) coming back into view or a tap does. The server markup is the
+   * finished frame too, so reduced-motion and no-JS visitors still see a
+   * complete illustration.
    */
   import { isPhone } from "../../../scripts/home-phone";
+  import { whenArrived } from "../../../scripts/reveal-arrival";
 
   type Stage = HTMLElement;
 
@@ -1014,16 +1143,43 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
   const all = <T extends Element = HTMLElement>(root: Element, selector: string) =>
     Array.from(root.querySelectorAll(selector)) as T[];
 
-  /** Types `text` into `target` one character at a time; returns the end time. */
-  function type(timeline: Timeline, target: HTMLElement, text: string, start: number, step = 110) {
+  /* The beats every demo keeps, in milliseconds. */
+  const BEAT = {
+    /** Before the first key. */
+    lead: 360,
+    /** A key held down. */
+    press: 160,
+    /** One thing following another without a pause. */
+    follow: 120,
+    /** One step of the arrow keys. */
+    step: 340,
+    /** Long enough to read what just appeared. */
+    read: 620,
+    /** After the last change, before the next card may start. */
+    rest: 560,
+  };
+  /** The rows folding away and the text fading before a replay ([data-rewind]). */
+  const REWIND = 340;
+  /** However long the text is, typing it takes no longer than this. */
+  const TYPING_MAX = 900;
+
+  /** Types `text` one character at a time; returns the end time. */
+  function type(timeline: Timeline, text: string, start: number, step: number, show: (typed: string) => void) {
     const characters = Array.from(text);
+    const pace = Math.min(step, TYPING_MAX / characters.length);
     characters.forEach((_, index) => {
-      timeline.at(start + (index + 1) * step, () => {
-        target.textContent = characters.slice(0, index + 1).join("");
-      });
+      timeline.at(start + (index + 1) * pace, () => show(characters.slice(0, index + 1).join("")));
     });
-    return start + characters.length * step;
+    return start + characters.length * pace;
   }
+
+  function press(timeline: Timeline, keys: HTMLElement[], at: number) {
+    timeline.at(at, () => keys.forEach((key) => (key.dataset.pressed = "true")));
+    timeline.at(at + BEAT.press, () => keys.forEach((key) => (key.dataset.pressed = "false")));
+  }
+
+  /** The keys beside the card's label. */
+  const cueKeys = (stage: Stage) => all(stage.closest(".bento-cell") ?? stage, "[data-cue-key]");
 
   function setActive(items: HTMLElement[], index: number) {
     items.forEach((item, itemIndex) => {
@@ -1045,12 +1201,6 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     });
   }
 
-  function press(timeline: Timeline, key: HTMLElement | null, at: number, hold = 160) {
-    if (!key) return;
-    timeline.at(at, () => (key.dataset.pressed = "true"));
-    timeline.at(at + hold, () => (key.dataset.pressed = "false"));
-  }
-
   /** The keyboard ring; the extension keeps it separate from the checked scope. */
   function focusProvider(stage: Stage, index: number) {
     all(stage, "[data-menu-item]").forEach((item, itemIndex) => {
@@ -1058,6 +1208,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     });
   }
 
+  /** Switches the scope everywhere it shows: the menu, the chip and the row. */
   function selectProvider(stage: Stage, index: number) {
     const items = all(stage, "[data-menu-item]");
     const item = items[index];
@@ -1065,14 +1216,35 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     items.forEach((candidate, candidateIndex) => {
       candidate.dataset.checked = candidateIndex === index ? "true" : "false";
     });
-    one(stage, ".ov").setAttribute("style", item.dataset.theme || "");
-    const chip = one(stage, "[data-ai-chip]");
+    const name = item.dataset.name || "";
+    one(stage, ".ov").setAttribute("style", item.getAttribute("style") || "");
+    const chip = one(stage, "[data-chip-label]");
     one<HTMLImageElement>(chip, "img").src = item.dataset.glyph || "";
-    one(chip, "span").textContent = item.dataset.name || "";
-    one<HTMLImageElement>(stage, "[data-ai-row-icon]").src = item.dataset.glyph || "";
+    one(chip, "span").textContent = name;
+    one<HTMLImageElement>(stage, "[data-row-icon]").src = item.dataset.glyph || "";
+    // The row's wording is written around the scope it ends on.
+    all(stage, "[data-names]").forEach((label) => {
+      const text = label.textContent || "";
+      label.textContent = text.replaceAll(label.dataset.names || "", name);
+      label.dataset.names = name;
+    });
+  }
+
+  /** Types into the field; the row below names what has been typed so far. */
+  function typeQuery(stage: Stage, timeline: Timeline, start: number, step: number) {
+    const panel = one(stage, ".ov");
+    const query = one(stage, "[data-query]");
+    const echoes = all(stage, "[data-live]");
+    return type(timeline, query.dataset.text || "", start, step, (typed) => {
+      query.textContent = typed;
+      echoes.forEach((echo) => (echo.textContent = typed));
+      panel.dataset.rows = "shown";
+    });
   }
 
   type Demo = {
+    /** Folds the panel back to its input; what is left changes unseen in `reset`. */
+    rewind(stage: Stage): void;
     reset(stage: Stage): void;
     /** Schedules one pass and returns its length in milliseconds. */
     play(stage: Stage, timeline: Timeline): number;
@@ -1080,100 +1252,122 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 
   const DEMOS: Record<string, Demo> = {
     search: {
+      rewind(stage) {
+        const panel = one(stage, ".ov");
+        panel.dataset.rewind = "";
+        panel.dataset.rows = "hidden";
+      },
       reset(stage) {
-        one(stage, ".ov").dataset.rows = "hidden";
+        const panel = one(stage, ".ov");
+        panel.dataset.rows = "hidden";
         one(stage, "[data-query]").textContent = "";
         const rows = all(stage, "[data-row]");
-        setActive(rows, -1);
+        setActive(rows, 0);
         rows.forEach((row) => row.style.removeProperty("order"));
+        delete panel.dataset.rewind;
       },
       play(stage, timeline) {
         const panel = one(stage, ".ov");
         const query = one(stage, "[data-query]");
         const rows = all(stage, "[data-row]");
-        const text = query.dataset.text || "";
-        // The arrow keys walk down to the third result and open it.
-        const picked = 2;
-        let at = type(timeline, query, text, 400, 130) + 120;
+        const picked = Number(stage.dataset.pick || 0);
+        press(timeline, cueKeys(stage), BEAT.lead);
+        let at = type(timeline, query.dataset.text || "", BEAT.lead + BEAT.press + BEAT.follow, 110, (typed) => {
+          query.textContent = typed;
+        });
+        at += BEAT.follow;
         timeline.at(at, () => (panel.dataset.rows = "shown"));
-        at += 480;
-        for (let index = 0; index <= picked; index += 1) {
+        at += BEAT.read + 200;
+        // The arrow keys walk down to a result further down and open it.
+        for (let index = 1; index <= picked; index += 1) {
           timeline.at(at, () => setActive(rows, index));
-          at += 850;
+          at += BEAT.step;
         }
-        timeline.at(at, () => {
-          panel.dataset.rows = "hidden";
-          query.textContent = "";
-        });
-        // The same search again: the result picked last time rises to the top.
-        at = type(timeline, query, text, at + 700, 90) + 120;
-        timeline.at(at, () => {
-          setActive(rows, 0);
-          panel.dataset.rows = "shown";
-        });
-        at += 1100;
-        timeline.at(at, () => {
-          setActive(rows, picked);
-          riseToTop(rows, rows[picked]);
-        });
-        return at + 600;
+        at += BEAT.follow;
+        press(timeline, [rows[picked]], at);
+        at += BEAT.press + BEAT.follow;
+        // What gets opened moves up the list.
+        timeline.at(at, () => riseToTop(rows, rows[picked]));
+        return at + 560;
       },
     },
 
     site: {
+      rewind(stage) {
+        const panel = one(stage, ".ov");
+        panel.dataset.rewind = "";
+        panel.dataset.view = "rows";
+        panel.dataset.rows = "hidden";
+      },
       reset(stage) {
         const panel = one(stage, ".ov");
+        panel.dataset.view = "rows";
         panel.dataset.rows = "hidden";
         panel.dataset.chip = "hidden";
         panel.dataset.hint = "hidden";
         one(stage, "[data-query]").textContent = "";
+        focusProvider(stage, -1);
+        delete panel.dataset.rewind;
       },
       play(stage, timeline) {
         const panel = one(stage, ".ov");
         const query = one(stage, "[data-query]");
-        let at = type(timeline, query, query.dataset.keyword || "", 400, 170);
-        timeline.at(at + 200, () => (panel.dataset.hint = "shown"));
-        at += 1300;
+        let at = type(timeline, query.dataset.keyword || "", BEAT.lead, 130, (typed) => {
+          query.textContent = typed;
+        });
+        timeline.at(at + BEAT.follow, () => (panel.dataset.hint = "shown"));
+        at += BEAT.follow + BEAT.read;
+        press(timeline, cueKeys(stage), at);
         timeline.at(at, () => (panel.dataset.hint = "pressed"));
-        timeline.at(at + 180, () => {
+        at += BEAT.press;
+        timeline.at(at, () => {
           panel.dataset.hint = "hidden";
           panel.dataset.chip = "shown";
           query.textContent = "";
         });
-        at = type(timeline, query, query.dataset.text || "", at + 520, 120);
-        timeline.at(at + 120, () => (panel.dataset.rows = "shown"));
-        return at + 600;
+        at = typeQuery(stage, timeline, at + BEAT.step, 90);
+        // Then the menu shows where else the same search can go.
+        at += BEAT.read;
+        timeline.at(at, () => (panel.dataset.view = "menu"));
+        return at + BEAT.rest;
       },
     },
 
     ai: {
+      rewind(stage) {
+        const panel = one(stage, ".ov");
+        panel.dataset.rewind = "";
+        panel.dataset.view = "rows";
+        panel.dataset.rows = "hidden";
+      },
       reset(stage) {
-        one(stage, ".ov").dataset.view = "menu";
+        const panel = one(stage, ".ov");
+        panel.dataset.view = "rows";
+        panel.dataset.rows = "hidden";
         one(stage, "[data-query]").textContent = "";
         selectProvider(stage, 0);
         focusProvider(stage, -1);
+        delete panel.dataset.rewind;
       },
       play(stage, timeline) {
         const panel = one(stage, ".ov");
-        const query = one(stage, "[data-query]");
         const pick = Number(stage.dataset.pick || 0);
+        let at = typeQuery(stage, timeline, BEAT.lead, 80) + BEAT.read;
+        timeline.at(at, () => (panel.dataset.view = "menu"));
+        at += BEAT.read;
         // Arrow keys walk the ring from the first tile; only Enter switches the scope.
-        let at = 900;
         for (let index = 0; index <= pick; index += 1) {
-          press(timeline, one<HTMLElement>(stage, "[data-nav-key]"), at);
+          press(timeline, all(stage, "[data-nav-key]"), at);
           timeline.at(at, () => focusProvider(stage, index));
-          at += 650;
+          at += BEAT.step;
         }
-        at += 250;
-        press(timeline, one<HTMLElement>(stage, "[data-select-key]"), at);
-        timeline.at(at, () => selectProvider(stage, pick));
-        at += 700;
-        timeline.at(at, () => {
+        at += BEAT.follow;
+        press(timeline, [...all(stage, "[data-select-key]"), ...cueKeys(stage)], at);
+        timeline.at(at + BEAT.press, () => {
           focusProvider(stage, -1);
-          panel.dataset.view = "rows";
+          selectProvider(stage, pick);
         });
-        at = type(timeline, query, query.dataset.text || "", at + 360, 95);
-        return at + 600;
+        return at + BEAT.press + BEAT.rest;
       },
     },
   };
@@ -1183,53 +1377,87 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     if (!stages.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const playing = new Map<Stage, Timeline>();
+    const onScreen = new Set<Stage>();
     const finished = new Set<Stage>();
+    /** Folded back to the first frame while still out of sight. */
+    const ready = new Set<Stage>();
+    /** On screen, waiting for the card before it. */
+    let waiting: Stage[] = [];
 
-    // Cards that come into view together start in reading order, a beat apart,
-    // so only one thing is moving when the eye lands on it.
-    const STAGGER = 1500;
-    let nextStart = 0;
+    const inOrder = (entries: IntersectionObserverEntry[]) =>
+      [...entries].sort((a, b) => stages.indexOf(a.target as Stage) - stages.indexOf(b.target as Stage));
 
-    const run = (stage: Stage, stagger = false) => {
+    const run = (stage: Stage) => {
       const demo = DEMOS[stage.dataset.bentoDemo || ""];
       if (!demo) return;
+      waiting = waiting.filter((other) => other !== stage);
       playing.get(stage)?.stop();
       const timeline = new Timeline();
       playing.set(stage, timeline);
       finished.delete(stage);
-      demo.reset(stage);
-      const now = performance.now();
-      const delay = stagger ? Math.max(0, nextStart - now) : 0;
-      if (stagger) nextStart = now + delay + STAGGER;
-      timeline.at(delay, () => {
+      const lead = ready.delete(stage) ? 0 : REWIND;
+      if (lead) demo.rewind(stage);
+      timeline.at(lead, () => {
+        demo.reset(stage);
         timeline.at(demo.play(stage, timeline), () => {
           playing.delete(stage);
           finished.add(stage);
+          next();
         });
       });
     };
 
+    const next = () => {
+      if (!playing.size && waiting.length) run(waiting[0]);
+    };
+
+    /** Every card before this one has played, or has been scrolled past. */
+    const isNext = (stage: Stage) =>
+      stages.slice(0, stages.indexOf(stage)).every((other) => finished.has(other) || other.getBoundingClientRect().bottom < 0);
+
+    // A card whose turn it is folds back before it shows; any other arrives on its finished frame.
+    const approach = new IntersectionObserver(
+      (entries) => {
+        inOrder(entries).forEach((entry) => {
+          const stage = entry.target as Stage;
+          if (!entry.isIntersecting) return;
+          approach.unobserve(stage);
+          if (playing.size || waiting.length || ready.size || !isNext(stage) || entry.boundingClientRect.top < window.innerHeight) return;
+          DEMOS[stage.dataset.bentoDemo || ""]?.reset(stage);
+          ready.add(stage);
+        });
+      },
+      { rootMargin: "0px 0px 25% 0px" },
+    );
+
     // A pass cut short by scrolling away starts over when the card comes back.
     const observer = new IntersectionObserver(
       (entries) => {
-        // Entries are not guaranteed to arrive in document order.
-        const ordered = [...entries].sort((a, b) => stages.indexOf(a.target as Stage) - stages.indexOf(b.target as Stage));
-        ordered.forEach((entry) => {
+        inOrder(entries).forEach((entry) => {
           const stage = entry.target as Stage;
           if (entry.isIntersecting) {
             // Phones have no hover: a finished card replays when it comes back into view.
-            if (!playing.has(stage) && (!finished.has(stage) || isPhone())) run(stage, true);
-          } else if (playing.has(stage)) {
+            onScreen.add(stage);
+            whenArrived(stage, () => {
+              if (!onScreen.has(stage) || playing.has(stage) || waiting.includes(stage) || (finished.has(stage) && !isPhone())) return;
+              waiting.push(stage);
+              waiting.sort((a, b) => stages.indexOf(a) - stages.indexOf(b));
+              next();
+            });
+          } else {
+            onScreen.delete(stage);
+            waiting = waiting.filter((other) => other !== stage);
             playing.get(stage)?.stop();
             playing.delete(stage);
           }
         });
+        next();
       },
       { threshold: 0.6 },
     );
 
     stages.forEach((stage) => {
-      DEMOS[stage.dataset.bentoDemo || ""]?.reset(stage);
+      approach.observe(stage);
       observer.observe(stage);
       const cell = stage.closest(".bento-cell");
       cell?.addEventListener("pointerenter", (event) => {

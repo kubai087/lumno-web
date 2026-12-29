@@ -14,42 +14,14 @@ const { scene, alt } = Astro.props;
 
 <!-- A pointer sweeps the shortcut row; a real mouse over the card takes over. -->
 <div class="nts-scene dock" data-dock-scene role="img" aria-label={alt}>
-  <div class="dock-page" aria-hidden="true">
-    <div class="dock-search"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
-    <div class="dock-row" data-dock-row>
-      <SceneShortcuts />
-    </div>
-  </div>
+  <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock">09:41</p></div>
+  <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
+  <div class="nts-line nts-line--row dock-row" data-dock-row aria-hidden="true"><SceneShortcuts /></div>
   <span class="nts-tooltip dock-tip" data-tip aria-hidden="true">ChatGPT</span>
   <SceneCursor />
 </div>
 
 <style>
-  .dock-page {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding-bottom: 16px;
-  }
-
-  .dock-search {
-    width: min(640px, 90%);
-  }
-
-  /* Wider than the card: the ends fade out instead of being cut. */
-  .dock-row {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding-top: 16px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-
   /* Resting frame: the pointer has just landed on ChatGPT. */
   .dock-row :global(.nts-shortcut:nth-child(5)) {
     --dock-scale: 1.28;
@@ -93,7 +65,7 @@ const { scene, alt } = Astro.props;
 
   /* No script: pin it under ChatGPT, the tile in the resting frame. */
   .dock:not([data-live]) .dock-tip {
-    top: calc(50% + 79px);
+    top: 222px;
     left: calc(50% + 68px);
     opacity: 1;
     transform: translateX(-50%);
@@ -233,7 +205,7 @@ const { scene, alt } = Astro.props;
           if (handedOver) return 0;
           const centers = measure();
           const y = centers[0].y + 6;
-          // Only the tiles inside the card: the outer ones sit under the fade.
+          // Between the second tile and the sixth: a neighbour on each side to lean away.
           const left = centers[1];
           const right = centers[5];
           const pick = centers[4];

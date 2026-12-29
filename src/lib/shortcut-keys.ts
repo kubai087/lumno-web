@@ -13,3 +13,6 @@ export const MOD_KEY: PlatformKey = { mac: "⌘", other: "Ctrl" };
 export const SHIFT_KEY: PlatformKey = { mac: "⇧", other: "Shift" };
 
 export const shortcutKeyId = (key: ShortcutKey) => (typeof key === "string" ? key : key.mac);
+
+/** Holds the recent tabs up and steps through them. */
+export const TAB_SWITCHER_KEYS: PlatformKey[] = [{ mac: "⌥", other: "Alt" }, { mac: "Q", other: "Q" }];

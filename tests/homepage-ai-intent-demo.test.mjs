@@ -37,7 +37,7 @@ test("AI intent demo walks through one selection per intent before sending to a 
   assert.match(styles, /button \+ button \{\s*margin-inline-start: 7px;/);
   assert.match(styles, /width: 16px;\s*height: 16px;\s*flex: 0 0 auto;[\s\S]*?font-size: 16px;/);
   // The mark unfolds into the toolbar in place instead of being swapped for it.
-  assert.match(styles, /\.ai-intent-demo__material \{[\s\S]*?width: 30px;[\s\S]*?0 8px 24px rgba\(15, 23, 42, 0\.14\)/);
+  assert.match(styles, /\.ai-intent-demo__material \{[\s\S]*?width: 30px;[\s\S]*?0 8px 24px rgba\(var\(--ui-shade\), 0\.14\)/);
   assert.match(styles, /width: 100%;\s*border-radius: var\(--lumno-selection-surface-radius\);/);
   assert.doesNotMatch(styles, /clip-path/);
   assert.match(styles, /ai-intent-demo__caret-stem/);

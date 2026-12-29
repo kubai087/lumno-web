@@ -83,8 +83,8 @@ test("testimonial marquee fills two continuous lanes with hover-intent pause and
   assert.match(source, /animation: none/);
   assert.match(source, /aria-hidden=\{duplicate \? "true" : undefined\}/);
   assert.doesNotMatch(source, /chrome-review-marquee__proof/);
-  // A single store link sits in the header; cards themselves stay link-free.
-  assert.match(source, /data-analytics-event="open_chrome_web_store_reviews"/);
+  // A single store link sits in the header (SourceLink.astro); cards themselves stay link-free.
+  assert.match(source, /<SourceLink[\s\S]*?href=\{storeUrl\}[\s\S]*?analyticsEvent="open_chrome_web_store_reviews"/);
   // The reviews sit straight on the page, on the same card as every other section.
   assert.doesNotMatch(source, /DitherShader|home-media/);
   assert.match(source, /<article class="chrome-review-card home-card"/);
@@ -134,24 +134,25 @@ test("homepage visible typography never defines text below twelve pixels", () =>
   }
 });
 
-test("homepage places the new-tab showcase and AI intent page before the review section", () => {
+test("homepage places the new-tab showcase and the page tools before the review section", () => {
   const source = readSource("src/pages/index.astro");
 
   const heroIndex = source.indexOf('<section class="hero-section"');
-  const aiIntentIndex = source.indexOf('<section id="ai-intent"');
   const newTabIndex = source.indexOf('<section id="new-tab"');
+  const pageToolsIndex = source.indexOf("<PageToolsSection");
   const reviewsIndex = source.indexOf("<ChromeReviewMarquee");
 
   assert.ok(heroIndex >= 0, "homepage hero section should exist");
-  assert.ok(aiIntentIndex >= 0, "homepage AI intent page should exist");
   assert.ok(newTabIndex >= 0, "homepage new-tab showcase should exist");
+  assert.ok(pageToolsIndex >= 0, "homepage page tools section should exist");
   assert.ok(reviewsIndex >= 0, "homepage review section should exist");
-  assert.ok(heroIndex < aiIntentIndex && aiIntentIndex < newTabIndex && newTabIndex < reviewsIndex);
+  assert.ok(heroIndex < newTabIndex && newTabIndex < pageToolsIndex && pageToolsIndex < reviewsIndex);
 
-  assert.match(source, /<h2 id="ai-intent-title" class="home-h2"[^>]*><TitlePair title=\{content\.aiIntent\.title\} \/><\/h2>/);
-  assert.match(source, /<AiIntentDemo locale=\{uiLocale\} client:visible \/>/);
-  assert.match(source, /\.ai-intent-demo-slot\s*\{[\s\S]*?min-width: 0;/);
-  assert.match(source, /@media \(max-width: 1080px\)[\s\S]*?\.ai-intent-section\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+  const pageTools = readSource("src/components/home/sections/PageToolsSection.astro");
+  assert.match(pageTools, /<h2 id="page-tools-title" class="home-h2"[^>]*><TitlePair title=\{content\.title\} \/><\/h2>/);
+  assert.match(pageTools, /<AiIntentDemo locale=\{locale\} client:visible \/>/);
+  assert.match(pageTools, /\.ai-intent-demo-slot\s*\{[\s\S]*?min-width: 0;/);
+  assert.match(pageTools, /@media \(max-width: 1080px\)[\s\S]*?\.ai-intent\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(source, /reviews=\{showcaseReviews\}/);
   assert.match(source, /padding: 120px 0 clamp\(var\(--home-gutter\), calc\(\(100% - var\(--home-column\)\) \/ 2\), 40px\);/);
   assert.match(source, /height: max\(300px, calc\(100svh - 546px\)\)/);
@@ -162,9 +163,9 @@ test("homepage places the new-tab showcase and AI intent page before the review 
 test("review marquee copy is localized for every homepage locale", () => {
   const source = readSource("src/lib/home-content.ts");
 
-  assert.match(source, /title: "与用户共创，打磨每一处体验"/);
-  assert.match(source, /title: "和使用者一起，把每個細節做好"/);
-  assert.match(source, /title: "Built with our users,\\npolished in every detail\."/);
+  assert.match(source, /title: "来自用户的真实评价"/);
+  assert.match(source, /title: "來自使用者的真實評價"/);
+  assert.match(source, /title: "What people say\\nabout Lumno\."/);
   assert.match(source, /eyebrow: "Chrome 应用商店"/);
   assert.match(source, /eyebrow: "Chrome 線上應用程式商店"/);
   assert.match(source, /eyebrow: "Chrome Web Store"/);

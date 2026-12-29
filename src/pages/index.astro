@@ -7,23 +7,22 @@ import ChromeReviewMarquee from "../components/home/ChromeReviewMarquee.astro";
 import CommandBarSection from "../components/home/sections/CommandBarSection.astro";
 import FaqSection from "../components/home/sections/FaqSection.astro";
 import FinalCta from "../components/home/sections/FinalCta.astro";
+import HomeFacts from "../components/home/sections/HomeFacts.astro";
 import ReleasePopover from "../components/home/ReleasePopover.astro";
 import OpenSourceSection from "../components/home/sections/OpenSourceSection.astro";
 import NewTabSection from "../components/home/sections/NewTabSection.astro";
-import UtilitiesSection from "../components/home/sections/UtilitiesSection.astro";
+import PageToolsSection from "../components/home/sections/PageToolsSection.astro";
 import PageFooter from "../components/site/PageFooter.astro";
 import SiteHeader from "../components/site/SiteHeader.astro";
 import { CommunityTrigger } from "../components/home/CommunityTrigger";
 import { SettingsButton } from "../components/extension-settings/SettingsKit";
 import { HeroInstallTooltip } from "../components/home/HeroInstallTooltip";
-import { AiIntentDemo } from "../components/home/AiIntentDemo";
 import { HeroSafariDemo } from "../components/home/HeroSafariDemo";
 import { HeroParallax } from "../components/ui/hero-parallax";
-import TitlePair from "../components/home/TitlePair.astro";
 import CopyLines from "../components/home/CopyLines.astro";
 import logoIconSvg from "../assets/onboarding/logo.svg?raw";
-import "@fontsource/eb-garamond/600.css";
-import ebGaramondLatin600 from "@fontsource/eb-garamond/files/eb-garamond-latin-600-normal.woff2?url";
+import "@fontsource/eb-garamond/500.css";
+import ebGaramondLatin500 from "@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2?url";
 import "@fontsource/cormorant-garamond/600-italic.css";
 import cormorantGaramondLatin600Italic from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2?url";
 import "../styles/globals.css";
@@ -277,10 +276,10 @@ import LanguageHint from "../components/LanguageHint.astro";
         } catch {}
       }
       document.documentElement.setAttribute(playHomeIntro ? "data-home-intro-js" : "data-home-intro-skip", "");
-      // Without the intro, the hero makes a short entrance of its own (home-hero-enter below). The demo
+      // Without the intro, the hero makes a short entrance of its own (home-hero-enter and home-hero-open below). The demo
       // card rises last; once it has, drop the attribute so nothing later on can start it again.
       const finishHomeEnter = (event) => {
-        if (event.animationName !== "home-hero-enter" || !event.target.matches(".hero-demo-slot")) return;
+        if (event.animationName !== "home-hero-open" || !event.target.matches(".hero-demo-slot")) return;
         document.removeEventListener("animationend", finishHomeEnter);
         document.documentElement.removeAttribute("data-home-enter");
       };
@@ -380,7 +379,7 @@ import LanguageHint from "../components/LanguageHint.astro";
     <style is:inline set:html={`:root{--hero-art-placeholder:url("${heroArtPlaceholder}")}`} />
     {content.heroTitleSerif && (
       <>
-        <link rel="preload" as="font" type="font/woff2" href={ebGaramondLatin600} crossorigin />
+        <link rel="preload" as="font" type="font/woff2" href={ebGaramondLatin500} crossorigin />
         <link rel="preload" as="font" type="font/woff2" href={cormorantGaramondLatin600Italic} crossorigin />
       </>
     )}
@@ -401,7 +400,7 @@ import LanguageHint from "../components/LanguageHint.astro";
             data-analytics-category="cta"
             data-analytics-label="home_hero_open_source"
           >
-            <span class="hero-open-source-icon" aria-hidden="true" set:html={githubIcon}></span>
+            <i class="ri-github-fill hero-open-source-icon" aria-hidden="true"></i>
             <span>{content.heroOpenSource.label}</span>
             {githubStars !== null && (
               <span class="hero-open-source-stars"><i class="ri-star-fill" aria-hidden="true"></i>{formatStarCount(githubStars, uiLocale)}</span>
@@ -516,17 +515,18 @@ import LanguageHint from "../components/LanguageHint.astro";
         })();
       </script>
 
-      <CommandBarSection content={content.commandBar} locale={uiLocale} />
+      <HomeFacts
+        browsers={content.openSource}
+        store={{
+          label: content.reviews.eyebrow,
+          rating: chromeStoreReviews.averageRating.toFixed(1),
+          href: chromeStoreReviews.sourceUrl,
+          title: content.reviews.storeLinkLabel,
+        }}
+        press={content.reviews.press}
+      />
 
-      <section id="ai-intent" class="home-section ai-intent-section" aria-labelledby="ai-intent-title">
-        <header class="home-section__head ai-intent-copy">
-          <h2 id="ai-intent-title" class="home-h2" data-reveal="text"><TitlePair title={content.aiIntent.title} /></h2>
-          <p class="home-lead" data-reveal="text"><CopyLines text={content.aiIntent.description} /></p>
-        </header>
-        <div class="ai-intent-demo-slot" data-reveal>
-          <AiIntentDemo locale={uiLocale} client:visible />
-        </div>
-      </section>
+      <CommandBarSection content={content.commandBar} utilities={content.utilities} locale={uiLocale} />
 
       <section id="new-tab" class="feature-intro" aria-labelledby="new-tab-title">
         {/* Hydrates on idle, not on approach: on a slow connection the island's code otherwise
@@ -544,7 +544,12 @@ import LanguageHint from "../components/LanguageHint.astro";
         <NewTabSection content={content.newTab} locale={uiLocale} />
       </section>
 
-      <UtilitiesSection content={content.utilities} locale={uiLocale} />
+      <PageToolsSection
+        content={content.pageTools}
+        aiIntent={content.aiIntent}
+        utilities={content.utilities}
+        locale={uiLocale}
+      />
 
       <ChromeReviewMarquee
         eyebrow={content.reviews.eyebrow}
@@ -552,7 +557,6 @@ import LanguageHint from "../components/LanguageHint.astro";
         title={content.reviews.title}
         storeUrl={chromeStoreReviews.sourceUrl}
         storeLinkLabel={content.reviews.storeLinkLabel}
-        press={content.reviews.press}
         ariaLabel={content.reviews.ariaLabel}
         avatarLabel={content.reviews.avatarLabel}
         quotes={content.reviews.quotes}
@@ -715,7 +719,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         margin: 0 auto var(--home-eyebrow-gap);
         padding: 5px 12px 5px 10px;
         border-radius: var(--home-radius-pill);
-        background: #fff;
+        background: var(--ui-surface);
         box-shadow: var(--home-shadow-control);
         color: var(--home-ink-soft);
         font-size: 13px;
@@ -739,14 +743,8 @@ import LanguageHint from "../components/LanguageHint.astro";
       }
 
       .hero-open-source-icon {
-        display: inline-flex;
-        width: 15px;
-        height: 15px;
-      }
-
-      .hero-open-source-icon svg {
-        width: 100%;
-        height: 100%;
+        font-size: 16px;
+        line-height: 1;
       }
 
       /* The star count sits behind a hairline, apart from the license. */
@@ -759,9 +757,10 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       .hero-open-source-stars i {
         margin-right: -2px;
+        color: var(--home-star);
         font-size: 13px;
         line-height: 1;
-        transition: rotate 560ms cubic-bezier(0.34, 1.4, 0.64, 1);
+        transition: rotate 420ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .hero-open-source-stars::before {
@@ -880,7 +879,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         font-family: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
         font-size: clamp(44px, 4.4vw, 62px);
         line-height: 1.02;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.025em;
       }
 
       .hero-title-serif .hero-title-line {
@@ -890,11 +889,11 @@ import LanguageHint from "../components/LanguageHint.astro";
       }
 
       .hero-title-serif-lead {
-        font-weight: 600;
+        font-weight: 500;
       }
 
       /*
-       * The -5% tracking pulls the box in past the last glyph (the comma); pad
+       * The tight tracking pulls the box in past the last glyph (the comma); pad
        * it out and cancel it with negative margins.
        */
       .hero-title-serif .hero-title-segment {
@@ -910,11 +909,11 @@ import LanguageHint from "../components/LanguageHint.astro";
       .hero-title-serif-accent {
         margin-top: -0.02em;
         font-family: "Cormorant Garamond", "EB Garamond", "Iowan Old Style", Georgia, serif;
-        font-size: 1.2em;
+        font-size: 1.18em;
         font-style: italic;
         font-weight: 600;
         line-height: 1;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.005em;
       }
 
       .hero-title-serif-marked .hero-title-serif-accent {
@@ -1039,7 +1038,7 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       /*
        * The same entrance when the intro doesn't play, minus the head start the shrinking
-       * artwork takes, with the demo card rising last.
+       * artwork takes, with the demo card opening last.
        */
       @media (prefers-reduced-motion: no-preference) {
         html[data-home-enter] .hero-copy > * {
@@ -1052,8 +1051,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         }
 
         html[data-home-enter] .hero-demo-slot {
-          --hero-enter-shift: 32px;
-          animation: home-hero-enter 820ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
+          animation: home-hero-open 1100ms var(--home-ease-enter) 260ms backwards;
         }
       }
 
@@ -1077,6 +1075,19 @@ import LanguageHint from "../components/LanguageHint.astro";
         from {
           opacity: 0;
           translate: 0 var(--hero-enter-shift, 22px);
+        }
+      }
+
+      /* The painting opens out to its frame, as it closes down to it in the intro. */
+      @keyframes home-hero-open {
+        from {
+          opacity: 0;
+          translate: 0 24px;
+          clip-path: inset(0 7% 14% round var(--home-radius-xl));
+        }
+
+        to {
+          clip-path: inset(-40px round var(--home-radius-xl));
         }
       }
 
@@ -1135,32 +1146,13 @@ import LanguageHint from "../components/LanguageHint.astro";
           to bottom,
           var(--bg) 0%,
           var(--bg) 78%,
-          rgba(255, 255, 255, 0.7) 90%,
+          rgba(var(--bg-rgb), 0.7) 90%,
           transparent 100%
         );
       }
 
       .hero-parallax__row--reverse {
         margin-left: var(--hero-parallax-row-loop-offset);
-      }
-
-      .ai-intent-section {
-        display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-        gap: var(--home-split-gap);
-        align-items: center;
-      }
-
-      /* Center the copy on the browser frame, not frame + scenario switcher:
-         reserve the switcher's height (40px) and the demo's gap (16px) below it. */
-      .home-section__head.ai-intent-copy {
-        margin-bottom: 0;
-        padding-bottom: 56px;
-      }
-
-      .ai-intent-demo-slot {
-        width: 100%;
-        min-width: 0;
       }
 
       .feature-intro {
@@ -1192,15 +1184,6 @@ import LanguageHint from "../components/LanguageHint.astro";
 
         .hero-copy {
           max-width: 760px;
-        }
-
-        .ai-intent-section {
-          grid-template-columns: minmax(0, 1fr);
-          gap: var(--home-head-gap);
-        }
-
-        .home-section__head.ai-intent-copy {
-          padding-bottom: 0;
         }
       }
 
@@ -1276,7 +1259,7 @@ import LanguageHint from "../components/LanguageHint.astro";
 
         .hero-title-serif-accent .hero-title-segment {
           grid-area: 2 / 1 / 3 / 3;
-          margin-block: -0.42em -0.1em;
+          margin-block: -0.32em -0.1em;
           /* Step the italic line in a little so the lead's comma clears its "d". */
           margin-left: 0.1em;
         }
@@ -1294,20 +1277,20 @@ import LanguageHint from "../components/LanguageHint.astro";
         :lang(de) .hero-title-serif-accent .hero-title-segment {
           grid-column: 1 / 2;
           justify-self: center;
-          margin-top: -0.3em;
+          margin-top: -0.22em;
           margin-left: 0;
         }
 
         :lang(pt) .hero-title-serif-accent .hero-title-segment {
-          margin-top: -0.32em;
+          margin-top: -0.22em;
         }
 
         :lang(ru) .hero-title-serif-accent .hero-title-segment {
-          margin-top: -0.24em;
+          margin-top: -0.2em;
         }
 
         :lang(fr) .hero-title-serif-accent .hero-title-segment {
-          margin-top: -0.3em;
+          margin-top: -0.22em;
           margin-left: 0.55em;
         }
 

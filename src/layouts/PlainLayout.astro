@@ -49,7 +49,7 @@ const { title, description } = Astro.props;
   :root {
     --plain-ink: var(--foreground);
     --plain-muted: var(--muted-foreground);
-    --plain-soft: #87929b;
+    --plain-soft: var(--ui-500);
     --plain-line: var(--border);
     --plain-green: #4f735c;
     --plain-green-strong: var(--primary);
@@ -108,11 +108,11 @@ const { title, description } = Astro.props;
   .plain-card {
     width: 100%;
     --card-spacing: clamp(28px, 3.4vw, 38px);
-    border: 1px solid rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(var(--ui-gloss), 0.86);
     border-radius: 28px;
     background:
-      linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.73)),
-      rgba(255, 255, 255, 0.76);
+      linear-gradient(155deg, rgba(var(--ui-surface-rgb), 0.96), rgba(var(--ui-surface-rgb), 0.73)),
+      rgba(var(--ui-surface-rgb), 0.76);
     box-shadow: 0 32px 80px rgba(43, 62, 50, 0.13), 0 3px 12px rgba(43, 62, 50, 0.07);
     -webkit-backdrop-filter: blur(24px) saturate(1.08);
     backdrop-filter: blur(24px) saturate(1.08);
@@ -134,18 +134,17 @@ const { title, description } = Astro.props;
     font-size: 14px;
     font-weight: 500;
     line-height: 1;
-    transition: transform 150ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    transition: opacity 160ms ease, box-shadow 180ms ease, background-color 180ms ease;
   }
 
-  .plain-button:hover { transform: translateY(-1px); }
-  .plain-button:active { transform: translateY(0) scale(0.99); }
+  .plain-button:active { opacity: 0.86; }
   .plain-button:focus-visible {
     outline: 3px solid rgba(58, 143, 199, 0.24);
     outline-offset: 2px;
   }
 
-  .plain-button-primary { color: #fff; background: var(--plain-green-strong); box-shadow: 0 10px 24px rgba(63, 98, 77, 0.19); }
-  .plain-button-primary:hover { background: #355943; box-shadow: 0 13px 28px rgba(63, 98, 77, 0.24); }
+  .plain-button-primary { color: var(--primary-foreground); background: var(--plain-green-strong); box-shadow: 0 10px 24px rgba(63, 98, 77, 0.19); }
+  .plain-button-primary:hover { background: color-mix(in srgb, var(--plain-green-strong) 88%, var(--ui-900)); box-shadow: 0 13px 28px rgba(63, 98, 77, 0.24); }
   .plain-button-secondary { color: var(--plain-green-strong); background: rgba(79, 115, 92, 0.1); border-color: rgba(79, 115, 92, 0.16); }
 
   @keyframes plain-card-enter { from { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }

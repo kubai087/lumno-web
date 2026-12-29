@@ -4,6 +4,7 @@ import SceneBookmark from "./SceneBookmark.astro";
 import SceneCursor from "./SceneCursor.astro";
 import SceneFolderIcon from "./SceneFolderIcon.astro";
 import SceneSearch from "./SceneSearch.astro";
+import SceneShortcuts from "./SceneShortcuts.astro";
 import { ICON_LINKS, REFERENCE_LINKS, ROOT_LINKS } from "./scene-data";
 
 interface Props {
@@ -19,28 +20,36 @@ const rootItems = [
   { name: ROOT_LINKS[0].name, link: ROOT_LINKS[0] },
 ];
 const opened = scene.folders[0];
+const PEEK = REFERENCE_LINKS.slice(0, 3);
+const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-line", "ri-more-line"];
 ---
 
 <!--
-  The three bookmark layouts, at the extension's real sizes. The card's layout
-  tabs (NewTabFeatureCard) pick one. The first pass walks through all three
-  and plays each one's move; once a visitor picks a tab, only that layout
-  plays. It rests on the top bar with its dropdown open, the server markup.
+  One new tab page with its bookmarks in each of the three layouts, at the
+  extension's real sizes. The clock and the search box stay where they are; the
+  card's layout tabs (NewTabFeatureCard) change the bookmarks around them. The
+  first pass walks through all three and plays each one's move; once a visitor
+  picks a tab, only that layout plays. It rests on the top bar with its
+  dropdown open, the server markup.
 -->
-<div class="nts-scene bm" data-bookmarks-scene role="img" aria-label={alt}>
+<div class="nts-scene bm" data-bookmarks-scene data-layout="top" role="img" aria-label={alt}>
+  <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock">09:41</p></div>
+  <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
 
   <!-- Folders: click in, and the crumbs follow. -->
-  <div class="bm-view" data-view="folder" data-active="false" aria-hidden="true">
-    <div class="bm-head">
+  <div class="bm-view bm-section" data-view="folder" data-active="false" aria-hidden="true">
+    <div class="nts-head">
       <span class="bm-crumbs" data-crumbs data-level="child">
         <span>{scene.bookmarksHeading}</span>
         <span class="bm-crumbs__child"><i>/</i>{opened}</span>
       </span>
-      <span class="bm-pager"><i class="ri-arrow-left-s-line"></i><i class="ri-arrow-right-s-line"></i></span>
+      <span class="nts-head__tools">{TOOLS.map((icon) => <i class={icon}></i>)}</span>
     </div>
     <div class="bm-grids" data-grids data-level="child">
       <div class="bm-grid bm-grid--root">
-        {rootItems.map((item, index) => <SceneBookmark name={item.name} link={item.link} data-card={String(index)} data-hover="false" />)}
+        {rootItems.map((item, index) => (
+          <SceneBookmark name={item.name} link={item.link} peek={index === 0 ? PEEK : []} data-card={String(index)} data-hover="false" />
+        ))}
       </div>
       <div class="bm-grid bm-grid--child">
         {REFERENCE_LINKS.slice(0, 4).map((link) => <SceneBookmark name={link.name} link={link} />)}
@@ -49,37 +58,41 @@ const opened = scene.folders[0];
   </div>
 
   <!-- Nested menus: rest on a folder, then open the folder inside it. -->
-  <div class="bm-view" data-view="list" data-active="false" aria-hidden="true">
-    <div class="bm-head">
+  <div class="bm-view bm-section" data-view="list" data-active="false" aria-hidden="true">
+    <div class="nts-head">
       <span class="bm-crumbs"><span>{scene.bookmarksHeading}</span></span>
-      <span class="bm-pager"><i class="ri-arrow-left-s-line"></i><i class="ri-arrow-right-s-line"></i></span>
+      <span class="nts-head__tools">{TOOLS.map((icon) => <i class={icon}></i>)}</span>
     </div>
     <div class="bm-grids">
       <div class="bm-grid">
-        {rootItems.map((item, index) => <SceneBookmark name={item.name} link={item.link} data-card={String(index)} data-hover={String(index === 0)} />)}
+        {rootItems.map((item, index) => (
+          <SceneBookmark name={item.name} link={item.link} peek={index === 0 ? PEEK : []} data-card={String(index)} data-hover={String(index === 0)} />
+        ))}
       </div>
     </div>
     <div class="nts-menu bm-cascade" data-menu data-open="true">
       <p class="nts-menu__title">{opened}</p>
-      {REFERENCE_LINKS.slice(0, 1).map((link) => <SceneBookmark row name={link.name} link={link} data-item data-active="false" />)}
       <span class="nts-menu__item bm-sub-row" data-item data-active="true">
         <SceneFolderIcon />
         {scene.subfolder}
         <i class="ri-arrow-right-s-line nts-menu__chevron"></i>
         <span class="nts-menu nts-menu--side bm-sub" data-submenu data-open="true">
-          {ICON_LINKS.map((link, index) => (
-            <SceneBookmark row name={link.name} link={link} data-sub-item data-active={String(index === ICON_LINKS.length - 1)} />
+          <span class="nts-menu__title">{scene.subfolder}</span>
+          {ICON_LINKS.slice(0, 2).map((link, index) => (
+            <SceneBookmark row name={link.name} link={link} data-sub-item data-active={String(index === 1)} />
           ))}
         </span>
       </span>
+      <SceneBookmark row name={REFERENCE_LINKS[0].name} link={REFERENCE_LINKS[0]} data-item data-active="false" />
     </div>
   </div>
 
-  <!-- Top bar: along the screen's top edge, as on a real page. -->
-  <div class="bm-view" data-view="top" data-active="true">
-    <div class="bm-page" aria-hidden="true">
-      <!-- newtab.css .x-nt-bookmarks-topbar: 36px frosted bar, 28px items. -->
-      <div class="bm-bar">
+  <!-- Top bar, with the first folder dropped down from it. -->
+  <div class="bm-view" data-view="top" data-active="true" aria-hidden="true">
+    <div class="nts-line nts-line--row bm-shortcuts"><SceneShortcuts /></div>
+    <!-- bookmarks-topbar.css, floating layout: 40px frosted bar, 28px items. -->
+    <div class="bm-bar">
+      <div class="bm-bar__items">
         {scene.folders.slice(0, 6).map((name, index) => (
           <span class="bm-bar__item" data-bar-item={index === 0 ? "" : undefined} data-hover={String(index === 0)}>
             <SceneFolderIcon />
@@ -87,15 +100,12 @@ const opened = scene.folders[0];
           </span>
         ))}
       </div>
-      <div class="bm-home">
-        <p class="nts-clock">09:41</p>
-        <div class="bm-home__search"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
-      </div>
-      <div class="nts-menu bm-drop" data-menu data-open="true">
-        {REFERENCE_LINKS.slice(0, 4).map((link, index) => (
-          <SceneBookmark row name={link.name} link={link} data-item data-active={String(index === 2)} />
-        ))}
-      </div>
+      <span class="bm-bar__tools"><i class="ri-bookmark-line"></i><i class="ri-more-line"></i></span>
+    </div>
+    <div class="nts-menu bm-drop" data-menu data-open="true">
+      {REFERENCE_LINKS.slice(0, 4).map((link, index) => (
+        <SceneBookmark row name={link.name} link={link} data-item data-active={String(index === 2)} />
+      ))}
     </div>
   </div>
 
@@ -106,34 +116,31 @@ const opened = scene.folders[0];
   .bm-view {
     position: absolute;
     inset: 0;
+    z-index: 2;
     opacity: 0;
-    transition: opacity 360ms ease;
+    transition: opacity 320ms ease;
   }
 
   .bm-view[data-active="true"] {
     opacity: 1;
   }
 
-  /* ---------- Header: crumbs and pager (newtab.css bookmarks header) ---------- */
-
-  .bm-head {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    left: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 24px;
+  /* The bar takes the top of the page, where the clock was. */
+  .bm[data-layout="top"] .nts-line--clock {
+    opacity: 0;
   }
+
+  /* The bookmarks section, under the search box. */
+  .bm-section {
+    top: 152px;
+  }
+
+  /* ---------- Crumbs (newtab.css bookmarks header) ---------- */
 
   .bm-crumbs {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-left: 2px;
-    font-size: 14px;
-    font-weight: 500;
   }
 
   .bm-crumbs__child {
@@ -148,7 +155,7 @@ const opened = scene.folders[0];
   }
 
   .bm-crumbs__child i {
-    color: #6b7280;
+    color: var(--ui-500);
     font-size: 12px;
     font-style: normal;
   }
@@ -158,32 +165,13 @@ const opened = scene.folders[0];
     transform: none;
   }
 
-  .bm-pager {
-    display: flex;
-    gap: 4px;
-  }
-
-  .bm-pager i {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
-    color: #000;
-    font-size: 16px;
-  }
-
-  .bm-pager i:first-child {
-    opacity: 0.34;
-  }
-
   /* ---------- Grid: two columns of real-size cards ---------- */
 
   .bm-grids {
     position: absolute;
-    top: 54px;
-    right: 18px;
-    left: 18px;
+    top: 34px;
+    right: 0;
+    left: 0;
   }
 
   .bm-grid {
@@ -201,6 +189,7 @@ const opened = scene.folders[0];
     transition:
       opacity 240ms ease calc(var(--i, 0) * 30ms),
       transform 360ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 30ms),
+      border-color 170ms ease,
       background-color 170ms ease;
   }
 
@@ -211,7 +200,6 @@ const opened = scene.folders[0];
   /* Opening a folder: the top level steps back and its contents rise in. */
   .bm-grids[data-level="child"] .bm-grid--root > :global(*) {
     opacity: 0;
-    transform: scale(0.97);
     transition-delay: 0ms;
   }
 
@@ -223,31 +211,22 @@ const opened = scene.folders[0];
 
   /* ---------- Hover menu under the first folder, with a nested level ---------- */
 
-  /* Sized to their rows, so both levels fit side by side in the screen. */
   .bm-cascade {
-    top: 113px;
-    left: 18px;
-    min-width: 0;
+    top: 93px;
+    left: 0;
   }
 
   .bm-sub-row {
     position: relative;
   }
 
-  /* Opens upward from its row, so it stays inside the card. */
+  /* Beside its row: the two levels' edges overlap a little, as in the extension. */
   .bm-sub {
-    min-width: 0;
-    bottom: -7px;
-    left: calc(100% + 11px);
-    transform-origin: left bottom;
+    top: -7px;
+    left: calc(100% + 2px);
   }
 
   /* ---------- Top bar layout ---------- */
-
-  .bm-page {
-    position: absolute;
-    inset: 0;
-  }
 
   .bm-bar {
     position: absolute;
@@ -256,18 +235,30 @@ const opened = scene.folders[0];
     left: 0;
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     box-sizing: border-box;
-    height: 36px;
-    padding: 4px;
+    height: 40px;
+    padding: 6px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(var(--ui-surface-rgb), 0.72), rgba(var(--ui-surface-rgb), 0.62));
+    box-shadow:
+      0 0 0 1px rgba(var(--ui-tint), 0.065),
+      0 1px 2px rgba(var(--ui-shade), 0.04),
+      0 4px 12px -2px rgba(var(--ui-shade), 0.04),
+      0 18px 44px -10px rgba(var(--ui-shade), 0.09);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+  }
+
+  /* More folders than fit: the last ones fade out before the bar's buttons. */
+  .bm-bar__items {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
     overflow: hidden;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.065);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(248, 250, 252, 0.62));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    -webkit-backdrop-filter: blur(14px) saturate(118%);
-    backdrop-filter: blur(14px) saturate(118%);
-    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
-    mask-image: linear-gradient(90deg, #000 82%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
   }
 
   .bm-bar__item {
@@ -279,7 +270,7 @@ const opened = scene.folders[0];
     height: 28px;
     padding: 4px 8px;
     border-radius: 7px;
-    color: #111827;
+    color: var(--ui-900);
     font-size: 12px;
     font-weight: 500;
     line-height: 18px;
@@ -294,28 +285,26 @@ const opened = scene.folders[0];
   }
 
   .bm-bar__item[data-hover="true"] {
-    background: rgba(37, 99, 235, 0.075);
+    background: rgba(59, 130, 246, 0.075);
   }
 
-  .bm-home {
-    position: absolute;
-    /* Search clears the open folder menu. */
-    top: 134px;
-    right: 0;
-    left: 0;
+  .bm-bar__tools {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex: none;
   }
 
-  .bm-home__search {
-    width: min(640px, 90%);
-    margin-top: 24px;
+  .bm-bar__tools i {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
   }
 
   .bm-drop {
-    top: 40px;
-    left: 4px;
+    top: 46px;
+    left: 0;
+    min-width: 188px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -344,7 +333,7 @@ const opened = scene.folders[0];
       },
       play({ root, view, cursor, timeline }, at) {
         const card = one(view, '[data-card="0"]');
-        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 20, 6), 800));
+        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 6, 10), 800));
         timeline.at(at + 800, () => (card.dataset.hover = "true"));
         clickCursor(timeline, cursor, at + 1100);
         timeline.at(at + 1100, () => (card.dataset.pressed = "true"));
@@ -371,20 +360,17 @@ const opened = scene.folders[0];
         const items = all(view, "[data-item]");
         const submenu = one(view, "[data-submenu]");
         const subItems = all(view, "[data-sub-item]");
-        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 24, 4), 800));
+        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 6, 10), 800));
         timeline.at(at + 800, () => {
           card.dataset.hover = "true";
           menu.dataset.open = "true";
         });
-        [0, items.length - 1].forEach((index, step) => {
-          const time = at + 1400 + step * 650;
-          timeline.at(time, () => moveCursor(cursor, centerOf(root, items[index], -24, 2), 440));
-          timeline.at(time + 300, () => setActive(items, index));
-        });
-        timeline.at(at + 2400, () => (submenu.dataset.open = "true"));
-        timeline.at(at + 2800, () => moveCursor(cursor, centerOf(root, subItems[subItems.length - 1], -30, 2), 520));
-        timeline.at(at + 3240, () => setActive(subItems, subItems.length - 1));
-        return at + 4000;
+        timeline.at(at + 1400, () => moveCursor(cursor, centerOf(root, items[0], 34, 6), 440));
+        timeline.at(at + 1700, () => setActive(items, 0));
+        timeline.at(at + 1950, () => (submenu.dataset.open = "true"));
+        timeline.at(at + 2450, () => moveCursor(cursor, centerOf(root, subItems[subItems.length - 1], 46, 6), 560));
+        timeline.at(at + 2920, () => setActive(subItems, subItems.length - 1));
+        return at + 3700;
       },
     },
     top: {
@@ -397,13 +383,13 @@ const opened = scene.folders[0];
         const item = one(view, "[data-bar-item]");
         const menu = one(view, "[data-menu]");
         const items = all(view, "[data-item]");
-        timeline.at(at, () => moveCursor(cursor, centerOf(root, item, 8, 3), 800));
+        timeline.at(at, () => moveCursor(cursor, centerOf(root, item, 24, 8), 800));
         timeline.at(at + 800, () => (item.dataset.hover = "true"));
         clickCursor(timeline, cursor, at + 1050);
         timeline.at(at + 1110, () => (menu.dataset.open = "true"));
         [0, 2].forEach((index, step) => {
           const time = at + 1600 + step * 560;
-          timeline.at(time, () => moveCursor(cursor, centerOf(root, items[index], -10, 2), 400));
+          timeline.at(time, () => moveCursor(cursor, centerOf(root, items[index], 52, 6), 400));
           timeline.at(time + 260, () => setActive(items, index));
         });
         return at + 3500;
@@ -422,6 +408,7 @@ const opened = scene.folders[0];
 
     const show = (index: number) => {
       setActive(views, index);
+      root.dataset.layout = views[index].dataset.view;
       tabs.forEach((tab, tabIndex) => {
         tab.dataset.active = String(tabIndex === index);
         tab.setAttribute("aria-pressed", String(tabIndex === index));

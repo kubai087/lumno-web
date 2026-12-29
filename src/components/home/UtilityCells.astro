@@ -1,0 +1,372 @@
+---
+import type { HOME_CONTENT, HomeUtilityId } from "../../lib/home-content";
+import { getGuidePath, type GuideSlug } from "../../lib/guides";
+import type { SupportedLocale } from "../../lib/locales";
+import { TAB_SWITCHER_KEYS } from "../../lib/shortcut-keys";
+import Painting from "./Painting.astro";
+import UtilityArt from "./UtilityArt.astro";
+import { UTILITY_GROUND } from "./utility-grounds";
+
+interface Props {
+  /** Three or four features, in reading order. */
+  ids: HomeUtilityId[];
+  content: (typeof HOME_CONTENT)["en"]["utilities"];
+  /** What the site calls the command bar, for the drawing that maps Arc's shortcuts. */
+  commandBarName?: string;
+  locale: SupportedLocale;
+  /** One level under the heading the row stands below. */
+  heading?: "h3" | "h4";
+  /**
+   * painted: a card with its painting edge to edge, the scene standing at its foot.
+   * open: no card; the scene is a picture of its own, the copy under it on the page.
+   */
+  look: "painted" | "open";
+}
+
+const { ids, content, commandBarName, locale, heading: Heading = "h3", look } = Astro.props;
+
+// The help center section that explains each one; the card links there.
+const GUIDES: Record<HomeUtilityId, { slug: GuideSlug; anchor?: string }> = {
+  clip: { slug: "web-clip" },
+  linkPreview: { slug: "link-preview" },
+  autoPip: { slug: "auto-pip" },
+  progress: { slug: "newtab-frequent-sites", anchor: "progress" },
+  tabSwitcher: { slug: "tab-switcher" },
+  pinned: { slug: "arc-command-bar", anchor: "mapping" },
+  arc: { slug: "arc-command-bar" },
+};
+const guideHref = (id: HomeUtilityId) => {
+  const { slug, anchor } = GUIDES[id];
+  return `${getGuidePath(locale, slug)}${anchor ? `#${anchor}` : ""}`;
+};
+---
+
+<!-- Small features that close a section: title, one line, and the feature at work on a painting. -->
+<ul class="home-cells utilities__grid" data-look={look}>
+  {ids.map((id) => (
+    <li data-reveal class:list={{ "home-card": look === "painted" }}>
+      {look === "painted" && <Painting {...UTILITY_GROUND[id]} />}
+      <div class="utilities__cell">
+        <div class="utilities__copy">
+          <div class="utilities__head">
+            <Heading class="home-cell__title">
+              <a class="utilities__link" href={guideHref(id)}>{content[id].title}<i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+            </Heading>
+            {id === "tabSwitcher" && (
+              <span class="utilities__keys" aria-hidden="true">
+                {TAB_SWITCHER_KEYS.map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>)}
+              </span>
+            )}
+          </div>
+          <p class="home-cell__text">{content[id].description}</p>
+        </div>
+        <UtilityArt
+          id={id}
+          framed={look === "open"}
+          arcNames={[commandBarName ?? "", content.tabSwitcher.title, content.pinned.title]}
+        />
+      </div>
+    </li>
+  ))}
+</ul>
+
+<script>
+  import { whenArrived } from "../../scripts/reveal-arrival";
+  import { HOVER_INTENT } from "./newtab/scene-runtime";
+
+  /*
+   * Each cell plays its art once, a moment after it is mostly on screen, then
+   * rests on the finished frame like the other homepage demos. Until its turn, the art holds its first frame
+   * ([data-armed], UtilityArt). Cells that arrive together play one after
+   * another, in reading order.
+   *
+   * A cell is one link to its help page (the title's link covers it). The
+   * pointer entering it, or keyboard focus reaching it, replays its art; a tap follows the link. A pointer only crossing it does
+   * nothing. The art runs back to its first frame in place, then plays: its
+   * ground and everything the scene leaves alone stay where they are.
+   */
+  const cells = Array.from(document.querySelectorAll<HTMLElement>(".utilities__grid > li"));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const artOf = (cell: HTMLElement) => cell.querySelector<HTMLElement>(".util-art");
+
+  if (reduceMotion) {
+    // No motion: the art already stands on its finished frame.
+  } else if (cells.length) {
+    const DELAY = 80;
+    // One scene, up to its rest: the next cell starts as this one settles.
+    const TURN = 1700;
+    const REWIND = 260;
+    // The longest scene; a replay sooner would cut it short.
+    const PLAY_LENGTH = 2100;
+    // On screen and yet to play; a cell that leaves gives up its place.
+    const waiting = new Set<HTMLElement>();
+    const playedAt = new Map<HTMLElement, number>();
+    const rewinding = new Set<HTMLElement>();
+    let freeAt = 0;
+    let timer = 0;
+
+    // Dropping the marks for one style pass restarts every animation they drive.
+    const playArt = (cell: HTMLElement) => {
+      const art = artOf(cell);
+      if (art) {
+        delete art.dataset.armed;
+        void art.offsetWidth;
+        art.dataset.armed = "";
+        art.dataset.played = "";
+      }
+      playedAt.set(cell, performance.now());
+    };
+
+    const playFirst = (cell: HTMLElement) => {
+      waiting.delete(cell);
+      observer.unobserve(cell);
+      freeAt = performance.now() + TURN;
+      playArt(cell);
+      playNext();
+    };
+
+    const playNext = () => {
+      window.clearTimeout(timer);
+      if (!waiting.size) return;
+      timer = window.setTimeout(() => {
+        const cell = cells.find((other) => waiting.has(other));
+        if (cell) playFirst(cell);
+      }, Math.max(DELAY, freeAt - performance.now()));
+    };
+
+    /**
+     * Every change in the scene undone at once, each over the same short time.
+     * The frames are set by hand: a finished animation given a negative rate
+     * can show its first frame before it starts back.
+     */
+    const rewind = (cell: HTMLElement, done: () => void) => {
+      const changes: Array<{ animation: Animation; delay: number; duration: number }> = [];
+      artOf(cell)?.getAnimations({ subtree: true }).forEach((animation) => {
+        const { delay = 0, duration } = animation.effect!.getTiming();
+        if (!(animation instanceof CSSAnimation) || typeof duration !== "number") return;
+        animation.pause();
+        if (animation.animationName.startsWith("ua-cue-")) animation.currentTime = 0;
+        else changes.push({ animation, delay, duration });
+      });
+      const startedAt = performance.now();
+      const step = () => {
+        const left = Math.max(0, 1 - (performance.now() - startedAt) / REWIND);
+        changes.forEach(({ animation, delay, duration }) => {
+          animation.currentTime = delay + duration * left;
+        });
+        if (left) requestAnimationFrame(step);
+        else done();
+      };
+      step();
+    };
+
+    const replay = (cell: HTMLElement) => {
+      if (!playedAt.has(cell)) {
+        playFirst(cell);
+        return;
+      }
+      if (rewinding.has(cell) || performance.now() - (playedAt.get(cell) ?? -Infinity) < PLAY_LENGTH) return;
+      rewinding.add(cell);
+      rewind(cell, () => {
+        playArt(cell);
+        rewinding.delete(cell);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ isIntersecting, target }) => {
+          const cell = target as HTMLElement;
+          cell.toggleAttribute("data-on-screen", isIntersecting);
+          if (!isIntersecting) {
+            waiting.delete(cell);
+            return;
+          }
+          whenArrived(cell, () => {
+            if (!cell.hasAttribute("data-on-screen") || playedAt.has(cell)) return;
+            waiting.add(cell);
+            playNext();
+          });
+        });
+        playNext();
+      },
+      { threshold: 0.6 },
+    );
+
+    cells.forEach((cell) => {
+      artOf(cell)?.setAttribute("data-armed", "");
+      observer.observe(cell);
+      let intent: number | undefined;
+      cell.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") intent = window.setTimeout(() => replay(cell), HOVER_INTENT);
+      });
+      cell.addEventListener("pointerleave", () => window.clearTimeout(intent));
+      cell.addEventListener("focusin", (event) => {
+        if ((event.target as Element).matches(":focus-visible")) replay(cell);
+      });
+    });
+  }
+</script>
+
+<style>
+  /*
+   * Painted cards stand three in a row, the scene on the card's bottom edge with
+   * its sides on the same lines as the text. Open ones stand four in a row, each
+   * picture as wide as its column.
+   */
+  .utilities__grid > li {
+    position: relative;
+    container: utility / inline-size;
+  }
+
+  .utilities__cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .utilities__cell > :global(.util-art) {
+    --art-w: 100cqw;
+  }
+
+  [data-look="painted"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-look="painted"] > li {
+    padding-bottom: 0;
+  }
+
+  [data-look="painted"] .utilities__cell {
+    justify-content: space-between;
+    gap: var(--home-space-6);
+  }
+
+  [data-look="open"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--home-space-10);
+  }
+
+  [data-look="open"] > li {
+    padding: 0;
+  }
+
+  [data-look="open"] .utilities__cell {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--home-space-5);
+  }
+
+  [data-look="open"] .utilities__copy {
+    padding-inline: 4px;
+  }
+
+  .utilities__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--home-space-2) var(--home-space-3);
+  }
+
+  /* The keys that start the feature; they go down as the scene uses them. */
+  .utilities__keys {
+    display: inline-flex;
+    gap: 4px;
+    /* As tall as the title's line, so the text under every title stays level. */
+    margin-block: -2px;
+  }
+
+  .utilities__keys kbd {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 9px;
+    background: var(--ui-surface);
+    box-shadow: var(--home-shadow-chip);
+    color: var(--ui-600);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .utilities__grid > li:has(.util-art[data-armed][data-played]) .utilities__keys kbd {
+      animation: ua-cue-press 300ms ease 260ms both;
+    }
+
+    .utilities__grid > li:has(.util-art[data-armed][data-played]) .utilities__keys kbd:last-child {
+      animation:
+        ua-cue-press 300ms ease 260ms,
+        ua-cue-press 300ms ease 1180ms;
+    }
+  }
+
+  .utilities__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The title's link covers the whole cell, so the cell is the link. */
+  .utilities__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .utilities__link:focus-visible {
+    outline: none;
+  }
+
+  .utilities__link:focus-visible::after {
+    outline: 2px solid var(--home-select-ink);
+    outline-offset: -4px;
+    border-radius: var(--home-radius-inner);
+  }
+
+  [data-look="open"] .utilities__link:focus-visible::after {
+    outline-offset: 6px;
+    border-radius: var(--home-radius-lg);
+  }
+
+  /* A box one line tall, centring the chevron on the line it ends, for CJK and Latin titles alike. */
+  .utilities__link i {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
+    margin-left: 2px;
+    color: var(--text-soft);
+    font-weight: 400;
+    vertical-align: top;
+    transition: transform 180ms ease, color 180ms ease;
+  }
+
+  .utilities__grid > li:hover .utilities__link i,
+  .utilities__link:focus-visible i {
+    color: inherit;
+    transform: translateX(2px);
+  }
+
+  @media (max-width: 1080px) {
+    [data-look] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-look="painted"] > li:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 700px) {
+    [data-look] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

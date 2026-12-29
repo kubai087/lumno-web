@@ -143,7 +143,9 @@ const taglinePhrases = tagline.split(/(?<=、)/);
           </li>
         ))}
       </ul>
-      <FooterLanguageMenu label={languageLabel} languages={languages} />
+      <div class="site-footer__menus">
+        <FooterLanguageMenu label={languageLabel} languages={languages} />
+      </div>
     </div>
   </div>
 </footer>
@@ -163,7 +165,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     /* The language menu may open past the top edge, so nothing here clips. */
     container-type: inline-size;
     border-top: 1px solid var(--home-card-border);
-    background: #fff;
+    background: var(--bg);
   }
 
   /* A child, so its 100cqw is the footer's own width. */
@@ -215,10 +217,10 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.96) 0%,
-      rgba(255, 255, 255, 0.88) 50%,
-      rgba(255, 255, 255, 0.55) 60%,
-      rgba(255, 255, 255, 0.5) 100%
+      rgba(var(--bg-rgb), 0.96) 0%,
+      rgba(var(--bg-rgb), 0.88) 50%,
+      rgba(var(--bg-rgb), 0.55) 60%,
+      rgba(var(--bg-rgb), 0.5) 100%
     );
   }
 
@@ -266,7 +268,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   .site-footer__brand p {
     max-width: 340px;
     margin: var(--home-space-4) 0 0;
-    color: var(--text-sub, #626870);
+    color: var(--text-sub);
     font-size: 14px;
     line-height: 1.7;
   }
@@ -291,9 +293,9 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     padding: 0 16px 0 12px;
     border-radius: var(--home-radius-pill);
     --lumno-corner-shape: round;
-    background: #fff;
+    background: var(--ui-surface);
     box-shadow: var(--home-shadow-control);
-    color: var(--home-ink, #15171a);
+    color: var(--home-ink);
     font-size: 13.5px;
     font-weight: 500;
     white-space: nowrap;
@@ -303,7 +305,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   @media (hover: hover) {
     .site-footer .site-footer__stores a:hover {
       background: var(--home-paper);
-      color: var(--home-ink, #15171a);
+      color: var(--home-ink);
     }
   }
 
@@ -315,7 +317,8 @@ const taglinePhrases = tagline.split(/(?<=、)/);
 
   /* The bottom row's right end: round icon buttons, then the language menu, all on the same faint fill. */
   .site-footer__tools,
-  .site-footer__socials {
+  .site-footer__socials,
+  .site-footer__menus {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -328,7 +331,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     height: 36px;
     border-radius: var(--home-radius-pill);
     --lumno-corner-shape: round;
-    background: rgba(47, 42, 34, 0.04);
+    background: rgba(var(--ui-tint), 0.04);
     font-size: 18px;
     line-height: 1;
     transition: color 160ms ease, background-color 160ms ease;
@@ -343,7 +346,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
 
   @media (hover: hover) {
     .site-footer .site-footer__socials a:hover {
-      background: rgba(47, 42, 34, 0.08);
+      background: rgba(var(--ui-tint), 0.08);
     }
   }
 
@@ -355,7 +358,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
 
   h2 {
     margin: 0 0 14px;
-    color: var(--home-ink, #15171a);
+    color: var(--home-ink);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -374,7 +377,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     padding: 0;
     border: 0;
     background: none;
-    color: var(--text-sub, #626870);
+    color: var(--text-sub);
     font: inherit;
     font-size: 14px;
     text-decoration: none;
@@ -385,7 +388,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   @media (hover: hover) {
     .site-footer a:hover,
     .site-footer :global(.community-footer-trigger:hover) {
-      color: var(--home-ink, #15171a);
+      color: var(--home-ink);
     }
   }
 
@@ -397,7 +400,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     gap: var(--home-space-3) var(--home-space-6);
     padding: var(--home-space-5) 0 var(--home-space-8);
     border-top: 1px solid var(--home-card-border);
-    color: var(--text-soft, #89919a);
+    color: var(--text-soft);
     font-size: 13px;
   }
 
@@ -412,18 +415,23 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     font-size: 13px;
   }
 
-  /* The current language on a pill beside the social buttons; the choices open above it, in two columns. */
+  /* The current language on a pill; the choices open above it in two columns. */
   .site-footer :global(.site-footer__languages > .lumno-settings-button) {
     min-height: 36px;
     padding: 0 10px 0 12px;
-    background: rgba(47, 42, 34, 0.04);
-    color: var(--text-sub, #626870);
+    background: rgba(var(--ui-tint), 0.04);
+    color: var(--text-sub);
     font-size: 13px;
     white-space: nowrap;
   }
 
   .site-footer :global(.site-footer__languages .ri-global-line) {
     font-size: 16px;
+  }
+
+  .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
+    --lumno-selected-bg: rgba(var(--ui-tint), 0.06);
+    --lumno-selected-text: var(--home-ink);
   }
 
   .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
@@ -435,8 +443,8 @@ const taglinePhrases = tagline.split(/(?<=、)/);
 
   @media (hover: hover) {
     .site-footer :global(.site-footer__languages > .lumno-settings-button:hover) {
-      background: rgba(47, 42, 34, 0.08);
-      color: var(--home-ink, #15171a);
+      background: rgba(var(--ui-tint), 0.08);
+      color: var(--home-ink);
     }
   }
 
@@ -502,8 +510,39 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     }
   }
 
-  /* The narrowest phones: tighter store pills, so the three still share a row. */
+  /* Phones: the two menus on one row, the social buttons under them. */
+  @media (max-width: 480px) {
+    .site-footer__tools {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: var(--home-space-3);
+    }
+
+    /* The language menu opens from the row's left edge: from its own button it would run past the screen. */
+    .site-footer__menus {
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .site-footer :global(.site-footer__languages) {
+      position: static;
+    }
+
+    .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
+      min-width: 0;
+      max-width: calc(100vw - var(--home-gutter) * 2);
+    }
+  }
+
+  /* The narrowest phones: tighter store pills, so the three still share a row, and long words break in their column. */
   @media (max-width: 360px) {
+    .site-footer__columns a,
+    .site-footer__columns :global(.community-footer-trigger) {
+      overflow-wrap: anywhere;
+      hyphens: auto;
+      white-space: normal;
+    }
+
     .site-footer__stores {
       gap: 6px;
     }

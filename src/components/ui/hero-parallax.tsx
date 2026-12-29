@@ -447,6 +447,8 @@ function ShotCard({ shot, hidden, onOpen, openLabel }: ShotCardProps) {
       // tighter radius: 12px on a 224px card cut into the bookmark bar along the top.
       className={cn(
         "relative aspect-[8/5] w-[14rem] shrink-0 overflow-hidden rounded-[8px] bg-card bg-cover bg-center md:w-[30rem] md:rounded-[var(--home-radius-md,12px)]",
+        // The palest wallpapers are as light as the page: a faint edge closes them, as on the paintings.
+        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_rgba(var(--ui-tint),0.08)]",
         onOpen && "cursor-zoom-in",
       )}
       style={shot.preview ? { backgroundImage: `url("${shot.preview}")` } : undefined}

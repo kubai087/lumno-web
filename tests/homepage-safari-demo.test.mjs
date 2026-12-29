@@ -34,7 +34,7 @@ test("hero title sits under an open source pill that links to the source in ever
   ];
   assert.equal(pills.length, 10);
   for (const [, label, ariaWithStars] of pills) {
-    assert.match(label, /GPL-3\.0/);
+    assert.match(label, /GPL 3\.0/);
     assert.match(ariaWithStars, /\{count\}/);
   }
 });
@@ -309,7 +309,7 @@ test("homepage install tooltip communicates broad Chromium browser support", () 
   );
   assert.match(
     installTooltipStyles,
-    /\.hero-install-butterfly\s*\{[\s\S]*?width:\s*18px;[\s\S]*?height:\s*18px;[\s\S]*?flex:\s*0 0 18px;[\s\S]*?margin-inline-end:\s*-6px;[\s\S]*?color:\s*#f4f7fb;[\s\S]*?contain:\s*layout size style;/,
+    /\.hero-install-butterfly\s*\{[\s\S]*?width:\s*18px;[\s\S]*?height:\s*18px;[\s\S]*?flex:\s*0 0 18px;[\s\S]*?margin-inline-end:\s*-6px;[\s\S]*?color:\s*var\(--ui-primary-text\);[\s\S]*?contain:\s*layout size style;/,
   );
   assert.match(installTooltipStyles, /\.hero-install-butterfly-wing-back\s*\{[\s\S]*?opacity:\s*0\.38;/);
   assert.match(installTooltipStyles, /\.hero-install-butterfly-wing-front\s*\{[\s\S]*?opacity:\s*0\.86;/);
@@ -320,11 +320,11 @@ test("homepage install tooltip communicates broad Chromium browser support", () 
   assert.doesNotMatch(installTooltipStyles, /background:\s*#fff|box-shadow:/);
   assert.match(sharedTooltip, /className=\{cn\(\s*"lumno-tooltip-content"/);
   assert.doesNotMatch(sharedTooltip, /bg-foreground|text-background|TooltipPrimitive\.Arrow/);
-  assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-top:\s*#ffffff/);
-  assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-bottom:\s*#f7f9fc/);
-  assert.match(sharedTooltipStyles, /--lumno-tooltip-text:\s*#556070/);
+  assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-top:\s*var\(--ui-surface\)/);
+  assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-bottom:\s*var\(--ui-50\)/);
+  assert.match(sharedTooltipStyles, /--lumno-tooltip-text:\s*var\(--ui-600\)/);
   assert.match(sharedTooltipStyles, /border-radius:\s*10px/);
-  assert.match(sharedTooltipStyles, /0 16px 36px rgba\(17, 24, 39, 0\.08\)/);
+  assert.match(sharedTooltipStyles, /0 16px 36px rgba\(var\(--ui-shade\), 0\.08\)/);
   assert.doesNotMatch(installTooltip, /function (Chrome|Edge|Comet|Brave|Opera|Helium)Logo/);
   assert.match(content, /基于 GPL-3\.0 开源，支持大多数 Chromium 内核浏览器/);
   assert.match(content, /以 GPL-3\.0 授權開源，支援大多數 Chromium 核心瀏覽器/);
@@ -472,7 +472,7 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(component, /actionTagLabel: "切换"/);
   assert.doesNotMatch(component, /setInterval/);
   assert.match(component, /hero-demo-page-switcher/);
-  assert.match(component, /<SettingsTabs[\s\S]*?className="lumno-settings-kit hero-demo-page-switcher"/);
+  assert.match(component, /<SettingsTabs[\s\S]*?className="lumno-settings-kit home-switch home-switch--on-art hero-demo-page-switcher"/);
   assert.match(component, /value=\{copy\.scenes\[sceneIndex\]\.id\}/);
   assert.match(component, /setReplayKey\(\(currentKey\) => currentKey \+ 1\)/);
   assert.match(component, /HERO_INTRO_SEQUENCE = \[/);
@@ -591,7 +591,7 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(styles, /site-search-demo-prefix-icon-pop 180ms linear/);
   assert.match(styles, /translateY\(-50%\) translateX\(-4px\) scaleX\(0\.92\)/);
   assert.doesNotMatch(styles, /site-search-demo-prefix-press|site-search-demo-prefix-click-ring/);
-  assert.match(styles, /site-search-demo-scope-menu-open 420ms/);
+  assert.match(styles, /site-search-demo-scope-menu-open 260ms/);
   assert.match(styles, /height: min\(220px, 36vh\);/);
   assert.match(styles, /onboarding-cursor-site-search-open 6600ms/);
   assert.match(styles, /--site-search-tag-cursor-left/);
@@ -612,13 +612,13 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
     styles,
     /@media \(max-width: 760px\)[\s\S]*?\.lumno-settings-tabs\.hero-demo-page-switcher \{[\s\S]*?top: calc\(100% \+ 16px\);[\s\S]*?width: max-content;[\s\S]*?max-width: calc\(100vw - 32px\);/,
   );
-  // Touch screens get an invisible 44px-tall hit area around the 30px tabs.
+  // Touch screens get an invisible 44px-tall hit area around the 32px tabs.
   assert.match(
     styles,
-    /@media \(pointer: coarse\)[\s\S]*?\.hero-demo-page-button::after \{[\s\S]*?inset: -7px -2px;/,
+    /@media \(pointer: coarse\)[\s\S]*?\.hero-demo-page-button::after \{[\s\S]*?inset: -6px -1px;/,
   );
   // Phones share the AI intent demo's compact tab bar; tabs keep a 76px minimum width.
-  assert.match(styles, /\.hero-demo-page-switcher \.hero-demo-page-button \{[\s\S]*?min-height: 30px;/);
+  assert.match(styles, /\.hero-demo-page-switcher \.hero-demo-page-button \{[\s\S]*?min-height: 32px;/);
   assert.match(
     styles,
     /@media \(max-width: 760px\)[\s\S]*?\.hero-demo-page-switcher \.hero-demo-page-button \{[\s\S]*?min-width: 76px;/,

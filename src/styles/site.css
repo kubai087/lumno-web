@@ -60,21 +60,8 @@
 }
 
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-soft: #f4f6f8;
-  --surface-blue: #eef6fb;
-  --text-main: #15171a;
-  --text-sub: #626870;
-  --text-soft: #89919a;
-  --line: #e2e6e9;
-  --line-strong: #d4dade;
-  --blue: #4ba7dd;
-  --blue-dark: #1e729f;
   --green-soft: #e9f2e8;
   --green-ink: #4d6653;
-  --shadow-soft: rgba(45, 54, 62, 0.08);
-  --shadow-card: rgba(45, 54, 62, 0.12);
 }
 
 * {

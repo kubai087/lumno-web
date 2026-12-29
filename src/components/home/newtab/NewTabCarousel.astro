@@ -1,5 +1,6 @@
 ---
 import type { HOME_CONTENT } from "../../../lib/home-content";
+import type { SupportedLocale } from "../../../lib/locales";
 import NewTabFeatureCard, { type FeatureId } from "./NewTabFeatureCard.astro";
 import NewTabPartHead from "./NewTabPartHead.astro";
 
@@ -7,15 +8,16 @@ type Content = (typeof HOME_CONTENT)["en"]["newTab"];
 
 interface Props {
   content: Content;
+  locale: SupportedLocale;
 }
 
-const { content } = Astro.props;
+const { content, locale } = Astro.props;
 const { toolsPart } = content;
-const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "zen"];
+const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", "zen"];
 ---
 
 <!--
-  The everyday tools, in the Raycast store's manner: a heading with arrows
+  What the new tab holds, in the Raycast store's manner: a heading with arrows
   that step one card, over a track that runs past the content column to the
   edge of the window. The arrows hide when every card already fits.
 -->
@@ -31,11 +33,11 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "zen"];
     </div>
   </NewTabPartHead>
 
-  <div class="ntc-viewport" data-reveal data-ntc-viewport tabindex="0" aria-label={toolsPart.title}>
-    <ul class="ntc-track">
+  <div class="ntc-viewport" data-ntc-viewport tabindex="0" aria-label={toolsPart.title}>
+    <ul class="ntc-track" data-reveal="row">
       {CARDS.map((id) => (
         <li class="ntc-item" data-ntc-card>
-          <NewTabFeatureCard id={id} content={content} butterfly />
+          <NewTabFeatureCard id={id} content={content} locale={locale} />
         </li>
       ))}
     </ul>
@@ -46,16 +48,10 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "zen"];
   .ntc {
     --card-width: 460px;
     --card-gap: var(--home-grid-gap);
-    --edge: var(--home-edge, 32, 38, 46);
+    --edge: var(--home-edge);
     grid-column: 1 / -1;
     min-width: 0;
     margin-top: var(--home-part-space);
-  }
-
-  /* Smaller windows, each about one thing, so the page inside is drawn a step larger. */
-  .ntc :global(.ntf-art) {
-    --art-min: 480px;
-    --art-max: 0.8;
   }
 
   /* The heading's side padding insets text optically; the buttons sit on the column's edge. */
@@ -79,15 +75,14 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "zen"];
     border: 0;
     border-radius: 50%;
     --lumno-corner-shape: round;
-    background: #fff;
+    background: var(--ui-surface);
     box-shadow: var(--home-shadow-control);
-    color: var(--home-ink, #15171a);
+    color: var(--home-ink);
     font-size: 20px;
     cursor: pointer;
     transition:
       background-color 160ms ease,
-      opacity 160ms ease,
-      transform 160ms ease;
+      opacity 160ms ease;
   }
 
   .ntc-arrow:hover:not(:disabled) {
@@ -95,7 +90,7 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "zen"];
   }
 
   .ntc-arrow:active:not(:disabled) {
-    transform: scale(0.94);
+    background: var(--home-paper-deep);
   }
 
   .ntc-arrow:disabled {
@@ -105,7 +100,7 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "zen"];
 
   .ntc-arrow:focus-visible,
   .ntc-viewport:focus-visible {
-    outline: 2px solid var(--home-select-ink, #3b82f6);
+    outline: 2px solid var(--home-select-ink);
     outline-offset: 2px;
   }
 

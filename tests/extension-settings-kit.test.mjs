@@ -58,7 +58,7 @@ test("settings styles are scoped under the Lumno settings namespace", async () =
   const source = await readFile(stylesPath, "utf8");
   assert.match(source, /\.lumno-settings-kit\s*\{/);
   assert.match(source, /\.lumno-settings-panel/);
-  assert.match(source, /\.lumno-settings-select-menu\s*\{[\s\S]*?--lumno-settings-menu-closed-transform:\s*translateY\(-6px\)\s*scale\(0\.96,\s*0\.86\);[\s\S]*?opacity:\s*0;[\s\S]*?visibility:\s*hidden;[\s\S]*?transform:\s*var\(--lumno-settings-menu-closed-transform\);[\s\S]*?will-change:\s*transform,\s*opacity;[\s\S]*?opacity\s+170ms\s+ease,[\s\S]*?transform\s+360ms\s+cubic-bezier\(0\.2,\s*1\.45,\s*0\.35,\s*1\)/);
+  assert.match(source, /\.lumno-settings-select-menu\s*\{[\s\S]*?--lumno-settings-menu-closed-transform:\s*translateY\(-4px\);[\s\S]*?opacity:\s*0;[\s\S]*?visibility:\s*hidden;[\s\S]*?transform:\s*var\(--lumno-settings-menu-closed-transform\);[\s\S]*?will-change:\s*transform,\s*opacity;[\s\S]*?opacity\s+170ms\s+ease,[\s\S]*?transform\s+200ms\s+cubic-bezier\(0\.22,\s*1,\s*0\.36,\s*1\)/);
   assert.match(source, /\.lumno-settings-select-menu\[data-placement="above"\]/);
   assert.match(source, /\.lumno-settings-select-menu\[data-open="true"\]/);
   assert.match(source, /\.lumno-settings-select-submenu\s*\{[\s\S]*?grid-template-rows:\s*0fr;[\s\S]*?grid-template-rows 240ms[\s\S]*?\.lumno-settings-select-submenu\[data-expanded="true"\]\s*\{[\s\S]*?grid-template-rows:\s*1fr;/);

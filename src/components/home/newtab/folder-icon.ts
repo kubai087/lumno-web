@@ -265,7 +265,20 @@ function alignClosedPoints(source: Point[], target: Point[]) {
   return best;
 }
 
+// Every folder icon morphs between the same two shapes, and measuring them is slow: each pair is worked out once.
+const pointTemplates = new Map<string, MorphTemplate | null>();
+
 function buildPointTemplate(pathEl: SVGPathElement, fromD: string, toD: string): MorphTemplate | null {
+  const key = `${fromD}|${toD}`;
+  const known = pointTemplates.get(key);
+  if (known !== undefined) return known;
+  const template = measurePointTemplate(pathEl, fromD, toD);
+  // A morph turned back midway starts from a shape of its own; those aren't worth keeping.
+  if (pointTemplates.size < 16) pointTemplates.set(key, template);
+  return template;
+}
+
+function measurePointTemplate(pathEl: SVGPathElement, fromD: string, toD: string): MorphTemplate | null {
   const svg = pathEl.closest("svg");
   if (!svg) return null;
   const from = samplePoints(svg, fromD, MORPH_POINT_SAMPLE_COUNT);
@@ -541,6 +554,20 @@ export function setFolderOpen(icon: Element, open: boolean) {
     part.pathEl.setAttribute("d", d);
     part.linkedFollowers.forEach((el) => el.setAttribute("d", d));
   });
+}
+
+/** Works out the morphs ahead of the first one, a piece at a time while the page is idle. */
+export function warmFolderMorph(icon: Element) {
+  const parts = init(icon)?.parts.filter((part) => part.partName !== "upper-overlay") ?? [];
+  const jobs = parts.flatMap(({ pathEl, baseD, hoverD }) => [[baseD, hoverD], [hoverD, baseD]].map(([from, to]) => () => {
+    if (!buildNumberTemplate(from, to)) buildPointTemplate(pathEl, from, to);
+  }));
+  const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));
+  const next = () => {
+    jobs.shift()?.();
+    if (jobs.length) idle(next);
+  };
+  idle(next);
 }
 
 /** Opens or closes an icon with the extension's morph. */

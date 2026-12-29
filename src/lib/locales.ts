@@ -7,9 +7,9 @@ export const DEFAULT_LOCALE = "zh-CN" as const;
  * - `script`: "cjk" pages keep CJK line breaking and sans headings; "alphabetic"
  *   pages (Latin and Cyrillic) use the editorial serif for headings.
  * - `extensionLocale`: the language of the extension's UI in this locale's help
- *   center captures and drawings of the extension. The extension itself ships in
- *   every site language; only zh-CN, zh-TW, en and ja have captures so far, so
- *   the rest show the English UI until they get their own.
+ *   center captures. The extension itself ships in every site language, and the
+ *   homepage's drawings show it in the page's; only zh-CN, zh-TW, en and ja have
+ *   captures so far, so the rest show the English UI until they get their own.
  */
 export const LOCALE_CONFIG = [
   { code: "zh-CN", segment: "", label: "简体中文", ogLocale: "zh_CN", script: "cjk", extensionLocale: "zh-CN" },

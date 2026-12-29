@@ -11,7 +11,8 @@ import {
 import { flushSync } from "react-dom";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 
-import { getExtensionLocale, type ExtensionLocale, type SupportedLocale } from "@/lib/locales";
+import type { SupportedLocale } from "@/lib/locales";
+import { HERO_DEMO_WORDS } from "./hero-demo-words";
 import {
   LUMNO_SITE_SEARCH_ICON_ROOT,
   type LumnoBuiltinSiteSearchProvider,
@@ -340,8 +341,10 @@ function createScopeMenu(
   };
 }
 
-// The demo draws the extension's own UI, so it follows the extension's languages (getExtensionLocale).
-const SCENES_BY_LOCALE: Record<ExtensionLocale, DemoScene[]> = {
+/** Languages with a demo of their own; the rest are translated from the English one (HERO_DEMO_WORDS). */
+type WrittenLocale = Exclude<SupportedLocale, keyof typeof HERO_DEMO_WORDS>;
+
+const SCENES_BY_LOCALE: Record<WrittenLocale, DemoScene[]> = {
   "zh-CN": [
     {
       id: "browser-search",
@@ -350,7 +353,7 @@ const SCENES_BY_LOCALE: Record<ExtensionLocale, DemoScene[]> = {
       results: [
         {
           type: "topSite",
-          title: "lumno-extension · 浏览器聚焦搜索",
+          title: "lumno-extension - 浏览器聚焦搜索",
           detail: "https://github.com/kubai087/lumno-extension",
           sourceTag: "已打开",
           sourceTagKind: "open-tab",
@@ -492,7 +495,7 @@ const SCENES_BY_LOCALE: Record<ExtensionLocale, DemoScene[]> = {
       label: "搜全部",
       query: "lumno",
       results: [
-        { type: "topSite", title: "lumno-extension · 瀏覽器聚焦搜尋", detail: "https://github.com/kubai087/lumno-extension", sourceTag: "已開啟", sourceTagKind: "open-tab", favicon: GITHUB_FAVICON, actionTagLabel: "切換", visitButtonLabel: "切換", theme: GITHUB_THEME },
+        { type: "topSite", title: "lumno-extension - 瀏覽器聚焦搜尋", detail: "https://github.com/kubai087/lumno-extension", sourceTag: "已開啟", sourceTagKind: "open-tab", favicon: GITHUB_FAVICON, actionTagLabel: "切換", visitButtonLabel: "切換", theme: GITHUB_THEME },
         { type: "bookmark", title: "Lumno 功能與快速鍵", detail: "書籤 / 效率工具 / 瀏覽器", sourceTag: "書籤", sourceTagKind: "bookmark", favicon: LUMNO_FAVICON, visitButtonLabel: "開啟", theme: LUMNO_THEME },
         { type: "history", title: "Lumno 近期更新", detail: "https://lumno.kubai.design/release/", sourceTag: "歷史", favicon: LUMNO_FAVICON, visitButtonLabel: "開啟", historyDeletable: true, theme: LUMNO_THEME },
         { type: "topSite", title: "Lumno - Chrome 線上應用程式商店", detail: "https://chromewebstore.google.com/detail/lumno", sourceTag: "常用", favicon: CHROME_STORE_FAVICON, visitButtonLabel: "開啟", theme: CHROME_THEME },
@@ -579,7 +582,7 @@ const SCENES_BY_LOCALE: Record<ExtensionLocale, DemoScene[]> = {
       label: "Search All",
       query: "lumno",
       results: [
-        { type: "topSite", title: "lumno-extension · Browser focus search", detail: "https://github.com/kubai087/lumno-extension", sourceTag: "Opened", sourceTagKind: "open-tab", favicon: GITHUB_FAVICON, actionTagLabel: "Switch", visitButtonLabel: "Switch", theme: GITHUB_THEME },
+        { type: "topSite", title: "lumno-extension - Browser focus search", detail: "https://github.com/kubai087/lumno-extension", sourceTag: "Opened", sourceTagKind: "open-tab", favicon: GITHUB_FAVICON, actionTagLabel: "Switch", visitButtonLabel: "Switch", theme: GITHUB_THEME },
         { type: "bookmark", title: "Lumno features and shortcuts", detail: "Bookmarks / Productivity / Browser", sourceTag: "Bookmark", sourceTagKind: "bookmark", favicon: LUMNO_FAVICON, visitButtonLabel: "New Tab", theme: LUMNO_THEME },
         { type: "history", title: "Lumno release notes", detail: "https://lumno.kubai.design/release/", sourceTag: "History", favicon: LUMNO_FAVICON, visitButtonLabel: "New Tab", historyDeletable: true, theme: LUMNO_THEME },
         { type: "topSite", title: "Lumno - Chrome Web Store", detail: "https://chromewebstore.google.com/detail/lumno", sourceTag: "Frequent", favicon: CHROME_STORE_FAVICON, visitButtonLabel: "New Tab", theme: CHROME_THEME },
@@ -666,7 +669,7 @@ const SCENES_BY_LOCALE: Record<ExtensionLocale, DemoScene[]> = {
       label: "まとめて検索",
       query: "lumno",
       results: [
-        { type: "topSite", title: "lumno-extension · ブラウザのコマンドバー", detail: "https://github.com/kubai087/lumno-extension", sourceTag: "開いている", sourceTagKind: "open-tab", favicon: GITHUB_FAVICON, actionTagLabel: "切り替え", visitButtonLabel: "切り替え", theme: GITHUB_THEME },
+        { type: "topSite", title: "lumno-extension - ブラウザのコマンドバー", detail: "https://github.com/kubai087/lumno-extension", sourceTag: "開いている", sourceTagKind: "open-tab", favicon: GITHUB_FAVICON, actionTagLabel: "切り替え", visitButtonLabel: "切り替え", theme: GITHUB_THEME },
         { type: "bookmark", title: "Lumno の機能とショートカット", detail: "ブックマーク / 効率化 / ブラウザ", sourceTag: "ブックマーク", sourceTagKind: "bookmark", favicon: LUMNO_FAVICON, visitButtonLabel: "新規", theme: LUMNO_THEME },
         { type: "history", title: "Lumno 更新履歴", detail: "https://lumno.kubai.design/ja/release/", sourceTag: "履歴", favicon: LUMNO_FAVICON, visitButtonLabel: "新規", historyDeletable: true, theme: LUMNO_THEME },
         { type: "topSite", title: "Lumno - Chrome ウェブストア", detail: "https://chromewebstore.google.com/detail/lumno", sourceTag: "よく使う", favicon: CHROME_STORE_FAVICON, visitButtonLabel: "新規", theme: CHROME_THEME },
@@ -749,7 +752,7 @@ const SCENES_BY_LOCALE: Record<ExtensionLocale, DemoScene[]> = {
   ],
 };
 
-const COPY_BY_LOCALE: Record<ExtensionLocale, LocaleDemoCopy> = {
+const WRITTEN_COPY: Record<WrittenLocale, LocaleDemoCopy> = {
   "zh-CN": {
     closeOtherTabsLabel: "关闭其他标签页",
     openLabel: "新开",
@@ -915,6 +918,21 @@ const COPY_BY_LOCALE: Record<ExtensionLocale, LocaleDemoCopy> = {
     settingsLabel: "設定",
   },
 };
+
+/** A copy of `value` with every string found in `words` translated. */
+function translateDemo<T>(value: T, words: Record<string, string>): T {
+  if (typeof value === "string") return (words[value] ?? value) as T;
+  if (Array.isArray(value)) return value.map((item) => translateDemo(item, words)) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, translateDemo(item, words)])) as T;
+  }
+  return value;
+}
+
+const getDemoCopy = (locale: SupportedLocale): LocaleDemoCopy =>
+  locale in HERO_DEMO_WORDS
+    ? translateDemo(WRITTEN_COPY.en, HERO_DEMO_WORDS[locale as keyof typeof HERO_DEMO_WORDS])
+    : WRITTEN_COPY[locale as WrittenLocale];
 
 /** The page's own controls around the drawing (scene tabs, skip hint) follow the page language. */
 type SceneId = (typeof HERO_INTRO_SEQUENCE)[number]["id"];
@@ -1156,7 +1174,7 @@ export function HeroSafariDemo({
   locale,
 }: HeroSafariDemoProps) {
   const reducedMotion = usePrefersReducedMotion();
-  const copy = COPY_BY_LOCALE[getExtensionLocale(locale)];
+  const copy = useMemo(() => getDemoCopy(locale), [locale]);
   const siteCopy = SITE_COPY[locale];
   const [introState, setIntroState] = useState<"pending" | "revealing" | "complete">(
     "pending",
@@ -1989,8 +2007,8 @@ export function HeroSafariDemo({
       </div>
       {/* Outside the clipped visual: on phones it sits below the card (hero-safari-demo.css). */}
       <SettingsTabs
-        ariaLabel={`${siteCopy.scenePickerLabel} · ${ariaLabel}`}
-        className="lumno-settings-kit hero-demo-page-switcher"
+        ariaLabel={`${siteCopy.scenePickerLabel}: ${ariaLabel}`}
+        className="lumno-settings-kit home-switch home-switch--on-art hero-demo-page-switcher"
         data-auto-playing={isAutoPlaying ? "true" : "false"}
         itemClassName="hero-demo-page-button"
         items={copy.scenes.map((item) => ({ value: item.id, label: siteCopy.scenes[item.id as SceneId] || item.label }))}

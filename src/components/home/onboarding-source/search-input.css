@@ -361,7 +361,7 @@
   flex-direction: column !important;
   min-height: 0 !important;
   transition: opacity 170ms ease,
-    transform 360ms cubic-bezier(0.2, 1.45, 0.35, 1) !important;
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .x-lumno-search-input-mode__menu:focus {

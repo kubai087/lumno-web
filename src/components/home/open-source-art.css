@@ -22,10 +22,10 @@
 /* ---------- Shared window: the terminal's grey title bar ---------- */
 
 .osa-window {
-  --osa-edge: var(--home-edge, 32, 38, 46);
+  --osa-edge: var(--home-edge);
   overflow: hidden;
-  background: #fff;
-  color: #1f2937;
+  background: var(--ui-surface);
+  color: var(--ui-800);
 }
 
 .osa-window__bar {
@@ -34,7 +34,7 @@
   gap: 14px;
   height: 34px;
   padding: 0 12px;
-  background: #eef0f2;
+  background: var(--ui-100);
 }
 
 .osa-window__dots {
@@ -57,15 +57,11 @@
   gap: 5px;
   min-width: 0;
   overflow: hidden;
-  color: #6b7280;
+  color: var(--ui-500);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-
-.osa-window__title i {
-  font-size: 13px;
 }
 
 /* ---------- Privacy: a data checklist, struck through item by item ---------- */
@@ -83,15 +79,9 @@
   gap: 9px;
   height: 36px;
   border-bottom: 1px solid rgba(var(--osa-edge), 0.06);
-  color: #374151;
+  color: var(--ui-700);
   font-size: 13px;
   font-weight: 500;
-}
-
-.osa-data li > i {
-  flex: none;
-  color: #9ca3af;
-  font-size: 15px;
 }
 
 /* The strike is drawn left to right over the name. */
@@ -112,7 +102,7 @@
   right: 0;
   height: 1.5px;
   border-radius: 1px;
-  background: #4b5563;
+  background: var(--ui-600);
   transform: scaleX(0);
   transform-origin: left center;
 }
@@ -124,16 +114,12 @@
   gap: 4px;
   margin-left: auto;
   padding-left: 12px;
-  color: #6b7280;
+  color: var(--ui-500);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
   opacity: 0;
   translate: -4px 0;
-}
-
-.osa-data__status i {
-  font-size: 14px;
 }
 
 .osa-data[data-state="run"] .osa-data__name::after {
@@ -149,7 +135,7 @@
 }
 
 .osa-data[data-state="done"] .osa-data__name {
-  color: #9ca3af;
+  color: var(--ui-400);
 }
 
 .osa-data[data-state="done"] .osa-data__name::after {
@@ -166,7 +152,7 @@
 }
 
 @keyframes osa-fade-ink {
-  to { color: #9ca3af; }
+  to { color: var(--ui-400); }
 }
 
 @keyframes osa-status-in {
@@ -185,12 +171,12 @@
   font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: 12px;
   line-height: 19px;
-  color: #6b7280;
+  color: var(--ui-500);
   white-space: pre;
 }
 
 .osa-json b {
-  color: #1f2937;
+  color: var(--ui-800);
   font-weight: 500;
 }
 
@@ -213,7 +199,7 @@
   height: 44px;
   padding: 0 4px;
   overflow: hidden;
-  color: #374151;
+  color: var(--ui-700);
   font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
@@ -221,12 +207,6 @@
 
 .osa-sync li + li {
   border-left: 1px solid rgba(var(--osa-edge), 0.06);
-}
-
-.osa-sync i {
-  flex: none;
-  color: #6b7280;
-  font-size: 15px;
 }
 
 .osa-sync[data-state="idle"] li {
@@ -255,8 +235,8 @@
   overflow: hidden;
   border: 0;
   border-radius: 0;
-  background: #fff;
-  color: #1f2937;
+  background: var(--ui-surface);
+  color: var(--ui-800);
 }
 
 .osa-terminal > div:first-child,
@@ -268,7 +248,7 @@
   height: 34px;
   padding: 0 12px;
   border-bottom: 1px solid rgba(var(--home-edge), 0.08);
-  background: #eef0f2;
+  background: var(--ui-100);
 }
 
 .osa-terminal > div:first-child > div {
@@ -311,15 +291,15 @@
 }
 
 .osa-terminal__cmd {
-  color: #1f2937;
+  color: var(--ui-800);
   font-weight: 500;
 }
 
 .osa-terminal__out {
-  color: #6b7280;
+  color: var(--ui-500);
 }
 
 .osa-terminal__out--strong {
-  color: #111827;
+  color: var(--ui-900);
   font-weight: 600;
 }

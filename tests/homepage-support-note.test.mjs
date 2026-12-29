@@ -25,8 +25,8 @@ test("homepage toolbar exposes Chrome and Edge install options", () => {
   assert.match(menuSource, /optionRole="menuitem"/);
   assert.match(menuSource, /label: chromeLabel/);
   assert.match(menuSource, /label: edgeLabel/);
-  assert.match(menuSource, /iconClass: "ri-chrome-fill/);
-  assert.match(menuSource, /iconClass: "ri-edge-new-fill/);
+  assert.match(menuSource, /icon: storeLogo\("chrome"\)/);
+  assert.match(menuSource, /icon: storeLogo\("edge"\)/);
   assert.match(menuSource, /href: chromeUrl/);
   assert.match(menuSource, /href: edgeUrl/);
   assert.match(source, /chromeRecommendationNote=\{content\.installChromeRecommendationNote\}/);
@@ -38,7 +38,7 @@ test("homepage toolbar exposes Chrome and Edge install options", () => {
   const menuStyles = readSource("src/components/navigation/install-menu.css");
   assert.match(
     menuStyles,
-    /\.install-menu \.lumno-settings-badge-accent\s*\{[\s\S]*border-radius:\s*8px;[\s\S]*linear-gradient[\s\S]*color:\s*#1e3a8a;[\s\S]*animation:\s*install-menu-recommendation-shine/,
+    /\.install-menu \.lumno-settings-badge-accent\s*\{[\s\S]*border-radius:\s*8px;[\s\S]*color:\s*#1e3a8a;/,
   );
   assert.doesNotMatch(menuStyles, /\.install-menu \.lumno-settings-badge-accent\s*\{[\s\S]*border:/);
 });
@@ -74,12 +74,12 @@ test("store versions fall back to the live Chrome and Edge stores", () => {
 test("homepage is a product narrative that leaves shortcut setup to the extension", () => {
   const source = readSource("src/pages/index.astro");
 
-  // Landing-page story: capabilities → AI → new tab → extras → proof → trust → FAQ → CTA.
+  // Landing-page story: facts → command bar → new tab → on the page → proof → trust → FAQ → CTA.
   const order = [
+    "<HomeFacts",
     "<CommandBarSection",
-    '<section id="ai-intent"',
     '<section id="new-tab"',
-    "<UtilitiesSection",
+    "<PageToolsSection",
     "<ChromeReviewMarquee",
     "<OpenSourceSection",
     "<FaqSection",

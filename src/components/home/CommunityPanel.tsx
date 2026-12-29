@@ -58,7 +58,7 @@ export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps)
     >
       {qr && (
         <img
-          className="mx-auto mt-1 block h-auto w-full max-w-[360px] shrink-0 rounded-lg bg-[#f4f6f8]"
+          className="mx-auto mt-1 block h-auto w-full max-w-[360px] shrink-0 rounded-lg bg-white"
           src={qr.src}
           alt={qr.alt}
           width="866"

@@ -1,0 +1,78 @@
+---
+import type { HOME_CONTENT } from "../../../lib/home-content";
+import type { SupportedLocale } from "../../../lib/locales";
+import { AiIntentDemo } from "../AiIntentDemo";
+import CopyLines from "../CopyLines.astro";
+import TitlePair from "../TitlePair.astro";
+import UtilityCells from "../UtilityCells.astro";
+
+type Content = (typeof HOME_CONTENT)["en"];
+
+interface Props {
+  content: Content["pageTools"];
+  aiIntent: Content["aiIntent"];
+  utilities: Content["utilities"];
+  locale: SupportedLocale;
+}
+
+const { content, aiIntent, utilities, locale } = Astro.props;
+---
+
+<!--
+  What Lumno does on the page itself, without the command bar or the new tab:
+  asking AI about a selection leads, then two features for reading and two for
+  watching.
+-->
+<section id="page-tools" class="home-section page-tools" aria-labelledby="page-tools-title">
+  <header class="home-section__head">
+    <p class="home-eyebrow" data-reveal="text">{content.eyebrow}</p>
+    <h2 id="page-tools-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
+    <p class="home-lead" data-reveal="text">{content.description}</p>
+  </header>
+
+  <div id="ai-intent" class="ai-intent">
+    <div class="ai-intent-copy">
+      <h3 class="home-part-head__title" data-reveal="text"><TitlePair title={aiIntent.title} /></h3>
+      <p class="home-part-head__lead" data-reveal="text"><CopyLines text={aiIntent.description} /></p>
+    </div>
+    <div class="ai-intent-demo-slot" data-reveal="panel">
+      <AiIntentDemo locale={locale} client:visible />
+    </div>
+  </div>
+
+  <UtilityCells ids={["clip", "linkPreview", "autoPip", "progress"]} content={utilities} locale={locale} look="open" />
+</section>
+
+<style>
+  .ai-intent {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--home-split-gap);
+    align-items: center;
+    margin-bottom: var(--home-head-gap);
+  }
+
+  /* Center the copy on the browser frame, not frame + scenario switcher:
+     reserve the switcher's height (40px) and the demo's gap (16px) below it. */
+  .ai-intent-copy {
+    max-width: 440px;
+    padding-bottom: 56px;
+  }
+
+  .ai-intent-demo-slot {
+    width: 100%;
+    min-width: 0;
+  }
+
+  @media (max-width: 1080px) {
+    .ai-intent {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--home-part-head-gap);
+    }
+
+    .ai-intent-copy {
+      max-width: 780px;
+      padding-bottom: 0;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import { useInView, useReducedMotion } from "motion/react";
 
 import { AnimatedSpan, Terminal, TypingAnimation } from "@/components/ui/terminal";
 import { isPhone } from "@/scripts/home-phone";
+import { whenArrived } from "@/scripts/reveal-arrival";
 
 import "./open-source-art.css";
 
@@ -15,8 +16,18 @@ import "./open-source-art.css";
  */
 function useReplay(anchor: RefObject<HTMLElement | null>) {
   const [run, setRun] = useState(0);
-  const inView = useInView(anchor, { once: true, amount: 0.4 });
-  const reduceMotion = useReducedMotion();
+  const onScreen = useInView(anchor, { once: true, amount: 0.4 });
+  const [inView, setInView] = useState(false);
+  const prefersReduced = useReducedMotion();
+  // Known only in the browser: the first render has to match the server's.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const reduceMotion = mounted && prefersReduced;
+
+  // The first run starts once the card has come in.
+  useEffect(() => {
+    if (onScreen && anchor.current) whenArrived(anchor.current, () => setInView(true));
+  }, [anchor, onScreen]);
 
   useEffect(() => {
     const target = anchor.current;
@@ -62,13 +73,7 @@ function useReplay(anchor: RefObject<HTMLElement | null>) {
 
 type DataId = "history" | "bookmarks" | "searches" | "usage" | "location";
 
-const DATA_ITEMS: Array<{ id: DataId; icon: string }> = [
-  { id: "history", icon: "ri-history-line" },
-  { id: "bookmarks", icon: "ri-bookmark-line" },
-  { id: "searches", icon: "ri-search-line" },
-  { id: "usage", icon: "ri-bar-chart-2-line" },
-  { id: "location", icon: "ri-map-pin-line" },
-];
+const DATA_ITEMS: DataId[] = ["history", "bookmarks", "searches", "usage", "location"];
 
 interface PrivacyListArtProps {
   title: string;
@@ -89,20 +94,13 @@ export function PrivacyListArt({ title, status, items }: PrivacyListArtProps) {
     <div className="osa-window home-art" ref={anchorRef}>
       <div className="osa-window__bar">
         <span className="osa-window__dots"><span /><span /><span /></span>
-        <span className="osa-window__title">
-          <i className="ri-shield-check-line" aria-hidden="true" />
-          {title}
-        </span>
+        <span className="osa-window__title">{title}</span>
       </div>
       <ul key={run} className="osa-data" data-state={state}>
-        {DATA_ITEMS.map(({ id, icon }, index) => (
+        {DATA_ITEMS.map((id, index) => (
           <li key={id} style={{ "--i": index } as CSSProperties}>
-            <i className={icon} aria-hidden="true" />
             <span className="osa-data__name">{items[id]}</span>
-            <span className="osa-data__status">
-              <i className="ri-close-circle-line" aria-hidden="true" />
-              {status}
-            </span>
+            <span className="osa-data__status">{status}</span>
           </li>
         ))}
       </ul>
@@ -112,11 +110,7 @@ export function PrivacyListArt({ title, status, items }: PrivacyListArtProps) {
 
 type ChannelId = "browser" | "webdav" | "file";
 
-const CHANNELS: Array<{ id: ChannelId; icon: string }> = [
-  { id: "browser", icon: "ri-refresh-line" },
-  { id: "webdav", icon: "ri-hard-drive-3-line" },
-  { id: "file", icon: "ri-download-2-line" },
-];
+const CHANNELS: ChannelId[] = ["browser", "webdav", "file"];
 
 interface SyncFileArtProps {
   channels: Record<ChannelId, string>;
@@ -147,9 +141,8 @@ export function SyncFileArt({ channels }: SyncFileArtProps) {
         </code>
       </pre>
       <ul key={run} className="osa-sync" data-state={state}>
-        {CHANNELS.map(({ id, icon }, index) => (
+        {CHANNELS.map((id, index) => (
           <li key={id} style={{ "--i": index } as CSSProperties}>
-            <i className={icon} aria-hidden="true" />
             {channels[id]}
           </li>
         ))}

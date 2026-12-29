@@ -118,9 +118,13 @@ test("privacy policy has the same fifteen standard sections in every language", 
 });
 
 test("privacy policy discloses all material data paths and maintenance-sensitive facts", () => {
+  // The version named in the text is the one the page header shows.
+  const version = readSource("src/lib/privacy-content.ts").match(/PRIVACY_POLICY_VERSION = "([^"]+)"/)?.[1];
+  assert.ok(version);
+
   for (const file of POLICY_FILES) {
     const policy = readSource(file);
-    assert.match(policy, /0\.9\.58/, file);
+    assert.ok(policy.includes(`**${version}**`), file);
     assert.match(policy, /VibeLoft/, file);
     assert.match(policy, /Google Analytics/, file);
     assert.match(policy, /WebDAV/, file);

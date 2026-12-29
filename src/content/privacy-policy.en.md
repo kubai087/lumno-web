@@ -1,10 +1,10 @@
 ## 1. Scope and Who We Are
 
-This Privacy Policy ("this Policy") explains how the Lumno browser extension ("the extension") and the public pages of the Lumno website (`lumno.kubai.design`, "the website") handle information about you. It is written against the actual implementation of extension version **0.9.58** and applies to that version and later versions until this Policy is updated.
+This Privacy Policy ("this Policy") explains how the Lumno browser extension ("the extension") and the public pages of the Lumno website (`lumno.kubai.design`, "the website") handle information about you. It is written against the actual implementation of extension version **1.5.0** and applies to that version and later versions until this Policy is updated.
 
 - **Developer and controller:** Lumno is developed and maintained by an independent developer, Kubai087 (枯白啃设计), who is the controller of the processing described in this Policy.
 - **Contact:** [i@kubai.design](mailto:i@kubai.design). See Section 15.
-- **Effective date:** December 19, 2026.
+- **Effective date:** December 29, 2026.
 - **Governing language:** The Simplified Chinese version of this Policy governs. Other language versions are translations provided for convenience; if they differ, the Simplified Chinese version prevails.
 
 Lumno offers no accounts or cloud storage and runs no servers that store extension data. The developer self-hosts only the website's visitor analytics (see Section 6). Account sign-in, cloud sync, and product usage analytics were removed from the extension in version 0.9.40.
@@ -32,7 +32,8 @@ Lumno's core features run inside your browser. To provide the features you see a
 ### 2.3 Search and settings
 
 - **Search history:** what you type and the URLs and titles of results you pick, to improve ranking on your device.
-- **Settings and media:** theme, language, layout, shortcuts, search providers, blocklists, feature toggles, plus shortcut icons you upload, custom wallpapers, quote collections you import, and the caches these features need.
+- **Settings and media:** theme, language, layout, shortcuts, search providers, blocklists, feature toggles, plus shortcut icons you upload, icons you choose for shortcuts and bookmarks, custom wallpapers, quote collections you import, and the caches these features need.
+- **Read later:** the address, title, time saved, and whether you've opened it, for each page you save to Read later (up to 500), to list them in the browser's side panel and on the new tab. When you open a page from the list, the extension remembers on your device which tab it's in, and forgets this when the browser closes.
 
 ### 2.4 What we do not collect
 
@@ -52,6 +53,11 @@ The extension requests only the permissions these features need, and no optional
 | `alarms` | Check WebDAV sync status periodically in the background. |
 | `search` | Hand the queries you submit to your browser's default search engine. |
 | `favicon` (Chromium only) | Show website icons through the browser. |
+| `contextMenus` | Show Add to shortcuts and Read later in the context menu of pages and links. You can turn off both in settings. |
+| `sidePanel` (Chromium only) | Show the Read later list in the browser's side panel. The Firefox version shows the same list in the sidebar and doesn't need this permission. |
+| `fontSettings` (Chromium only) | Read the list of fonts installed on your device so you can choose a font in settings. |
+| `declarativeNetRequestWithHostAccess`, `webRequest` | Only while you preview a link, adjust the previewed site's response headers for that tab so it can show in the preview window, and follow redirects inside the preview; undone when the preview closes. |
+| `browserSettings` (Firefox only) | Switch Firefox's website appearance setting when you use the `/appearance` command. |
 | `sessions` (Firefox only) | When the new tab reopens itself to move focus into its search box, remove the replaced tab from Recently Closed. |
 | `scripting` and `<all_urls>` site access | Provide the command bar, shortcuts, selection actions, picture-in-picture, and progress tracking on web pages; fill your query into the AI or search service you choose; fetch website icons and wallpaper images; and reach the WebDAV address you configure. |
 
@@ -98,9 +104,9 @@ The website is hosted on GitHub Pages, and GitHub, as the host, may log requests
 
 Lumno does not provide cloud sync. Your settings move between devices only in the ways you choose:
 
-- **Built-in browser sync:** theme, search providers, shortcuts (titles and URLs), pinned or hidden site cards (URLs and titles), blocklist rules, wallpaper choices and image links, daily quote preferences, and your WebDAV server address, folder, and username are stored in `chrome.storage.sync` and synced across devices by your browser vendor under your browser account and sync settings. Uploaded icons, custom wallpapers, imported quote collections, and WebDAV app passwords are never part of browser sync.
-- **WebDAV sync (optional):** off by default, and on only after you add a server yourself. Once on, your full configuration, uploaded shortcut icons, custom wallpapers, imported quote collections, and configuration snapshots taken before overwrites are stored over HTTPS on the server and folder you specify. History, bookmarks, open tabs, and icon caches are never uploaded. WebDAV offers no end-to-end encryption, so that server's administrators can read these files.
-- **Export and import:** you can export your settings as a JSON file to keep or import on another device. Exports do not include images.
+- **Built-in browser sync:** theme, search providers, shortcuts (titles and URLs), pinned or hidden site cards (URLs and titles), blocklist rules, wallpaper choices and image links, daily quote preferences, and your WebDAV server address, folder, and username are stored in `chrome.storage.sync` and synced across devices by your browser vendor under your browser account and sync settings. Uploaded icons, icons chosen for bookmarks, custom wallpapers, imported quote collections, the Read later list, and WebDAV app passwords are never part of browser sync.
+- **WebDAV sync (optional):** off by default, and on only after you add a server yourself. Once on, your full configuration, the icons of your shortcuts and bookmarks, custom wallpapers, imported quote collections, the Read later list, and configuration snapshots taken before overwrites are stored over HTTPS on the server and folder you specify. History, bookmarks, open tabs, and icon caches are never uploaded. WebDAV offers no end-to-end encryption, so that server's administrators can read these files.
+- **Export and import:** you can export your settings as a JSON file to keep or import on another device. Exports include all settings, shortcuts and the Read later list, and you can choose whether to include custom wallpapers and shortcut icons.
 
 ## 6. Website Analytics and Cookies
 

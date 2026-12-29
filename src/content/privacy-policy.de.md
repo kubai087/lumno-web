@@ -1,10 +1,10 @@
 ## 1. Geltungsbereich und Verantwortlicher
 
-Diese Datenschutzerklärung („diese Erklärung“) beschreibt, wie die Browsererweiterung Lumno („die Erweiterung“) und die öffentlichen Seiten der Lumno-Website (`lumno.kubai.design`, „die Website“) mit Informationen über dich umgehen. Sie basiert auf der tatsächlichen Umsetzung der Erweiterungsversion **0.9.58** und gilt für diese und alle späteren Versionen, bis sie aktualisiert wird.
+Diese Datenschutzerklärung („diese Erklärung“) beschreibt, wie die Browsererweiterung Lumno („die Erweiterung“) und die öffentlichen Seiten der Lumno-Website (`lumno.kubai.design`, „die Website“) mit Informationen über dich umgehen. Sie basiert auf der tatsächlichen Umsetzung der Erweiterungsversion **1.5.0** und gilt für diese und alle späteren Versionen, bis sie aktualisiert wird.
 
 - **Entwickler und Verantwortlicher:** Lumno wird vom unabhängigen Entwickler Kubai087 (枯白啃设计) entwickelt und gepflegt, der für die in dieser Erklärung beschriebene Verarbeitung verantwortlich ist.
 - **Kontakt:** [i@kubai.design](mailto:i@kubai.design). Siehe auch Abschnitt 15.
-- **Gültig ab:** 19. Dezember 2026.
+- **Gültig ab:** 29. Dezember 2026.
 - **Maßgebliche Sprache:** Maßgeblich ist die vereinfacht-chinesische Fassung dieser Erklärung. Andere Sprachfassungen sind Übersetzungen zur Information; bei Abweichungen gilt die vereinfacht-chinesische Fassung.
 
 Lumno bietet keine Konten und keinen Cloudspeicher an und betreibt keine Server, die Daten der Erweiterung speichern. Selbst gehostet wird nur die Besucheranalyse der Website (siehe Abschnitt 6). Kontoanmeldung, Cloud-Synchronisierung und Nutzungsanalysen wurden in Version 0.9.40 aus der Erweiterung entfernt.
@@ -32,7 +32,8 @@ Die Kernfunktionen von Lumno laufen in deinem Browser. Um die Funktionen bereitz
 ### 2.3 Suche und Einstellungen
 
 - **Suchverlauf:** Deine Eingaben sowie URLs und Titel der gewählten Ergebnisse, um die Sortierung auf deinem Gerät zu verbessern.
-- **Einstellungen und Medien:** Design, Sprache, Layout, Verknüpfungen, Suchanbieter, Sperrlisten, Funktionsschalter sowie hochgeladene Verknüpfungssymbole, eigene Hintergründe, importierte Zitatsammlungen und die Caches, die diese Funktionen benötigen.
+- **Einstellungen und Medien:** Design, Sprache, Layout, Verknüpfungen, Suchanbieter, Sperrlisten, Funktionsschalter sowie hochgeladene Verknüpfungssymbole, für Verknüpfungen und Lesezeichen gewählte Symbole, eigene Hintergründe, importierte Zitatsammlungen und die Caches, die diese Funktionen benötigen.
+- **Read later:** Adresse, Titel, Speicherzeit und ob du sie geöffnet hast, für jede Seite, die du unter „Read later“ speicherst (bis zu 500), um sie in der Seitenleiste des Browsers und im neuen Tab aufzulisten. Öffnest du eine Seite aus der Liste, merkt sich die Erweiterung auf deinem Gerät, in welchem Tab sie ist, und vergisst das, wenn der Browser geschlossen wird.
 
 ### 2.4 Was wir nicht erheben
 
@@ -52,6 +53,11 @@ Die Erweiterung fordert nur die Berechtigungen an, die diese Funktionen benötig
 | `alarms` | Den WebDAV-Synchronisierungsstatus regelmäßig im Hintergrund prüfen. |
 | `search` | Deine abgeschickten Suchanfragen an die Standardsuchmaschine des Browsers übergeben. |
 | `favicon` (nur Chromium) | Website-Symbole über den Browser anzeigen. |
+| `contextMenus` | „Add to shortcuts“ und „Read later“ im Kontextmenü von Seiten und Links anzeigen. Beide lassen sich in den Einstellungen ausschalten. |
+| `sidePanel` (nur Chromium) | Die Read-later-Liste in der Seitenleiste des Browsers anzeigen. Die Firefox-Version zeigt dieselbe Liste in der Sidebar und braucht diese Berechtigung nicht. |
+| `fontSettings` (nur Chromium) | Die Liste der auf deinem Gerät installierten Schriften lesen, damit du in den Einstellungen eine Schrift wählen kannst. |
+| `declarativeNetRequestWithHostAccess`, `webRequest` | Nur während du einen Link in der Vorschau ansiehst: die Antwort-Header der Vorschau-Website für diesen Tab vorübergehend anpassen, damit sie im Vorschaufenster erscheint, und Weiterleitungen in der Vorschau folgen; beim Schließen der Vorschau zurückgenommen. |
+| `browserSettings` (nur Firefox) | Die Website-Darstellung von Firefox umschalten, wenn du den Befehl `/appearance` verwendest. |
 | `sessions` (nur Firefox) | Wenn sich der neue Tab neu öffnet, um den Fokus ins Suchfeld zu legen, den ersetzten Tab aus „Kürzlich geschlossen“ entfernen. |
 | `scripting` und Websitezugriff `<all_urls>` | Befehlsleiste, Tastenkürzel, Schnellaktionen für markierten Text, Bild-in-Bild und Fortschrittsverfolgung auf Webseiten bereitstellen; deine Anfrage in den gewählten KI- oder Suchdienst eintragen; Website-Symbole und Hintergrundbilder laden; die von dir konfigurierte WebDAV-Adresse erreichen. |
 
@@ -98,9 +104,9 @@ Die Website wird auf GitHub Pages gehostet; GitHub kann als Hoster Anfragen eins
 
 Lumno bietet keine Cloud-Synchronisierung. Deine Einstellungen wandern nur auf den Wegen zwischen Geräten, die du wählst:
 
-- **Integrierte Browsersynchronisierung:** Design, Suchanbieter, Verknüpfungen (Titel und URLs), angeheftete oder ausgeblendete Websitekarten (URLs und Titel), Sperrlistenregeln, Hintergrundauswahl und Bildlinks, Einstellungen für das Zitat des Tages sowie Adresse, Ordner und Benutzername deines WebDAV-Servers werden in `chrome.storage.sync` gespeichert und vom Browserhersteller entsprechend deinem Browserkonto und deinen Synchronisierungseinstellungen zwischen Geräten abgeglichen. Hochgeladene Symbole, eigene Hintergründe, importierte Zitatsammlungen und WebDAV-App-Passwörter sind nie Teil der Browsersynchronisierung.
-- **WebDAV-Synchronisierung (optional):** Standardmäßig aus und erst aktiv, wenn du selbst einen Server hinzufügst. Danach werden deine gesamte Konfiguration, hochgeladene Verknüpfungssymbole, eigene Hintergründe, importierte Zitatsammlungen und Konfigurationssnapshots vor dem Überschreiben per HTTPS auf dem von dir angegebenen Server und Ordner gespeichert. Verlauf, Lesezeichen, offene Tabs und Symbol-Caches werden nie hochgeladen. WebDAV bietet keine Ende-zu-Ende-Verschlüsselung; die Administratoren dieses Servers können die Dateien also lesen.
-- **Export und Import:** Du kannst deine Einstellungen als JSON-Datei exportieren, um sie aufzubewahren oder auf einem anderen Gerät zu importieren. Exporte enthalten keine Bilder.
+- **Integrierte Browsersynchronisierung:** Design, Suchanbieter, Verknüpfungen (Titel und URLs), angeheftete oder ausgeblendete Websitekarten (URLs und Titel), Sperrlistenregeln, Hintergrundauswahl und Bildlinks, Einstellungen für das Zitat des Tages sowie Adresse, Ordner und Benutzername deines WebDAV-Servers werden in `chrome.storage.sync` gespeichert und vom Browserhersteller entsprechend deinem Browserkonto und deinen Synchronisierungseinstellungen zwischen Geräten abgeglichen. Hochgeladene Symbole, für Lesezeichen gewählte Symbole, eigene Hintergründe, importierte Zitatsammlungen, die Read-later-Liste und WebDAV-App-Passwörter sind nie Teil der Browsersynchronisierung.
+- **WebDAV-Synchronisierung (optional):** Standardmäßig aus und erst aktiv, wenn du selbst einen Server hinzufügst. Danach werden deine gesamte Konfiguration, die Symbole deiner Verknüpfungen und Lesezeichen, eigene Hintergründe, importierte Zitatsammlungen, die Read-later-Liste und Konfigurationssnapshots vor dem Überschreiben per HTTPS auf dem von dir angegebenen Server und Ordner gespeichert. Verlauf, Lesezeichen, offene Tabs und Symbol-Caches werden nie hochgeladen. WebDAV bietet keine Ende-zu-Ende-Verschlüsselung; die Administratoren dieses Servers können die Dateien also lesen.
+- **Export und Import:** Du kannst deine Einstellungen als JSON-Datei exportieren, um sie aufzubewahren oder auf einem anderen Gerät zu importieren. Exporte enthalten alle Einstellungen, Verknüpfungen und die Read-later-Liste; du kannst wählen, ob eigene Hintergründe und Verknüpfungssymbole dabei sein sollen.
 
 ## 6. Website-Analyse und Cookies
 

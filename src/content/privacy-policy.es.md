@@ -1,10 +1,10 @@
 ## 1. Ámbito y responsable
 
-Esta Política de privacidad (la «Política») explica cómo la extensión de navegador Lumno (la «extensión») y las páginas públicas del sitio web de Lumno (`lumno.kubai.design`, el «sitio web») tratan la información sobre ti. Está redactada según la implementación real de la versión **0.9.58** de la extensión y se aplica a esa versión y a las posteriores hasta que se actualice.
+Esta Política de privacidad (la «Política») explica cómo la extensión de navegador Lumno (la «extensión») y las páginas públicas del sitio web de Lumno (`lumno.kubai.design`, el «sitio web») tratan la información sobre ti. Está redactada según la implementación real de la versión **1.5.0** de la extensión y se aplica a esa versión y a las posteriores hasta que se actualice.
 
 - **Desarrollador y responsable del tratamiento:** Lumno lo desarrolla y mantiene un desarrollador independiente, Kubai087 (枯白啃设计), responsable del tratamiento descrito en esta Política.
 - **Contacto:** [i@kubai.design](mailto:i@kubai.design). Consulta también la sección 15.
-- **Fecha de entrada en vigor:** 19 de diciembre de 2026.
+- **Fecha de entrada en vigor:** 29 de diciembre de 2026.
 - **Idioma de referencia:** la versión en chino simplificado de esta Política es la que rige. Las demás versiones son traducciones informativas; si hay diferencias, prevalece la versión en chino simplificado.
 
 Lumno no ofrece cuentas ni almacenamiento en la nube, y no gestiona servidores que guarden datos de la extensión. El desarrollador solo aloja por su cuenta la analítica de visitas del sitio web (consulta la sección 6). El inicio de sesión con cuenta, la sincronización en la nube y las analíticas de uso del producto se eliminaron de la extensión en la versión 0.9.40.
@@ -32,7 +32,8 @@ Las funciones principales de Lumno se ejecutan en tu navegador. Para ofrecer las
 ### 2.3 Búsqueda y ajustes
 
 - **Historial de búsqueda:** lo que escribes y las URL y títulos de los resultados que eliges, para mejorar el orden en tu dispositivo.
-- **Ajustes y archivos multimedia:** tema, idioma, diseño, accesos directos, proveedores de búsqueda, listas de bloqueo, interruptores de funciones, además de los iconos de accesos directos que subes, los fondos personalizados, las colecciones de citas que importas y las cachés que necesitan estas funciones.
+- **Ajustes y archivos multimedia:** tema, idioma, diseño, accesos directos, proveedores de búsqueda, listas de bloqueo, interruptores de funciones, además de los iconos de accesos directos que subes, los iconos que eliges para accesos directos y marcadores, los fondos personalizados, las colecciones de citas que importas y las cachés que necesitan estas funciones.
+- **Read later:** la dirección, el título, la hora de guardado y si la abriste, de cada página que guardas en Read later (hasta 500), para mostrarlas en el panel lateral del navegador y en la nueva pestaña. Cuando abres una página desde la lista, la extensión recuerda en tu dispositivo en qué pestaña está, y lo olvida al cerrar el navegador.
 
 ### 2.4 Lo que no recopilamos
 
@@ -52,6 +53,11 @@ La extensión solo solicita los permisos que necesitan estas funciones y ningún
 | `alarms` | Comprobar periódicamente en segundo plano el estado de la sincronización WebDAV. |
 | `search` | Enviar las consultas que realizas al motor de búsqueda predeterminado del navegador. |
 | `favicon` (solo Chromium) | Mostrar los iconos de los sitios a través del navegador. |
+| `contextMenus` | Mostrar "Add to shortcuts" y "Read later" en el menú contextual de páginas y enlaces. Ambos se pueden desactivar en los ajustes. |
+| `sidePanel` (solo Chromium) | Mostrar la lista de Read later en el panel lateral del navegador. La versión de Firefox muestra la misma lista en la barra lateral y no necesita este permiso. |
+| `fontSettings` (solo Chromium) | Leer la lista de fuentes instaladas en tu dispositivo para que puedas elegir una fuente en los ajustes. |
+| `declarativeNetRequestWithHostAccess`, `webRequest` | Solo mientras previsualizas un enlace: ajustar temporalmente, para esa pestaña, las cabeceras de respuesta del sitio previsualizado para que se muestre en la ventana de vista previa, y seguir las redirecciones dentro de ella; se deshace al cerrar la vista previa. |
+| `browserSettings` (solo Firefox) | Cambiar el ajuste de apariencia de sitios web de Firefox cuando usas el comando `/appearance`. |
 | `sessions` (solo Firefox) | Cuando la nueva pestaña se vuelve a abrir para llevar el foco a su cuadro de búsqueda, quitar la pestaña reemplazada de las pestañas cerradas recientemente. |
 | `scripting` y acceso a sitios `<all_urls>` | Ofrecer la barra de comandos, los atajos, las acciones sobre la selección, la imagen en imagen y el seguimiento de progreso en las páginas web; escribir tu consulta en el servicio de IA o de búsqueda que elijas; obtener iconos de sitios e imágenes de fondo; y conectar con la dirección WebDAV que configures. |
 
@@ -98,9 +104,9 @@ El sitio web está alojado en GitHub Pages, y GitHub, como proveedor de alojamie
 
 Lumno no ofrece sincronización en la nube. Tus ajustes solo pasan de un dispositivo a otro por las vías que elijas:
 
-- **Sincronización integrada del navegador:** el tema, los proveedores de búsqueda, los accesos directos (títulos y URL), las tarjetas de sitios fijadas u ocultas (URL y títulos), las reglas de bloqueo, la elección de fondos y los enlaces de imágenes, las preferencias de citas del día y la dirección, carpeta y nombre de usuario de tu servidor WebDAV se guardan en `chrome.storage.sync` y el fabricante de tu navegador los sincroniza entre dispositivos según tu cuenta y tus ajustes de sincronización. Los iconos subidos, los fondos personalizados, las colecciones de citas importadas y las contraseñas de aplicación de WebDAV nunca forman parte de la sincronización del navegador.
-- **Sincronización WebDAV (opcional):** desactivada por defecto; solo se activa si añades tú mismo un servidor. Una vez activada, tu configuración completa, los iconos de accesos directos subidos, los fondos personalizados, las colecciones de citas importadas y las instantáneas de configuración tomadas antes de sobrescribir se guardan mediante HTTPS en el servidor y la carpeta que indiques. El historial, los marcadores, las pestañas abiertas y las cachés de iconos nunca se suben. WebDAV no ofrece cifrado de extremo a extremo, por lo que los administradores de ese servidor pueden leer estos archivos.
-- **Exportar e importar:** puedes exportar tus ajustes a un archivo JSON para conservarlos o importarlos en otro dispositivo. Las exportaciones no incluyen imágenes.
+- **Sincronización integrada del navegador:** el tema, los proveedores de búsqueda, los accesos directos (títulos y URL), las tarjetas de sitios fijadas u ocultas (URL y títulos), las reglas de bloqueo, la elección de fondos y los enlaces de imágenes, las preferencias de citas del día y la dirección, carpeta y nombre de usuario de tu servidor WebDAV se guardan en `chrome.storage.sync` y el fabricante de tu navegador los sincroniza entre dispositivos según tu cuenta y tus ajustes de sincronización. Los iconos subidos, los iconos elegidos para marcadores, los fondos personalizados, las colecciones de citas importadas, la lista de Read later y las contraseñas de aplicación de WebDAV nunca forman parte de la sincronización del navegador.
+- **Sincronización WebDAV (opcional):** desactivada por defecto; solo se activa si añades tú mismo un servidor. Una vez activada, tu configuración completa, los iconos de tus accesos directos y marcadores, los fondos personalizados, las colecciones de citas importadas, la lista de Read later y las instantáneas de configuración tomadas antes de sobrescribir se guardan mediante HTTPS en el servidor y la carpeta que indiques. El historial, los marcadores, las pestañas abiertas y las cachés de iconos nunca se suben. WebDAV no ofrece cifrado de extremo a extremo, por lo que los administradores de ese servidor pueden leer estos archivos.
+- **Exportar e importar:** puedes exportar tus ajustes a un archivo JSON para conservarlos o importarlos en otro dispositivo. Las exportaciones incluyen todos los ajustes, los accesos directos y la lista de Read later, y puedes elegir si incluir los fondos personalizados y los iconos de accesos directos.
 
 ## 6. Analítica del sitio web y cookies
 

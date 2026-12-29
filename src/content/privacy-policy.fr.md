@@ -1,10 +1,10 @@
 ## 1. Champ d’application et responsable
 
-La présente politique de confidentialité (la «&nbsp;Politique&nbsp;») explique comment l’extension de navigateur Lumno (l’«&nbsp;extension&nbsp;») et les pages publiques du site Lumno (`lumno.kubai.design`, le «&nbsp;site&nbsp;») traitent les informations vous concernant. Elle est rédigée d’après la mise en œuvre réelle de la version **0.9.58** de l’extension et s’applique à cette version et aux suivantes jusqu’à sa prochaine mise à jour.
+La présente politique de confidentialité (la «&nbsp;Politique&nbsp;») explique comment l’extension de navigateur Lumno (l’«&nbsp;extension&nbsp;») et les pages publiques du site Lumno (`lumno.kubai.design`, le «&nbsp;site&nbsp;») traitent les informations vous concernant. Elle est rédigée d’après la mise en œuvre réelle de la version **1.5.0** de l’extension et s’applique à cette version et aux suivantes jusqu’à sa prochaine mise à jour.
 
 - **Développeur et responsable du traitement&nbsp;:** Lumno est développé et maintenu par un développeur indépendant, Kubai087 (枯白啃设计), responsable des traitements décrits dans la présente Politique.
 - **Contact&nbsp;:** [i@kubai.design](mailto:i@kubai.design). Voir aussi la section&nbsp;15.
-- **Date d’entrée en vigueur&nbsp;:** 19&nbsp;décembre&nbsp;2026.
+- **Date d’entrée en vigueur&nbsp;:** 29&nbsp;décembre&nbsp;2026.
 - **Langue de référence&nbsp;:** la version en chinois simplifié de la présente Politique fait foi. Les autres versions sont des traductions fournies à titre indicatif&nbsp;; en cas de divergence, la version en chinois simplifié prévaut.
 
 Lumno ne propose ni compte ni stockage dans le cloud, et n’exploite aucun serveur qui stocke les données de l’extension. Le développeur n’auto-héberge que la mesure d’audience du site (voir la section&nbsp;6). La connexion à un compte, la synchronisation dans le cloud et les statistiques d’utilisation du produit ont été retirées de l’extension dans la version 0.9.40.
@@ -32,7 +32,8 @@ Les fonctionnalités principales de Lumno s’exécutent dans votre navigateur. 
 ### 2.3 Recherche et réglages
 
 - **Historique de recherche&nbsp;:** ce que vous tapez, ainsi que les URL et titres des résultats choisis, pour améliorer le classement sur votre appareil.
-- **Réglages et médias&nbsp;:** thème, langue, mise en page, raccourcis, fournisseurs de recherche, listes de blocage, interrupteurs de fonctionnalités, ainsi que les icônes de raccourcis importées, les fonds d’écran personnalisés, les recueils de citations importés et les caches nécessaires à ces fonctionnalités.
+- **Réglages et médias&nbsp;:** thème, langue, mise en page, raccourcis, fournisseurs de recherche, listes de blocage, interrupteurs de fonctionnalités, ainsi que les icônes de raccourcis importées, les icônes choisies pour les raccourcis et les favoris, les fonds d’écran personnalisés, les recueils de citations importés et les caches nécessaires à ces fonctionnalités.
+- **Read later&nbsp;:** l’adresse, le titre, la date d’enregistrement et l’état d’ouverture de chaque page que vous enregistrez dans Read later (jusqu’à 500), pour les lister dans le panneau latéral du navigateur et dans le nouvel onglet. Quand vous ouvrez une page depuis la liste, l’extension retient sur votre appareil l’onglet où elle se trouve, et l’oublie à la fermeture du navigateur.
 
 ### 2.4 Ce que nous ne collectons pas
 
@@ -52,6 +53,11 @@ L’extension ne demande que les autorisations nécessaires à ces fonctionnalit
 | `alarms` | Vérifier périodiquement l’état de la synchronisation WebDAV en arrière-plan. |
 | `search` | Transmettre vos requêtes au moteur de recherche par défaut du navigateur. |
 | `favicon` (Chromium uniquement) | Afficher les icônes des sites via le navigateur. |
+| `contextMenus` | Afficher «&nbsp;Add to shortcuts&nbsp;» et «&nbsp;Read later&nbsp;» dans le menu contextuel des pages et des liens. Les deux peuvent être désactivés dans les réglages. |
+| `sidePanel` (Chromium uniquement) | Afficher la liste Read later dans le panneau latéral du navigateur. La version Firefox affiche la même liste dans la barre latérale et n’a pas besoin de cette autorisation. |
+| `fontSettings` (Chromium uniquement) | Lire la liste des polices installées sur votre appareil pour vous permettre de choisir une police dans les réglages. |
+| `declarativeNetRequestWithHostAccess`, `webRequest` | Uniquement pendant l’aperçu d’un lien&nbsp;: ajuster temporairement, pour cet onglet, les en-têtes de réponse du site prévisualisé afin qu’il s’affiche dans la fenêtre d’aperçu, et suivre les redirections dans l’aperçu&nbsp;; annulé à la fermeture de l’aperçu. |
+| `browserSettings` (Firefox uniquement) | Changer le réglage d’apparence des sites de Firefox lorsque vous utilisez la commande `/appearance`. |
 | `sessions` (Firefox uniquement) | Lorsque le nouvel onglet se rouvre pour placer le curseur dans son champ de recherche, retirer l’onglet remplacé des onglets récemment fermés. |
 | `scripting` et accès aux sites `<all_urls>` | Fournir la barre de commande, les raccourcis, les actions sur la sélection, le picture-in-picture et le suivi de progression sur les pages web&nbsp;; saisir votre requête dans le service d’IA ou de recherche choisi&nbsp;; récupérer les icônes de sites et les images de fond&nbsp;; joindre l’adresse WebDAV que vous configurez. |
 
@@ -98,9 +104,9 @@ Le site est hébergé sur GitHub Pages, et GitHub, en tant qu’hébergeur, peut
 
 Lumno ne propose pas de synchronisation dans le cloud. Vos réglages ne passent d’un appareil à l’autre que par les moyens que vous choisissez&nbsp;:
 
-- **Synchronisation intégrée du navigateur&nbsp;:** le thème, les fournisseurs de recherche, les raccourcis (titres et URL), les cartes de sites épinglées ou masquées (URL et titres), les règles de blocage, les choix de fonds d’écran et liens d’images, les préférences de citations du jour, ainsi que l’adresse, le dossier et le nom d’utilisateur de votre serveur WebDAV sont enregistrés dans `chrome.storage.sync` et synchronisés entre appareils par l’éditeur de votre navigateur, selon votre compte et vos réglages de synchronisation. Les icônes importées, les fonds d’écran personnalisés, les recueils de citations importés et les mots de passe d’application WebDAV ne font jamais partie de la synchronisation du navigateur.
-- **Synchronisation WebDAV (facultative)&nbsp;:** désactivée par défaut, elle ne s’active que si vous ajoutez vous-même un serveur. Une fois activée, votre configuration complète, vos icônes de raccourcis importées, vos fonds d’écran personnalisés, vos recueils de citations importés et les instantanés de configuration pris avant écrasement sont enregistrés via HTTPS sur le serveur et dans le dossier que vous indiquez. L’historique, les favoris, les onglets ouverts et les caches d’icônes ne sont jamais envoyés. WebDAV n’offre pas de chiffrement de bout en bout&nbsp;: les administrateurs de ce serveur peuvent donc lire ces fichiers.
-- **Export et import&nbsp;:** vous pouvez exporter vos réglages dans un fichier JSON pour les conserver ou les importer sur un autre appareil. Les exports n’incluent pas les images.
+- **Synchronisation intégrée du navigateur&nbsp;:** le thème, les fournisseurs de recherche, les raccourcis (titres et URL), les cartes de sites épinglées ou masquées (URL et titres), les règles de blocage, les choix de fonds d’écran et liens d’images, les préférences de citations du jour, ainsi que l’adresse, le dossier et le nom d’utilisateur de votre serveur WebDAV sont enregistrés dans `chrome.storage.sync` et synchronisés entre appareils par l’éditeur de votre navigateur, selon votre compte et vos réglages de synchronisation. Les icônes importées, les icônes choisies pour les favoris, les fonds d’écran personnalisés, les recueils de citations importés, la liste Read later et les mots de passe d’application WebDAV ne font jamais partie de la synchronisation du navigateur.
+- **Synchronisation WebDAV (facultative)&nbsp;:** désactivée par défaut, elle ne s’active que si vous ajoutez vous-même un serveur. Une fois activée, votre configuration complète, les icônes de vos raccourcis et favoris, vos fonds d’écran personnalisés, vos recueils de citations importés, la liste Read later et les instantanés de configuration pris avant écrasement sont enregistrés via HTTPS sur le serveur et dans le dossier que vous indiquez. L’historique, les favoris, les onglets ouverts et les caches d’icônes ne sont jamais envoyés. WebDAV n’offre pas de chiffrement de bout en bout&nbsp;: les administrateurs de ce serveur peuvent donc lire ces fichiers.
+- **Export et import&nbsp;:** vous pouvez exporter vos réglages dans un fichier JSON pour les conserver ou les importer sur un autre appareil. Les exports incluent tous les réglages, les raccourcis et la liste Read later, et vous pouvez choisir d’y inclure ou non les fonds d’écran personnalisés et les icônes de raccourcis.
 
 ## 6. Mesure d’audience du site et cookies
 

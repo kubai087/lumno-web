@@ -1,10 +1,10 @@
 ## 1. Escopo e controlador
 
-Esta Política de Privacidade (a “Política”) explica como a extensão de navegador Lumno (a “extensão”) e as páginas públicas do site do Lumno (`lumno.kubai.design`, o “site”) tratam informações sobre você. Ela foi escrita com base na implementação real da versão **0.9.58** da extensão e se aplica a essa versão e às posteriores até que esta Política seja atualizada.
+Esta Política de Privacidade (a “Política”) explica como a extensão de navegador Lumno (a “extensão”) e as páginas públicas do site do Lumno (`lumno.kubai.design`, o “site”) tratam informações sobre você. Ela foi escrita com base na implementação real da versão **1.5.0** da extensão e se aplica a essa versão e às posteriores até que esta Política seja atualizada.
 
 - **Desenvolvedor e controlador:** o Lumno é desenvolvido e mantido por um desenvolvedor independente, Kubai087 (枯白啃设计), controlador do tratamento descrito nesta Política.
 - **Contato:** [i@kubai.design](mailto:i@kubai.design). Veja também a Seção 15.
-- **Data de vigência:** 19 de dezembro de 2026.
+- **Data de vigência:** 29 de dezembro de 2026.
 - **Idioma de referência:** a versão em chinês simplificado desta Política é a que vale. As demais versões são traduções para facilitar a leitura; em caso de divergência, prevalece a versão em chinês simplificado.
 
 O Lumno não oferece contas nem armazenamento em nuvem e não opera servidores que armazenem dados da extensão. O desenvolvedor hospeda por conta própria apenas a análise de visitas do site (veja a Seção 6). Login com conta, sincronização em nuvem e análise de uso do produto foram removidos da extensão na versão 0.9.40.
@@ -32,7 +32,8 @@ Os principais recursos do Lumno rodam no seu navegador. Para oferecer os recurso
 ### 2.3 Pesquisa e configurações
 
 - **Histórico de pesquisa:** o que você digita e as URLs e títulos dos resultados que escolhe, para melhorar a ordenação no seu dispositivo.
-- **Configurações e mídia:** tema, idioma, layout, atalhos, provedores de pesquisa, listas de bloqueio, chaves de recursos, além dos ícones de atalho que você envia, papéis de parede personalizados, coleções de citações importadas e os caches de que esses recursos precisam.
+- **Configurações e mídia:** tema, idioma, layout, atalhos, provedores de pesquisa, listas de bloqueio, chaves de recursos, além dos ícones de atalho que você envia, dos ícones que você escolhe para atalhos e favoritos, papéis de parede personalizados, coleções de citações importadas e os caches de que esses recursos precisam.
+- **Read later:** o endereço, o título, a hora em que foi salva e se você a abriu, de cada página que você salva no Read later (até 500), para listá-las no painel lateral do navegador e na nova guia. Quando você abre uma página pela lista, a extensão guarda no seu dispositivo em qual guia ela está e esquece isso quando o navegador é fechado.
 
 ### 2.4 O que não coletamos
 
@@ -52,6 +53,11 @@ A extensão solicita apenas as permissões de que esses recursos precisam, e nen
 | `alarms` | Verificar periodicamente, em segundo plano, o status da sincronização WebDAV. |
 | `search` | Enviar as pesquisas que você faz ao mecanismo de pesquisa padrão do navegador. |
 | `favicon` (somente Chromium) | Exibir ícones de sites pelo navegador. |
+| `contextMenus` | Mostrar "Add to shortcuts" e "Read later" no menu de contexto de páginas e links. Os dois podem ser desativados nas configurações. |
+| `sidePanel` (somente Chromium) | Mostrar a lista do Read later no painel lateral do navegador. A versão para Firefox mostra a mesma lista na barra lateral e não precisa desta permissão. |
+| `fontSettings` (somente Chromium) | Ler a lista de fontes instaladas no seu dispositivo para que você possa escolher uma fonte nas configurações. |
+| `declarativeNetRequestWithHostAccess`, `webRequest` | Somente enquanto você visualiza um link: ajustar temporariamente, para aquela guia, os cabeçalhos de resposta do site visualizado para que ele apareça na janela de pré-visualização, e seguir redirecionamentos dentro dela; desfeito ao fechar a pré-visualização. |
+| `browserSettings` (somente Firefox) | Alternar a configuração de aparência de sites do Firefox quando você usa o comando `/appearance`. |
 | `sessions` (somente Firefox) | Quando a nova aba se reabre para levar o foco à caixa de pesquisa, remover a aba substituída das abas fechadas recentemente. |
 | `scripting` e acesso a sites `<all_urls>` | Oferecer a barra de comandos, os atalhos, as ações sobre a seleção, o picture-in-picture e o acompanhamento de progresso nas páginas; preencher sua pesquisa no serviço de IA ou de busca que você escolher; buscar ícones de sites e imagens de papel de parede; e acessar o endereço WebDAV que você configurar. |
 
@@ -98,9 +104,9 @@ O site é hospedado no GitHub Pages, e o GitHub, como hospedeiro, pode registrar
 
 O Lumno não oferece sincronização em nuvem. Suas configurações só passam de um dispositivo para outro pelos meios que você escolher:
 
-- **Sincronização integrada do navegador:** tema, provedores de pesquisa, atalhos (títulos e URLs), cartões de sites fixados ou ocultos (URLs e títulos), regras da lista de bloqueio, escolhas de papel de parede e links de imagem, preferências de citações do dia, além do endereço, pasta e nome de usuário do seu servidor WebDAV, ficam em `chrome.storage.sync` e são sincronizados entre dispositivos pelo fabricante do navegador, conforme sua conta e suas configurações de sincronização. Ícones enviados, papéis de parede personalizados, coleções de citações importadas e senhas de app do WebDAV nunca fazem parte da sincronização do navegador.
-- **Sincronização WebDAV (opcional):** desativada por padrão e só ativada quando você mesmo adiciona um servidor. Depois de ativada, sua configuração completa, os ícones de atalho enviados, os papéis de parede personalizados, as coleções de citações importadas e os snapshots de configuração feitos antes de sobrescrever são armazenados via HTTPS no servidor e na pasta que você indicar. Histórico, favoritos, abas abertas e caches de ícones nunca são enviados. O WebDAV não oferece criptografia de ponta a ponta, então os administradores desse servidor podem ler esses arquivos.
-- **Exportar e importar:** você pode exportar suas configurações como um arquivo JSON para guardar ou importar em outro dispositivo. As exportações não incluem imagens.
+- **Sincronização integrada do navegador:** tema, provedores de pesquisa, atalhos (títulos e URLs), cartões de sites fixados ou ocultos (URLs e títulos), regras da lista de bloqueio, escolhas de papel de parede e links de imagem, preferências de citações do dia, além do endereço, pasta e nome de usuário do seu servidor WebDAV, ficam em `chrome.storage.sync` e são sincronizados entre dispositivos pelo fabricante do navegador, conforme sua conta e suas configurações de sincronização. Ícones enviados, ícones escolhidos para favoritos, papéis de parede personalizados, coleções de citações importadas, a lista do Read later e senhas de app do WebDAV nunca fazem parte da sincronização do navegador.
+- **Sincronização WebDAV (opcional):** desativada por padrão e só ativada quando você mesmo adiciona um servidor. Depois de ativada, sua configuração completa, os ícones dos seus atalhos e favoritos, os papéis de parede personalizados, as coleções de citações importadas, a lista do Read later e os snapshots de configuração feitos antes de sobrescrever são armazenados via HTTPS no servidor e na pasta que você indicar. Histórico, favoritos, abas abertas e caches de ícones nunca são enviados. O WebDAV não oferece criptografia de ponta a ponta, então os administradores desse servidor podem ler esses arquivos.
+- **Exportar e importar:** você pode exportar suas configurações como um arquivo JSON para guardar ou importar em outro dispositivo. As exportações incluem todas as configurações, os atalhos e a lista do Read later, e você pode escolher se inclui os papéis de parede personalizados e os ícones de atalho.
 
 ## 6. Análise do site e cookies
 

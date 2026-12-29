@@ -4,7 +4,7 @@
 
 ## 当前覆盖范围
 
-- Lumno 浏览器扩展 0.9.58 及以上版本（0.9.40 起已移除 Lumno 账号、Supabase 云同步和产品使用统计）；
+- Lumno 浏览器扩展 1.5.0 及以上版本（0.9.40 起已移除 Lumno 账号、Supabase 云同步和产品使用统计）；
 - `lumno.kubai.design` 公开页面；
 - 浏览器内置同步（`chrome.storage.sync`）、可选 WebDAV 同步和配置导出 / 导入；
 - 输入时自动发送的在线搜索建议（含搜狗实际使用的腾讯 `sor.html5.qq.com`），以及用户主动发起的搜索、AI、选中文字与 favicon 请求；
@@ -19,8 +19,8 @@ Lumno 不运营存放用户数据的服务器。若重新引入账号、云端�
 
 | 政策事实 | 代码或配置来源 |
 | --- | --- |
-| 扩展权限与页面访问范围 | `lumno-extension/manifest.json`；Firefox 版在 `scripts/build-firefox.js` 中去掉 `favicon`、加上 `sessions` |
-| 应用商店数据披露 | `lumno-extension/docs/chrome-web-store-data-disclosure.md`；Firefox 附加组件按 `scripts/build-firefox.js` 中的 `data_collection_permissions` 披露 |
+| 扩展权限与页面访问范围 | `lumno-extension/manifest.json`；Firefox 版在 `scripts/build/firefox-manifest.js` 中去掉 `favicon`、`fontSettings`、`sidePanel`，加上 `sessions`、`browserSettings` |
+| 应用商店数据披露 | `lumno-extension/docs/chrome-web-store-data-disclosure.md`；Firefox 附加组件按 `scripts/build/firefox-manifest.js` 中的 `data_collection_permissions` 披露 |
 | WebDAV 同步范围、凭据存储与服务器文件 | `lumno-extension/docs/webdav-sync.md`、`src/background/webdav-sync.js`、`src/shared/webdav-contract.js` |
 | 搜索建议、AI 与 favicon 网络请求 | `lumno-extension/src/background/background.js`、`ai-provider-submit.js`、`src/shared/favicon-utils.js` |
 | 更新提示与社区链接请求 | `lumno-extension/src/shared/update-notice.js`、`src/shared/community-links.js` |

@@ -3,7 +3,7 @@
 Lumno has no accounts and no servers that store user data. Your tabs, bookmarks and history are processed only in your own browser and are never sent to us.
 
 - There's no sign-up and no login. Lumno doesn't collect your name or email address, and doesn't report usage counts, clicks, device identifiers or crash data.
-- Your theme, shortcuts, wallpaper choice and similar settings sync through your browser account. WebDAV sync is off by default; when it's on, your full settings, uploaded icons and wallpapers are stored on a server you choose. History, bookmarks and tabs are not uploaded.
+- Your theme, shortcuts, wallpaper choice and similar settings sync through your browser account. WebDAV sync is off by default; when it's on, your full settings, uploaded icons and wallpapers, and Read later list are stored on a server you choose. History, bookmarks and tabs are not uploaded.
 - This website uses analytics to measure how many people visit and where they come from, and records session replays and heatmaps for a sample of visits, with anything typed into input fields masked. This is separate from the extension, which doesn't load any analytics.
 
 These requests go directly from the extension to the service involved, never through us:

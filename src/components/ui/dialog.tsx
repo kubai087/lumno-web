@@ -3,7 +3,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { XIcon } from "lucide-react"
+import { KubaiIcon } from "@/components/ui/KubaiIcon"
 
 function Dialog({
   ...props
@@ -74,7 +74,7 @@ function DialogContent({
               className="absolute top-2 right-2"
               size="icon-sm"
             >
-              <XIcon aria-hidden="true" />
+              <KubaiIcon name="x" aria-hidden="true" />
               <span className="sr-only">{closeLabel}</span>
             </Button>
           </DialogPrimitive.Close>

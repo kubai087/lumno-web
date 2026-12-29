@@ -17,13 +17,22 @@ function sourceFiles(dir) {
 
 const iconRule = /^\.(ri-[a-z0-9-]+):before \{/gm;
 
-test("the subset Remix Icon stylesheet covers every icon class used in src", () => {
-  const fullIcons = new Set([...readSource("scripts/font-sources/remixicon.full.css").matchAll(iconRule)].map((m) => m[1]));
-  const subsetIcons = new Set([...readSource("public/assets/remixicon.css").matchAll(iconRule)].map((m) => m[1]));
-  const used = new Set(sourceFiles("src").flatMap((file) => readSource(file).match(/\bri-[a-z0-9-]+/g) ?? []));
+test("Kubai Icons draws every icon but the brand marks, which the Remix Icon subset covers", async () => {
+  const { KUBAI_ICONS, REMIX_BRANDS, CSS_PATH, SVG_PATH, renderCss, renderSvgModule } = await import("../scripts/generate-kubai-icons.mjs");
+  const remixIcons = new Set([...readSource("scripts/font-sources/remixicon.full.css").matchAll(iconRule)].map((m) => m[1]));
+  const subsetIcons = [...readSource("public/assets/remixicon.css").matchAll(iconRule)].map((m) => m[1]);
+  const used = new Set(sourceFiles("src")
+    .filter((file) => file !== CSS_PATH)
+    .flatMap((file) => readSource(file).match(/\bri-[a-z0-9-]+/g) ?? [])
+    .filter((name) => remixIcons.has(name)));
 
-  const missing = [...used].filter((name) => fullIcons.has(name) && !subsetIcons.has(name));
-  assert.deepEqual(missing, [], "Run scripts/subset-fonts.py to add the new icons to public/assets/remixicon.*");
+  const undrawn = [...used].filter((name) => !KUBAI_ICONS[name] && !REMIX_BRANDS.includes(name));
+  assert.deepEqual(undrawn, [], "Map the new icons in scripts/generate-kubai-icons.mjs and run it");
+  assert.deepEqual(Object.keys(KUBAI_ICONS).filter((name) => !used.has(name)), [], "Drop icons nothing uses any more");
+  assert.deepEqual(subsetIcons.toSorted(), REMIX_BRANDS.toSorted(), "Run scripts/subset-fonts.py to update public/assets/remixicon.*");
+
+  assert.equal(readSource(CSS_PATH), await renderCss(), "Run node scripts/generate-kubai-icons.mjs");
+  assert.equal(readSource(SVG_PATH), await renderSvgModule(), "Run node scripts/generate-kubai-icons.mjs");
 });
 
 test("Open Sans ships as per-script WOFF2 subsets instead of the full TTF", () => {

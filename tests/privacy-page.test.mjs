@@ -35,7 +35,7 @@ test("privacy reads inside the help center in every language", () => {
   assert.match(source, /<Fragment set:html=\{policyHtml\} \/>/);
   // The old standalone layout is gone, and so is marketing chrome.
   assert.doesNotMatch(source, /class="doc"|doc__toc|<style/);
-  assert.doesNotMatch(source, /home-sheet|page-hero|home-h2|data-reveal|SettingsButton/);
+  assert.doesNotMatch(source, /home-cells|page-hero|home-h2|data-reveal|SettingsButton/);
   // Section anchors stay stable across languages.
   const sectionIds = contentSource.match(/export const PRIVACY_SECTION_IDS = \[([\s\S]*?)\] as const;/)?.[1];
   assert.equal((sectionIds.match(/"[a-z][a-z-]+"/g) || []).length, 15);
@@ -166,4 +166,19 @@ test("privacy localized routes reuse the canonical page", () => {
 
   assert.match(route, /buildLocalizedPath\(locale, "\/privacy\/"\)/);
   assert.match(route, /buildRouteLanguageMap\("\/privacy\/"\)/);
+});
+
+test("privacy policy documents the no-backend sync model", () => {
+  const source = POLICY_FILES.map(readSource).join("\n");
+
+  // Accounts, cloud sync, and usage metrics were removed in 0.9.40; sync is the browser's or the user's own WebDAV.
+  assert.match(source, /自 0\.9\.40 版本起，扩展已移除账号登录、云端同步和产品使用统计/);
+  assert.match(source, /Account sign-in, cloud sync, and product usage analytics were removed from the extension in version 0\.9\.40/);
+  assert.match(source, /应用密码只保存在当前设备/);
+  assert.match(source, /app passwords stay in the extension's own storage on the current device/);
+  assert.match(source, /WebDAV 不提供端到端加密/);
+  assert.match(source, /WebDAV offers no end-to-end encryption/);
+  assert.match(source, /暂停同步、删除连接或卸载 Lumno 都不会删除服务器文件/);
+  assert.doesNotMatch(source, /随机设备 ID|random device ID|默认关闭\*\*|off by default\*\*/);
+  assert.doesNotMatch(source, /中国大陆单独告知|mainland-china-notice/);
 });

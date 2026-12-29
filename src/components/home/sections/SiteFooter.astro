@@ -298,22 +298,20 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     gap: 8px;
     min-height: 40px;
     padding: 0 16px 0 12px;
-    border: 1px solid var(--home-hairline-control);
     border-radius: var(--home-radius-pill);
     --lumno-corner-shape: round;
-    background: var(--home-card);
-    box-shadow: var(--home-shadow-chip);
-    color: var(--home-ink, #2f2a22);
+    background: #fff;
+    box-shadow: var(--home-shadow-control);
+    color: var(--home-ink, #15171a);
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
     white-space: nowrap;
-    transition: background-color 160ms ease, border-color 160ms ease;
+    transition: background-color 160ms ease;
   }
 
   .site-footer .site-footer__stores a:hover {
-    border-color: rgba(var(--home-edge), 0.16);
-    background: #f8fafc;
-    color: var(--home-ink, #2f2a22);
+    background: var(--home-paper);
+    color: var(--home-ink, #15171a);
   }
 
   .site-footer__stores img {
@@ -361,9 +359,9 @@ const taglinePhrases = tagline.split(/(?<=、)/);
 
   h2 {
     margin: 0 0 14px;
-    color: var(--home-ink, #2f2a22);
+    color: var(--home-ink, #15171a);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.04em;
   }
 
@@ -390,7 +388,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
 
   .site-footer a:hover,
   .site-footer :global(.community-footer-trigger:hover) {
-    color: var(--home-ink, #2f2a22);
+    color: var(--home-ink, #15171a);
   }
 
   /* One quiet line of outside links, each group led by its label, above the bottom row. */
@@ -467,8 +465,8 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   }
 
   .site-footer__languages a[aria-current="page"] {
-    color: var(--home-ink, #2f2a22);
-    font-weight: 650;
+    color: var(--home-ink, #15171a);
+    font-weight: 500;
   }
 
   /*

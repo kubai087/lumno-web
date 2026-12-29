@@ -31,7 +31,6 @@
 | `/help/<slug>/` | Help center (sidebar tree in `src/lib/guides.ts`, articles in `src/content/guides/`) with its own client-side search |
 | `/release/` | Release notes, pulled from [lumno-extension's GitHub Releases](https://github.com/kubai087/lumno-extension/releases) at build time |
 | `/privacy/` | Privacy policy (`src/content/privacy-policy*.md`) |
-| `/account/`, `/oauth/`, `/auth/` | Account sign-in pages backed by Supabase |
 | `/llms.txt`, `/llms-full.txt` | Summaries for answer engines |
 
 Every page is prerendered in Simplified Chinese (`/`) and nine more languages (`/en/`, `/zh-tw/`, `/ja/`, `/ko/`, `/de/`, `/fr/`, `/es/`, `/pt-br/`, `/ru/`). Production is plain static files on GitHub Pages; no server runs.
@@ -50,7 +49,7 @@ Most of the homepage is animation, and most of it follows a few rules: the serve
 | Wallpaper-adaptive clock ink | [`newtab/scene-clock-ink.ts`](src/components/home/newtab/scene-clock-ink.ts) | Samples the wallpaper behind the text, tints it toward the page, then holds a contrast floor. |
 | Selection toolbar to status pill | [`AiIntentDemo.tsx`](src/components/home/AiIntentDemo.tsx), [`ai-intent-demo.css`](src/components/home/ai-intent-demo.css) | A toolbar that folds into a pill, which travels into a new tab. |
 | Replay on hover | [`OpenSourceArt.tsx`](src/components/home/OpenSourceArt.tsx), [`home-phone.ts`](src/scripts/home-phone.ts) | Plays once when seen; hover replays by remounting the animated part. Phones replay on re-entry or tap. |
-| Review marquee | [`ChromeReviewMarquee.astro`](src/components/home/ChromeReviewMarquee.astro) | CSS-only lanes over a dithered painting that turn into a hand-swiped row on phones. |
+| Review marquee | [`ChromeReviewMarquee.astro`](src/components/home/ChromeReviewMarquee.astro) | CSS-only lanes that turn into a hand-swiped row on phones. |
 | Snap carousel | [`newtab/NewTabCarousel.astro`](src/components/home/newtab/NewTabCarousel.astro) | Scroll snap aligned to the content column, cards fading outside it, and arrow clicks that count from where a smooth scroll is heading. |
 | Sliding tab indicator | [`extension-settings/tabs-indicator.ts`](src/components/extension-settings/tabs-indicator.ts) | One block slides under the active tab, measured from real boxes so an ancestor's scale doesn't leave it a pixel off. |
 | Continuous corners | [`public/continuous-corners.css`](public/continuous-corners.css) | Squircle corners through the CSS `corner-shape` API, with plain `border-radius` as the fallback. |
@@ -82,7 +81,7 @@ npm run dev        # http://localhost:4321
 | `npm test` | Node test runner (`tests/*.test.mjs`) |
 | `npm run search-eval` | Help search evaluation with per-query output |
 
-The site builds without any configuration. To turn on analytics, webmaster verification, sign-in or a different release source, copy [`.env.example`](.env.example) to `.env`; every variable there is optional and explained inline.
+The site builds without any configuration. To turn on analytics, webmaster verification or a different release source, copy [`.env.example`](.env.example) to `.env`; every variable there is optional and explained inline.
 
 Building `/release/` calls the GitHub API. Without a token you share the anonymous rate limit; set `GITHUB_RELEASES_TOKEN` if builds start failing on it.
 
@@ -91,7 +90,7 @@ Building `/release/` calls the GitHub API. Without a token you share the anonymo
 ```text
 src/
   pages/            Routes; [locale]/ mirrors every page for the nine prefixed languages
-  layouts/          SitePage (release, privacy), AuthLayout (account pages)
+  layouts/          SitePage (release, privacy), PlainLayout (404)
   components/
     home/           Homepage sections and demos
     guides/         Help center shell and article rendering

@@ -8,10 +8,10 @@ Include what you found, the affected page or file, steps to reproduce, and the i
 
 ## Scope
 
-In scope: this website's code, including the account sign-in, OAuth consent and callback pages (`src/pages/account/`, `src/pages/oauth/`, `src/pages/auth/`), the build scripts and the deploy workflow.
+In scope: this website's code, the build scripts and the deploy workflow.
 
 Out of scope here:
 
 - The Lumno extension. Report those through [lumno-extension's security reporting](https://github.com/kubai087/lumno-extension/security).
-- Values that are public by design: the Supabase project URL and publishable key, the reCAPTCHA site key, the IndexNow key file, and store extension IDs. They ship to every browser.
-- Issues in third-party services (GitHub Pages, Supabase, Google) unless this site's configuration causes them.
+- Values that are public by design: the IndexNow key file and store extension IDs. They ship to every browser.
+- Issues in third-party services (GitHub Pages, Google) unless this site's configuration causes them.

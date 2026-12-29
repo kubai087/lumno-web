@@ -27,6 +27,7 @@ import ebGaramondLatin600 from "@fontsource/eb-garamond/files/eb-garamond-latin-
 import "@fontsource/cormorant-garamond/600-italic.css";
 import cormorantGaramondLatin600Italic from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2?url";
 import "../styles/globals.css";
+import "../styles/kubai-icons.css";
 import "../styles/home.css";
 import "../styles/site.css";
 import "../styles/locale-fonts.css";
@@ -518,7 +519,7 @@ import LanguageHint from "../components/LanguageHint.astro";
       <CommandBarSection content={content.commandBar} locale={uiLocale} />
 
       <section id="ai-intent" class="home-section ai-intent-section" aria-labelledby="ai-intent-title">
-        <header class="home-section__head home-section__head--start ai-intent-copy">
+        <header class="home-section__head ai-intent-copy">
           <h2 id="ai-intent-title" class="home-h2" data-reveal="text"><TitlePair title={content.aiIntent.title} /></h2>
           <p class="home-lead" data-reveal="text"><CopyLines text={content.aiIntent.description} /></p>
         </header>
@@ -712,8 +713,8 @@ import LanguageHint from "../components/LanguageHint.astro";
         margin: 0 auto var(--home-eyebrow-gap);
         padding: 5px 12px 5px 10px;
         border-radius: var(--home-radius-pill);
-        background: rgba(255, 255, 255, 0.72);
-        box-shadow: inset 0 0 0 1px var(--home-hairline), var(--home-shadow-chip);
+        background: #fff;
+        box-shadow: var(--home-shadow-control);
         color: var(--home-ink-soft);
         font-size: 13px;
         font-weight: 500;
@@ -727,7 +728,7 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       .hero-open-source:hover {
         color: var(--home-ink);
-        background-color: #fff;
+        background-color: var(--home-paper);
       }
 
       .hero-open-source:focus-visible {
@@ -784,7 +785,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         font-size: clamp(36px, 3.6vw, 48px);
         line-height: 1.2;
         letter-spacing: -0.045em;
-        font-weight: 620;
+        font-weight: 600;
       }
 
       /* Same tracking as .home-h2 on CJK pages: the Latin value crowds Han characters. */
@@ -802,15 +803,11 @@ import LanguageHint from "../components/LanguageHint.astro";
       .hero-title-line {
         display: block;
         padding-block: 0.1em;
-        font-weight: 620;
+        font-weight: 600;
       }
 
       .hero-title-segment {
-        background: linear-gradient(180deg, #3a342b 0%, #5a5247 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        -webkit-text-fill-color: transparent;
+        color: var(--home-ink);
       }
 
       .hero-title-has-break .hero-title-line {
@@ -849,7 +846,7 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       /*
        * Editorial slogan for alphabetic languages (Figma P1): EB Garamond roman
-       * lead + Cormorant Garamond italic gradient accent. On wide screens it
+       * lead + Cormorant Garamond italic accent in a lighter ink. On wide screens it
        * reads on one line, closed by the app icon as the Chinese title is; it
        * wraps into two lines where it can't fit (phones, the longer French).
        * The title may run wider than the copy column below it.
@@ -881,8 +878,8 @@ import LanguageHint from "../components/LanguageHint.astro";
       }
 
       /*
-       * The -5% tracking pulls the clipped gradient box in past the last glyph
-       * (the comma); pad the box out and cancel it with negative margins.
+       * The -5% tracking pulls the box in past the last glyph (the comma); pad
+       * it out and cancel it with negative margins.
        */
       .hero-title-serif .hero-title-segment {
         padding: 0.1em 0.12em 0.2em 0.04em;
@@ -910,12 +907,12 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       .hero-title-serif-accent .hero-title-segment {
         /*
-         * Italic overhang and tall ascenders: grow the clipped gradient box so
-         * the leaning "d" isn't cut; the negative margin keeps the line centred.
+         * Italic overhang and tall ascenders: pad the box around
+         * the leaning "d"; the negative margin keeps the line centred.
          */
         padding: 0.2em 0.2em 0.1em 0.04em;
         margin-right: -0.08em;
-        background-image: linear-gradient(180deg, #4f4839 0%, #8a7f68 60%, #b2a68d 100%);
+        color: var(--home-ink-soft);
       }
 
       .hero-title-app-icon svg {
@@ -1059,11 +1056,10 @@ import LanguageHint from "../components/LanguageHint.astro";
       }
 
       /*
-       * The paintings behind sections further down wait for the intro to end: while the
-       * page is hidden they would only take bandwidth from the hero's own painting.
+       * The painting further down waits for the intro to end: while the
+       * page is hidden it would only take bandwidth from the hero's own painting.
        */
-      html[data-home-intro-js] body:not([data-home-intro="complete"]) .ai-intent-demo__wallpaper,
-      html[data-home-intro-js] body:not([data-home-intro="complete"]) .chrome-review-marquee__dither {
+      html[data-home-intro-js] body:not([data-home-intro="complete"]) .ai-intent-demo__wallpaper {
         background-image: none;
       }
 
@@ -1081,7 +1077,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         min-height: 44px;
         padding: 8px 16px;
         font-size: 14px;
-        font-weight: 650;
+        font-weight: 500;
         line-height: 1.4;
         white-space: nowrap;
       }
@@ -1150,16 +1146,20 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       .home-h2.hero-parallax__title {
         max-width: 760px;
-        margin: 0 auto;
+        margin: 0;
+      }
+
+      .hero-parallax__title.hero-title-has-break .hero-title-line {
+        justify-content: flex-start;
       }
 
       .hero-parallax__description {
         max-width: 620px;
-        margin: var(--home-lead-gap) auto 0;
+        margin: var(--home-lead-gap) 0 0;
         color: var(--text-sub);
         font-size: clamp(16px, 1.3vw, 18px);
         line-height: 1.72;
-        text-wrap: balance;
+        text-wrap: pretty;
       }
 
       @media (max-width: 1080px) {
@@ -1341,10 +1341,8 @@ import LanguageHint from "../components/LanguageHint.astro";
         }
 
         .hero-parallax__description {
-          max-width: 330px;
           font-size: 15px;
           line-height: 1.7;
-          text-wrap: balance;
         }
 
         .hero-description .home-copy-line + .home-copy-line {

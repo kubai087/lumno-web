@@ -1,90 +1,32 @@
 ---
 /*
- * Icon chip for sheet cells, drawn as inline SVG so the glyph can be animated
- * line by line. The shapes are Remix Icon's own (v4.9.1, the same version as
- * the icon font), so at rest the chip looks exactly like the font glyph did.
- *
- * Two layers: the original filled outline, shown at rest, and the icon split
- * into its parts (home-cell-icon-parts.ts). On hover the fill steps aside,
- * each part makes its own entrance, and once the last one has settled the
- * fill takes over again.
+ * Icon chip for the small text cards (utilities): a Kubai line icon drawn at
+ * build time. Its strokes carry [data-motion="draw"], so when the cell plays
+ * (UtilitiesSection) they draw themselves one after another; solid parts pop
+ * in instead. At rest it is the plain icon.
  */
-import arrowLeftRightLine from "../../assets/home-icons/arrow-left-right-line.svg?raw";
-import cloudLine from "../../assets/home-icons/cloud-line.svg?raw";
-import eyeLine from "../../assets/home-icons/eye-line.svg?raw";
-import githubLine from "../../assets/home-icons/github-line.svg?raw";
-import pictureInPicture2Line from "../../assets/home-icons/picture-in-picture-2-line.svg?raw";
-import playList2Line from "../../assets/home-icons/play-list-2-line.svg?raw";
-import pushpinLine from "../../assets/home-icons/pushpin-line.svg?raw";
-import screenshot2Line from "../../assets/home-icons/screenshot-2-line.svg?raw";
-import shieldCheckLine from "../../assets/home-icons/shield-check-line.svg?raw";
-import toggleLine from "../../assets/home-icons/toggle-line.svg?raw";
-import translate2 from "../../assets/home-icons/translate-2.svg?raw";
-import { HOME_CELL_ICON_PARTS, type HomeCellIconPart } from "./home-cell-icon-parts";
-
-const ICONS = {
-  "arrow-left-right-line": arrowLeftRightLine,
-  "cloud-line": cloudLine,
-  "eye-line": eyeLine,
-  "github-line": githubLine,
-  "picture-in-picture-2-line": pictureInPicture2Line,
-  "play-list-2-line": playList2Line,
-  "pushpin-line": pushpinLine,
-  "screenshot-2-line": screenshot2Line,
-  "shield-check-line": shieldCheckLine,
-  "toggle-line": toggleLine,
-  "translate-2": translate2,
-};
-
-export type HomeCellIconName = keyof typeof ICONS;
+import { drawKubaiIcon } from "../../../scripts/generate-kubai-icons.mjs";
 
 interface Props {
-  name: HomeCellIconName;
+  /** A Kubai Icons line icon: https://icons.kubai.design/icons/?style=line */
+  name: string;
 }
 
+const STEP = 130;
+const DURATION = 420;
+
 const { name } = Astro.props;
-const d = ICONS[name].match(/\sd="([^"]+)"/)?.[1];
-if (!d) throw new Error(`HomeCellIcon: no path data in ${name}.svg`);
-
-const parts: HomeCellIconPart[] = HOME_CELL_ICON_PARTS[name];
-const handoff = Math.max(...parts.map(({ motion }) => motion.at + motion.dur));
-
-// Motion parameters become custom properties; lengths are grid units, which
-// CSS reads as px inside the SVG's user space.
-const motionStyle = ({ motion }: HomeCellIconPart) => {
-  const vars = [`--at: ${motion.at}ms`, `--dur: ${motion.dur}ms`];
-  if (motion.type === "pop" && motion.peak) vars.push(`--peak: ${motion.peak}`);
-  if (motion.type === "slide") vars.push(`--dx: ${motion.from[0]}px`, `--dy: ${motion.from[1]}px`);
-  if (motion.type === "swing" || motion.type === "wag") vars.push(`--rotate: ${motion.rotate}deg`);
-  const origin = "origin" in motion ? motion.origin : undefined;
-  if (origin) vars.push("transform-box: view-box", `transform-origin: ${origin[0]}px ${origin[1]}px`);
-  return vars.join("; ");
-};
+const svg: string = await drawKubaiIcon(name);
+let part = 0;
+const paths = svg
+  .replace(/^<svg[^>]*>|<\/svg>$/g, "")
+  .replace(/<path /g, "<path data-part ")
+  .replace(/<path data-part ([^>]*?)\/>/g, (_match: string, attributes: string) => {
+    const drawn = attributes.includes("stroke=");
+    return `<path data-motion="${drawn ? "draw" : "pop"}"${drawn ? ' pathLength="1"' : ""} style="--at: ${part++ * STEP}ms; --dur: ${DURATION}ms" ${attributes}/>`;
+  });
 ---
 
 <span class="home-cell__icon" aria-hidden="true">
-  <svg
-    viewBox="0 0 24 24"
-    width="17"
-    height="17"
-    focusable="false"
-    shape-rendering="geometricPrecision"
-    style={`--handoff: ${handoff}ms`}
-  >
-    <path class="home-cell__icon-fill" d={d} />
-    <g class="home-cell__icon-trace">
-      {parts.map((part) => (
-        <path
-          d={part.d}
-          data-motion={part.motion.type}
-          pathLength={part.motion.type === "draw" ? "1" : undefined}
-          stroke-width={part.width ?? 2}
-          stroke-linejoin={part.join ?? "round"}
-          stroke-linecap={part.cap ?? "butt"}
-          stroke-miterlimit={part.miterLimit?.toString()}
-          style={motionStyle(part)}
-        />
-      ))}
-    </g>
-  </svg>
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" focusable="false" set:html={paths} />
 </span>

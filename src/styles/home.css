@@ -58,8 +58,9 @@
   --home-actions-gap: 28px;
   --home-control-gap: var(--home-space-3);
 
-  --home-ink: #2f2a22;
-  --home-ink-soft: #5a5247;
+  /* One ink for the whole site: the same two values as the body copy (site.css). */
+  --home-ink: #15171a;
+  --home-ink-soft: #626870;
   --home-olive: #6d7f63;
   --home-olive-soft: #eef2ea;
   --home-card: #ffffff;
@@ -68,7 +69,7 @@
   /*
    * Radius. The bigger the object, the rounder its corner, and anything
    * nested flush in a card stays concentric with it:
-   *   xl     cards and full-width panels (feature cards, sheets, media)
+   *   xl     cards and full-width panels (feature cards, media)
    *   inner  a panel inset in a card: xl minus the inset, so the gap between
    *          the two curves is even all the way round
    *   lg     small cards on a panel and list rows (reviews, FAQ rows)
@@ -90,36 +91,32 @@
    * Layers. Only page-level stacking lives here; components that isolate
    * themselves count 0, 1, 2… inside their own context.
    *   content  sections and hero copy that must ride over the parallax
-   *   frame    the hairline drawn over a media panel's picture
    *   intro    the hero demo while it flies in full screen
    *   nav      the top bar and its menus
    */
   --home-z-content: 2;
-  --home-z-frame: 10;
   --home-z-intro: 40;
   --home-z-nav: 50;
 
   /*
-   * Surface system. Every hairline and shadow is the same cool ink at a
-   * different strength. Framed surfaces come in two fills with one edge and
-   * one lift: paper cards (grey, hairline ring) for demos and text, media
-   * (pictures, flat inset hairline) for wallpapers and screenshots. White
-   * controls (tags, pills, arrows, secondary buttons) are pills with the
-   * control hairline and the chip shadow.
+   * Surface system: a little depth, one level at a time. There is one card
+   * (.home-card): a pale grey lifted off the page by a faint outline and a tight
+   * shadow (a few px of blur, never a wide glow), for demos, text and lists alike. Pictures (.home-media) take the
+   * same edge (--home-shadow-raised), and so do the page's white controls, at
+   * their own size (--home-shadow-control). Inside a card nothing is outlined
+   * again: chips and windows are white with a shadow only. Hairlines divide
+   * rows (the FAQ, the footer). Drawings of the extension keep its own borders.
    */
   --home-edge: 32, 38, 46;
-  --home-paper: #f3f4f6;
-  --home-hairline-control: rgba(var(--home-edge), 0.1);
-  /*
-   * One hairline strength on every side: a directional ring reads as an edge
-   * that fades in and out. The glow is a white rim all the way round, so the
-   * hairline gets the same backing on every side instead of only along the top.
-   */
+  --home-paper: #f7f8f9;
+  --home-paper-hover: #f1f2f4;
   --home-hairline: rgba(var(--home-edge), 0.1);
-  --home-ring: linear-gradient(var(--home-hairline), var(--home-hairline));
-  --home-highlight: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
-  --home-media-ring: inset 0 0 0 1px var(--home-hairline);
-  --home-shadow-chip: 0 1px 2px rgba(var(--home-edge), 0.05);
+  --home-shadow-raised:
+    0 0 0 1px rgba(var(--home-edge), 0.05),
+    0 1px 2px rgba(var(--home-edge), 0.05);
+  --home-shadow-control: 0 0 0 1px rgba(var(--home-edge), 0.07), 0 1px 2px rgba(var(--home-edge), 0.05);
+  --home-shadow-chip: 0 1px 2px rgba(var(--home-edge), 0.07);
+  --home-shadow-window: 0 1px 2px rgba(var(--home-edge), 0.07), 0 2px 6px -1px rgba(var(--home-edge), 0.07);
 
   /*
    * Extension UI scale. Illustrations draw the extension at its real sizes
@@ -134,10 +131,14 @@
   --home-ui-panel-max: 440px;
 
   /*
-   * Type ladder. Three heading levels, one body size:
+   * Type ladder. Three weights only: 400 for reading copy, 500 for controls,
+   * labels and links, 600 for headings. PingFang SC has no cut above 600 and
+   * rounds 550 up to it, so anything in between looks the same in Chinese
+   * (tests/typography.test.mjs keeps the site to these three).
+   * Three heading levels, one body size:
    *   section  eyebrow + .home-h2 + .home-lead (a page-level claim)
-   *   part     .home-part-head: claim in ink, the explanation in grey at the
-   *            same size, for a group of cards inside a section
+   *   part     .home-part-head: claim in ink, the explanation in regular grey
+   *            at the same size, for a group of cards inside a section
    *   card     title-lg on feature cards, title-md on carousel cards,
    *            title-sm on text-only cells and FAQ rows; body under all of them
    */
@@ -148,30 +149,12 @@
   --home-body: 15px;
   --home-body-leading: 1.65;
   --home-title-gap: var(--home-space-2);
-  /* Contact, a faint all-round ambient, then a soft lift: the sides and top get some depth, not just the bottom. */
+  /* Popovers and sheets that float over the page. */
   --home-shadow-card:
     0 1px 2px rgba(var(--home-edge), 0.04),
     0 2px 8px -2px rgba(var(--home-edge), 0.04),
     0 14px 32px -16px rgba(var(--home-edge), 0.14);
-  --home-shadow-card-hover:
-    0 1px 2px rgba(var(--home-edge), 0.05),
-    0 4px 12px -4px rgba(var(--home-edge), 0.06),
-    0 24px 48px -22px rgba(var(--home-edge), 0.22);
-  /*
-   * The card lift, tightened for lit cards (.home-lit): a crisper contact line
-   * and a shorter, smaller lift, so a dithered tray sits on the page with a
-   * defined edge rather than in a wide haze.
-   */
-  --home-shadow-lit:
-    0 1px 1px rgba(var(--home-edge), 0.06),
-    0 2px 5px -1px rgba(var(--home-edge), 0.05),
-    0 10px 18px -10px rgba(var(--home-edge), 0.12);
-  --home-shadow-lit-hover:
-    0 1px 2px rgba(var(--home-edge), 0.06),
-    0 3px 8px -2px rgba(var(--home-edge), 0.06),
-    0 16px 26px -14px rgba(var(--home-edge), 0.18);
   --home-select-ink: #1f5fbf;
-  --home-heading-gradient: linear-gradient(180deg, #2f2a22 0%, #5a5247 100%);
 }
 
 .home-section {
@@ -180,15 +163,10 @@
   padding-block: var(--home-section-space);
 }
 
+/* Section headings share the page's left edge; only the hero and the closing panel are centred. */
 .home-section__head {
   max-width: 720px;
-  margin: 0 auto var(--home-head-gap);
-  text-align: center;
-}
-
-.home-section__head--start {
-  margin-inline: 0;
-  text-align: left;
+  margin: 0 0 var(--home-head-gap);
 }
 
 .home-eyebrow {
@@ -228,7 +206,7 @@ html[data-platform="other"] [data-key-mac] {
   margin: 0;
   color: var(--home-ink);
   font-size: clamp(32px, 3.6vw, 48px);
-  font-weight: 620;
+  font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -303,29 +281,13 @@ html[data-platform="other"] [data-key-mac] {
   }
 }
 
-.home-h2 > span {
-  background: var(--home-heading-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
 .home-lead {
-  margin: var(--home-lead-gap) auto 0;
+  margin: var(--home-lead-gap) 0 0;
   max-width: 780px;
   color: var(--text-sub, #626870);
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.72;
   text-wrap: pretty;
-}
-
-.home-section__head:not(.home-section__head--start) .home-lead {
-  text-wrap: balance;
-}
-
-.home-section__head--start .home-lead {
-  margin-inline: 0;
 }
 
 .home-kbd {
@@ -342,7 +304,7 @@ html[data-platform="other"] [data-key-mac] {
   color: var(--home-ink);
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 0.82em;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -356,28 +318,10 @@ html[data-platform="other"] [data-key-mac] {
   display: block;
 }
 
-/*
- * Tight tracking pulls the clipped gradient box in past the last glyph (a
- * trailing comma); pad it out and cancel the padding with negative margins.
- */
-.home-h2 > .home-title-lead {
-  margin: -0.1em -0.12em -0.2em -0.04em;
-  padding: 0.1em 0.12em 0.2em 0.04em;
-}
-
 .home-h2 > .home-title-accent {
-  /*
-   * Italic overhang and tall ascenders: grow the clipped gradient box so the
-   * leaning glyphs aren't cut; the negative margins keep the layout (and pull
-   * the accent up under the lead).
-   */
-  margin: -0.3em -0.2em -0.2em -0.04em;
-  padding: 0.2em 0.2em 0.2em 0.04em;
-  background: linear-gradient(180deg, #4f4839 0%, #8a7f68 60%, #b2a68d 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  /* Pull the accent up under the lead. */
+  margin: -0.1em 0 0;
+  color: var(--home-ink-soft);
   font-family: "Cormorant Garamond", "EB Garamond", "Iowan Old Style", Georgia, serif;
   /* Cormorant's small x-height needs a larger size to balance the roman lead. */
   font-size: 1.24em;
@@ -447,7 +391,7 @@ html[data-platform="other"] [data-key-mac] {
 .home-part-head__lead {
   margin: 0;
   font-size: var(--home-part-size);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -459,8 +403,7 @@ html[data-platform="other"] [data-key-mac] {
 
 .home-part-head__lead {
   color: var(--text-soft, #89919a);
-  /* PingFang has no weight between 500 and 600: anything in between renders as synthetic bold. */
-  font-weight: 500;
+  font-weight: 400;
 }
 
 [data-script="cjk"] .home-part-head__title,
@@ -470,102 +413,38 @@ html[data-platform="other"] [data-key-mac] {
   letter-spacing: 0;
 }
 
-/*
- * Hairline sheet: a paper card whose cells share 1px dividers, for text-only
- * lists (utilities, trust points). Same fill, ring and lift as the feature
- * cards, so the page has one kind of card rather than a grey one and a white one.
- */
-.home-sheet {
+/* The site's one card. Position, padding and layout belong to each component. */
+.home-card {
+  border-radius: var(--home-radius-xl);
+  background: var(--home-paper);
+  box-shadow: var(--home-shadow-raised), inset 0 1px 0 #fff;
+}
+
+/* A grid of small cards, each with an icon chip, a title and a line of text (utilities). */
+.home-cells {
   display: grid;
-  gap: 1px;
+  gap: var(--home-grid-gap);
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: var(--home-radius-xl);
-  background:
-    linear-gradient(var(--home-card-border), var(--home-card-border)) padding-box,
-    linear-gradient(var(--home-paper), var(--home-paper)) padding-box,
-    var(--home-ring) border-box;
-  box-shadow: var(--home-shadow-card);
   list-style: none;
 }
 
-.home-sheet > * {
+.home-cells > * {
   min-width: 0;
   padding: var(--home-card-pad);
-  background: var(--home-paper);
 }
 
 /*
- * Lit card: a grey tray lit from the top centre, a white bloom over a grey
- * that deepens toward the bottom, with a hairline ring. Its .home-lit__dither
- * child repaints that same light as a 2px ordered dither (scripts/card-dither.ts
- * computes these two layers, so keep them in step); until it paints, the
- * gradient here shows the same light. The card must be positioned, isolated
- * and have a 1px transparent border.
- */
-.home-lit {
-  background:
-    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 62%) padding-box,
-    linear-gradient(180deg, #f4f5f7 0%, #eceef1 100%) padding-box,
-    var(--home-ring) border-box;
-  box-shadow: var(--home-shadow-lit);
-}
-
-.home-lit__dither {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  /* The padding box's own curve, one ring width inside the card's. */
-  border-radius: calc(var(--home-radius-xl) - 1px);
-  pointer-events: none;
-}
-
-/*
- * A soft inner glow instead of a 1px white rim: light gathers just inside the
- * hairline and fades into the grain, a little brighter along the top where the
- * card is lit. No hard line, so there is no second curve to line up with the
- * card's corner. Drawn here because a card shadow would sit under the canvas.
- */
-.home-lit__dither::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 0 12px rgba(255, 255, 255, 0.55),
-    inset 0 6px 10px -6px rgba(255, 255, 255, 0.7);
-}
-
-.home-lit__dither canvas {
-  display: block;
-  image-rendering: pixelated;
-}
-
-/*
- * Media panel: a picture framed like a card (wallpaper panels, the hero, the
- * AI demo). The hairline sits on top of the image so pale edges still end
- * cleanly. The element must already be positioned.
+ * Media panel: a picture with the card's corners (wallpaper panels, the hero,
+ * the AI demo).
  */
 .home-media {
   border-radius: var(--home-radius-xl);
-  box-shadow: var(--home-shadow-card);
-}
-
-.home-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: var(--home-z-frame);
-  border-radius: inherit;
-  box-shadow: var(--home-media-ring);
-  pointer-events: none;
+  box-shadow: var(--home-shadow-raised);
 }
 
 /*
- * Text-only cell inside a sheet: icon chip, small title, body. The chip is
+ * Small text card: icon chip, small title, body. The chip is
  * the same white material as the feature cards' label pills, so everything
  * that sits on the grey paper is one kind of object.
  */
@@ -575,7 +454,6 @@ html[data-platform="other"] [data-key-mac] {
   place-items: center;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--home-hairline-control);
   border-radius: var(--home-radius-sm);
   background: #fff;
   /* The second shadow is the hover's, still clear: only its colour changes, since every softness on the way would be a separate GPU program. */
@@ -599,45 +477,21 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 /* Before a replay (UtilitiesSection) the glyph blurs away, so it restarts out of sight. */
-.home-sheet > li[data-rewind] .home-cell__icon svg {
+.home-cells > li[data-rewind] .home-cell__icon svg {
   filter: blur(2px);
   opacity: 0;
   transition-duration: 160ms;
 }
 
-.home-cell__icon-fill {
-  fill: currentColor;
-}
-
-/*
- * The icon's parts stay hidden until hover replays them. Width, joins and
- * caps are per-path attributes; each part's timing and motion parameters
- * arrive as custom properties (see HomeCellIcon.astro).
- */
-.home-cell__icon-trace {
-  opacity: 0;
-}
-
-.home-cell__icon-trace path {
-  fill: none;
-  stroke: currentColor;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.home-cell__icon-trace [data-motion="draw"] {
-  stroke-dasharray: 1 1;
-}
-
 /*
  * The cell is marked [data-played] once it has scrolled into view, and again
  * when the pointer enters it or keyboard focus reaches it (UtilitiesSection):
- * the glyph is rebuilt part by part, and when the last part has settled
- * (--handoff) the original fill takes over again. Under a pointer the chip
- * also grows from its corner (1.125 keeps it on whole pixels, 32px → 36px).
+ * the icon draws itself stroke by stroke. Each part's timing arrives as custom
+ * properties (HomeCellIcon.astro). Under a pointer the chip also grows from its
+ * corner (1.125 keeps it on whole pixels, 32px → 36px).
  */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-sheet > li:hover .home-cell__icon {
+  .home-cells > li:hover .home-cell__icon {
     transform: scale(1.125);
     color: var(--home-ink);
     box-shadow:
@@ -647,116 +501,41 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-sheet > li[data-played] .home-cell__icon-fill {
-    animation: home-cell-icon-handoff 160ms linear var(--handoff) reverse both;
+  .home-cells > li[data-played] .home-cell__icon [data-motion="draw"] {
+    animation: home-cell-icon-draw var(--dur) cubic-bezier(0.65, 0, 0.35, 1) var(--at) backwards;
   }
 
-  .home-sheet > li[data-played] .home-cell__icon-trace {
-    animation: home-cell-icon-handoff 160ms linear var(--handoff) both;
-  }
-
-  .home-sheet > li[data-played] .home-cell__icon-trace [data-motion="draw"] {
-    animation: home-cell-icon-draw var(--dur) cubic-bezier(0.65, 0, 0.35, 1) var(--at) both;
-  }
-
-  .home-sheet > li[data-played] .home-cell__icon-trace [data-motion="pop"] {
-    animation: home-cell-icon-pop var(--dur) cubic-bezier(0.22, 1, 0.36, 1) var(--at) both;
-  }
-
-  .home-sheet > li[data-played] .home-cell__icon-trace [data-motion="slide"] {
-    animation: home-cell-icon-slide var(--dur) cubic-bezier(0.34, 1.4, 0.64, 1) var(--at) both;
-  }
-
-  .home-sheet > li[data-played] .home-cell__icon-trace [data-motion="swing"] {
-    animation: home-cell-icon-swing var(--dur) cubic-bezier(0.34, 1.3, 0.64, 1) var(--at) both;
-  }
-
-  .home-sheet > li[data-played] .home-cell__icon-trace [data-motion="wag"] {
-    animation: home-cell-icon-wag var(--dur) ease-in-out var(--at) both;
+  .home-cells > li[data-played] .home-cell__icon [data-motion="pop"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: home-cell-icon-pop var(--dur) cubic-bezier(0.22, 1, 0.36, 1) var(--at) backwards;
   }
 }
 
+/* Paths are normalised to a length of 1. Round caps would leave a dot at the start, so it stays hidden until it moves. */
 @keyframes home-cell-icon-draw {
-  from {
+  0% {
+    opacity: 0;
+    stroke-dasharray: 1 1;
     stroke-dashoffset: 1;
   }
-  to {
+  1% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 1 1;
     stroke-dashoffset: 0;
   }
 }
 
 @keyframes home-cell-icon-pop {
-  0% {
+  from {
     opacity: 0;
     transform: scale(0);
   }
   55% {
     opacity: 1;
-    transform: scale(var(--peak, 1.2));
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes home-cell-icon-slide {
-  from {
-    opacity: 0;
-    transform: translate(var(--dx), var(--dy));
-  }
-  40% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes home-cell-icon-swing {
-  from {
-    opacity: 0;
-    transform: rotate(var(--rotate));
-  }
-  25% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes home-cell-icon-wag {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--rotate));
-  }
-  20% {
-    opacity: 1;
-  }
-  35% {
-    transform: rotate(calc(var(--rotate) * -0.55));
-  }
-  60% {
-    transform: rotate(calc(var(--rotate) * 0.3));
-  }
-  82% {
-    transform: rotate(calc(var(--rotate) * -0.12));
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes home-cell-icon-handoff {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
+    transform: scale(1.2);
   }
 }
 
@@ -764,7 +543,7 @@ html[data-platform="other"] [data-key-mac] {
   margin: 0;
   color: var(--home-ink);
   font-size: var(--home-title-sm);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
@@ -829,4 +608,21 @@ html[data-home-reveal] [data-reveal="text"][data-revealed="in"] {
     opacity: 0;
     translate: 0 18px;
   }
+}
+
+/* The kit's tabs and secondary buttons, as page controls. */
+body .lumno-settings-tabs {
+  --lumno-settings-tabs-border-width: 0px;
+}
+
+body .lumno-settings-button-secondary {
+  border-color: transparent;
+  background: #fff;
+  box-shadow: var(--home-shadow-control);
+}
+
+body .lumno-settings-button-secondary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--home-paper);
+  box-shadow: var(--home-shadow-control);
 }

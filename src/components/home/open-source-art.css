@@ -21,7 +21,6 @@
   gap: 14px;
   height: 34px;
   padding: 0 12px;
-  border-bottom: 1px solid rgba(var(--osa-edge), 0.08);
   background: #eef0f2;
 }
 
@@ -47,7 +46,7 @@
   overflow: hidden;
   color: #6b7280;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -73,7 +72,7 @@
   border-bottom: 1px solid rgba(var(--osa-edge), 0.06);
   color: #374151;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .osa-data li > i {
@@ -114,7 +113,7 @@
   padding-left: 12px;
   color: #6b7280;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   opacity: 0;
   translate: -4px 0;
@@ -203,7 +202,7 @@
   overflow: hidden;
   color: #374151;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 

@@ -31,7 +31,6 @@
 | `/help/<slug>/` | 帮助中心（目录在 `src/lib/guides.ts`，正文在 `src/content/guides/`），带站内搜索 |
 | `/release/` | 更新日志，构建时从 [lumno-extension 的 GitHub Releases](https://github.com/kubai087/lumno-extension/releases) 拉取 |
 | `/privacy/` | 隐私政策（`src/content/privacy-policy*.md`） |
-| `/account/`、`/oauth/`、`/auth/` | 基于 Supabase 的账号登录页 |
 | `/llms.txt`、`/llms-full.txt` | 给 AI 搜索引擎读的摘要 |
 
 所有页面都会预渲染简体中文（`/`）和另外九种语言（`/en/`、`/zh-tw/`、`/ja/`、`/ko/`、`/de/`、`/fr/`、`/es/`、`/pt-br/`、`/ru/`）。线上是 GitHub Pages 上的纯静态文件，不需要服务器。
@@ -50,7 +49,7 @@
 | 随壁纸自适应的时钟颜色 | [`newtab/scene-clock-ink.ts`](src/components/home/newtab/scene-clock-ink.ts) | 采样文字背后的壁纸颜色，向页面色调偏移，再保证最低对比度。 |
 | 划词工具栏折叠成状态胶囊 | [`AiIntentDemo.tsx`](src/components/home/AiIntentDemo.tsx)、[`ai-intent-demo.css`](src/components/home/ai-intent-demo.css) | 工具栏收拢成胶囊，再飞进新开的标签页。 |
 | 悬停重播 | [`OpenSourceArt.tsx`](src/components/home/OpenSourceArt.tsx)、[`home-phone.ts`](src/scripts/home-phone.ts) | 进入视口播放一次；悬停时重新挂载动画部分来重播。手机上改为重新进入视口或点击时重播。 |
-| 评价跑马灯 | [`ChromeReviewMarquee.astro`](src/components/home/ChromeReviewMarquee.astro) | 纯 CSS 的滚动轨道叠在抖色油画上；手机上改成手动滑动的一行卡片。 |
+| 评价跑马灯 | [`ChromeReviewMarquee.astro`](src/components/home/ChromeReviewMarquee.astro) | 纯 CSS 的滚动轨道；手机上改成手动滑动的一行卡片。 |
 | 吸附轮播 | [`newtab/NewTabCarousel.astro`](src/components/home/newtab/NewTabCarousel.astro) | 吸附点对齐内容栏，栏外的卡片淡出；连续点击箭头时从平滑滚动的目标位置继续计数。 |
 | 滑动的选项卡指示块 | [`extension-settings/tabs-indicator.ts`](src/components/extension-settings/tabs-indicator.ts) | 一个色块滑到当前选项卡下面；按真实盒子尺寸测量，父元素有缩放时也不会差一像素。 |
 | 连续曲率圆角 | [`public/continuous-corners.css`](public/continuous-corners.css) | 用 CSS `corner-shape` 实现超椭圆圆角，不支持的浏览器回退到普通 `border-radius`。 |
@@ -82,7 +81,7 @@ npm run dev        # http://localhost:4321
 | `npm test` | 运行 Node 测试（`tests/*.test.mjs`） |
 | `npm run search-eval` | 逐条输出帮助中心搜索评测结果 |
 
-不做任何配置也能构建。如果要开启统计、站长平台验证、账号登录或更换更新日志的数据源，把 [`.env.example`](.env.example) 复制为 `.env`；里面的变量都是可选的，每项都有说明。
+不做任何配置也能构建。如果要开启统计、站长平台验证或更换更新日志的数据源，把 [`.env.example`](.env.example) 复制为 `.env`；里面的变量都是可选的，每项都有说明。
 
 构建 `/release/` 时会调用 GitHub API。没有 token 时共用匿名额度；如果构建因此失败，设置 `GITHUB_RELEASES_TOKEN` 即可。
 
@@ -91,7 +90,7 @@ npm run dev        # http://localhost:4321
 ```text
 src/
   pages/            路由；[locale]/ 为九种带前缀的语言生成同样的页面
-  layouts/          SitePage（更新日志、隐私政策）、AuthLayout（账号页）
+  layouts/          SitePage（更新日志、隐私政策）、PlainLayout（404 页）
   components/
     home/           首页各区块与演示
     guides/         帮助中心框架与文章渲染

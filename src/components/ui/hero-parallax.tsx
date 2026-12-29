@@ -5,7 +5,7 @@ import { splitTitlePair } from "@/lib/title-pair";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "./dialog";
 import { ShortcutKeys } from "./shortcut-keys";
-import { XIcon } from "lucide-react";
+import { KubaiIcon } from "@/components/ui/KubaiIcon";
 
 /*
  * The new tab section's opening: a heading over a wall of new tab screenshots.
@@ -319,7 +319,7 @@ export function HeroParallax({
     >
       <div
         ref={copyRef}
-        className="hero-parallax__header relative -top-20 z-10 mx-auto w-full max-w-5xl px-4 py-20 text-center md:px-8 md:py-40"
+        className="hero-parallax__header relative -top-20 z-10 mx-auto w-[var(--home-column)] py-20 md:py-40"
         data-hero-parallax-copy
       >
         {eyebrow ? (
@@ -406,7 +406,7 @@ export function HeroParallax({
             className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-white/90 text-[#1f2624] shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-black/30"
             aria-label={closeLabel}
           >
-            <XIcon aria-hidden="true" className="size-4" />
+            <KubaiIcon name="x" aria-hidden="true" className="size-4" />
           </DialogClose>
         </DialogContent>
       </Dialog>

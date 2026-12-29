@@ -132,7 +132,10 @@ test("meta keywords stay in the page's language", () => {
 
 test("missing addresses get a localized 404 page that search engines skip", () => {
   const source = readSource("src/pages/404.astro");
-  assert.match(source, /<AuthLayout /); // noindex, nofollow
+  assert.match(source, /<PlainLayout /);
+  const layout = readSource("src/layouts/PlainLayout.astro");
+  assert.match(layout, /noindex, nofollow, noarchive/);
+  assert.doesNotMatch(layout, /SeoHead|googletagmanager|google-analytics|VibeLoft/i);
   assert.match(source, /segments\[segment\]/);
   assert.match(source, /GUIDE_LOCALES\.map/);
 });

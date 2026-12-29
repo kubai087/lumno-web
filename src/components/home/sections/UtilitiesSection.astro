@@ -2,7 +2,7 @@
 import type { HOME_CONTENT, HomeUtilityId } from "../../../lib/home-content";
 import { getGuidePath, type GuideSlug } from "../../../lib/guides";
 import type { SupportedLocale } from "../../../lib/locales";
-import HomeCellIcon, { type HomeCellIconName } from "../HomeCellIcon.astro";
+import HomeCellIcon from "../HomeCellIcon.astro";
 import UtilityArt from "../UtilityArt.astro";
 import TitlePair from "../TitlePair.astro";
 
@@ -15,15 +15,15 @@ interface Props {
 
 const { content, locale } = Astro.props;
 
-const UTILITY_ORDER: Array<{ id: HomeUtilityId; icon: HomeCellIconName }> = [
-  { id: "clip", icon: "screenshot-2-line" },
-  { id: "autoPip", icon: "picture-in-picture-2-line" },
-  { id: "linkPreview", icon: "eye-line" },
-  { id: "tabSwitcher", icon: "arrow-left-right-line" },
-  { id: "progress", icon: "play-list-2-line" },
-  { id: "sync", icon: "cloud-line" },
-  { id: "pinned", icon: "pushpin-line" },
-  { id: "languages", icon: "translate-2" },
+const UTILITY_ORDER: Array<{ id: HomeUtilityId; icon: string }> = [
+  { id: "clip", icon: "scan" },
+  { id: "autoPip", icon: "picture-in-picture" },
+  { id: "linkPreview", icon: "eye" },
+  { id: "tabSwitcher", icon: "arrow-left-right" },
+  { id: "progress", icon: "list-video" },
+  { id: "sync", icon: "cloud" },
+  { id: "pinned", icon: "pin" },
+  { id: "languages", icon: "languages" },
 ];
 
 // The help center section that explains each one; the titles link there.
@@ -56,11 +56,11 @@ const guideHref = (id: HomeUtilityId) => {
     <p class="home-lead" data-reveal="text">{content.description}</p>
   </header>
 
-  <ul class="home-sheet utilities__grid" data-reveal>
+  <ul class="home-cells utilities__grid" data-reveal>
     {UTILITY_ORDER.map(({ id, icon }) => {
       const href = guideHref(id);
       return (
-        <li>
+        <li class="home-card">
           <HomeCellIcon name={icon} />
           <h3 class="home-cell__title">
             {href ? (
@@ -197,9 +197,6 @@ const guideHref = (id: HomeUtilityId) => {
   /* Eight cells: four by two where each cell still has room for its art,
      otherwise two by four, so no row is left half empty. */
   .utilities__grid {
-    /* White cells, so the patterned art tiles read as panels set into them;
-       the sheet keeps its hairline ring and card shadow. */
-    --home-paper: var(--home-card);
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -212,16 +209,15 @@ const guideHref = (id: HomeUtilityId) => {
     transition: background-color 200ms ease;
   }
 
-  /* Under the pointer (or keyboard focus) the cell takes a faint grey tint,
-     and its art tile (UtilityArt) deepens with it so the two stay apart. */
+  /* Under the pointer (or keyboard focus) the card deepens a step. */
   @media (hover: hover) {
     .utilities__grid > li:hover {
-      background-color: color-mix(in srgb, rgb(var(--home-edge)) 2.5%, var(--home-card));
+      background-color: var(--home-paper-hover);
     }
   }
 
   .utilities__grid > li:has(.utilities__link:focus-visible) {
-    background-color: color-mix(in srgb, rgb(var(--home-edge)) 2.5%, var(--home-card));
+    background-color: var(--home-paper-hover);
   }
 
   .utilities__link {

@@ -85,11 +85,11 @@ test("testimonial marquee fills two continuous lanes with hover-intent pause and
   assert.doesNotMatch(source, /chrome-review-marquee__proof/);
   // A single store link sits in the header; cards themselves stay link-free.
   assert.match(source, /data-analytics-event="open_chrome_web_store_reviews"/);
-  assert.match(source, /src="\/assets\/lumno-newtab-monet-coastal-white\.webp"/);
-  assert.match(source, /<DitherShader[\s\S]*?className="chrome-review-marquee__dither"[\s\S]*?client:visible/);
-  assert.match(source, /chrome-review-marquee__header[\s\S]*?chrome-review-marquee__frame[\s\S]*?<DitherShader[\s\S]*?chrome-review-marquee__rows/);
+  // The reviews sit straight on the page, on the same card as every other section.
+  assert.doesNotMatch(source, /DitherShader|home-media/);
+  assert.match(source, /<article class="chrome-review-card home-card"/);
+  assert.match(source, /chrome-review-marquee__header[\s\S]*?chrome-review-marquee__frame[\s\S]*?chrome-review-marquee__rows/);
   assert.match(source, /\.chrome-review-marquee__frame \{[\s\S]*?width: var\(--home-column\);/);
-  assert.match(source, /overflow: hidden;[\s\S]*?border-radius: var\(--home-radius-xl\);[\s\S]*?background: #f7f8ef;/);
   assert.match(source, /font-size: 16px;[\s\S]*?font-weight: 400/);
   assert.match(source, /grid-template-columns: 32px minmax\(0, 1fr\)/);
   assert.match(source, /\.chrome-review-card__avatar \{[\s\S]*?width: 32px;[\s\S]*?height: 32px/);

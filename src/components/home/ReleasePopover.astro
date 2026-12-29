@@ -452,11 +452,19 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
 
   /*
    * Phones: the pill waits until the hero (whose scene switcher sits at the
-   * bottom of the first screen) has scrolled away.
+   * bottom of the first screen) has scrolled away, then sits centred along the
+   * bottom edge. Margins centre it: `translate` is what hides it.
    */
   @media (max-width: 760px) {
     .release-popover {
       --release-popover-inset: 12px;
+    }
+
+    .release-popover-trigger {
+      right: var(--removed-body-scroll-bar-size, 0px);
+      left: 0;
+      width: fit-content;
+      margin-inline: auto;
     }
 
     .release-popover[data-hero-visible] .release-popover-trigger {

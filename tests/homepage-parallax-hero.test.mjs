@@ -40,7 +40,7 @@ test("homepage second section opens with the tilted screenshot wall", () => {
   assert.match(pageSource, /eyebrow=\{content\.newTab\.eyebrow\}/);
   // Feature cards follow the wall inside the same section.
   assert.match(pageSource, /<HeroParallax[\s\S]*?<NewTabSection content=\{content\.newTab\} locale=\{uiLocale\} \/>[\s\S]*?<\/section>/);
-  assert.match(copySource, /title: "每次打开，都是一幅画"/);
+  assert.match(copySource, /title: "书签和常用网站，打开就有"/);
 
   // Rows: three of five on wide screens, a fourth reshuffled row on phones, each repeated
   // so its drift never runs out, with only one pass in the accessibility tree.

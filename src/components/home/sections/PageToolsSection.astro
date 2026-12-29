@@ -2,7 +2,6 @@
 import type { HOME_CONTENT } from "../../../lib/home-content";
 import type { SupportedLocale } from "../../../lib/locales";
 import { AiIntentDemo } from "../AiIntentDemo";
-import CopyLines from "../CopyLines.astro";
 import TitlePair from "../TitlePair.astro";
 import UtilityCells from "../UtilityCells.astro";
 
@@ -27,13 +26,12 @@ const { content, aiIntent, utilities, locale } = Astro.props;
   <header class="home-section__head">
     <p class="home-eyebrow" data-reveal="text">{content.eyebrow}</p>
     <h2 id="page-tools-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
-    <p class="home-lead" data-reveal="text">{content.description}</p>
   </header>
 
   <div id="ai-intent" class="ai-intent">
     <div class="ai-intent-copy">
       <h3 class="home-part-head__title" data-reveal="text"><TitlePair title={aiIntent.title} /></h3>
-      <p class="home-part-head__lead" data-reveal="text"><CopyLines text={aiIntent.description} /></p>
+      <p class="home-part-head__lead" data-reveal="text">{aiIntent.description}</p>
     </div>
     <div class="ai-intent-demo-slot" data-reveal="panel">
       <AiIntentDemo locale={locale} client:visible />

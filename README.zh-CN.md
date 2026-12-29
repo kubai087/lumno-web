@@ -49,7 +49,7 @@
 | 随壁纸自适应的时钟颜色 | [`newtab/scene-clock-ink.ts`](src/components/home/newtab/scene-clock-ink.ts) | 采样文字背后的壁纸颜色，向页面色调偏移，再保证最低对比度。 |
 | 划词工具栏折叠成状态胶囊 | [`AiIntentDemo.tsx`](src/components/home/AiIntentDemo.tsx)、[`ai-intent-demo.css`](src/components/home/ai-intent-demo.css) | 工具栏收拢成胶囊，再飞进新开的标签页。 |
 | 悬停重播 | [`OpenSourceArt.tsx`](src/components/home/OpenSourceArt.tsx)、[`home-phone.ts`](src/scripts/home-phone.ts) | 进入视口播放一次；悬停时重新挂载动画部分来重播。手机上改为重新进入视口或点击时重播。 |
-| 评价跑马灯 | [`ChromeReviewMarquee.astro`](src/components/home/ChromeReviewMarquee.astro) | 纯 CSS 的滚动轨道叠在抖色油画上；手机上改成手动滑动的一行卡片。 |
+| 评价跑马灯 | [`ChromeReviewMarquee.astro`](src/components/home/ChromeReviewMarquee.astro) | 纯 CSS 的滚动轨道；手机上改成手动滑动的一行卡片。 |
 | 吸附轮播 | [`newtab/NewTabCarousel.astro`](src/components/home/newtab/NewTabCarousel.astro) | 吸附点对齐内容栏，栏外的卡片淡出；连续点击箭头时从平滑滚动的目标位置继续计数。 |
 | 滑动的选项卡指示块 | [`extension-settings/tabs-indicator.ts`](src/components/extension-settings/tabs-indicator.ts) | 一个色块滑到当前选项卡下面；按真实盒子尺寸测量，父元素有缩放时也不会差一像素。 |
 | 连续曲率圆角 | [`public/continuous-corners.css`](public/continuous-corners.css) | 用 CSS `corner-shape` 实现超椭圆圆角，不支持的浏览器回退到普通 `border-radius`。 |

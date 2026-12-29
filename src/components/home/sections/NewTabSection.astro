@@ -31,7 +31,7 @@ const START_FILTER = "blocks";
 ---
 
 <!--
-  Same card language as the command bar section: a near-neutral grey card with a hairline
+  Same card language as the command bar section: a near-neutral grey card
   that is the same strength all round, the picture on top and the copy underneath.
   Switches use the extension's settings tabs (extension-settings/settings-kit.css).
 -->
@@ -214,6 +214,7 @@ const START_FILTER = "blocks";
     height: 340px;
     border-radius: var(--home-radius-xl);
     background: #e8eaee;
+    box-shadow: var(--home-shadow-raised);
   }
 
   .nt-screen img {
@@ -222,17 +223,6 @@ const START_FILTER = "blocks";
     height: 100%;
     object-fit: cover;
     -webkit-user-drag: none;
-  }
-
-  /* Hairline over the image, so light wallpapers keep an edge on the paper card. */
-  .nt-screen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    border-radius: inherit;
-    box-shadow: var(--home-media-ring);
-    pointer-events: none;
   }
 
   .nt-slide {
@@ -253,7 +243,6 @@ const START_FILTER = "blocks";
   }
 
   .nt-screen--lab {
-    box-shadow: var(--home-shadow-card);
     /* NewTabMock sizes itself against this width. */
     container-type: inline-size;
     height: auto;

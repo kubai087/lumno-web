@@ -319,7 +319,7 @@ export function HeroParallax({
     >
       <div
         ref={copyRef}
-        className="hero-parallax__header relative -top-20 z-10 mx-auto w-full max-w-5xl px-4 py-20 text-center md:px-8 md:py-40"
+        className="hero-parallax__header relative -top-20 z-10 mx-auto w-[var(--home-column)] py-20 md:py-40"
         data-hero-parallax-copy
       >
         {eyebrow ? (

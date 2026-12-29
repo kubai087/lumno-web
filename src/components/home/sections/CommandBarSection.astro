@@ -115,8 +115,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 
   <div class="bento">
     {/* ---------- Unified search: the lead card spans the sheet ---------- */}
-    <article class="bento-cell bento-cell--wide home-lit" data-reveal>
-      <div class="home-lit__dither" aria-hidden="true"><canvas></canvas></div>
+    <article class="bento-cell bento-cell--wide home-card" data-reveal>
       <div class="stage" data-bento-demo="search" aria-hidden="true">
         <div class="ov" data-rows="shown">
           <div class="ov-input">
@@ -156,8 +155,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     </article>
 
     {/* ---------- Site search ---------- */}
-    <article class="bento-cell home-lit" data-reveal>
-      <div class="home-lit__dither" aria-hidden="true"><canvas></canvas></div>
+    <article class="bento-cell home-card" data-reveal>
       <div class="stage" data-bento-demo="site" aria-hidden="true">
         <div class="ov" data-rows="shown" data-chip="shown" data-hint="hidden" style={themeStyle("gh")}>
           <div class="ov-input">
@@ -204,8 +202,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     </article>
 
     {/* ---------- Ask AI: the search-scope menu ---------- */}
-    <article class="bento-cell home-lit" data-reveal>
-      <div class="home-lit__dither" aria-hidden="true"><canvas></canvas></div>
+    <article class="bento-cell home-card" data-reveal>
       <div class="stage" data-bento-demo="ai" data-pick={ai.pick} aria-hidden="true">
         <div class="ov" data-view="rows" data-chip="shown" style={themeStyle(pickedProvider.key)}>
           <div class="ov-input">
@@ -266,33 +263,21 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
 </section>
 
 <style>
-  /*
-   * A wide lead card over two equal ones, each its own card with an even
-   * hairline. The stage is a dot grid that fades out around the illustration of the extension's real UI, and the copy sits
-   * underneath it.
-   *
-   * The card is a near-neutral grey a step below the white page, tinted the
-   * same faint cool as the extension's own greys (a warm tint reads as dirty
-   * yellow on the neutral page): it reads as a tray, and the white panel stays
-   * the brightest thing in it.
-   */
+  /* A wide lead card over two equal ones: the extension's real UI on top, the copy under it. */
   .bento {
-    --card-bg: var(--home-paper);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--home-grid-gap);
   }
 
-  /* Fill, ring, glow and lift come from .home-lit (styles/home.css). */
+  /* Fill and radius come from .home-card (styles/home.css). */
   .bento-cell {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
     /* The 1px ring is part of the inset, so copy lands --home-card-pad from the edge. */
-    padding: calc(var(--home-card-inset) - 1px) calc(var(--home-card-inset) - 1px) calc(var(--home-card-pad) - 1px);
-    border: 1px solid transparent;
-    border-radius: var(--home-radius-xl);
+    padding: var(--home-card-inset) var(--home-card-inset) var(--home-card-pad);
   }
 
   .bento-cell--wide {
@@ -312,14 +297,13 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     height: 28px;
     margin: 0 0 var(--home-space-3);
     padding: 0 11px 0 9px;
-    border: 1px solid var(--home-hairline-control);
     border-radius: var(--home-radius-pill);
     --lumno-corner-shape: round;
-    background: rgba(255, 255, 255, 0.78);
+    background: #fff;
     box-shadow: var(--home-shadow-chip);
     color: #4b5563;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
   }
 
@@ -332,7 +316,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     margin: 0;
     color: var(--home-ink);
     font-size: var(--home-title-lg);
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -379,8 +363,8 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.7),
-      0 2px 6px -1px rgba(15, 23, 42, 0.11),
-      0 20px 48px -8px rgba(15, 23, 42, 0.15);
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      0 3px 8px -2px rgba(15, 23, 42, 0.1);
     color: #111827;
     transform: translateX(-50%);
     transition:
@@ -992,7 +976,6 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
    * The server markup is the finished state, so reduced-motion and no-JS
    * visitors still see a complete illustration.
    */
-  import "../../../scripts/card-dither";
   import { isPhone } from "../../../scripts/home-phone";
 
   type Stage = HTMLElement;

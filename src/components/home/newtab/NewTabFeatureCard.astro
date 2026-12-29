@@ -28,16 +28,13 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
 ---
 
 <!--
-  One feature: title and copy over an animated illustration. The card is a
-  white shell with a thin rim around a near-white panel; the panel holds the
-  copy and clips the art. Every illustration sits in the same browser window,
-  inset from the panel's top and sides and running off its bottom, with the
-  extension's UI inside at its real size. Faint diagonal lines fill the panel
-  and fade in toward the window, so copy and art read as one surface. The
-  illustration plays once when first seen; hovering the card lifts it and
-  replays it.
+  One feature: title and copy over an animated illustration, on the site's
+  card. Every illustration sits in the same browser window, inset from the
+  card's sides and running off its bottom, with the extension's UI inside at
+  its real size. The illustration plays once when first seen; hovering the
+  card replays it.
 -->
-<article class="ntf" aria-labelledby={`ntf-title-${id}`}>
+<article class="ntf home-card" aria-labelledby={`ntf-title-${id}`}>
   <div class="ntf-panel">
     <h4 id={`ntf-title-${id}`}>{copy.title}</h4>
     <p class="ntf-text">{copy.description}</p>
@@ -77,31 +74,14 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
 </article>
 
 <style>
-  /*
-   * A white shell with a hairline ring and the card shadow, then the card
-   * inset, then the panel: a near-white fill with its own inner hairline.
-   * Lighter than the grey paper cards, so the window inside reads as the art.
-   * The 1px ring counts toward the inset, so the panel sits exactly
-   * --home-card-inset in and its corner is the concentric --home-radius-inner.
-   */
+  /* Fill, hairline and radius come from .home-card; the 1px hairline counts toward the padding. */
   .ntf {
     --edge: var(--home-edge);
-    --inset: var(--home-card-inset);
-    --pad: calc(var(--home-card-pad) - var(--inset));
+    --pad: var(--home-card-pad);
     position: relative;
     display: flex;
     width: 100%;
     box-sizing: border-box;
-    padding: calc(var(--inset) - 1px);
-    border: 1px solid transparent;
-    border-radius: var(--home-radius-xl);
-    background:
-      linear-gradient(#fff, #fff) padding-box,
-      var(--home-ring) border-box;
-    box-shadow: var(--home-shadow-card);
-    transition:
-      box-shadow 240ms ease,
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .ntf-panel {
@@ -112,29 +92,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    border-radius: var(--home-radius-inner);
-    background: linear-gradient(180deg, #fcfcfc 0%, #f8f8f9 100%);
-    box-shadow: inset 0 0 0 1px rgba(var(--edge), 0.07);
-  }
-
-  /* Dense, faint diagonal lines, absent behind the copy and full behind the window. */
-  .ntf-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: repeating-linear-gradient(-45deg, rgba(var(--edge), 0.06) 0 1px, transparent 1px 7px);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 18%, #000 62%);
-    mask-image: linear-gradient(to bottom, transparent 18%, #000 62%);
-    pointer-events: none;
-  }
-
-  /* Hover: the card lifts, a cue that the illustration replays. */
-  @media (hover: hover) {
-    .ntf:hover {
-      box-shadow: var(--home-shadow-card-hover);
-      transform: translateY(-3px);
-    }
+    border-radius: inherit;
   }
 
   h4 {
@@ -142,7 +100,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     padding: var(--pad) var(--pad) 0;
     color: var(--home-ink);
     font-size: var(--home-title-md);
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -193,9 +151,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     overflow: hidden;
     border-radius: var(--home-radius-md) var(--home-radius-md) 0 0;
     background: #fafafa;
-    box-shadow:
-      0 0 0 1px rgba(var(--edge), 0.12),
-      0 16px 40px -18px rgba(var(--edge), 0.32);
+    box-shadow: var(--home-shadow-window);
   }
 
   .ntf-chrome {
@@ -205,7 +161,6 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     align-items: center;
     justify-content: center;
     height: 34px;
-    border-bottom: 1px solid rgba(var(--edge), 0.08);
     background: #eef0f2;
   }
 
@@ -236,7 +191,6 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     padding: 0 8px;
     border-radius: var(--home-radius-xs);
     background: #fff;
-    box-shadow: 0 0 0 1px rgba(var(--edge), 0.08);
     color: rgba(var(--edge), 0.35);
     font-size: 11px;
   }
@@ -245,15 +199,5 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     position: relative;
     flex: 1;
     min-height: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ntf {
-      transition: none;
-    }
-
-    .ntf:hover {
-      transform: none;
-    }
   }
 </style>

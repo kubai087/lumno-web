@@ -200,7 +200,7 @@
   margin: 0;
   color: var(--lumno-panel-text);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -363,7 +363,7 @@
     0 2px 5px rgba(15, 23, 42, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     inset 0 -1px 0 rgba(0, 0, 0, 0.36);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lumno-settings-button-primary:hover:not(:disabled) {
@@ -807,7 +807,7 @@
   box-shadow: 0 4px 0 var(--lumno-key-shadow);
   color: #000;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
 }
@@ -829,7 +829,7 @@
   background: var(--lumno-control-bg);
   color: var(--lumno-panel-subtext);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lumno-settings-badge-accent {

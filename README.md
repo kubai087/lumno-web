@@ -49,7 +49,7 @@ Most of the homepage is animation, and most of it follows a few rules: the serve
 | Wallpaper-adaptive clock ink | [`newtab/scene-clock-ink.ts`](src/components/home/newtab/scene-clock-ink.ts) | Samples the wallpaper behind the text, tints it toward the page, then holds a contrast floor. |
 | Selection toolbar to status pill | [`AiIntentDemo.tsx`](src/components/home/AiIntentDemo.tsx), [`ai-intent-demo.css`](src/components/home/ai-intent-demo.css) | A toolbar that folds into a pill, which travels into a new tab. |
 | Replay on hover | [`OpenSourceArt.tsx`](src/components/home/OpenSourceArt.tsx), [`home-phone.ts`](src/scripts/home-phone.ts) | Plays once when seen; hover replays by remounting the animated part. Phones replay on re-entry or tap. |
-| Review marquee | [`ChromeReviewMarquee.astro`](src/components/home/ChromeReviewMarquee.astro) | CSS-only lanes over a dithered painting that turn into a hand-swiped row on phones. |
+| Review marquee | [`ChromeReviewMarquee.astro`](src/components/home/ChromeReviewMarquee.astro) | CSS-only lanes that turn into a hand-swiped row on phones. |
 | Snap carousel | [`newtab/NewTabCarousel.astro`](src/components/home/newtab/NewTabCarousel.astro) | Scroll snap aligned to the content column, cards fading outside it, and arrow clicks that count from where a smooth scroll is heading. |
 | Sliding tab indicator | [`extension-settings/tabs-indicator.ts`](src/components/extension-settings/tabs-indicator.ts) | One block slides under the active tab, measured from real boxes so an ancestor's scale doesn't leave it a pixel off. |
 | Continuous corners | [`public/continuous-corners.css`](public/continuous-corners.css) | Squircle corners through the CSS `corner-shape` API, with plain `border-radius` as the fallback. |

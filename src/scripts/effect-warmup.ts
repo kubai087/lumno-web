@@ -135,7 +135,7 @@ function croppedGlass(selector: string) {
 /** In page order, so a visitor who scrolls early has the nearest effects ready. */
 const SAMPLES: Array<() => HTMLElement | null> = [
   floatingHeader,
-  () => copyStyle(".bento-cell.home-lit"),
+  () => copyStyle(".bento-cell.home-card"),
   () => copyStyle(".bento-cell .ov"),
   () => copyStyle(".ai-intent-demo__window", { fullSize: true }),
   () => copyStyle(".ai-intent-demo__page", { fullSize: true }),

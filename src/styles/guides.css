@@ -452,7 +452,7 @@
   padding: 0 10px;
   color: var(--guide-ink);
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 24px;
 }
 
@@ -496,7 +496,7 @@
 .guide-nav a[aria-current="page"] {
   background: var(--guide-row-current);
   color: var(--guide-ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* A strip of a built-in wallpaper over the article and the outline. */
@@ -893,7 +893,7 @@
 .guide__pager-title {
   color: var(--guide-ink);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Outline: small grey links on a hairline; the section being read takes the accent. */
@@ -1076,7 +1076,7 @@
     overflow: hidden;
     min-width: 0;
     color: var(--guide-ink);
-    font-weight: 600;
+    font-weight: 500;
     text-overflow: ellipsis;
   }
 
@@ -1167,7 +1167,7 @@
   .guide-outline-sheet a[aria-current] {
     background: var(--guide-row-current);
     color: var(--guide-accent);
-    font-weight: 600;
+    font-weight: 500;
   }
 }
 

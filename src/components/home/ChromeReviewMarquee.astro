@@ -1,5 +1,4 @@
 ---
-import { DitherShader } from "./DitherShader";
 import TitlePair from "./TitlePair.astro";
 import type { ChromeStoreReview } from "../../lib/chrome-store-reviews";
 
@@ -83,13 +82,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     <h2 id="reviews-title" class="home-h2" data-reveal="text"><TitlePair title={title} /></h2>
   </header>
 
-  <div class="chrome-review-marquee__frame home-media" data-reveal>
-    <DitherShader
-      className="chrome-review-marquee__dither"
-      src="/assets/lumno-newtab-monet-coastal-white.webp"
-      client:visible
-    />
-
+  <div class="chrome-review-marquee__frame" data-reveal>
     <div class="chrome-review-marquee__rows" aria-label={ariaLabel}>
       {rows.map((row, rowIndex) => (
         <div class="chrome-review-marquee__lane" data-direction={rowIndex === 0 ? "left" : "right"}>
@@ -101,7 +94,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
                 aria-hidden={duplicate ? "true" : undefined}
               >
                 {row.map((review) => (
-                  <article class="chrome-review-card" role={duplicate ? undefined : "listitem"}>
+                  <article class="chrome-review-card home-card" role={duplicate ? undefined : "listitem"}>
                     <p class="chrome-review-card__quote">{quoteOpen}{review.review}{quoteClose}</p>
                     <div class="chrome-review-card__meta">
                       <span class="chrome-review-card__avatar" data-initial={Array.from(review.reviewerId)[0]?.toUpperCase()}>
@@ -246,49 +239,21 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
   }
 
   .chrome-review-marquee__frame {
-    position: relative;
-    isolation: isolate;
     width: var(--home-column);
     margin: 0 auto;
-    padding: var(--home-card-pad) 0;
-    overflow: hidden;
-    border-radius: var(--home-radius-xl);
-    background: #f7f8ef;
-    box-shadow: none;
-  }
-
-  .chrome-review-marquee__frame::after {
-    display: none;
-  }
-
-  :global(.chrome-review-marquee__dither) {
-    z-index: 0;
-    border-radius: inherit;
-    background: url("/assets/lumno-newtab-monet-coastal-white.webp") center / cover no-repeat;
-    pointer-events: none;
-  }
-
-  :global(.chrome-review-marquee__dither canvas) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    image-rendering: pixelated;
-  }
-
-  .chrome-review-marquee__rows {
-    position: relative;
-    z-index: 1;
+    overflow-x: clip;
   }
 
   .chrome-review-marquee__header {
-    width: min(calc(100% - var(--home-gutter) * 2), 720px);
+    width: var(--home-column);
+    max-width: none;
+    margin-inline: auto;
   }
 
   .chrome-review-marquee__sources {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: 6px 16px;
     margin-bottom: var(--home-eyebrow-gap);
   }
@@ -333,14 +298,14 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     gap: 3px;
     height: 22px;
     padding: 0 7px 0 6px;
-    border: 1px solid var(--home-card-border);
     border-radius: var(--home-radius-xs);
-    background: var(--home-card);
+    background: #fff;
+    box-shadow: var(--home-shadow-control);
     color: var(--home-ink);
     font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 13px;
     font-style: normal;
-    font-weight: 600;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
 
@@ -364,11 +329,11 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     gap: var(--home-grid-gap);
   }
 
-  /* The lane clips, so it pads out room for the cards' shadow and takes it back with a negative margin. */
   .chrome-review-marquee__lane {
     width: 100%;
-    margin-block: -12px;
-    padding-block: 12px;
+    /* Room for the cards' shadows, which the lane would otherwise clip. */
+    margin-block: -4px -28px;
+    padding-block: 4px 28px;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
     mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
@@ -413,18 +378,6 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     justify-content: space-between;
     gap: var(--home-space-5);
     border-radius: var(--home-radius-lg);
-    background: rgba(255, 255, 255, 0.94);
-    /*
-     * The painting behind is pale, so a white card alone melts into it: a
-     * hairline ends the edge, and a short lift (it has to fit the lane's
-     * padding) sets the card off the dither.
-     */
-    box-shadow:
-      inset 0 0 0 1px var(--home-hairline),
-      0 1px 2px rgba(var(--home-edge), 0.06),
-      0 6px 14px -6px rgba(var(--home-edge), 0.16);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
   }
 
   .chrome-review-card__quote {
@@ -457,14 +410,13 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     border-radius: 50%;
     --lumno-corner-shape: round;
     background: var(--home-olive-soft, #eef2ea);
-    box-shadow: inset 0 0 0 1px var(--home-card-border);
   }
 
   .chrome-review-card__avatar::before {
     content: attr(data-initial);
     color: var(--home-olive, #6d7f63);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .chrome-review-card__avatar img {
@@ -501,9 +453,8 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
   }
 
   /*
-   * Phones: two moving lanes over the dithered painting read as noise at this
-   * width, with every card cut by the edge. Instead the reviews sit in one
-   * row of plain white cards on the page, swiped by hand, the next card
+   * Phones: two moving lanes read as noise at this width, with every card cut
+   * by the edge. Instead the reviews sit in one row of cards on the page, swiped by hand, the next card
    * peeking in from the edge. The lanes, tracks and groups step aside
    * (display: contents) so the cards line up in the row; the marquee's
    * duplicate groups are dropped.
@@ -511,13 +462,6 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
   @media (max-width: 760px) {
     .chrome-review-marquee__frame {
       width: 100%;
-      padding: 0;
-      border-radius: 0;
-      background: none;
-    }
-
-    :global(.chrome-review-marquee__dither) {
-      display: none;
     }
 
     .chrome-review-marquee__rows {
@@ -551,11 +495,6 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
       min-height: 0;
       padding: var(--home-space-5);
       gap: var(--home-space-4);
-      border: 1px solid var(--home-card-border);
-      background: var(--home-card);
-      box-shadow: var(--home-shadow-card);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
       scroll-snap-align: start;
     }
 

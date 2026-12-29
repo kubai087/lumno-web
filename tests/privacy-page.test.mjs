@@ -35,7 +35,7 @@ test("privacy reads inside the help center in every language", () => {
   assert.match(source, /<Fragment set:html=\{policyHtml\} \/>/);
   // The old standalone layout is gone, and so is marketing chrome.
   assert.doesNotMatch(source, /class="doc"|doc__toc|<style/);
-  assert.doesNotMatch(source, /home-sheet|page-hero|home-h2|data-reveal|SettingsButton/);
+  assert.doesNotMatch(source, /home-cells|page-hero|home-h2|data-reveal|SettingsButton/);
   // Section anchors stay stable across languages.
   const sectionIds = contentSource.match(/export const PRIVACY_SECTION_IDS = \[([\s\S]*?)\] as const;/)?.[1];
   assert.equal((sectionIds.match(/"[a-z][a-z-]+"/g) || []).length, 15);

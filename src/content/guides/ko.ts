@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "Lumno는 무료인가요?", answer: "네. Lumno는 GPL-3.0 오픈소스이며 모든 기능을 무료로 사용할 수 있고, 계정을 만들 필요도 없습니다." },
         {
           question: "어떤 브라우저에서 사용할 수 있나요?",
-          answer: "Chrome, Edge, Dia, Brave, Arc, Vivaldi 등 Chromium 기반 브라우저와 Firefox, 그리고 Zen 같은 Firefox 기반 브라우저에서 사용할 수 있습니다. Safari는 지원하지 않습니다. 자세한 내용은 브라우저 호환성을 참고하세요.",
+          answer: "Chrome, Edge, Dia, Brave, Vivaldi 등 Chromium 기반 브라우저와 Firefox, 그리고 Zen 같은 Firefox 기반 브라우저에서 사용할 수 있습니다. Safari는 지원하지 않습니다. 자세한 내용은 브라우저 호환성을 참고하세요.",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "Lumno 설치하기: Chrome, Edge, Firefox | Lumno 도움말",
       pageDescription:
-        "Chrome 웹 스토어, Microsoft Edge 추가 기능, Firefox 부가 기능에서 Lumno를 설치하세요. Dia, Brave, Arc, Zen에서도 쓸 수 있고, 설치 후 바로 ⌘⇧K를 사용할 수 있습니다.",
+        "Chrome 웹 스토어, Microsoft Edge 추가 기능, Firefox 부가 기능에서 Lumno를 설치하세요. Dia, Brave, Zen에서도 쓸 수 있고, 설치 후 바로 ⌘⇧K를 사용할 수 있습니다.",
       keywords: ["Lumno 설치", "Lumno 크롬 웹 스토어", "Lumno Edge 추가 기능", "Lumno Firefox 부가 기능", "크롬 확장 프로그램 설치"],
       title: "Lumno 설치하기",
       navTitle: "Lumno 설치하기",
@@ -286,7 +286,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "브라우저 호환성: Chrome, Edge, Dia, Firefox, Safari | Lumno 도움말",
       pageDescription:
-        "Lumno는 Chrome, Edge, Brave, Arc 등에서 모든 기능이 작동합니다. Dia에서는 새 탭을 쓸 수 없고, Firefox는 일부 기능이 빠지며, Safari와 모바일은 지원하지 않습니다.",
+        "Lumno는 Chrome, Edge, Brave 등에서 모든 기능이 작동합니다. Dia에서는 새 탭을 쓸 수 없고, Firefox는 일부 기능이 빠지며, Safari와 모바일은 지원하지 않습니다.",
       keywords: ["Lumno 호환성", "Dia 확장 프로그램", "Edge 확장 프로그램", "Firefox 버전", "Chromium 확장"],
       title: "브라우저 호환성",
       navTitle: "브라우저 호환성",

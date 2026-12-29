@@ -4,7 +4,7 @@ Lumno est gratuit, ne demande aucune inscription et peut être utilisé dès l'i
 
 | Navigateur | Installer depuis |
 | --- | --- |
-| Chrome, Dia, Brave, [Arc](https://arc.net/), Vivaldi, Opera | [Chrome Web Store](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
+| Chrome, Dia, Brave, Vivaldi, Opera | [Chrome Web Store](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
 | Microsoft Edge | [Modules complémentaires Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/pfbklkaefmfamjpibfiapaiihlddhchc) |
 | Firefox, [Zen](https://zen-browser.app/), LibreWolf, Floorp | [Modules complémentaires Firefox](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/) |
 

@@ -4,7 +4,7 @@ Lumno бесплатный, не требует регистрации и гот
 
 | Браузер | Где установить |
 | --- | --- |
-| Chrome, Dia, Brave, [Arc](https://arc.net/), Vivaldi, Opera | [Интернет-магазин Chrome](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
+| Chrome, Dia, Brave, Vivaldi, Opera | [Интернет-магазин Chrome](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
 | Microsoft Edge | [Надстройки Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/pfbklkaefmfamjpibfiapaiihlddhchc) |
 | Firefox, [Zen](https://zen-browser.app/), LibreWolf, Floorp | [Дополнения Firefox](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/) |
 

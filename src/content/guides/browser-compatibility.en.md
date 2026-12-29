@@ -6,7 +6,7 @@ Lumno is built for Chromium browsers and also has a Firefox version. The table b
 | --- | --- | --- | --- |
 | Google Chrome | Yes | Yes | Chrome Web Store |
 | Microsoft Edge | Yes | Yes | Edge Add-ons |
-| Brave, [Arc](https://arc.net/), Vivaldi, Opera | Yes | Yes | Chrome Web Store |
+| Brave, Vivaldi, Opera | Yes | Yes | Chrome Web Store |
 | Dia | Yes | Not yet | Chrome Web Store |
 | Firefox, [Zen](https://zen-browser.app/) and others | Partly | Yes | Firefox Add-ons |
 | Safari | No | No | — |

@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "O Lumno é gratuito?", answer: "Sim. O Lumno é de código aberto sob a licença GPL-3.0, todos os recursos são gratuitos e você não precisa criar conta." },
         {
           question: "Em quais navegadores ele funciona?",
-          answer: "Chrome, Edge, Dia, Brave, Arc, Vivaldi e outros navegadores Chromium, além do Firefox e de navegadores baseados no Firefox, como o Zen. O Safari não é compatível. Veja Compatibilidade com navegadores.",
+          answer: "Chrome, Edge, Dia, Brave, Vivaldi e outros navegadores Chromium, além do Firefox e de navegadores baseados no Firefox, como o Zen. O Safari não é compatível. Veja Compatibilidade com navegadores.",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "Instale o Lumno no Chrome, Edge ou Firefox | Ajuda do Lumno",
       pageDescription:
-        "Instale o Lumno pela Chrome Web Store no Chrome, Dia, Brave ou Arc, pelos Complementos do Edge no Edge, ou pelos Complementos do Firefox no Firefox e no Zen.",
+        "Instale o Lumno pela Chrome Web Store no Chrome, Dia ou Brave, pelos Complementos do Edge no Edge, ou pelos Complementos do Firefox no Firefox e no Zen.",
       keywords: ["instalar Lumno", "Lumno Chrome Web Store", "Lumno Complementos do Edge", "Lumno Complementos do Firefox", "instalar extensão do Chrome"],
       title: "Instalar o Lumno",
       navTitle: "Instalar o Lumno",
@@ -286,7 +286,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "Navegadores compatíveis: Chrome, Edge, Dia, Firefox | Ajuda do Lumno",
       pageDescription:
-        "O Lumno funciona por completo no Chrome, Edge, Brave, Arc, Vivaldi e outros Chromium. Sem nova guia no Dia, com lacunas no Firefox e sem Safari nem celular.",
+        "O Lumno funciona por completo no Chrome, Edge, Brave, Vivaldi e outros Chromium. Sem nova guia no Dia, com lacunas no Firefox e sem Safari nem celular.",
       keywords: ["compatibilidade do Lumno", "extensão para o Dia", "extensão para o Edge", "versão para Firefox", "extensão Chromium"],
       title: "Compatibilidade com navegadores",
       navTitle: "Compatibilidade com navegadores",

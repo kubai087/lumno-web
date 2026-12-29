@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "Lumno は無料ですか？", answer: "はい。GPL-3.0 のオープンソースで、すべての機能を無料で使えます。アカウント登録も不要です。" },
         {
           question: "どのブラウザで使用できますか？",
-          answer: "Chrome、Edge、Dia、Brave、Arc、Vivaldi など Chromium 系のブラウザと、Firefox や Zen などの Firefox 系ブラウザです。Safari には対応していません。詳しくは「ブラウザ互換性」を参照してください。",
+          answer: "Chrome、Edge、Dia、Brave、Vivaldi など Chromium 系のブラウザと、Firefox や Zen などの Firefox 系ブラウザです。Safari には対応していません。詳しくは「ブラウザ互換性」を参照してください。",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "Lumno のインストール方法：Chrome、Edge、Firefox｜Lumno ヘルプ",
       pageDescription:
-        "Lumno を Chrome ウェブストア、Microsoft Edge アドオン、Firefox アドオンからインストールする方法。Dia、Brave、Arc、Zen でも使えます。⌘⇧K ですぐに始められます。",
+        "Lumno を Chrome ウェブストア、Microsoft Edge アドオン、Firefox アドオンからインストールする方法。Dia、Brave、Zen でも使えます。⌘⇧K ですぐに始められます。",
       keywords: ["Lumno インストール", "Lumno Chrome ウェブストア", "Lumno Edge アドオン", "Lumno Firefox アドオン", "Chrome 拡張機能 インストール"],
       title: "Lumno をインストールする",
       navTitle: "インストール",
@@ -275,7 +275,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "ブラウザ互換性：Chrome、Edge、Dia、Brave、Firefox、Safari｜Lumno ヘルプ",
       pageDescription:
-        "Lumno は Chrome、Edge、Brave、Arc などですべての機能が使えます。Dia では新しいタブが使えず、Firefox 版は一部制限があります。Safari とスマートフォンは非対応です。",
+        "Lumno は Chrome、Edge、Brave などですべての機能が使えます。Dia では新しいタブが使えず、Firefox 版は一部制限があります。Safari とスマートフォンは非対応です。",
       keywords: ["Lumno 互換性", "Dia 拡張機能", "Edge 拡張機能", "Firefox 版", "Chromium 拡張機能"],
       title: "ブラウザ互換性",
       navTitle: "ブラウザ互換性",

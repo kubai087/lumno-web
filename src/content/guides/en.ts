@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "Is Lumno free?", answer: "Yes. Lumno is open source under GPL-3.0, every feature is free, and there is no account to create." },
         {
           question: "Which browsers does it work in?",
-          answer: "Chrome, Edge, Dia, Brave, Arc, Vivaldi and other Chromium browsers, plus Firefox and Firefox-based browsers like Zen. Safari is not supported. See Browser compatibility.",
+          answer: "Chrome, Edge, Dia, Brave, Vivaldi and other Chromium browsers, plus Firefox and Firefox-based browsers like Zen. Safari is not supported. See Browser compatibility.",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "Install Lumno on Chrome, Edge or Firefox | Lumno Help",
       pageDescription:
-        "Install Lumno from the Chrome Web Store for Chrome, Dia, Brave or Arc, from Edge Add-ons for Edge, or from Firefox Add-ons for Firefox and Zen.",
+        "Install Lumno from the Chrome Web Store for Chrome, Dia or Brave, from Edge Add-ons for Edge, or from Firefox Add-ons for Firefox and Zen.",
       keywords: ["install Lumno", "Lumno Chrome Web Store", "Lumno Edge Add-ons", "Lumno Firefox Add-ons", "install Chrome extension"],
       title: "Install Lumno",
       navTitle: "Install Lumno",
@@ -286,7 +286,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "Browser compatibility: Chrome, Edge, Dia, Firefox, Safari | Lumno Help",
       pageDescription:
-        "Lumno works fully in Chrome, Edge, Brave, Arc, Vivaldi and other Chromium browsers. Dia has no Lumno new tab, Firefox has a few gaps, no Safari or mobile.",
+        "Lumno works fully in Chrome, Edge, Brave, Vivaldi and other Chromium browsers. Dia has no Lumno new tab, Firefox has a few gaps, no Safari or mobile.",
       keywords: ["Lumno compatibility", "Dia extension", "Edge extension", "Firefox version", "Chromium extension"],
       title: "Browser compatibility",
       navTitle: "Browser compatibility",

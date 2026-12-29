@@ -6,7 +6,7 @@ Lumno は Chromium 系ブラウザ向けに開発されており、Firefox 版�
 | --- | --- | --- | --- |
 | Google Chrome | 対応 | 対応 | Chrome ウェブストア |
 | Microsoft Edge | 対応 | 対応 | Edge アドオン |
-| Brave、[Arc](https://arc.net/)、Vivaldi、Opera | 対応 | 対応 | Chrome ウェブストア |
+| Brave、Vivaldi、Opera | 対応 | 対応 | Chrome ウェブストア |
 | Dia | 対応 | 未対応 | Chrome ウェブストア |
 | Firefox、[Zen](https://zen-browser.app/) など | 一部対応 | 対応 | Firefox アドオン |
 | Safari | 非対応 | 非対応 | — |

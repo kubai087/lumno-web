@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "Lumno est-il gratuit ?", answer: "Oui. Lumno est open source sous licence GPL-3.0, toutes ses fonctions sont gratuites et aucun compte n'est nécessaire." },
         {
           question: "Dans quels navigateurs fonctionne-t-il ?",
-          answer: "Chrome, Edge, Dia, Brave, Arc, Vivaldi et les autres navigateurs Chromium, ainsi que Firefox et les navigateurs basés sur Firefox comme Zen. Safari n'est pas pris en charge. Voir Compatibilité des navigateurs.",
+          answer: "Chrome, Edge, Dia, Brave, Vivaldi et les autres navigateurs Chromium, ainsi que Firefox et les navigateurs basés sur Firefox comme Zen. Safari n'est pas pris en charge. Voir Compatibilité des navigateurs.",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "Installer Lumno sur Chrome, Edge ou Firefox | Aide Lumno",
       pageDescription:
-        "Installez Lumno depuis le Chrome Web Store dans Chrome, Dia, Brave ou Arc, depuis les modules Edge dans Edge, ou les modules Firefox dans Firefox et Zen.",
+        "Installez Lumno depuis le Chrome Web Store dans Chrome, Dia ou Brave, depuis les modules Edge dans Edge, ou les modules Firefox dans Firefox et Zen.",
       keywords: ["installer Lumno", "Lumno Chrome Web Store", "Lumno modules Edge", "Lumno modules complémentaires Firefox", "installer une extension Chrome"],
       title: "Installer Lumno",
       navTitle: "Installer Lumno",
@@ -286,7 +286,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "Navigateurs compatibles : Chrome, Edge, Dia, Firefox | Aide Lumno",
       pageDescription:
-        "Lumno fonctionne entièrement dans Chrome, Edge, Brave, Arc, Vivaldi et autres Chromium. Pas de nouvel onglet dans Dia, des manques dans Firefox, pas de Safari.",
+        "Lumno fonctionne entièrement dans Chrome, Edge, Brave, Vivaldi et autres Chromium. Pas de nouvel onglet dans Dia, des manques dans Firefox, pas de Safari.",
       keywords: ["compatibilité Lumno", "extension Dia", "extension Edge", "version Firefox", "extension Chromium"],
       title: "Compatibilité des navigateurs",
       navTitle: "Compatibilité des navigateurs",

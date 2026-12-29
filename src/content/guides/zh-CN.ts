@@ -56,7 +56,7 @@ const content: GuideLocaleContent = {
         },
         {
           question: "Lumno 支持哪些浏览器？",
-          answer: "支持 Chrome、Edge、Dia、Brave、Arc、Vivaldi 等 Chromium 内核浏览器，以及 Firefox 和 Zen 等基于 Firefox 的浏览器，暂不支持 Safari。详见「浏览器兼容性」。",
+          answer: "支持 Chrome、Edge、Dia、Brave、Vivaldi 等 Chromium 内核浏览器，以及 Firefox 和 Zen 等基于 Firefox 的浏览器，暂不支持 Safari。详见「浏览器兼容性」。",
         },
       ],
     },
@@ -87,7 +87,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "安装 Lumno：Chrome、Edge 和 Firefox 的安装方法｜Lumno 帮助中心",
       pageDescription:
-        "从 Chrome 应用商店、Microsoft Edge 加载项或 Firefox 附加组件安装 Lumno，Dia、Brave、Arc 和 Zen 也可以使用。安装后会打开欢迎页，按 ⌘⇧K 即可开始使用。",
+        "从 Chrome 应用商店、Microsoft Edge 加载项或 Firefox 附加组件安装 Lumno，Dia、Brave 和 Zen 也可以使用。安装后会打开欢迎页，按 ⌘⇧K 即可开始使用。",
       keywords: ["安装 Lumno", "Lumno Chrome 应用商店", "Lumno Edge 加载项", "Lumno Firefox 附加组件", "Chrome 扩展安装"],
       title: "安装 Lumno",
       navTitle: "安装 Lumno",
@@ -296,7 +296,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "浏览器兼容性：Chrome、Edge、Dia、Brave、Firefox 与 Safari｜Lumno 帮助中心",
       pageDescription:
-        "Lumno 在 Chrome、Edge、Brave、Arc 等 Chromium 浏览器中可以使用全部功能；Dia 中新标签页不可用；Firefox 版有若干限制；暂不支持 Safari 和手机浏览器。",
+        "Lumno 在 Chrome、Edge、Brave 等 Chromium 浏览器中可以使用全部功能；Dia 中新标签页不可用；Firefox 版有若干限制；暂不支持 Safari 和手机浏览器。",
       keywords: ["Lumno 兼容性", "Dia 插件", "Edge 扩展", "Firefox 版", "Chromium 浏览器扩展"],
       title: "浏览器兼容性",
       navTitle: "浏览器兼容性",

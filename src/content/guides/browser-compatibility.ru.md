@@ -6,7 +6,7 @@ Lumno создан для браузеров на Chromium, а также дос
 | --- | --- | --- | --- |
 | Google Chrome | Да | Да | Интернет-магазин Chrome |
 | Microsoft Edge | Да | Да | Надстройки Edge |
-| Brave, [Arc](https://arc.net/), Vivaldi, Opera | Да | Да | Интернет-магазин Chrome |
+| Brave, Vivaldi, Opera | Да | Да | Интернет-магазин Chrome |
 | Dia | Да | Пока нет | Интернет-магазин Chrome |
 | Firefox, [Zen](https://zen-browser.app/) и другие | Частично | Да | Дополнения Firefox |
 | Safari | Нет | Нет | — |

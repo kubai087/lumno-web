@@ -6,7 +6,7 @@ O Lumno foi criado para navegadores Chromium e também tem uma versão para Fire
 | --- | --- | --- | --- |
 | Google Chrome | Sim | Sim | Chrome Web Store |
 | Microsoft Edge | Sim | Sim | Complementos do Edge |
-| Brave, [Arc](https://arc.net/), Vivaldi, Opera | Sim | Sim | Chrome Web Store |
+| Brave, Vivaldi, Opera | Sim | Sim | Chrome Web Store |
 | Dia | Sim | Ainda não | Chrome Web Store |
 | Firefox, [Zen](https://zen-browser.app/) e outros | Em parte | Sim | Complementos do Firefox |
 | Safari | Não | Não | — |

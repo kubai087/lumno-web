@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "Lumno бесплатный?", answer: "Да. Lumno распространяется с открытым кодом по лицензии GPL-3.0, все функции бесплатны, а аккаунт не нужен." },
         {
           question: "В каких браузерах он работает?",
-          answer: "В Chrome, Edge, Dia, Brave, Arc, Vivaldi и других браузерах на Chromium, а также в Firefox и браузерах на его основе, например Zen. Safari не поддерживается. Подробнее — в разделе «Совместимость с браузерами».",
+          answer: "В Chrome, Edge, Dia, Brave, Vivaldi и других браузерах на Chromium, а также в Firefox и браузерах на его основе, например Zen. Safari не поддерживается. Подробнее — в разделе «Совместимость с браузерами».",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "Установка Lumno в Chrome, Edge и Firefox | Справка Lumno",
       pageDescription:
-        "Установите Lumno из Интернет-магазина Chrome в Chrome, Dia, Brave или Arc, из надстроек Edge в Edge или из дополнений Firefox в Firefox и Zen.",
+        "Установите Lumno из Интернет-магазина Chrome в Chrome, Dia или Brave, из надстроек Edge в Edge или из дополнений Firefox в Firefox и Zen.",
       keywords: ["установить Lumno", "Lumno Интернет-магазин Chrome", "Lumno надстройки Edge", "Lumno дополнения Firefox", "установить расширение Chrome"],
       title: "Установка Lumno",
       navTitle: "Установка Lumno",
@@ -286,7 +286,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "Совместимость: Chrome, Edge, Dia, Brave, Firefox и Safari | Справка Lumno",
       pageDescription:
-        "Lumno полностью работает в Chrome, Edge, Brave, Arc и Vivaldi. В Dia нет новой вкладки, в Firefox есть ограничения, Safari и мобильные не поддерживаются.",
+        "Lumno полностью работает в Chrome, Edge, Brave и Vivaldi. В Dia нет новой вкладки, в Firefox есть ограничения, Safari и мобильные не поддерживаются.",
       keywords: ["совместимость Lumno", "расширение для Dia", "расширение для Edge", "версия для Firefox", "расширение Chromium"],
       title: "Совместимость с браузерами",
       navTitle: "Совместимость с браузерами",

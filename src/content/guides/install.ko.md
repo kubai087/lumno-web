@@ -4,7 +4,7 @@ Lumno는 무료이며 가입할 필요가 없습니다. 스토어에서 설치�
 
 | 브라우저 | 설치 위치 |
 | --- | --- |
-| Chrome, Dia, Brave, [Arc](https://arc.net/), Vivaldi, Opera | [Chrome 웹 스토어](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
+| Chrome, Dia, Brave, Vivaldi, Opera | [Chrome 웹 스토어](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
 | Microsoft Edge | [Microsoft Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/pfbklkaefmfamjpibfiapaiihlddhchc) |
 | Firefox, [Zen](https://zen-browser.app/), LibreWolf, Floorp | [Firefox 부가 기능](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/) |
 

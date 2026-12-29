@@ -6,7 +6,7 @@ Lumno wurde für Chromium-Browser entwickelt und ist zusätzlich als Firefox-Ver
 | --- | --- | --- | --- |
 | Google Chrome | Ja | Ja | Chrome Web Store |
 | Microsoft Edge | Ja | Ja | Edge-Add-ons |
-| Brave, [Arc](https://arc.net/), Vivaldi, Opera | Ja | Ja | Chrome Web Store |
+| Brave, Vivaldi, Opera | Ja | Ja | Chrome Web Store |
 | Dia | Ja | Noch nicht | Chrome Web Store |
 | Firefox, [Zen](https://zen-browser.app/) und andere | Teilweise | Ja | Firefox-Add-ons |
 | Safari | Nein | Nein | — |

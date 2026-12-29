@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "Ist Lumno kostenlos?", answer: "Ja. Lumno ist Open Source unter der GPL-3.0, alle Funktionen sind kostenlos, und du benötigst kein Konto." },
         {
           question: "In welchen Browsern funktioniert Lumno?",
-          answer: "In Chrome, Edge, Dia, Brave, Arc, Vivaldi und anderen Chromium-Browsern sowie in Firefox und Firefox-basierten Browsern wie Zen. Safari wird nicht unterstützt. Weitere Informationen findest du unter „Browserkompatibilität“.",
+          answer: "In Chrome, Edge, Dia, Brave, Vivaldi und anderen Chromium-Browsern sowie in Firefox und Firefox-basierten Browsern wie Zen. Safari wird nicht unterstützt. Weitere Informationen findest du unter „Browserkompatibilität“.",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "Lumno installieren: Chrome, Edge und Firefox | Lumno-Hilfe",
       pageDescription:
-        "Installiere Lumno aus dem Chrome Web Store in Chrome, Dia, Brave oder Arc, über Edge-Add-ons in Edge oder über Firefox-Add-ons in Firefox und Zen.",
+        "Installiere Lumno aus dem Chrome Web Store in Chrome, Dia oder Brave, über Edge-Add-ons in Edge oder über Firefox-Add-ons in Firefox und Zen.",
       keywords: ["Lumno installieren", "Lumno Chrome Web Store", "Lumno Edge-Add-ons", "Lumno Firefox-Add-ons", "Chrome-Erweiterung installieren"],
       title: "Lumno installieren",
       navTitle: "Lumno installieren",
@@ -286,7 +286,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "Browserkompatibilität: Chrome, Edge, Dia, Firefox, Safari | Lumno-Hilfe",
       pageDescription:
-        "Lumno läuft vollständig in Chrome, Edge, Brave, Arc, Vivaldi und anderen Chromium-Browsern. Kein neuer Tab in Dia, kleine Lücken in Firefox, kein Safari.",
+        "Lumno läuft vollständig in Chrome, Edge, Brave, Vivaldi und anderen Chromium-Browsern. Kein neuer Tab in Dia, kleine Lücken in Firefox, kein Safari.",
       keywords: ["Lumno Kompatibilität", "Dia Erweiterung", "Edge Erweiterung", "Firefox-Version", "Chromium-Erweiterung"],
       title: "Browserkompatibilität",
       navTitle: "Browserkompatibilität",

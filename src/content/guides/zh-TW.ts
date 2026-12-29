@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "Lumno 要付費嗎？", answer: "不需要。Lumno 以 GPL-3.0 授權開源，所有功能免費使用，也不需要註冊帳號。" },
         {
           question: "Lumno 支援哪些瀏覽器？",
-          answer: "支援 Chrome、Edge、Dia、Brave、Arc、Vivaldi 等 Chromium 核心的瀏覽器，以及 Firefox 和 Zen 等以 Firefox 為基礎的瀏覽器，暫不支援 Safari。詳見「瀏覽器相容性」。",
+          answer: "支援 Chrome、Edge、Dia、Brave、Vivaldi 等 Chromium 核心的瀏覽器，以及 Firefox 和 Zen 等以 Firefox 為基礎的瀏覽器，暫不支援 Safari。詳見「瀏覽器相容性」。",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "安裝 Lumno：Chrome、Edge 和 Firefox 的安裝方法｜Lumno 說明中心",
       pageDescription:
-        "從 Chrome 線上應用程式商店、Microsoft Edge 附加元件或 Firefox 附加元件安裝 Lumno，Dia、Brave、Arc 和 Zen 也能使用。安裝後按 ⌘⇧K 即可開始使用。",
+        "從 Chrome 線上應用程式商店、Microsoft Edge 附加元件或 Firefox 附加元件安裝 Lumno，Dia、Brave 和 Zen 也能使用。安裝後按 ⌘⇧K 即可開始使用。",
       keywords: ["安裝 Lumno", "Lumno Chrome 線上應用程式商店", "Lumno Edge 附加元件", "Lumno Firefox 附加元件", "安裝 Chrome 擴充功能"],
       title: "安裝 Lumno",
       navTitle: "安裝 Lumno",
@@ -275,7 +275,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "瀏覽器相容性：Chrome、Edge、Dia、Brave、Firefox 與 Safari｜Lumno 說明中心",
       pageDescription:
-        "Lumno 在 Chrome、Edge、Brave、Arc 等 Chromium 瀏覽器中可以使用全部功能；Dia 無法使用新分頁；Firefox 版有部分限制；暫不支援 Safari 和手機瀏覽器。",
+        "Lumno 在 Chrome、Edge、Brave 等 Chromium 瀏覽器中可以使用全部功能；Dia 無法使用新分頁；Firefox 版有部分限制；暫不支援 Safari 和手機瀏覽器。",
       keywords: ["Lumno 相容性", "Dia 擴充功能", "Edge 擴充功能", "Firefox 版", "Chromium 擴充功能"],
       title: "瀏覽器相容性",
       navTitle: "瀏覽器相容性",

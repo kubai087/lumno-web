@@ -53,7 +53,7 @@ const content: GuideLocaleContent = {
         { question: "¿Lumno es gratis?", answer: "Sí. Lumno es de código abierto con licencia GPL-3.0, todas sus funciones son gratuitas y no hace falta crear ninguna cuenta." },
         {
           question: "¿En qué navegadores funciona?",
-          answer: "En Chrome, Edge, Dia, Brave, Arc, Vivaldi y otros navegadores Chromium, y en Firefox y navegadores basados en Firefox como Zen. Safari no es compatible. Consulta Compatibilidad con navegadores.",
+          answer: "En Chrome, Edge, Dia, Brave, Vivaldi y otros navegadores Chromium, y en Firefox y navegadores basados en Firefox como Zen. Safari no es compatible. Consulta Compatibilidad con navegadores.",
         },
       ],
     },
@@ -84,7 +84,7 @@ const content: GuideLocaleContent = {
     install: {
       pageTitle: "Instalar Lumno en Chrome, Edge y Firefox | Ayuda de Lumno",
       pageDescription:
-        "Instala Lumno desde Chrome Web Store en Chrome, Dia, Brave o Arc, desde los complementos de Edge en Edge, o desde Complementos de Firefox en Firefox y Zen.",
+        "Instala Lumno desde Chrome Web Store en Chrome, Dia o Brave, desde los complementos de Edge en Edge, o desde Complementos de Firefox en Firefox y Zen.",
       keywords: ["instalar Lumno", "Lumno Chrome Web Store", "Lumno complementos de Edge", "Lumno complementos de Firefox", "instalar extensión de Chrome"],
       title: "Instalar Lumno",
       navTitle: "Instalar Lumno",
@@ -286,7 +286,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "Navegadores compatibles: Chrome, Edge, Dia, Firefox | Ayuda de Lumno",
       pageDescription:
-        "Lumno funciona por completo en Chrome, Edge, Brave, Arc, Vivaldi y otros Chromium. Sin nueva pestaña en Dia, con límites en Firefox y sin Safari ni móviles.",
+        "Lumno funciona por completo en Chrome, Edge, Brave, Vivaldi y otros Chromium. Sin nueva pestaña en Dia, con límites en Firefox y sin Safari ni móviles.",
       keywords: ["compatibilidad Lumno", "extensión Dia", "extensión Edge", "versión de Firefox", "extensión Chromium"],
       title: "Compatibilidad con navegadores",
       navTitle: "Compatibilidad con navegadores",

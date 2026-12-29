@@ -4,7 +4,7 @@ Lumno 完全免費，不必註冊，從擴充功能商店安裝後即可使用�
 
 | 瀏覽器 | 安裝管道 |
 | --- | --- |
-| Chrome、Dia、Brave、[Arc](https://arc.net/)、Vivaldi、Opera | [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
+| Chrome、Dia、Brave、Vivaldi、Opera | [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
 | Microsoft Edge | [Microsoft Edge 附加元件](https://microsoftedge.microsoft.com/addons/detail/pfbklkaefmfamjpibfiapaiihlddhchc) |
 | Firefox、[Zen](https://zen-browser.app/)、LibreWolf、Floorp | [Firefox 附加元件](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/) |
 

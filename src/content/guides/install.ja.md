@@ -4,7 +4,7 @@ Lumno は無料で、登録は不要です。ストアからインストール�
 
 | ブラウザ | 入手先 |
 | --- | --- |
-| Chrome、Dia、Brave、[Arc](https://arc.net/)、Vivaldi、Opera | [Chrome ウェブストア](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
+| Chrome、Dia、Brave、Vivaldi、Opera | [Chrome ウェブストア](https://chromewebstore.google.com/detail/nggfkkbmogmadfoikakkfegkoilfcfao) |
 | Microsoft Edge | [Microsoft Edge アドオン](https://microsoftedge.microsoft.com/addons/detail/pfbklkaefmfamjpibfiapaiihlddhchc) |
 | Firefox、[Zen](https://zen-browser.app/)、LibreWolf、Floorp | [Firefox アドオン](https://addons.mozilla.org/firefox/addon/lumno-command-bar-new-tab/) |
 

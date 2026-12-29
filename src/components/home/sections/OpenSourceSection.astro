@@ -38,13 +38,13 @@ const POINTS: HomeTrustId[] = ["local", "source", "optional"];
   </header>
 
   <!--
-    Three cards: copy on top, an
-    illustration in a white panel inset from the top and sides and running off
-    the bottom.
+    Three cards: copy on top, an illustration in a white panel inset from the
+    top and sides and running off the bottom. Where three don't fit across,
+    they stay in one row and slide sideways.
   -->
-  <ul class="open-source__cards">
+  <ul class="open-source__cards" data-reveal="row">
     {POINTS.map((id) => (
-      <li class="os-card home-card" data-reveal data-os-card data-point={id}>
+      <li class="os-card home-card" data-os-card data-point={id}>
         <h3>{content.points[id]}</h3>
         <div class="os-card__art" aria-hidden="true">
           <div class="os-card__panel">
@@ -132,41 +132,36 @@ const POINTS: HomeTrustId[] = ["local", "source", "optional"];
     box-shadow: var(--home-shadow-window);
   }
 
-  /* Too narrow for three across: one card per row, copy beside its panel. */
-  @media (max-width: 1280px) {
+  /*
+   * Too narrow for three across: one row that slides, out to the edges of the
+   * window. The vertical padding is room for the cards' entrance.
+   */
+  @media (max-width: 1120px) {
     .open-source__cards {
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      margin: -24px calc(var(--home-gutter) * -1) -40px;
+      padding: 24px var(--home-gutter) 40px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: var(--home-gutter);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .open-source__cards::-webkit-scrollbar {
+      display: none;
     }
 
     .os-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      align-items: center;
-      column-gap: var(--home-space-2);
-    }
-
-    .os-card h3 {
-      padding-block: var(--pad);
-    }
-
-    .os-card__panel {
-      left: 0;
+      flex: none;
+      width: 400px;
+      scroll-snap-align: start;
     }
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     .os-card {
-      display: flex;
-      /* Undo the row layout's centring, or the art (absolute content only) shrinks to nothing. */
-      align-items: stretch;
-    }
-
-    .os-card h3 {
-      padding-bottom: 0;
-    }
-
-    .os-card__panel {
-      left: var(--pad);
+      width: min(340px, calc(100vw - 48px));
     }
   }
 </style>

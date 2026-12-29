@@ -1,5 +1,6 @@
 ---
 import type { HomeFaqItem } from "../../../lib/home-content";
+import { splitLongClauses } from "../../../lib/cjk-breaks";
 import TitlePair from "../TitlePair.astro";
 import { CommunityTrigger } from "../CommunityTrigger";
 import type { CommunityPanel } from "../../../lib/community-panel";
@@ -30,6 +31,9 @@ const { title, askLabel, askHref, group, items, more } = Astro.props;
  */
 type AnswerPart = { kind: "text" | "code"; value: string } | { kind: "keys"; value: string[] };
 
+/** "Ctrl + Shift + K" stays on one line. */
+const joinShortcuts = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
+
 const SHORTCUT = /((?:[⌘⇧⌥⌃] )+[A-Z])/;
 
 function parseAnswer(answer: string): AnswerPart[] {
@@ -38,7 +42,7 @@ function parseAnswer(answer: string): AnswerPart[] {
     return chunk
       .split(SHORTCUT)
       .map((part, partIndex): AnswerPart =>
-        partIndex % 2 === 1 ? { kind: "keys", value: part.split(" ") } : { kind: "text", value: part },
+        partIndex % 2 === 1 ? { kind: "keys", value: part.split(" ") } : { kind: "text", value: joinShortcuts(part) },
       )
       .filter((part) => part.value.length > 0);
   });
@@ -95,7 +99,7 @@ function parseAnswer(answer: string): AnswerPart[] {
       {items.map((item, index) => (
         <details class="faq__item" open={index === 0} data-reveal data-faq-item>
           <summary>
-            <span class="faq__question">{item.question}</span>
+            <span class="faq__question">{splitLongClauses(joinShortcuts(item.question), 14).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
             <span class="faq__toggle" aria-hidden="true"></span>
           </summary>
           <div class="faq__answer">
@@ -350,6 +354,12 @@ function parseAnswer(answer: string): AnswerPart[] {
     color: var(--text-sub, #626870);
     font-size: var(--home-body);
     line-height: 1.6;
+    text-wrap: var(--home-copy-wrap);
+  }
+
+  /* Phones: the link moves to its own line before it breaks inside. */
+  .faq__more a {
+    display: inline-block;
   }
 
   .faq__more::before {
@@ -403,10 +413,8 @@ function parseAnswer(answer: string): AnswerPart[] {
   }
 
   @media (max-width: 620px) {
-    /* Bleed the rows halfway into the gutter so the open card has room to breathe. */
     .faq__list {
       --faq-pad: var(--home-space-4);
-      margin-inline: -8px;
     }
 
     summary {

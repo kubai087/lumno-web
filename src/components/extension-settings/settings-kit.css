@@ -335,13 +335,16 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
-.lumno-settings-button-secondary:hover:not(:disabled) {
-  border-color: rgba(15, 23, 42, 0.08);
-  background: #f8fafc;
-  box-shadow:
-    0 2px 3px rgba(15, 23, 42, 0.032),
-    0 1px 1px rgba(15, 23, 42, 0.045),
-    0 0 1px rgba(15, 23, 42, 0.07);
+/* Hover styles need a real pointer: on touch screens :hover stays on the last thing tapped. */
+@media (hover: hover) {
+  .lumno-settings-button-secondary:hover:not(:disabled) {
+    border-color: rgba(15, 23, 42, 0.08);
+    background: #f8fafc;
+    box-shadow:
+      0 2px 3px rgba(15, 23, 42, 0.032),
+      0 1px 1px rgba(15, 23, 42, 0.045),
+      0 0 1px rgba(15, 23, 42, 0.07);
+  }
 }
 
 .lumno-settings-kit[data-theme="dark"] .lumno-settings-button-secondary {
@@ -351,8 +354,10 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.lumno-settings-kit[data-theme="dark"] .lumno-settings-button-secondary:hover:not(:disabled) {
-  background: #383838;
+@media (hover: hover) {
+  .lumno-settings-kit[data-theme="dark"] .lumno-settings-button-secondary:hover:not(:disabled) {
+    background: #383838;
+  }
 }
 
 .lumno-settings-button-primary {
@@ -366,11 +371,13 @@
   font-weight: 500;
 }
 
-.lumno-settings-button-primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #4b5568 0%, #303a4e 100%);
-  box-shadow:
-    0 3px 7px rgba(15, 23, 42, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+@media (hover: hover) {
+  .lumno-settings-button-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #4b5568 0%, #303a4e 100%);
+    box-shadow:
+      0 3px 7px rgba(15, 23, 42, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
 }
 
 .lumno-settings-button-ghost {
@@ -378,9 +385,11 @@
   color: var(--lumno-panel-subtext);
 }
 
-.lumno-settings-button-ghost:hover:not(:disabled) {
-  background: var(--lumno-control-hover-bg);
-  color: var(--lumno-panel-text);
+@media (hover: hover) {
+  .lumno-settings-button-ghost:hover:not(:disabled) {
+    background: var(--lumno-control-hover-bg);
+    color: var(--lumno-panel-text);
+  }
 }
 
 .lumno-settings-icon-button {
@@ -551,10 +560,16 @@
   justify-content: flex-end;
 }
 
-.lumno-settings-select-trigger:hover,
 .lumno-settings-select[data-open="true"] .lumno-settings-select-trigger {
   border-color: var(--lumno-focus, rgba(59, 130, 246, 0.65));
   background: var(--lumno-focus-bg, rgba(59, 130, 246, 0.08));
+}
+
+@media (hover: hover) {
+  .lumno-settings-select-trigger:hover {
+    border-color: var(--lumno-focus, rgba(59, 130, 246, 0.65));
+    background: var(--lumno-focus-bg, rgba(59, 130, 246, 0.08));
+  }
 }
 
 .lumno-settings-select-chevron {
@@ -688,8 +703,10 @@
   display: none !important;
 }
 
-.lumno-settings-select-option:hover {
-  background: var(--lumno-control-hover-bg, rgba(0, 0, 0, 0.05));
+@media (hover: hover) {
+  .lumno-settings-select-option:hover {
+    background: var(--lumno-control-hover-bg, rgba(0, 0, 0, 0.05));
+  }
 }
 
 .lumno-settings-select-option[data-selected="true"] {

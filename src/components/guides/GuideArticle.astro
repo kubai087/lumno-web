@@ -93,12 +93,12 @@ function renderKeys(text: string): string | null {
   return `<span class="guide-keys">${keys.map((key) => keycap(key, true)).join("")}</span>`;
 }
 
-// Every link opens with the site's icon: Lumno's for pages on this site, the saved
+// Every link opens with the site's icon: the new tab's grey butterfly for pages on this site, the saved
 // favicon (scripts/guide-screenshots/favicons.mjs) for other sites.
 const FAVICON_DIR = path.join(process.cwd(), "public/assets/guides/favicons");
 function linkIcon(href: string): string {
   if (href.startsWith("#") || href.startsWith("mailto:")) return "";
-  let src = "/favicon.png";
+  let src = "/assets/guides/lumno.svg";
   if (/^https?:\/\//.test(href)) {
     const host = new URL(href).hostname;
     if (!fs.existsSync(path.join(FAVICON_DIR, `${host}.png`))) return "";

@@ -1,6 +1,7 @@
 ---
 import type { HOME_CONTENT, HomeTrustId } from "../../../lib/home-content";
 import { SettingsButton } from "../../extension-settings/SettingsKit";
+import githubIcon from "../../../assets/home-icons/github-line.svg?raw";
 import TitlePair from "../TitlePair.astro";
 import { PrivacyListArt, SourceTerminalArt, SyncFileArt } from "../OpenSourceArt";
 
@@ -30,9 +31,9 @@ const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[nam
 
 <section id="open-source" class="home-section open-source" aria-labelledby="open-source-title">
   <header class="open-source__head">
-    <div class="open-source__intro">
-      <h2 id="open-source-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
-      <!-- Under the heading: which browsers it runs in, logos then caption. -->
+    <h2 id="open-source-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
+    <!-- Under the heading: which browsers it runs in on the left, the source on the right. -->
+    <div class="open-source__row">
       <div class="open-source__browsers" data-reveal="text">
         <p>{content.browsersLabel}</p>
         <ul class="os-logos" aria-label={content.browserNames.join(", ")}>
@@ -43,22 +44,22 @@ const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[nam
           ))}
         </ul>
       </div>
+      <SettingsButton
+        as="a"
+        variant="secondary"
+        className="hero-actions-button open-source__github"
+        iconSvg={githubIcon}
+        href={githubUrl}
+        target="_blank"
+        rel="noreferrer noopener"
+        data-analytics-event="open_github_repo"
+        data-analytics-category="cta"
+        data-analytics-label="home_open_source_github"
+        data-reveal
+      >
+        {content.githubLabel}
+      </SettingsButton>
     </div>
-    <SettingsButton
-      as="a"
-      variant="secondary"
-      className="hero-actions-button open-source__github"
-      iconClass="ri-github-fill"
-      href={githubUrl}
-      target="_blank"
-      rel="noreferrer noopener"
-      data-analytics-event="open_github_repo"
-      data-analytics-category="cta"
-      data-analytics-label="home_open_source_github"
-      data-reveal
-    >
-      {content.githubLabel}
-    </SettingsButton>
   </header>
 
   <!--
@@ -114,16 +115,16 @@ const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[nam
 
 <style>
   .open-source__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--home-space-6) var(--home-space-12);
     margin-bottom: var(--home-head-gap);
   }
 
-  .open-source__head :global(.open-source__github) {
-    margin-bottom: var(--home-space-1);
+  .open-source__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--home-space-5) var(--home-space-12);
+    margin-top: var(--home-lead-gap);
   }
 
   .open-source__cards {
@@ -188,7 +189,6 @@ const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[nam
     flex-wrap: wrap;
     align-items: center;
     gap: var(--home-space-2) var(--home-space-3);
-    margin-top: var(--home-lead-gap);
   }
 
   .open-source__browsers p {
@@ -196,6 +196,7 @@ const browsersWithLogo = content.browserNames.filter((name) => BROWSER_LOGOS[nam
     margin: 0;
     color: var(--text-sub, #626870);
     font-size: 14px;
+    text-wrap: var(--home-copy-wrap);
   }
 
   .os-logos {

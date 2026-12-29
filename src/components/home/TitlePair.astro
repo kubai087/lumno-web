@@ -1,5 +1,5 @@
 ---
-import { splitTitlePair } from "../../lib/title-pair";
+import { splitTitleClauses, splitTitlePair } from "../../lib/title-pair";
 
 interface Props {
   title: string;
@@ -14,5 +14,9 @@ const pair = splitTitlePair(title);
     <span class="home-title-lead">{pair.lead}</span>{" "}<span class="home-title-accent">{pair.accent}</span>
   </>
 ) : (
-  <span>{title}</span>
+  <span>
+    {splitTitleClauses(title).map(({ text, comma, space }) => (
+      <><span class="home-title-clause">{text}{comma && <span class="home-title-comma">{comma}</span>}</span>{space}</>
+    ))}
+  </span>
 )}

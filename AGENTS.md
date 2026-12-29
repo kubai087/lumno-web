@@ -81,8 +81,8 @@ Last updated: 2026-10-22
 
 ## Loading Performance Notes
 
-- The header menus are React components rendered to static HTML with no `client:*` directive; `src/scripts/settings-select-runtime.ts` drives them. Keep it that way so `/release` and `/privacy` ship no React.
-- The community panel opens from static `[data-community-trigger]` buttons; `src/scripts/community-panel.ts` lazy-loads the React dialog on first hover, focus or press.
+- The header menus and the footer's language menu are React components rendered to static HTML with no `client:*` directive; `src/scripts/settings-select-runtime.ts` drives them. Keep it that way so `/release` and `/privacy` ship no React.
+- The community panel opens from static `[data-community-trigger]` buttons; `src/scripts/community-panel.ts` lazy-loads the React drawer on first hover, focus or press.
 - `src/integrations/island-modulepreload.mjs` adds `modulepreload` links for every `client:load` island's import graph; prefer `client:idle` / `client:visible` for anything the first paint does not need.
 - Homepage intro: before hydration it paints the hero artwork from server HTML (a 32px inlined placeholder under the real image, sized by the inline script after the hero) while the demo's CSS animations stay paused until `data-intro-ready`. Don't gate the reveal on the window `load` event; fonts and the stable-frame check are enough.
 - When the intro doesn't play (a return within 30 minutes), the head script sets `data-home-enter` and the hero makes a short CSS entrance from the first paint, without waiting for JS. The header skips it when a view transition already carries it over from another page of the site.
@@ -95,6 +95,11 @@ Last updated: 2026-10-22
 - The viewport meta leaves out `viewport-fit=cover` on every page: with it, X's in-app browser draws the page under the status bar and reports the top safe area only after the first paint, so the bar and the hero jumped down on every open. Without it the browser keeps the page inside the safe area and `env(safe-area-inset-*)` reads 0, so every safe-area rule must keep a usable minimum (`max(12px, env(...))`).
 - Icons are Kubai Icons (line style, the extension's default): `scripts/generate-kubai-icons.mjs` draws each `ri-*` class as a CSS mask in `src/styles/kubai-icons.css`. For a new icon, add its class there and rerun it. Brand marks (GitHub, X, WeChat, browsers) stay in the Remix Icon subset made by `scripts/subset-fonts.py`. `tests/font-assets.test.mjs` enforces both.
 - Type uses three weights: 400 for reading copy, 500 for controls, labels and links, 600 for headings (`tests/typography.test.mjs`). The homepage has one card, `.home-card` in `src/styles/home.css`: pale grey with a faint outline and a tight shadow, a few px of blur at most (`--home-shadow-raised`, shared with pictures; white page controls use `--home-shadow-control`). Never outline anything again inside a card: chips and windows there take a shadow only. Hairlines only divide rows (FAQ, footer). Drawings of the extension's own UI keep the extension's numbers.
+
+- Everything that opens over a page is the one drawer in `src/styles/drawer.css`: from the bottom edge on phones, from the right on wider screens. React uses `src/components/ui/drawer.tsx`, native `<dialog class="site-drawer">` uses `setupDrawer` in `src/scripts/drawer.ts`. Header menus and the language hint are not drawers.
+- Hover styles of buttons and menus sit in `@media (hover: hover)`: on touch screens `:hover` stays on the last thing tapped.
+- Homepage alignment: the hero and the closing panel are centred; section heads, part heads, captions and the footer start at the column's left edge with no inset of their own.
+- Homepage titles share one phone size per script (`.home-h2` in `src/styles/home.css`), set by the longest line that has to fit, and break between clauses (`splitTitleClauses`). Short copy uses `text-wrap: var(--home-copy-wrap)`. Check all ten languages at 320–430px when a title or a card's text changes.
 
 ## SVG Rendering Notes (Safari)
 

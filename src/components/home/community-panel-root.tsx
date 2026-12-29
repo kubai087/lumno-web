@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { CommunityPanel as CommunityPanelContent } from "../../lib/community-panel";
-import { Dialog } from "../ui/dialog";
+import { Drawer } from "../ui/drawer";
 import { CommunityPanel } from "./CommunityPanel";
 
 /*
@@ -45,7 +45,7 @@ function CommunityPanelHost() {
   if (!request) return null;
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Drawer open={open} onOpenChange={setOpen}>
       <CommunityPanel
         panel={request.panel}
         onCloseAutoFocus={(event) => {
@@ -53,7 +53,7 @@ function CommunityPanelHost() {
           returnFocusRef.current?.focus();
         }}
       />
-    </Dialog>
+    </Drawer>
   );
 }
 

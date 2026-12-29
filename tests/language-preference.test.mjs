@@ -95,7 +95,7 @@ test("a saved language leaves the default route before anything paints", () => {
 
 test("footer language links save the choice so the default route doesn't send readers back", () => {
   const header = fs.readFileSync(path.join(workspaceRoot, "src/components/site/SiteHeader.astro"), "utf8");
-  assert.match(header, /closest\("\.site-footer__languages"\)\) \{[\s\S]*?localStorage\.setItem\("_x_extension_language_2024_unique_"/);
+  assert.match(header, /closest\("\.site-footer__languages"\)\) \{[\s\S]*?localStorage\.setItem\("_x_extension_language_2024_unique_", link\.getAttribute\("data-lang-value"\)/);
 });
 
 test("privacy keeps x-default stable until a user has saved a language choice or the extension opens it", () => {

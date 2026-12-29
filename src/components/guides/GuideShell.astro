@@ -1,5 +1,6 @@
 ---
 import { marked } from "marked";
+import "../../styles/drawer.css";
 import "../../styles/guides.css";
 import {
   GUIDES_LAST_UPDATED,
@@ -263,10 +264,10 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
     </button>
   )}
 </div>
-<dialog class="guide-sheet guide-pages-sheet" data-guide-sheet="pages" tabindex="-1" aria-label={ui.navToggle}>
-  <div class="guide-sheet__head">
-    <p class="guide-sheet__title">{ui.navToggle}</p>
-    <SettingsIconButton type="button" className="guide-sheet__close" data-guide-sheet-close="" label={ui.closeLabel} iconClass="ri-close-line" />
+<dialog class="site-drawer guide-sheet guide-pages-sheet" data-guide-sheet="pages" tabindex="-1" aria-label={ui.navToggle}>
+  <div class="site-drawer__head">
+    <p class="site-drawer__title">{ui.navToggle}</p>
+    <SettingsIconButton type="button" data-drawer-close="" label={ui.closeLabel} iconClass="ri-close-line" />
   </div>
   <div class="guide-nav guide-nav--sheet">
     <GuideNavList locale={locale} current={current} />
@@ -274,10 +275,10 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
   <div class="guide-sheet__floor" aria-hidden="true"></div>
 </dialog>
 {sections.length > 0 && (
-  <dialog class="guide-sheet guide-outline-sheet" data-guide-sheet="outline" tabindex="-1" aria-label={ui.tocLabel}>
-    <div class="guide-sheet__head">
-      <p class="guide-sheet__title">{ui.tocLabel}</p>
-      <SettingsIconButton type="button" className="guide-sheet__close" data-guide-sheet-close="" label={ui.closeLabel} iconClass="ri-close-line" />
+  <dialog class="site-drawer guide-sheet guide-outline-sheet" data-guide-sheet="outline" tabindex="-1" aria-label={ui.tocLabel}>
+    <div class="site-drawer__head">
+      <p class="site-drawer__title">{ui.tocLabel}</p>
+      <SettingsIconButton type="button" data-drawer-close="" label={ui.closeLabel} iconClass="ri-close-line" />
     </div>
     <ol>
       {sections.map((section) => (
@@ -290,9 +291,12 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
   </dialog>
 )}
 
-<dialog class="guide-lightbox" tabindex="-1" aria-label={ui.zoomLabel}>
-  <img alt="" />
-  <SettingsIconButton type="button" className="guide-lightbox__close" label={ui.closeLabel} iconClass="ri-close-line" />
+<dialog class="site-drawer site-drawer--wide guide-lightbox" tabindex="-1" aria-label={ui.zoomLabel}>
+  <div class="site-drawer__head">
+    <p class="site-drawer__title" data-guide-lightbox-title></p>
+    <SettingsIconButton type="button" data-drawer-close="" label={ui.closeLabel} iconClass="ri-close-line" />
+  </div>
+  <div class="site-drawer__body site-drawer__picture"><img alt="" data-drawer-close /></div>
 </dialog>
 
 <script is:inline>
@@ -354,41 +358,6 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
       update();
-    }
-
-    // The bottom bar's sheets: each closes on a link, the close button, a tap on the
-    // backdrop or Esc. Section links keep their own jump to the heading.
-    document.querySelectorAll("[data-guide-sheet-open]").forEach((button) => {
-      const sheet = document.querySelector(`[data-guide-sheet="${button.dataset.guideSheetOpen}"]`);
-      if (!sheet || typeof sheet.showModal !== "function") return;
-      button.addEventListener("click", () => {
-        sheet.showModal();
-        // Focus the sheet itself, not its close button, so Safari draws no ring on a tap.
-        sheet.focus({ preventScroll: true });
-        const here = sheet.querySelector("[aria-current]");
-        if (here) here.scrollIntoView({ block: "center" });
-      });
-      sheet.addEventListener("click", (event) => {
-        const target = event.target instanceof Element ? event.target : null;
-        if (!target) return;
-        if (target === sheet || target.closest("[data-guide-sheet-close]") || target.closest("a")) sheet.close();
-      });
-    });
-
-    // Screenshots open full size; a click anywhere or Esc closes them.
-    const lightbox = document.querySelector(".guide-lightbox");
-    const lightboxImage = lightbox && lightbox.querySelector("img");
-    if (lightbox && lightboxImage && typeof lightbox.showModal === "function") {
-      document.addEventListener("click", (event) => {
-        const trigger = event.target instanceof Element ? event.target.closest("[data-guide-zoom]") : null;
-        if (!trigger) return;
-        const image = trigger.querySelector("img");
-        lightboxImage.src = image.currentSrc || image.src;
-        lightboxImage.alt = image.alt;
-        lightbox.showModal();
-        lightbox.focus({ preventScroll: true });
-      });
-      lightbox.addEventListener("click", () => lightbox.close());
     }
 
     // Code blocks copy their whole text; the button says so for a moment.
@@ -672,4 +641,41 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
       load().then(render);
     }
   })();
+</script>
+
+<script>
+  import { setupDrawer } from "../../scripts/drawer";
+
+  // The bottom bar's lists. A link closes its drawer; section links keep their own jump to the heading.
+  document.querySelectorAll<HTMLElement>("[data-guide-sheet-open]").forEach((button) => {
+    const sheet = document.querySelector<HTMLDialogElement>(`[data-guide-sheet="${button.dataset.guideSheetOpen}"]`);
+    if (!sheet) return;
+    const drawer = setupDrawer(sheet);
+    button.addEventListener("click", () => {
+      drawer.open();
+      sheet.querySelector("[aria-current]")?.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+    sheet.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) drawer.close();
+    });
+  });
+
+  // Screenshots open full size, under their caption.
+  const lightbox = document.querySelector<HTMLDialogElement>(".guide-lightbox");
+  const lightboxImage = lightbox?.querySelector("img");
+  const lightboxTitle = lightbox?.querySelector("[data-guide-lightbox-title]");
+  if (lightbox && lightboxImage && lightboxTitle) {
+    const drawer = setupDrawer(lightbox);
+    document.addEventListener("click", (event) => {
+      const trigger = event.target instanceof Element ? event.target.closest("[data-guide-zoom]") : null;
+      const image = trigger?.querySelector("img");
+      if (!trigger || !image) return;
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.setAttribute("width", image.getAttribute("width") || "");
+      lightboxImage.setAttribute("height", image.getAttribute("height") || "");
+      lightboxImage.alt = image.alt;
+      lightboxTitle.textContent = trigger.parentElement?.querySelector("figcaption")?.textContent || "";
+      drawer.open();
+    });
+  }
 </script>

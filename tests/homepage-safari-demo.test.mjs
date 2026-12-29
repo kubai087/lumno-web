@@ -97,7 +97,7 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
   // Paintings further down wait for the intro instead of competing with the hero's.
   assert.match(source, /body:not\(\[data-home-intro="complete"\]\) \.ai-intent-demo__wallpaper \{\s*background-image: none;/);
   // A hidden Russian label must not pull the Cyrillic Open Sans cut onto other locales.
-  assert.match(readSource("src/styles/locale-fonts.css"), /:root:not\(:lang\(ru\)\) :is\(\.lang-select \[data-lang-value="ru"\], \.site-footer__languages a\[lang="ru"\]\)/);
+  assert.match(readSource("src/styles/locale-fonts.css"), /:root:not\(:lang\(ru\)\) :is\(\.lang-select \[data-lang-value="ru"\], \.site-footer__languages \[data-lang-value="ru"\]\)/);
   // The intro replays only after the homepage has gone unseen for a while; refreshes inside that window skip it.
   assert.match(source, /const HOME_INTRO_QUIET_MS = 30 \* 60 \* 1000;/);
   assert.match(source, /playHomeIntro = forced \|\| Date\.now\(\) - seenAt > HOME_INTRO_QUIET_MS;\s*localStorage\.setItem\(HOME_INTRO_SEEN_KEY, String\(Date\.now\(\)\)\);/);
@@ -230,18 +230,20 @@ test("homepage hero exposes install and community actions below the subtitle", (
   assert.doesNotMatch(content, /heroReviewLabel|heroReviewAria|heroCommunityLabel/);
 });
 
-test("community entries open one accessible panel", () => {
+test("community entries open one accessible drawer", () => {
   const source = readSource("src/pages/index.astro");
   const trigger = readSource("src/components/home/CommunityTrigger.tsx");
-  const dialog = readSource("src/components/ui/dialog.tsx");
+  const drawer = readSource("src/components/ui/drawer.tsx");
+  const drawerStyles = readSource("src/styles/drawer.css");
 
   assert.match(source, /import "\.\.\/styles\/globals\.css"/);
   const panel = readSource("src/components/home/CommunityPanel.tsx");
   const panelRoot = readSource("src/components/home/community-panel-root.tsx");
   const triggerScript = readSource("src/scripts/community-panel.ts");
 
-  assert.match(panel, /export function CommunityPanel\([\s\S]*?<DialogContent/);
-  assert.match(panel, /<DialogTitle>\{title\}<\/DialogTitle>/);
+  assert.match(panel, /export function CommunityPanel\([\s\S]*?<DrawerContent/);
+  assert.match(panel, /title=\{title\}/);
+  assert.match(drawer, /<DialogPrimitive\.Title className="site-drawer__title">\{title\}/);
   assert.doesNotMatch(panel, /DialogDescription/);
   // Chinese: the GitHub note sits right under the QR, then the follow row.
   assert.match(panel, /\{qr && \([\s\S]*?\{note && \([\s\S]*?\{followLabel \? \(/);
@@ -252,12 +254,13 @@ test("community entries open one accessible panel", () => {
   assert.match(panel, /\{qr && \([\s\S]*?\{hint && <p[\s\S]*?\{note && \(/);
   assert.doesNotMatch(panel, /from "[^"]*SettingsKit"/, "the lazily loaded panel must not pull the settings kit stylesheet onto every page");
   assert.match(trigger, /"aria-haspopup": "dialog" as const[\s\S]*?\.\.\.communityTriggerAttributes\(panel\)/);
-  assert.match(panelRoot, /<Dialog open=\{open\} onOpenChange=\{setOpen\}>[\s\S]*?<CommunityPanel/);
+  assert.match(panelRoot, /<Drawer open=\{open\} onOpenChange=\{setOpen\}>[\s\S]*?<CommunityPanel/);
   assert.match(triggerScript, /\[data-community-trigger\]/);
   assert.match(triggerScript, /import\("\.\.\/components\/home\/community-panel-root"\)/);
-  assert.match(dialog, /data-open:animate-in[\s\S]*?data-open:zoom-in-95/);
-  assert.match(dialog, /data-closed:animate-out[\s\S]*?data-closed:zoom-out-95/);
-  assert.match(dialog, /motion-reduce:animate-none/);
+  // From the right on wide screens, from the bottom edge on phones, in place with reduced motion.
+  assert.match(drawerStyles, /--drawer-from: translateX\(100%\);/);
+  assert.match(drawerStyles, /@media \(max-width: 760px\) \{\s*\.site-drawer \{[\s\S]*?--drawer-from: translateY\(100%\);/);
+  assert.match(drawerStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.site-drawer \{\s*--drawer-from: none;/);
   assert.match(
     readSource("src/styles/site.css"),
     /body\[data-scroll-locked\] \{[\s\S]*?--removed-body-scroll-bar-size: 0px !important;[\s\S]*?margin-right: 0 !important;/,

@@ -106,7 +106,7 @@ test("pages read like a wiki: search, sidebar, keycaps, zoomable screenshots, pr
   assert.match(shell, /<div class="guide-nav">\s*<GuideNavList locale=\{locale\} current=\{current\} \/>/);
   assert.match(navList, /aria-current=\{item === current \? "page" : undefined\}/);
   assert.match(navList, /guide-nav__list--nested/);
-  // Phones open the same list as a sheet from the bottom bar, next to the outline.
+  // Phones open the same list in a drawer from the bottom bar, next to the outline.
   assert.match(shell, /data-guide-sheet-open="pages"[\s\S]*?data-guide-sheet-open="outline"/);
   assert.match(shell, /<div class="guide-nav guide-nav--sheet">\s*<GuideNavList/);
   // Plain text rows (no icons); the current page sits on a soft grey pill.
@@ -114,7 +114,7 @@ test("pages read like a wiki: search, sidebar, keycaps, zoomable screenshots, pr
   assert.match(readSource("src/styles/guides.css"), /\.guide-nav a\[aria-current="page"\] \{\s*background: var\(--guide-row-current\);/);
   assert.match(article, /<kbd class="home-kbd">/);
   assert.match(article, /data-guide-zoom/);
-  assert.match(shell, /lightbox\.showModal\(\)/);
+  assert.match(shell, /<dialog class="site-drawer site-drawer--wide guide-lightbox"[\s\S]*?setupDrawer\(lightbox\)/);
   assert.match(article, /class="guide__pager"/);
   // Search: the index is built at build time and fetched on first focus.
   assert.match(shell, /data-guide-search\s+data-index=\{searchIndexHref\}/);
@@ -188,7 +188,7 @@ test("moving between pages switches at once, then glides to the top", () => {
 test("links carry their site's icon, saved on this site", () => {
   const article = readSource("src/components/guides/GuideArticle.astro");
   assert.match(article, /renderer\.link = function/);
-  assert.match(article, /let src = "\/favicon\.png";/);
+  assert.match(article, /let src = "\/assets\/guides\/lumno\.svg";/);
   assert.match(article, /\/assets\/guides\/favicons\/\$\{host\}\.png/);
   // Every external site the pages link to has a saved icon.
   for (const file of fs.readdirSync(path.join(workspaceRoot, "src/content/guides")).filter((name) => name.endsWith(".md"))) {
@@ -247,7 +247,7 @@ test("switching language keeps the reader's place", () => {
   const header = readSource("src/components/site/SiteHeader.astro");
   const restore = readSource("src/components/LanguageScrollRestore.astro");
   // Recorded before the language runtime navigates: the section being read and how far into it.
-  assert.match(header, /closest\("#language-menu \[data-lang-value\], \.site-footer__languages a\[hreflang\], \.lang-hint a\[hreflang\]"\)[\s\S]*?sessionStorage\.setItem\(\s*"lumno-language-scroll"[\s\S]*?\},\s*true,\s*\);/);
+  assert.match(header, /closest\("#language-menu \[data-lang-value\], \.site-footer__languages a\[data-lang-value\], \.lang-hint a\[hreflang\]"\)[\s\S]*?sessionStorage\.setItem\(\s*"lumno-language-scroll"[\s\S]*?\},\s*true,\s*\);/);
   // Restored on the new page at the same section (ids are the same in every language), else the same share of the page.
   assert.match(restore, /anchors\.findIndex\(\(element\) => element\.id === saved\.anchor\)[\s\S]*?saved\.ratio \* maxScroll[\s\S]*?behavior: "instant"/);
   assert.match(readSource("src/layouts/SitePage.astro"), /<LanguageScrollRestore \/>/);

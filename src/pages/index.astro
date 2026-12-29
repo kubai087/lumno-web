@@ -404,7 +404,7 @@ import LanguageHint from "../components/LanguageHint.astro";
             <span class="hero-open-source-icon" aria-hidden="true" set:html={githubIcon}></span>
             <span>{content.heroOpenSource.label}</span>
             {githubStars !== null && (
-              <span class="hero-open-source-stars">★ {formatStarCount(githubStars, uiLocale)}</span>
+              <span class="hero-open-source-stars"><i class="ri-star-fill" aria-hidden="true"></i>{formatStarCount(githubStars, uiLocale)}</span>
             )}
             <span class="hero-open-source-chevron" aria-hidden="true"></span>
           </a>
@@ -670,10 +670,12 @@ import LanguageHint from "../components/LanguageHint.astro";
          * height, and Safari has no scroll anchoring to hide the jump.
          */
         min-height: 100svh;
-        padding: 120px 0 80px;
+        /* The demo card keeps the same margin below it as beside it, up to 40px on wide screens. */
+        padding: 120px 0 clamp(var(--home-gutter), calc((100% - var(--home-column)) / 2), 40px);
         display: grid;
         grid-template-columns: 1fr;
-        /* Only kicks in when the demo is width-capped (portrait screens). */
+        /* The copy takes what it needs and the demo card fills the rest of the screen. */
+        grid-template-rows: auto minmax(min-content, 1fr);
         align-content: center;
         justify-items: center;
         isolation: isolate;
@@ -755,6 +757,13 @@ import LanguageHint from "../components/LanguageHint.astro";
         font-variant-numeric: tabular-nums;
       }
 
+      .hero-open-source-stars i {
+        margin-right: -2px;
+        font-size: 13px;
+        line-height: 1;
+        transition: rotate 560ms cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+
       .hero-open-source-stars::before {
         width: 1px;
         height: 12px;
@@ -777,6 +786,13 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       .hero-open-source:hover .hero-open-source-chevron {
         translate: 2px 0;
+      }
+
+      /* Two of the star's five points round, so it lands on its own shape. */
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .hero-open-source:hover .hero-open-source-stars i {
+          rotate: 144deg;
+        }
       }
 
       .hero-copy h1 {
@@ -947,11 +963,20 @@ import LanguageHint from "../components/LanguageHint.astro";
         position: relative;
         z-index: var(--home-z-content);
         width: 100%;
-        /* 500px of nav, copy and actions above it, plus the open source pill. */
-        height: max(300px, calc(100svh - 546px));
-        /* Portrait screens: don't stretch past the demo's native ratio. */
-        max-height: calc(100cqw * 753 / 1203);
+        min-height: 300px;
         margin-top: clamp(44px, 4vw, 64px);
+      }
+
+      /* Portrait screens: the card stops at the demo's native ratio, and the hero centres on the screen instead of filling it. */
+      @media (min-width: 761px) and (max-aspect-ratio: 1 / 1) {
+        .hero-section {
+          grid-template-rows: auto auto;
+        }
+
+        .hero-demo-slot {
+          height: max(300px, calc(100svh - 546px));
+          max-height: calc(100cqw * 753 / 1203);
+        }
       }
 
       .hero-demo-slot .hero-safari-demo {
@@ -1149,17 +1174,13 @@ import LanguageHint from "../components/LanguageHint.astro";
         margin: 0;
       }
 
-      .hero-parallax__title.hero-title-has-break .hero-title-line {
-        justify-content: flex-start;
-      }
-
       .hero-parallax__description {
         max-width: 620px;
         margin: var(--home-lead-gap) 0 0;
         color: var(--text-sub);
         font-size: clamp(16px, 1.3vw, 18px);
         line-height: 1.72;
-        text-wrap: pretty;
+        text-wrap: var(--home-copy-wrap);
       }
 
       @media (max-width: 1080px) {
@@ -1196,6 +1217,7 @@ import LanguageHint from "../components/LanguageHint.astro";
          * hero with it, moving the rest of the page.
          */
         .hero-section {
+          grid-template-rows: auto auto;
           min-height: 0;
           padding: calc(120px + var(--top-nav-safe-shift)) 0 52px;
           gap: 0;
@@ -1322,16 +1344,6 @@ import LanguageHint from "../components/LanguageHint.astro";
 
         .hero-title-separator {
           display: none;
-        }
-
-        /* The new tab heading is short enough to hold one line on a phone. */
-        .hero-parallax__title.hero-title-has-break {
-          font-size: min(32px, 8.5vw);
-        }
-
-        .hero-parallax__title.hero-title-has-break .hero-title-line {
-          flex-direction: row;
-          flex-wrap: nowrap;
         }
 
         .hero-copy > p {

@@ -11,14 +11,13 @@ import {
   EDGE_STORE_URL,
   FIREFOX_STORE_URL,
   GITHUB_ISSUE_URL,
-  AUTHOR_SITE_EN_URL,
-  AUTHOR_SITE_URL,
   FRIEND_LINKS,
   GITHUB_URL,
   KUBAI_ICONS_URL,
   LICENSE_URL,
   WEBSITE_GITHUB_URL,
   getSiteStoreVersions,
+  getVibeDesignTipsUrl,
   withUtmSource,
 } from "../../lib/site-links";
 
@@ -44,6 +43,7 @@ const { firefox: firefoxStoreVersion } = await getSiteStoreVersions();
   storesLabel={content.installLabel}
   stores={[
     {
+      name: "Chrome",
       label: content.installChromeStoreLabel,
       href: CHROME_STORE_URL,
       logoSrc: "/assets/browser-logos/chrome.webp",
@@ -51,6 +51,7 @@ const { firefox: firefoxStoreVersion } = await getSiteStoreVersions();
       analyticsLabel: `${analyticsScope}_footer_chrome_install`,
     },
     {
+      name: "Edge",
       label: content.installEdgeStoreLabel,
       href: EDGE_STORE_URL,
       logoSrc: "/assets/browser-logos/edge.webp",
@@ -60,6 +61,7 @@ const { firefox: firefoxStoreVersion } = await getSiteStoreVersions();
     ...(firefoxStoreVersion
       ? [
           {
+            name: "Firefox",
             label: content.installFirefoxStoreLabel,
             href: FIREFOX_STORE_URL,
             logoSrc: "/assets/browser-logos/firefox.webp",
@@ -119,12 +121,7 @@ const { firefox: firefoxStoreVersion } = await getSiteStoreVersions();
       title: content.footerMoreProjects,
       links: [
         { label: "Kubai Icons", href: withUtmSource(KUBAI_ICONS_URL), external: true },
-        {
-          label: content.footerAuthorSite,
-          // The author's site has Chinese and English pages only.
-          href: withUtmSource(locale.startsWith("zh") ? AUTHOR_SITE_URL : AUTHOR_SITE_EN_URL),
-          external: true,
-        },
+        { label: "Vibe Design Tips", href: withUtmSource(getVibeDesignTipsUrl(locale)), external: true },
       ],
     },
     { title: content.footerFriends, links: FRIEND_LINKS.map((link) => ({ ...link, href: withUtmSource(link.href), external: true })) },
@@ -133,6 +130,7 @@ const { firefox: firefoxStoreVersion } = await getSiteStoreVersions();
   copyright={content.footerCopyright}
   extensionLicense={{ label: content.footerExtensionLicense, href: LICENSE_URL }}
   websiteSource={{ label: content.footerWebsiteSource, href: WEBSITE_GITHUB_URL }}
+  languageLabel={content.languageSelectAria}
   languages={LOCALE_CONFIG.map((language) => ({
     code: language.code,
     label: language.label,

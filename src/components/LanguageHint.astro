@@ -44,7 +44,7 @@ import { SettingsButton, SettingsIconButton } from "./extension-settings/Setting
     --lumno-panel-subtext: #556070;
     --lumno-control-hover-bg: rgba(75, 84, 95, 0.08);
     position: fixed;
-    right: max(var(--lang-hint-inset), env(safe-area-inset-right));
+    right: calc(max(var(--lang-hint-inset), env(safe-area-inset-right)) + var(--removed-body-scroll-bar-size, 0px));
     bottom: max(var(--lang-hint-inset), env(safe-area-inset-bottom));
     z-index: calc(var(--home-z-nav, 50) - 1);
     box-sizing: border-box;
@@ -115,7 +115,7 @@ import { SettingsButton, SettingsIconButton } from "./extension-settings/Setting
     .lang-hint {
       --lang-hint-inset: 12px;
       left: max(var(--lang-hint-inset), env(safe-area-inset-left));
-      right: max(var(--lang-hint-inset), env(safe-area-inset-right));
+      right: calc(max(var(--lang-hint-inset), env(safe-area-inset-right)) + var(--removed-body-scroll-bar-size, 0px));
       width: auto;
     }
   }

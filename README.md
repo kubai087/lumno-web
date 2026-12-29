@@ -58,7 +58,7 @@ Loading performance, which the animations depend on:
 
 - [`island-modulepreload.mjs`](src/integrations/island-modulepreload.mjs) lists each eager island's whole import graph as `modulepreload` so the hero loads in one wave instead of several round trips.
 - [`quiet-redirects.mjs`](src/integrations/quiet-redirects.mjs) turns Astro's redirect pages into blank pages that leave before they paint (GitHub Pages can't send real redirects).
-- Header menus are React rendered to static HTML and driven by [`settings-select-runtime.ts`](src/scripts/settings-select-runtime.ts), so `/release/` and `/privacy/` ship no React. The community panel loads its dialog on first hover ([`community-panel.ts`](src/scripts/community-panel.ts)).
+- Header menus are React rendered to static HTML and driven by [`settings-select-runtime.ts`](src/scripts/settings-select-runtime.ts), so `/release/` and `/privacy/` ship no React. The community panel loads its drawer on first hover ([`community-panel.ts`](src/scripts/community-panel.ts)).
 - Visually critical SVGs are inlined (`?raw` + `set:html`) to stay sharp in Safari.
 
 [AGENTS.md](AGENTS.md) collects the reasoning behind these and other decisions.

@@ -155,6 +155,8 @@
     0 2px 8px -2px rgba(var(--home-edge), 0.04),
     0 14px 32px -16px rgba(var(--home-edge), 0.14);
   --home-select-ink: #1f5fbf;
+  /* How short copy wraps: full lines on wide screens, even ones on phones (below). */
+  --home-copy-wrap: pretty;
 }
 
 .home-section {
@@ -245,6 +247,11 @@ html[data-platform="other"] [data-key-mac] {
   letter-spacing: -0.01em;
 }
 
+/* A title with two clauses breaks between them before it breaks inside one (TitlePair.astro). */
+.home-title-clause {
+  display: inline-block;
+}
+
 /*
  * A "\n" in lead copy marks a sentence that should start on its own line. Each sentence
  * renders as its own block so text-wrap (balance/pretty, inherited from the paragraph)
@@ -265,6 +272,9 @@ html[data-platform="other"] [data-key-mac] {
 [data-script="cjk"] .hero-parallax__description,
 [data-script="cjk"] .home-cell__title,
 [data-script="cjk"] .home-cell__text,
+[data-script="cjk"] .ntf-text,
+[data-script="cjk"] .open-source__browsers p,
+[data-script="cjk"] .faq__more,
 [data-script="cjk"] .command-bar .bento h3,
 [data-script="cjk"] .command-bar .bento p {
   word-break: var(--cjk-word-break);
@@ -287,7 +297,7 @@ html[data-platform="other"] [data-key-mac] {
   color: var(--text-sub, #626870);
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.72;
-  text-wrap: pretty;
+  text-wrap: var(--home-copy-wrap);
 }
 
 .home-kbd {
@@ -356,8 +366,22 @@ html[data-platform="other"] [data-key-mac] {
     --home-grid-gap: var(--home-space-3);
     --home-actions-gap: var(--home-space-6);
     --home-control-gap: 10px;
+    /* Copy here runs two or three lines, so a full first line would leave a word or two alone on the last. */
+    --home-copy-wrap: balance;
     /* The new tab cards' 3/4 search size: a 42px input, 12px text. */
     --home-ui-scale: 0.75;
+  }
+
+  /*
+   * One title size per script, set by the longest line that has to fit: 11
+   * characters in Japanese, about 10.5em in Latin (German, Spanish).
+   */
+  [data-script="cjk"] .home-h2 {
+    font-size: min(32px, 8.3vw);
+  }
+
+  [data-script="alphabetic"] .home-h2 {
+    font-size: clamp(27px, 8.6vw, 38px);
   }
 }
 
@@ -380,7 +404,6 @@ html[data-platform="other"] [data-key-mac] {
   justify-content: space-between;
   gap: var(--home-space-6);
   margin: 0 0 var(--home-part-head-gap);
-  padding: 0 var(--home-space-1);
 }
 
 .home-part-head__copy {
@@ -553,7 +576,7 @@ html[data-platform="other"] [data-key-mac] {
   color: var(--text-sub, #626870);
   font-size: var(--home-body);
   line-height: var(--home-body-leading);
-  text-wrap: pretty;
+  text-wrap: var(--home-copy-wrap);
 }
 
 /* Unseen samples that get the GPU ready for the page below (scripts/effect-warmup.ts). On top, because what is covered isn't drawn. */
@@ -621,8 +644,15 @@ body .lumno-settings-button-secondary {
   box-shadow: var(--home-shadow-control);
 }
 
-body .lumno-settings-button-secondary:hover:not(:disabled) {
-  border-color: transparent;
+/* On touch screens :hover stays on the last thing tapped, so only a real pointer gets it; a finger gets the press. */
+body .lumno-settings-button-secondary:active:not(:disabled) {
   background: var(--home-paper);
-  box-shadow: var(--home-shadow-control);
+}
+
+@media (hover: hover) {
+  body .lumno-settings-button-secondary:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--home-paper);
+    box-shadow: var(--home-shadow-control);
+  }
 }

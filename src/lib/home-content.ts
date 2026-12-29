@@ -20,7 +20,7 @@ export type HomeOverlayRow = {
   title: string;
   detail: string;
   source: string;
-  kind: "tab" | "bookmark" | "history";
+  kind: "tab" | "bookmark" | "history" | "top";
 };
 
 /** Filter ids match the extension's wallpaper effect types (src/newtab/wallpaper-effects.js). */
@@ -255,8 +255,6 @@ type HomeContent = {
   footerPrivacy: string;
   /** Above the bottom row: the author's other sites, then friends' sites. */
   footerMoreProjects: string;
-  /** The author's own site, among the other projects. */
-  footerAuthorSite: string;
   footerFriends: string;
   footerSocialAria: string;
   footerGithub: string;
@@ -326,7 +324,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
 
     commandBar: {
       title: "在任意网页，一键唤出",
-      description: "标签页、书签、历史记录和 AI，都在一个搜索框里",
+      description: "标签页、书签、历史记录和\u00A0AI，都在一个搜索框里",
       search: {
         label: "统一搜索",
         title: "标签页、书签、历史，一搜全有",
@@ -339,6 +337,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · 官网设计稿", detail: "github.com/kubai087/lumno-web", source: "已打开", kind: "tab" },
           { icon: "zh", title: "如何做好产品设计？", detail: "知乎 / 设计 / 收藏", source: "书签", kind: "bookmark" },
           { icon: "bb", title: "交互设计入门 30 讲", detail: "bilibili.com/video", source: "历史", kind: "history" },
+          { icon: "xhs", title: "小红书 · 设计灵感", detail: "xiaohongshu.com", source: "常用", kind: "top" },
         ],
       },
       siteSearch: {
@@ -405,7 +404,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       wallpapers: {
         label: "壁纸",
         title: "日日都有新风景",
-        description: "名画、Bing 每日一图与风光摄影，每天自动换新",
+        description: "名画、Bing\u00A0每日一图与风光摄影，每天自动换新",
         alt: "Lumno 外观设置面板：在内置壁纸之间切换",
       },
       dark: {
@@ -610,7 +609,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "报告问题",
     footerPrivacy: "隐私政策",
     footerMoreProjects: "更多作品",
-    footerAuthorSite: "枯白啃设计",
     footerFriends: "友情链接",
     footerSocialAria: "关注 Lumno",
     footerGithub: "GitHub",
@@ -674,7 +672,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
 
     commandBar: {
       title: "在任何網頁，一鍵叫出",
-      description: "分頁、書籤、瀏覽紀錄和 AI，都在同一個搜尋框裡",
+      description: "分頁、書籤、瀏覽紀錄和\u00A0AI，都在同一個搜尋框裡",
       search: {
         label: "統一搜尋",
         title: "分頁、書籤、瀏覽紀錄，一搜就有",
@@ -687,6 +685,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · 官網設計稿", detail: "github.com/kubai087/lumno-web", source: "已開啟", kind: "tab" },
           { icon: "yt", title: "設計系統入門：從零開始", detail: "YouTube / 設計 / 稍後觀看", source: "書籤", kind: "bookmark" },
           { icon: "zw", title: "使用者介面設計 - 維基百科", detail: "zh.wikipedia.org", source: "歷史", kind: "history" },
+          { icon: "rd", title: "Reddit · 設計討論區", detail: "reddit.com/r/design", source: "常用", kind: "top" },
         ],
       },
       siteSearch: {
@@ -753,7 +752,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       wallpapers: {
         label: "桌布",
         title: "日日都有新風景",
-        description: "名畫、Bing 每日一圖與風景攝影，每天自動換新",
+        description: "名畫、Bing\u00A0每日一圖與風景攝影，每天自動換新",
         alt: "Lumno 外觀設定面板：在內建桌布之間切換",
       },
       dark: {
@@ -958,7 +957,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "回報問題",
     footerPrivacy: "隱私權政策",
     footerMoreProjects: "更多作品",
-    footerAuthorSite: "枯白啃設計",
     footerFriends: "友站連結",
     footerSocialAria: "追蹤 Lumno",
     footerGithub: "GitHub",
@@ -1030,6 +1028,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · Website design", detail: "github.com/kubai087/lumno-web", source: "Opened", kind: "tab" },
           { icon: "yt", title: "Design systems in 10 minutes", detail: "YouTube / Design / Watch later", source: "Bookmark", kind: "bookmark" },
           { icon: "wk", title: "User interface design - Wikipedia", detail: "en.wikipedia.org", source: "History", kind: "history" },
+          { icon: "rd", title: "r/design · Reddit", detail: "reddit.com/r/design", source: "Frequent", kind: "top" },
         ],
       },
       siteSearch: {
@@ -1303,7 +1302,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "Report an issue",
     footerPrivacy: "Privacy policy",
     footerMoreProjects: "More projects",
-    footerAuthorSite: "Kubai 087",
     footerFriends: "Friends",
     footerSocialAria: "Follow Lumno",
     footerGithub: "GitHub",
@@ -1373,6 +1371,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · Webサイトのデザイン", detail: "github.com/kubai087/lumno-web", source: "開いている", kind: "tab" },
           { icon: "yt", title: "10分でわかるデザインシステム", detail: "YouTube / デザイン / 後で見る", source: "ブックマーク", kind: "bookmark" },
           { icon: "wk", title: "ユーザーインターフェースデザイン - Wikipedia", detail: "ja.wikipedia.org", source: "履歴", kind: "history" },
+          { icon: "rd", title: "Reddit · デザインの話題", detail: "reddit.com/r/design", source: "よく使う", kind: "top" },
         ],
       },
       siteSearch: {
@@ -1410,7 +1409,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     aiIntent: {
       title: "文字を選んで、そのまま AI に",
-      description: "必要なときだけ現れます。\nワンクリックで、AI がバックグラウンドのタブで答えます。",
+      description: "必要なときだけ現れます。\nワンクリックで、AI がバック\u2060グラウンドのタブで答えます。",
     },
     newTab: {
       eyebrow: "新しいタブ",
@@ -1469,7 +1468,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       zen: {
         label: "Zen モード",
         title: "集中したいときは、検索ボックスだけ",
-        description: "/zen と入力すればほかの要素をしまえます。もう一度入力すると元どおり。",
+        description: "/zen と入力すればほかの要素をしまえます。もう\u2060一度入力すると元どおり。",
         alt: "検索ボックスだけになった Zen モードの新しいタブ",
       },
       scene: {
@@ -1641,7 +1640,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "不具合を報告",
     footerPrivacy: "プライバシーポリシー",
     footerMoreProjects: "その他の作品",
-    footerAuthorSite: "Kubai 087",
     footerFriends: "友だちのサイト",
     footerSocialAria: "Lumno をフォロー",
     footerGithub: "GitHub",
@@ -1711,6 +1709,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · 웹사이트 디자인", detail: "github.com/kubai087/lumno-web", source: "Opened", kind: "tab" },
           { icon: "yt", title: "10분 만에 이해하는 디자인 시스템", detail: "YouTube / 디자인 / 나중에 볼 동영상", source: "Bookmark", kind: "bookmark" },
           { icon: "wk", title: "사용자 인터페이스 디자인 - 위키백과", detail: "ko.wikipedia.org", source: "History", kind: "history" },
+          { icon: "rd", title: "Reddit · 디자인 이야기", detail: "reddit.com/r/design", source: "Frequent", kind: "top" },
         ],
       },
       siteSearch: {
@@ -1863,7 +1862,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["“", "”"],
     },
     openSource: {
-      title: "개인정보와 보안을 가장 먼저",
+      title: "개인정보와\u00A0보안을 가장\u00A0먼저",
       points: {
         local: "사용 데이터를 수집하지 않음",
         source: "GPL-3.0 오픈 소스",
@@ -1979,7 +1978,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "문제 신고",
     footerPrivacy: "개인정보처리방침",
     footerMoreProjects: "다른 작품",
-    footerAuthorSite: "Kubai 087",
     footerFriends: "친구 사이트",
     footerSocialAria: "Lumno 팔로우",
     footerGithub: "GitHub",
@@ -2050,6 +2048,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · Website-Design", detail: "github.com/kubai087/lumno-web", source: "Opened", kind: "tab" },
           { icon: "yt", title: "Designsysteme in 10 Minuten", detail: "YouTube / Design / Später ansehen", source: "Bookmark", kind: "bookmark" },
           { icon: "wk", title: "Interfacedesign – Wikipedia", detail: "de.wikipedia.org", source: "History", kind: "history" },
+          { icon: "rd", title: "r/design · Reddit", detail: "reddit.com/r/design", source: "Frequent", kind: "top" },
         ],
       },
       siteSearch: {
@@ -2328,7 +2327,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "Problem melden",
     footerPrivacy: "Datenschutz",
     footerMoreProjects: "Weitere Projekte",
-    footerAuthorSite: "Kubai 087",
     footerFriends: "Befreundete Seiten",
     footerSocialAria: "Lumno folgen",
     footerGithub: "GitHub",
@@ -2399,6 +2397,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · Design du site", detail: "github.com/kubai087/lumno-web", source: "Opened", kind: "tab" },
           { icon: "yt", title: "Les design systems en 10 minutes", detail: "YouTube / Design / À regarder plus tard", source: "Bookmark", kind: "bookmark" },
           { icon: "wk", title: "Design d’interaction — Wikipédia", detail: "fr.wikipedia.org", source: "History", kind: "history" },
+          { icon: "rd", title: "r/design · Reddit", detail: "reddit.com/r/design", source: "Frequent", kind: "top" },
         ],
       },
       siteSearch: {
@@ -2558,7 +2557,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaLabel: "Avis réels d’utilisateurs du Chrome Web Store",
       avatarLabel: "Avatar de {name}",
       storeLinkLabel: "Lire tous les avis",
-      quotes: ["« ", " »"],
+      quotes: ["«\u00A0", "\u00A0»"],
     },
     openSource: {
       title: "Privé et sûr,\ndès la conception.",
@@ -2591,21 +2590,21 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "Par défaut, ⌘ ⇧ K sur Mac et Ctrl + Maj + K sous Windows. Vous pouvez le modifier dans `chrome://extensions/shortcuts`.",
         firefoxAnswer:
-          "Par défaut, ⌘ ⇧ K sur Mac et Ctrl + Maj + K sous Windows. Vous pouvez le modifier dans `chrome://extensions/shortcuts`. Dans Firefox, c’est ⌃ ⇧ K sur Mac et Alt + K sous Windows et Linux ; modifiez-le depuis le menu en forme d’engrenage de `about:addons`.",
+          "Par défaut, ⌘ ⇧ K sur Mac et Ctrl + Maj + K sous Windows. Vous pouvez le modifier dans `chrome://extensions/shortcuts`. Dans Firefox, c’est ⌃ ⇧ K sur Mac et Alt + K sous Windows et Linux\u00A0; modifiez-le depuis le menu en forme d’engrenage de `about:addons`.",
       },
       {
-        question: "Que faire si le raccourci ne répond pas ?",
+        question: "Que faire si le raccourci ne répond pas\u00A0?",
         answer:
-          "Vérifiez dans `chrome://extensions/shortcuts` que le raccourci est bien défini et qu’aucune autre extension ne l’utilise. Dans Dia, réglez aussi la portée indiquée à côté sur « Global ».",
+          "Vérifiez dans `chrome://extensions/shortcuts` que le raccourci est bien défini et qu’aucune autre extension ne l’utilise. Dans Dia, réglez aussi la portée indiquée à côté sur «\u00A0Global\u00A0».",
         firefoxAnswer:
-          "Vérifiez dans `chrome://extensions/shortcuts` que le raccourci est bien défini et qu’aucune autre extension ne l’utilise. Dans Dia, réglez aussi la portée indiquée à côté sur « Global ». Dans Firefox, vérifiez-le depuis le menu en forme d’engrenage de `about:addons`.",
+          "Vérifiez dans `chrome://extensions/shortcuts` que le raccourci est bien défini et qu’aucune autre extension ne l’utilise. Dans Dia, réglez aussi la portée indiquée à côté sur «\u00A0Global\u00A0». Dans Firefox, vérifiez-le depuis le menu en forme d’engrenage de `about:addons`.",
       },
       {
-        question: "Pourquoi le raccourci ouvre-t-il un nouvel onglet sur certaines pages ?",
+        question: "Pourquoi le raccourci ouvre-t-il un nouvel onglet sur certaines pages\u00A0?",
         answer:
-          "Les navigateurs n’autorisent aucune extension sur les pages protégées, comme les réglages `chrome://` et le Web Store : Lumno ne peut pas y afficher la barre de commande et ouvre à la place un nouvel onglet avec le champ de recherche. Ce n’est pas un bug. Pour ouvrir plutôt le nouvel onglet de votre navigateur, choisissez « Follow browser setting » dans Settings › General › Shortcut Settings › Restricted page behavior. Pour les fichiers PDF et HTML locaux, activez « Autoriser l’accès aux URL de fichier » dans la page de détails de l’extension.",
+          "Les navigateurs n’autorisent aucune extension sur les pages protégées, comme les réglages `chrome://` et le Web Store\u00A0: Lumno ne peut pas y afficher la barre de commande et ouvre à la place un nouvel onglet avec le champ de recherche. Ce n’est pas un bug. Pour ouvrir plutôt le nouvel onglet de votre navigateur, choisissez «\u00A0Follow browser setting\u00A0» dans Settings › General › Shortcut Settings › Restricted page behavior. Pour les fichiers PDF et HTML locaux, activez «\u00A0Autoriser l’accès aux URL de fichier\u00A0» dans la page de détails de l’extension.",
         firefoxAnswer:
-          "Les navigateurs n’autorisent aucune extension sur les pages protégées, comme les réglages `chrome://`, les pages `about:` de Firefox et les boutiques d’extensions : Lumno ne peut pas y afficher la barre de commande et ouvre à la place un nouvel onglet avec le champ de recherche. Ce n’est pas un bug. Pour ouvrir plutôt le nouvel onglet de votre navigateur, choisissez « Follow browser setting » dans Settings › General › Shortcut Settings › Restricted page behavior. Dans les navigateurs Chromium, activez « Autoriser l’accès aux URL de fichier » dans la page de détails de l’extension pour l’utiliser aussi dans les fichiers PDF et HTML locaux.",
+          "Les navigateurs n’autorisent aucune extension sur les pages protégées, comme les réglages `chrome://`, les pages `about:` de Firefox et les boutiques d’extensions\u00A0: Lumno ne peut pas y afficher la barre de commande et ouvre à la place un nouvel onglet avec le champ de recherche. Ce n’est pas un bug. Pour ouvrir plutôt le nouvel onglet de votre navigateur, choisissez «\u00A0Follow browser setting\u00A0» dans Settings › General › Shortcut Settings › Restricted page behavior. Dans les navigateurs Chromium, activez «\u00A0Autoriser l’accès aux URL de fichier\u00A0» dans la page de détails de l’extension pour l’utiliser aussi dans les fichiers PDF et HTML locaux.",
       },
       {
         question: "Quels navigateurs sont pris en charge ?",
@@ -2627,7 +2626,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         guide: { slug: "arc-command-bar", label: "Lire le guide pour quitter Arc" },
       },
       {
-        question: "Puis-je changer d’onglet avec Ctrl + Tab, comme dans Arc ?",
+        question: "Puis-je changer d’onglet avec Ctrl + Tab, comme dans Arc\u00A0?",
         answer:
           "Oui, dans Chrome, Edge et les autres navigateurs Chromium. La page des raccourcis du navigateur n’accepte pas Ctrl + Tab, mais quelques lignes de code exécutées dans sa console en font le raccourci du sélecteur d’onglets. Le centre d’aide détaille chaque étape.",
       },
@@ -2647,9 +2646,9 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "En mode « Follow system », la barre de commande tient aussi compte des couleurs de la page affichée. Pour ne suivre que le système, désactivez « Adapt theme colors to each webpage » dans Settings › Appearance.",
       },
       {
-        question: "Que faire si le picture-in-picture automatique ne se déclenche pas ?",
+        question: "Que faire si le picture-in-picture automatique ne se déclenche pas\u00A0?",
         answer:
-          "Sauf si vous l’autorisez vous-même, le navigateur ne lance l’image dans l’image automatiquement que sur les sites où vous regardez souvent des vidéos. Chrome intègre une liste de sites vidéo populaires ; Helium, ungoogled-chromium et des navigateurs similaires la retirent. Pour l’utiliser tout de suite, cliquez sur l’icône d’informations sur le site à gauche de la barre d’adresse, ouvrez « Paramètres des sites » et réglez « Picture-in-picture automatique » sur « Autoriser ». Une fois par site vidéo suffit.",
+          "Sauf si vous l’autorisez vous-même, le navigateur ne lance l’image dans l’image automatiquement que sur les sites où vous regardez souvent des vidéos. Chrome intègre une liste de sites vidéo populaires\u00A0; Helium, ungoogled-chromium et des navigateurs similaires la retirent. Pour l’utiliser tout de suite, cliquez sur l’icône d’informations sur le site à gauche de la barre d’adresse, ouvrez «\u00A0Paramètres des sites\u00A0» et réglez «\u00A0Picture-in-picture automatique\u00A0» sur «\u00A0Autoriser\u00A0». Une fois par site vidéo suffit.",
       },
       {
         question: "Puis-je synchroniser mes réglages entre plusieurs appareils ?",
@@ -2662,12 +2661,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Non. Onglets, favoris et historique sont recherchés en local. Ce que vous tapez n’est envoyé au moteur de recherche ou au site d’IA choisi que lorsque vous lancez une recherche web ou IA.",
       },
       {
-        question: "Lumno est-il gratuit ? Faut-il créer un compte ?",
+        question: "Lumno est-il gratuit\u00A0? Faut-il créer un compte\u00A0?",
         answer:
-          "Entièrement gratuit, et son code est ouvert sous licence GPL-3.0 sur GitHub. Aucun compte n’est nécessaire : installez-le et c’est parti.",
+          "Entièrement gratuit, et son code est ouvert sous licence GPL-3.0 sur GitHub. Aucun compte n’est nécessaire\u00A0: installez-le et c’est parti.",
       },
     ],
-    faqMore: { lead: "Vous ne trouvez pas votre question ? ", link: "Consulter le centre d’aide" },
+    faqMore: { lead: "Vous ne trouvez pas votre question\u00A0? ", link: "Consulter le centre d’aide" },
     finalDescription: "Barre de commande et nouvel onglet open source pour votre navigateur.",
 
     footerTagline: "Une barre de commande et un nouvel onglet minimaliste, open source, pour votre navigateur.",
@@ -2677,13 +2676,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "Signaler un problème",
     footerPrivacy: "Confidentialité",
     footerMoreProjects: "Autres projets",
-    footerAuthorSite: "Kubai 087",
     footerFriends: "Sites amis",
     footerSocialAria: "Suivre Lumno",
     footerGithub: "GitHub",
     footerCopyright: "Lumno",
-    footerExtensionLicense: "Extension : GPL-3.0",
-    footerWebsiteSource: "Code source du site : MIT",
+    footerExtensionLicense: "Extension\u00A0: GPL-3.0",
+    footerWebsiteSource: "Code source du site\u00A0: MIT",
     languageSelectAria: "Choisir la langue",
   },
   es: {
@@ -2748,6 +2746,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · Diseño del sitio", detail: "github.com/kubai087/lumno-web", source: "Opened", kind: "tab" },
           { icon: "yt", title: "Sistemas de diseño en 10 minutos", detail: "YouTube / Diseño / Ver más tarde", source: "Bookmark", kind: "bookmark" },
           { icon: "wk", title: "Diseño de interfaz de usuario - Wikipedia", detail: "es.wikipedia.org", source: "History", kind: "history" },
+          { icon: "rd", title: "Reddit · Comunidad de diseño", detail: "reddit.com/r/design", source: "Frequent", kind: "top" },
         ],
       },
       siteSearch: {
@@ -3026,7 +3025,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "Informar de un problema",
     footerPrivacy: "Privacidad",
     footerMoreProjects: "Otros proyectos",
-    footerAuthorSite: "Kubai 087",
     footerFriends: "Sitios amigos",
     footerSocialAria: "Seguir a Lumno",
     footerGithub: "GitHub",
@@ -3097,6 +3095,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · Design do site", detail: "github.com/kubai087/lumno-web", source: "Opened", kind: "tab" },
           { icon: "yt", title: "Design systems em 10 minutos", detail: "YouTube / Design / Assistir mais tarde", source: "Bookmark", kind: "bookmark" },
           { icon: "wk", title: "Design de interação – Wikipédia", detail: "pt.wikipedia.org", source: "History", kind: "history" },
+          { icon: "rd", title: "r/design · Reddit", detail: "reddit.com/r/design", source: "Frequent", kind: "top" },
         ],
       },
       siteSearch: {
@@ -3372,7 +3371,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "Relatar um problema",
     footerPrivacy: "Privacidade",
     footerMoreProjects: "Outros projetos",
-    footerAuthorSite: "Kubai 087",
     footerFriends: "Sites amigos",
     footerSocialAria: "Seguir o Lumno",
     footerGithub: "GitHub",
@@ -3443,6 +3441,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "gh", title: "lumno-web · Дизайн сайта", detail: "github.com/kubai087/lumno-web", source: "Opened", kind: "tab" },
           { icon: "yt", title: "Дизайн-системы за 10 минут", detail: "YouTube / Дизайн / Смотреть позже", source: "Bookmark", kind: "bookmark" },
           { icon: "wk", title: "Дизайн интерфейса — Википедия", detail: "ru.wikipedia.org", source: "History", kind: "history" },
+          { icon: "rd", title: "Reddit · Всё про дизайн", detail: "reddit.com/r/design", source: "Frequent", kind: "top" },
         ],
       },
       siteSearch: {
@@ -3718,7 +3717,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     footerReportIssue: "Сообщить о проблеме",
     footerPrivacy: "Конфиденциальность",
     footerMoreProjects: "Другие проекты",
-    footerAuthorSite: "Kubai 087",
     footerFriends: "Друзья",
     footerSocialAria: "Следить за Lumno",
     footerGithub: "GitHub",

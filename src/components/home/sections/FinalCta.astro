@@ -26,9 +26,9 @@ const { title, description } = Astro.props;
       client:visible
     />
     <div class="final-cta__copy">
-      <h2 id="final-title" class="home-h2"><TitlePair title={title} /></h2>
-      <p class="home-lead">{description}</p>
-      <div class="final-cta__actions">
+      <h2 id="final-title" class="home-h2" data-reveal="text"><TitlePair title={title} /></h2>
+      <p class="home-lead" data-reveal="text">{description}</p>
+      <div class="final-cta__actions" data-reveal="text">
         <slot />
       </div>
     </div>
@@ -62,6 +62,11 @@ const { title, description } = Astro.props;
     z-index: 3;
   }
 
+  /* The copy follows the painting in, a line at a time, as the hero's does. */
+  :global(html[data-home-reveal]) .final-cta__copy > [data-revealed="in"] {
+    animation-delay: calc(220ms + var(--reveal-delay, 0ms) * 1.4);
+  }
+
   .final-cta .home-lead {
     margin-inline: auto;
     color: var(--home-ink-soft);
@@ -75,6 +80,17 @@ const { title, description } = Astro.props;
     justify-content: center;
     gap: var(--home-control-gap);
     margin-top: var(--home-actions-gap);
+  }
+
+  /* Phones: one clause a line and no comma between them, as the hero sets the same title. */
+  @media (max-width: 760px) {
+    .final-cta :global(.home-title-clause) {
+      display: block;
+    }
+
+    .final-cta :global(.home-title-comma) {
+      display: none;
+    }
   }
 
   @media (max-width: 620px) {

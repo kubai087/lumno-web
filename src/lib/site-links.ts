@@ -1,3 +1,4 @@
+import type { SupportedLocale } from "./locales";
 import { getStoreVersions } from "./store-versions";
 
 export { CHROME_STORE_URL, EDGE_STORE_URL, FIREFOX_STORE_URL } from "./seo";
@@ -12,8 +13,21 @@ export const WEBSITE_GITHUB_URL = "https://github.com/kubai087/lumno-web";
 
 /** The author's other sites, linked from the footer. */
 export const KUBAI_ICONS_URL = "https://icons.kubai.design/";
-export const AUTHOR_SITE_URL = "https://www.kubai.design/";
-export const AUTHOR_SITE_EN_URL = "https://www.kubai.design/en/";
+const VIBE_DESIGN_TIPS_URL = "https://vibedesign.tips/";
+/** Its paths for this site's languages; English is at the root. */
+const VIBE_DESIGN_TIPS_PATHS: Partial<Record<SupportedLocale, string>> = {
+  "zh-CN": "zh/",
+  "zh-TW": "zh-hant/",
+  ja: "ja/",
+  ko: "ko/",
+  de: "de/",
+  fr: "fr/",
+  es: "es/",
+  "pt-BR": "pt/",
+  ru: "ru/",
+};
+export const getVibeDesignTipsUrl = (locale: SupportedLocale) =>
+  `${VIBE_DESIGN_TIPS_URL}${VIBE_DESIGN_TIPS_PATHS[locale] ?? ""}`;
 /** A friend's site. Plain http until its custom domain serves a valid certificate. */
 export const FRIEND_LINKS = [{ label: "Karl Coding", href: "http://www.leekarl.com/" }] as const;
 

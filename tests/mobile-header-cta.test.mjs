@@ -79,14 +79,10 @@ test("homepage glass navigation enters after the hero primary CTA has scrolled a
   );
   assert.match(
     source,
-    /\.top-nav\s*\{[^}]*?border-radius:\s*var\(--home-radius-pill\);[^}]*?overflow:\s*clip;/,
-    "the navbar pill should clip the primary control while it enters from outside",
+    /\.top-nav\s*\{[^}]*?border-radius:\s*var\(--home-radius-pill\);[^}]*?overflow:\s*visible;/,
+    "the bar should not cut a menu off while it is still closing",
   );
-  assert.match(
-    source,
-    /\.top-nav:has\(\.lumno-settings-select\[data-open="true"\]\)\s*\{[^}]*?overflow:\s*visible;/,
-    "open navbar menus should escape the entrance mask",
-  );
+  assert.match(source, /addEventListener\("pageswap"[\s\S]*?\.top-nav\[data-leaving\] \.lumno-settings-select-menu \{\s*display: none;/);
   assert.match(
     source,
     /\.top-nav-install-slot \.top-nav-install\s*\{\s*white-space:\s*nowrap;\s*\}/,

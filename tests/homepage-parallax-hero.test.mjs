@@ -96,8 +96,7 @@ test("homepage second section opens with the tilted screenshot wall", () => {
   assert.match(componentSource, /hero-parallax__title/);
   assert.match(componentSource, /hero-parallax__description/);
   assert.match(componentSource, /hero-parallax__header relative -top-20/);
-  assert.match(componentSource, /hero-title-line/);
-  assert.match(componentSource, /hero-title-segment/);
+  assert.match(componentSource, /home-title-clause/);
 
   // Cards: full-bleed 8/5 renders with no hover chrome.
   assert.equal(fullBleedFeatureRules.length, 1);

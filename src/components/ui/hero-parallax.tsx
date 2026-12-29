@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
 import { motion, useReducedMotion, type Transition, type Variants } from "motion/react";
 import type { ShortcutKey } from "@/lib/shortcut-keys";
-import { splitTitlePair } from "@/lib/title-pair";
+import { splitTitleClauses, splitTitlePair } from "@/lib/title-pair";
 import { cn } from "@/lib/utils";
-import { Dialog, DialogClose, DialogContent, DialogTitle } from "./dialog";
+import { Drawer, DrawerContent } from "./drawer";
 import { ShortcutKeys } from "./shortcut-keys";
-import { KubaiIcon } from "@/components/ui/KubaiIcon";
 
 /*
  * The new tab section's opening: a heading over a wall of new tab screenshots.
@@ -295,6 +294,10 @@ export function HeroParallax({
   const reduceMotion = Boolean(useReducedMotion());
   const isPhone = useSyncExternalStore(watchPhone, readPhone, readPhoneOnServer);
   const [opened, setOpened] = useState<HeroParallaxShot | null>(null);
+  // The picture stays while its drawer slides out.
+  const shownRef = useRef<HeroParallaxShot | null>(null);
+  if (opened) shownRef.current = opened;
+  const shown = shownRef.current;
   const wallRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -304,11 +307,6 @@ export function HeroParallax({
   const onOpen = isPhone ? setOpened : undefined;
   const copyState = copyRevealed ? "shown" : "hidden";
   const pair = splitTitlePair(title);
-  // Chinese titles break after their comma when there is room for two lines.
-  const commaAt = title.indexOf("，");
-  const titleLines = commaAt >= 0
-    ? [title.slice(0, commaAt + 1), title.slice(commaAt + 1).trimStart()].filter(Boolean)
-    : [title];
 
   return (
     <div
@@ -336,7 +334,7 @@ export function HeroParallax({
         ) : null}
         <motion.h2
           id={headingId}
-          className={cn("hero-parallax__title home-h2", titleLines.length > 1 && "hero-title-has-break")}
+          className="hero-parallax__title home-h2"
           variants={COPY_VARIANTS}
           initial="hidden"
           animate={copyState}
@@ -348,9 +346,9 @@ export function HeroParallax({
               <span className="home-title-accent">{pair.accent}</span>
             </>
           ) : (
-            <span className="hero-title-line">
-              {titleLines.map((line) => (
-                <span key={line} className="hero-title-segment">{line}</span>
+            <span>
+              {splitTitleClauses(title).map(({ text, comma, space }) => (
+                <Fragment key={text}><span className="home-title-clause">{text}{comma}</span>{space}</Fragment>
               ))}
             </span>
           )}
@@ -386,30 +384,11 @@ export function HeroParallax({
         ))}
       </div>
 
-      <Dialog open={opened !== null} onOpenChange={(open) => !open && setOpened(null)}>
-        <DialogContent
-          aria-describedby={undefined}
-          showCloseButton={false}
-          className="max-w-[calc(100%-2rem)] gap-0 overflow-hidden rounded-[14px] p-1.5 sm:max-w-[calc(100%-2rem)]"
-        >
-          <DialogTitle className="sr-only">{opened?.title}</DialogTitle>
-          {opened ? (
-            <img
-              src={opened.thumbnail}
-              alt={opened.title}
-              width="1280"
-              height="800"
-              className="block aspect-[8/5] h-auto w-full rounded-[8px]"
-            />
-          ) : null}
-          <DialogClose
-            className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-white/90 text-[#1f2624] shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-black/30"
-            aria-label={closeLabel}
-          >
-            <KubaiIcon name="x" aria-hidden="true" className="size-4" />
-          </DialogClose>
-        </DialogContent>
-      </Dialog>
+      <Drawer open={opened !== null} onOpenChange={(open) => !open && setOpened(null)}>
+        <DrawerContent aria-describedby={undefined} title={openLabel} closeLabel={closeLabel} bodyClassName="site-drawer__picture">
+          {shown ? <img src={shown.thumbnail} alt={shown.title} width="1280" height="800" /> : null}
+        </DrawerContent>
+      </Drawer>
     </div>
   );
 }

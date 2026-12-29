@@ -218,10 +218,12 @@ test("deploy checkout keeps history for accurate sitemap lastmod", () => {
 test("homepage footer links every language version of the page", () => {
   const source = readSource("src/components/site/PageFooter.astro");
   const footer = readSource("src/components/home/sections/SiteFooter.astro");
+  const menu = readSource("src/components/site/FooterLanguageMenu.tsx");
 
   assert.match(source, /href: routeLanguageMap\[language\.code\]/);
-  assert.match(footer, /hreflang=\{language\.code\}/);
-  assert.match(footer, /aria-current=\{language\.current \? "page" : undefined\}/);
+  // Rendered to HTML with every option as a link, so crawlers find them in the closed menu.
+  assert.match(footer, /<FooterLanguageMenu label=\{languageLabel\} languages=\{languages\} \/>/);
+  assert.match(menu, /href: language\.href/);
 });
 
 test("site-search icons are self-hosted for visitors who cannot reach GitHub raw files", () => {

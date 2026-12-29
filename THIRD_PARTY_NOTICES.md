@@ -27,7 +27,7 @@ Lumno is a trademark of its author. A fork must use a different name and logo an
 
 ### shadcn/ui
 
-`src/components/ui/` (`button`, `dialog`, `tooltip`) started from [shadcn/ui](https://github.com/shadcn-ui/ui) and may have been modified.
+`src/components/ui/` (`drawer`, `tooltip`) started from [shadcn/ui](https://github.com/shadcn-ui/ui) and may have been modified.
 
 MIT License, Copyright (c) 2023 shadcn.
 

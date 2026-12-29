@@ -1,12 +1,14 @@
 ---
 import logoIcon from "../../../assets/onboarding/logo-raster.webp";
 import { CommunityTrigger } from "../CommunityTrigger";
+import FooterLanguageMenu from "../../site/FooterLanguageMenu";
 import type { CommunityPanel } from "../../../lib/community-panel";
 
 type Link = { label: string; href: string; external?: boolean };
 /** A Remix icon class, or raw inline SVG for brands Remix doesn't cover. */
 type Social = { label: string; href: string; iconClass?: string; iconSvg?: string; analyticsEvent: string; analyticsLabel: string };
-type Store = { label: string; href: string; logoSrc: string; analyticsEvent: string; analyticsLabel: string };
+/** `name` is the browser on the button; `label` is the store's full name, for assistive tech. */
+type Store = { name: string; label: string; href: string; logoSrc: string; analyticsEvent: string; analyticsLabel: string };
 
 interface Props {
   homeHref: string;
@@ -18,18 +20,19 @@ interface Props {
   socials: Social[];
   /** The community entry leads the last column, ahead of that column's links. */
   columns: Array<{ title: string; links: Link[] }>;
-  /** Small labelled groups of outside links (the author's other sites, friends' sites) above the bottom row. */
+  /** Columns of outside links (the author's other sites, friends' sites) after the site's own. */
   related: Array<{ title: string; links: Link[] }>;
   community: { label: string; panel: CommunityPanel; analyticsLabel: string };
   copyright: string;
   /** The extension's license, then the website's own repository and its license. */
   extensionLicense: Link;
   websiteSource: Link;
+  languageLabel: string;
   languages: Array<{ code: string; label: string; href: string; current: boolean }>;
 }
 
-const { homeHref, tagline, storesLabel, stores, socialAria, socials, columns, related, community, copyright, extensionLicense, websiteSource, languages } = Astro.props;
-// A narrow (centred) tagline may only wrap between Chinese phrases, never inside a word.
+const { homeHref, tagline, storesLabel, stores, socialAria, socials, columns, related, community, copyright, extensionLicense, websiteSource, languageLabel, languages } = Astro.props;
+// A narrow tagline may only wrap between Chinese phrases, never inside a word.
 const taglinePhrases = tagline.split(/(?<=、)/);
 ---
 
@@ -53,34 +56,14 @@ const taglinePhrases = tagline.split(/(?<=、)/);
               href={store.href}
               target="_blank"
               rel="noreferrer noopener"
+              aria-label={store.label}
+              title={store.label}
               data-analytics-event={store.analyticsEvent}
               data-analytics-category="conversion"
               data-analytics-label={store.analyticsLabel}
             >
               <img src={store.logoSrc} width="18" height="18" alt="" decoding="async" />
-              {store.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <ul class="site-footer__socials" aria-label={socialAria}>
-        {socials.map((social) => (
-          <li>
-            <a
-              href={social.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label={social.label}
-              title={social.label}
-              data-analytics-event={social.analyticsEvent}
-              data-analytics-category="cta"
-              data-analytics-label={social.analyticsLabel}
-            >
-              {social.iconSvg ? (
-                <span class="site-footer__social-svg" aria-hidden="true" set:html={social.iconSvg}></span>
-              ) : (
-                <i class={social.iconClass} aria-hidden="true"></i>
-              )}
+              {store.name}
             </a>
           </li>
         ))}
@@ -115,23 +98,21 @@ const taglinePhrases = tagline.split(/(?<=、)/);
           </ul>
         </div>
       ))}
+      {related.map((group) => (
+        <div>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((link) => (
+              <li>
+                <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener" : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
-  </div>
-  <div class="site-footer__related">
-    {related.map((group) => (
-      <nav aria-label={group.title}>
-        <h2>{group.title}</h2>
-        <ul>
-          {group.links.map((link) => (
-            <li>
-              <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener" : undefined}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    ))}
   </div>
   <div class="site-footer__meta">
     <p>
@@ -139,20 +120,31 @@ const taglinePhrases = tagline.split(/(?<=、)/);
       <a href={extensionLicense.href} target="_blank" rel="noreferrer noopener">{extensionLicense.label}</a>
       <a href={websiteSource.href} target="_blank" rel="noreferrer noopener">{websiteSource.label}</a>
     </p>
-    <ul class="site-footer__languages">
-      {languages.map((language) => (
-        <li>
-          <a
-            href={language.href}
-            hreflang={language.code}
-            lang={language.code}
-            aria-current={language.current ? "page" : undefined}
-          >
-            {language.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="site-footer__tools">
+      <ul class="site-footer__socials" aria-label={socialAria}>
+        {socials.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={social.label}
+              title={social.label}
+              data-analytics-event={social.analyticsEvent}
+              data-analytics-category="cta"
+              data-analytics-label={social.analyticsLabel}
+            >
+              {social.iconSvg ? (
+                <span class="site-footer__social-svg" aria-hidden="true" set:html={social.iconSvg}></span>
+              ) : (
+                <i class={social.iconClass} aria-hidden="true"></i>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <FooterLanguageMenu label={languageLabel} languages={languages} />
+    </div>
   </div>
 </footer>
 
@@ -168,7 +160,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     --site-footer-sea-height: calc(var(--site-footer-art-height) * 0.45);
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+    /* The language menu may open past the top edge, so nothing here clips. */
     container-type: inline-size;
     border-top: 1px solid var(--home-card-border);
     background: #fff;
@@ -231,7 +223,6 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   }
 
   .site-footer__main,
-  .site-footer__related,
   .site-footer__meta {
     width: var(--home-column);
     margin-inline: auto;
@@ -241,7 +232,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--home-space-16);
-    padding: var(--home-space-16) 0 56px;
+    padding: var(--home-space-16) 0;
   }
 
   .site-footer__logo {
@@ -309,9 +300,11 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     transition: background-color 160ms ease;
   }
 
-  .site-footer .site-footer__stores a:hover {
-    background: var(--home-paper);
-    color: var(--home-ink, #15171a);
+  @media (hover: hover) {
+    .site-footer .site-footer__stores a:hover {
+      background: var(--home-paper);
+      color: var(--home-ink, #15171a);
+    }
   }
 
   .site-footer__stores img {
@@ -320,11 +313,12 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     height: 18px;
   }
 
-  /* Round icon buttons on a faint fill, their edge flush with the tagline and store buttons above. */
+  /* The bottom row's right end: round icon buttons, then the language menu, all on the same faint fill. */
+  .site-footer__tools,
   .site-footer__socials {
     display: flex;
+    align-items: center;
     gap: 6px;
-    margin: var(--home-space-4) 0 0;
   }
 
   .site-footer .site-footer__socials a {
@@ -347,14 +341,16 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     shape-rendering: geometricPrecision;
   }
 
-  .site-footer .site-footer__socials a:hover {
-    background: rgba(47, 42, 34, 0.08);
+  @media (hover: hover) {
+    .site-footer .site-footer__socials a:hover {
+      background: rgba(47, 42, 34, 0.08);
+    }
   }
 
   .site-footer__columns {
     display: grid;
-    grid-template-columns: repeat(2, minmax(140px, max-content));
-    column-gap: clamp(48px, 8vw, 112px);
+    grid-template-columns: repeat(4, max-content);
+    column-gap: clamp(32px, 5vw, 72px);
   }
 
   h2 {
@@ -386,36 +382,11 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     transition: color 160ms ease;
   }
 
-  .site-footer a:hover,
-  .site-footer :global(.community-footer-trigger:hover) {
-    color: var(--home-ink, #15171a);
-  }
-
-  /* One quiet line of outside links, each group led by its label, above the bottom row. */
-  .site-footer__related {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--home-space-2) var(--home-space-10);
-    padding-bottom: var(--home-space-6);
-  }
-
-  .site-footer__related nav,
-  .site-footer__related ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 16px;
-  }
-
-  .site-footer__related h2 {
-    margin: 0;
-    color: var(--text-soft, #89919a);
-    font-weight: 600;
-    letter-spacing: normal;
-  }
-
-  .site-footer__related a {
-    font-size: 13px;
+  @media (hover: hover) {
+    .site-footer a:hover,
+    .site-footer :global(.community-footer-trigger:hover) {
+      color: var(--home-ink, #15171a);
+    }
   }
 
   .site-footer__meta {
@@ -424,7 +395,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     align-items: center;
     justify-content: space-between;
     gap: var(--home-space-3) var(--home-space-6);
-    padding: var(--home-space-6) 0 var(--home-space-8);
+    padding: var(--home-space-5) 0 var(--home-space-8);
     border-top: 1px solid var(--home-card-border);
     color: var(--text-soft, #89919a);
     font-size: 13px;
@@ -433,181 +404,113 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   .site-footer__meta p {
     display: flex;
     flex-wrap: wrap;
+    gap: 4px 20px;
     margin: 0;
-  }
-
-  .site-footer__meta p > * + *::before {
-    content: "·";
-    margin-inline: 8px;
-    color: var(--text-soft, #89919a);
   }
 
   .site-footer__meta p a {
     font-size: 13px;
   }
 
-  /*
-   * The languages share the copyright's row and only wrap (from the right
-   * edge) once that row is genuinely too narrow, never at a fixed width.
-   * When they drop below the copyright, the auto margin keeps them right-aligned.
-   */
-  .site-footer__languages {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 6px 16px;
-    margin-left: auto;
-  }
-
-  .site-footer__languages a {
+  /* The current language on a pill beside the social buttons; the choices open above it, in two columns. */
+  .site-footer :global(.site-footer__languages > .lumno-settings-button) {
+    min-height: 36px;
+    padding: 0 10px 0 12px;
+    background: rgba(47, 42, 34, 0.04);
+    color: var(--text-sub, #626870);
     font-size: 13px;
     white-space: nowrap;
   }
 
-  .site-footer__languages a[aria-current="page"] {
-    color: var(--home-ink, #15171a);
-    font-weight: 500;
+  .site-footer :global(.site-footer__languages .ri-global-line) {
+    font-size: 16px;
   }
 
-  /*
-   * Below the two-column width: with five links, two short headed columns left
-   * a lopsided gap, and the languages, pushed right of the copyright, wrapped
-   * into a ragged block with one language stranded on its own line. Like
-   * product footers with few links (Zen, The Browser Company), everything
-   * centres in a single column instead: brand, socials, the links as one
-   * wrapping block (headings kept for screen readers only), then languages and
-   * copyright on their own lines.
-   *
-   * The two columns need the store buttons on one row beside the links;
-   * French has the longest labels and fits from about 1310px, so every
-   * language switches at the same width rather than some wrapping 2 + 1.
-   */
-  @media (max-width: 1320px) {
+  .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
+    display: grid;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(132px, auto);
+  }
+
+  @media (hover: hover) {
+    .site-footer :global(.site-footer__languages > .lumno-settings-button:hover) {
+      background: rgba(47, 42, 34, 0.08);
+      color: var(--home-ink, #15171a);
+    }
+  }
+
+  /* The brand on top, the four link columns across the page below it. */
+  @media (max-width: 1080px) {
     .site-footer__main {
       grid-template-columns: minmax(0, 1fr);
-      justify-items: center;
-      gap: var(--home-space-8);
-      padding: var(--home-space-12) 0 var(--home-space-8);
-      text-align: center;
+      gap: var(--home-space-10);
+      padding: var(--home-space-12) 0;
     }
 
-    .site-footer__brand {
-      display: grid;
-      justify-items: center;
-    }
-
-    .site-footer__brand p {
-      margin-top: var(--home-space-3);
-      text-wrap: balance;
-    }
-
-    .site-footer__stores {
-      justify-content: center;
-    }
-
-    .site-footer__socials {
-      justify-content: center;
-      gap: 8px;
-      margin: var(--home-space-5) 0 0;
-    }
-
-    /* One wrapping block of links. */
     .site-footer__columns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px 24px;
-    }
-
-    .site-footer__columns > div,
-    .site-footer__columns ul {
-      display: contents;
-    }
-
-    .site-footer__columns h2 {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .site-footer__related,
-    .site-footer__related nav,
-    .site-footer__related ul {
-      justify-content: center;
-    }
-
-    .site-footer__meta {
-      flex-direction: column;
-      gap: var(--home-space-4);
-      padding: var(--home-space-6) 0 calc(var(--home-space-10) + env(safe-area-inset-bottom, 0px));
-    }
-
-    .site-footer__meta p {
-      justify-content: center;
-    }
-
-    /*
-     * The languages wrap as one centred block of small pills, the current one
-     * filled; the width splits the ten into two even rows.
-     */
-    .site-footer__languages {
-      order: -1;
-      justify-content: center;
-      margin-left: 0;
-      gap: 4px;
-      max-width: 480px;
-    }
-
-    .site-footer__languages a {
-      display: block;
-      padding: 5px 10px;
-      border-radius: var(--home-radius-pill);
-      --lumno-corner-shape: round;
-    }
-
-    .site-footer__languages a[aria-current="page"] {
-      background: rgba(47, 42, 34, 0.06);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--home-space-4);
     }
   }
 
-  @media (max-width: 600px) {
-    .site-footer__brand p {
-      max-width: 300px;
-    }
-
-    /* Stacked at one shared width rather than wrapping into two odd lengths. */
-    .site-footer__stores {
-      display: grid;
-      width: min(100%, 260px);
-    }
-
-    .site-footer .site-footer__stores a {
-      justify-content: center;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
+  /* Phones: the link columns two by two, on the page's own halves. */
+  @media (max-width: 760px) {
     .site-footer .site-footer__socials a {
       width: 40px;
       height: 40px;
     }
 
-    /* The width breaks five links into 3 + 2. */
     .site-footer__columns {
-      max-width: 290px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--home-space-8);
     }
 
     .site-footer__columns a,
     .site-footer__columns :global(.community-footer-trigger) {
       font-size: 15px;
       line-height: 1.6;
+      text-align: left;
     }
 
-    .site-footer__languages {
-      max-width: 340px;
+    /* The language on the left edge with the social buttons across from it, then the copyright. */
+    .site-footer__meta {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--home-space-4);
+      padding-bottom: calc(var(--home-space-10) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .site-footer__tools {
+      order: -1;
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    }
+
+    .site-footer :global(.site-footer__languages > .lumno-settings-button) {
+      min-height: 40px;
+      font-size: 14px;
+    }
+
+    .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
+      right: auto;
+      left: 0;
+    }
+
+    .site-footer__meta p {
+      gap: 4px 16px;
+    }
+  }
+
+  /* The narrowest phones: tighter store pills, so the three still share a row. */
+  @media (max-width: 360px) {
+    .site-footer__stores {
+      gap: 6px;
+    }
+
+    .site-footer .site-footer__stores a {
+      gap: 6px;
+      padding: 0 10px 0 8px;
     }
   }
 </style>

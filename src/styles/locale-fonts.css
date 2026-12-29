@@ -24,6 +24,6 @@
  * one label would pull the 45KB Cyrillic cut of Open Sans at top priority, competing
  * with the hero, so it uses the system face there.
  */
-:root:not(:lang(ru)) :is(.lang-select [data-lang-value="ru"], .site-footer__languages a[lang="ru"]) {
+:root:not(:lang(ru)) :is(.lang-select [data-lang-value="ru"], .site-footer__languages [data-lang-value="ru"]) {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }

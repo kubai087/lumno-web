@@ -1,10 +1,10 @@
 import type { ComponentProps } from "react";
 import xiaohongshuIconSvg from "../../assets/home-icons/xiaohongshu-line.svg?raw";
 import type { CommunityPanel as CommunityPanelContent, CommunityPanelIcon } from "../../lib/community-panel";
-import { DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
+import { DrawerContent } from "../ui/drawer";
 
 /*
- * Kept apart from CommunityTrigger.tsx so the lazily loaded dialog
+ * Kept apart from CommunityTrigger.tsx so the lazily loaded drawer
  * (community-panel-root.tsx) does not pull SettingsKit and its stylesheet
  * into every page's bundle. Colours are literal rather than theme tokens:
  * some pages (the release notes) redefine --muted for their own text.
@@ -12,7 +12,7 @@ import { DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 
 /**
  * Data attributes that make an element open the community panel. The triggers
- * render as plain HTML; src/scripts/community-panel.ts loads the dialog (and
+ * render as plain HTML; src/scripts/community-panel.ts loads the drawer (and
  * React) only when one is used.
  */
 export function communityTriggerAttributes(panel: CommunityPanelContent) {
@@ -42,26 +42,23 @@ function qrHint(qr: NonNullable<CommunityPanelContent["qr"]>) {
 
 interface CommunityPanelProps {
   panel: CommunityPanelContent;
-  onCloseAutoFocus?: ComponentProps<typeof DialogContent>["onCloseAutoFocus"];
+  onCloseAutoFocus?: ComponentProps<typeof DrawerContent>["onCloseAutoFocus"];
 }
 
 export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps) {
   const { title, closeLabel, qr, followLabel, links, note } = panel;
   const hint = qr ? qrHint(qr) : null;
   return (
-    <DialogContent
+    <DrawerContent
       aria-describedby={undefined}
+      title={title}
       closeLabel={closeLabel}
       onCloseAutoFocus={onCloseAutoFocus}
-      className="max-h-[calc(100dvh-3rem)] max-w-[390px] gap-0 overflow-y-auto p-6"
+      bodyClassName="flex flex-col"
     >
-      <DialogHeader className="pr-10">
-        <DialogTitle>{title}</DialogTitle>
-      </DialogHeader>
-
       {qr && (
         <img
-          className="mt-4 block h-auto w-full rounded-lg bg-[#f4f6f8]"
+          className="mx-auto mt-1 block h-auto w-full max-w-[360px] shrink-0 rounded-lg bg-[#f4f6f8]"
           src={qr.src}
           alt={qr.alt}
           width="866"
@@ -107,7 +104,7 @@ export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps)
           ))}
         </div>
       ) : (
-        <ul className="mt-4 flex flex-col gap-2">
+        <ul className="mt-1 flex flex-col gap-2">
           {links.map((link) => (
             <li key={link.href}>
               <a
@@ -130,7 +127,6 @@ export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps)
           ))}
         </ul>
       )}
-
-    </DialogContent>
+    </DrawerContent>
   );
 }

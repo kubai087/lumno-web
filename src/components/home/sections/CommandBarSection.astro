@@ -143,6 +143,14 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
                   </span>
                 </div>
               ))}
+              {/* The list always ends with a web search for what was typed. */}
+              <div class="ov-row" data-row data-active="false" style={`--i:${search.results.length}`}>
+                <span class="ov-row__icon ov-row__icon--inline"><i class="ri-search-line"></i></span>
+                <span class="ov-row__text"><span class="ov-row__title">{siteSearch.fallbackTitle.replace(siteSearch.query, search.query)}</span></span>
+                <span class="ov-row__right">
+                  <span class="ov-visit">{siteSearch.actionLabel}<i class="ri-arrow-right-line"></i></span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -327,7 +335,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     color: var(--text-sub, #626870);
     font-size: var(--home-body);
     line-height: var(--home-body-leading);
-    text-wrap: pretty;
+    text-wrap: var(--home-copy-wrap);
   }
 
   /* ---------- Stage ---------- */
@@ -373,13 +381,14 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
       filter 260ms ease;
   }
 
+  /* The lead card spans the column, so it shows the full five-row list and stands tall enough for its width. */
   .bento-cell--wide .stage {
-    height: 320px;
+    height: 464px;
   }
 
   .bento-cell--wide .ov {
-    top: 40px;
-    width: min(620px, calc(100% - 32px));
+    top: 52px;
+    width: min(720px, calc(100% - 32px));
   }
 
   .ov-input {
@@ -585,6 +594,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
   }
 
   .ov-row {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -592,7 +602,8 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     min-height: 52px;
     padding: 12px 16px;
     border-radius: 13px;
-    background: transparent;
+    /* Opaque, so a row sliding over another (riseToTop) never shows it through. */
+    background: #fff;
     line-height: 1.5;
     transition: background-color 380ms cubic-bezier(0.16, 1, 0.3, 1);
     animation: ov-row-in 320ms var(--ease) both;
@@ -950,6 +961,11 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
       transform-origin: top center;
     }
 
+    /* Three results are enough on a phone. */
+    .bento-cell--wide .ov-row:nth-child(n + 4) {
+      display: none;
+    }
+
     /* The scaled panel (and the AI scope menu) needs proportionally less room. */
     .stage,
     .bento-cell--wide .stage {
@@ -973,7 +989,7 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
    * on screen, and then rests on the finished frame so the copy below can be
    * read without motion pulling the eye back. Hovering a card with a mouse
    * replays it; on phones (home-phone) coming back into view or a tap does.
-   * The server markup is the finished state, so reduced-motion and no-JS
+   * The server markup is a finished frame too, so reduced-motion and no-JS
    * visitors still see a complete illustration.
    */
   import { isPhone } from "../../../scripts/home-phone";
@@ -1015,6 +1031,20 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
     });
   }
 
+  /** Moves a row to the top of its list; the rows it passes make room. */
+  function riseToTop(rows: HTMLElement[], row: HTMLElement) {
+    const before = rows.map((item) => item.offsetTop);
+    row.style.order = "-1";
+    rows.forEach((item, index) => {
+      const distance = before[index] - item.offsetTop;
+      if (!distance) return;
+      item.animate(
+        { translate: [`0 ${distance}px`, "0 0"], zIndex: item === row ? [1, 1] : [0, 0] },
+        { duration: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      );
+    });
+  }
+
   function press(timeline: Timeline, key: HTMLElement | null, at: number, hold = 160) {
     if (!key) return;
     timeline.at(at, () => (key.dataset.pressed = "true"));
@@ -1053,18 +1083,38 @@ const pickedProvider = ai.providers[ai.pick] || ai.providers[0];
       reset(stage) {
         one(stage, ".ov").dataset.rows = "hidden";
         one(stage, "[data-query]").textContent = "";
-        setActive(all(stage, "[data-row]"), -1);
+        const rows = all(stage, "[data-row]");
+        setActive(rows, -1);
+        rows.forEach((row) => row.style.removeProperty("order"));
       },
       play(stage, timeline) {
         const panel = one(stage, ".ov");
         const query = one(stage, "[data-query]");
         const rows = all(stage, "[data-row]");
-        const typed = type(timeline, query, query.dataset.text || "", 400, 130);
-        timeline.at(typed + 120, () => (panel.dataset.rows = "shown"));
-        let at = typed + 600;
-        [0, 1, 2, 0].forEach((index) => {
+        const text = query.dataset.text || "";
+        // The arrow keys walk down to the third result and open it.
+        const picked = 2;
+        let at = type(timeline, query, text, 400, 130) + 120;
+        timeline.at(at, () => (panel.dataset.rows = "shown"));
+        at += 480;
+        for (let index = 0; index <= picked; index += 1) {
           timeline.at(at, () => setActive(rows, index));
-          at += 1150;
+          at += 850;
+        }
+        timeline.at(at, () => {
+          panel.dataset.rows = "hidden";
+          query.textContent = "";
+        });
+        // The same search again: the result picked last time rises to the top.
+        at = type(timeline, query, text, at + 700, 90) + 120;
+        timeline.at(at, () => {
+          setActive(rows, 0);
+          panel.dataset.rows = "shown";
+        });
+        at += 1100;
+        timeline.at(at, () => {
+          setActive(rows, picked);
+          riseToTop(rows, rows[picked]);
         });
         return at + 600;
       },

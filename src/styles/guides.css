@@ -606,11 +606,6 @@
   line-height: 1.6;
 }
 
-.guide__note a {
-  color: var(--guide-accent);
-  text-decoration: none;
-}
-
 /* The privacy policy's numbered sections. */
 .guide__body h2 .doc__num {
   margin-right: 8px;
@@ -686,14 +681,21 @@
   font-weight: 600;
 }
 
-.guide__body a {
-  color: var(--guide-accent);
-  text-decoration: none;
+/* Links keep the text's own ink; a faint dashed rule marks them. */
+.guide__body a,
+.guide__note a {
+  color: inherit;
+  text-decoration: underline dashed 1px rgba(29, 32, 36, 0.28);
+  text-underline-offset: 4px;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
 }
 
-.guide__body a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.guide__body a:hover,
+.guide__note a:hover {
+  color: var(--guide-ink);
+  text-decoration-color: rgba(29, 32, 36, 0.6);
 }
 
 /* Each link opens with its site's icon, set on the text line. */
@@ -941,66 +943,18 @@
   color: var(--guide-accent);
 }
 
-/* Full-size screenshot. */
-.guide-lightbox {
-  max-width: none;
-  max-height: none;
-  width: 100vw;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-out;
-}
-
-/* Opened dialogs take focus themselves (see GuideShell), and show no ring for it. */
-.guide-lightbox:focus,
-.guide-sheet:focus {
-  outline: none;
-}
-
-.guide-lightbox::backdrop {
-  background: rgba(20, 22, 26, 0.72);
-  backdrop-filter: blur(6px);
-}
-
-.guide-lightbox[open] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
+/* Full-size screenshot, in the site's drawer (drawer.css). */
 .guide-lightbox img {
-  max-width: min(94vw, 1600px);
-  max-height: 90vh;
-  border-radius: 10px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
-}
-
-/* The site's round icon button (SettingsIconButton), pinned to the corner. Doubled class: settings-kit.css loads later and unsets everything. */
-.lumno-settings-icon-button.guide-lightbox__close {
-  position: fixed;
-  top: 20px;
-  right: 20px;
+  cursor: zoom-out;
 }
 
 /*
  * Narrower screens (sspai's pattern): one quiet bar at the bottom. Its outline half shows
  * the section being read; on phones a page-list half sits beside it. Each opens its list
- * as a sheet from the bottom edge.
+ * in the site's drawer (drawer.css).
  */
 .guide-dock {
   display: none;
-}
-
-.guide-sheet {
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
 }
 
 @media (max-width: 1240px) {
@@ -1018,7 +972,7 @@
 
   .guide-dock {
     position: fixed;
-    left: 50%;
+    left: calc(50% - var(--removed-body-scroll-bar-size, 0px) / 2);
     bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
     z-index: 40;
     display: flex;
@@ -1080,71 +1034,8 @@
     text-overflow: ellipsis;
   }
 
-  .guide-sheet[open] {
-    position: fixed;
-    inset: auto 0 0;
-    display: flex;
-    flex-direction: column;
-    width: min(100%, 560px);
-    max-height: min(70vh, 560px);
-    margin: 0 auto;
-    padding: 6px 0 max(12px, env(safe-area-inset-bottom));
-    border-radius: 20px 20px 0 0;
-    background: var(--surface);
-    box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.12);
-    color: var(--guide-ink);
-    overflow: visible;
-    animation: guide-sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  /* Safari can leave a strip under the sheet uncovered; the sheet's white runs on below its edge. */
-  .guide-sheet[open]::after {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    height: 50vh;
-    background: var(--surface);
-    content: "";
-  }
-
-  /*
-   * Safari 26 tints the strip under its bottom toolbar from whatever it hits 4px above the viewport's edge. A hit on
-   * the dialog (or its pseudo-elements) reads as its ::backdrop, so a real fixed element sits there instead, above the
-   * list's scrolled-away rows, which Safari's hit test also sees.
-   */
   .guide-sheet__floor {
-    position: fixed;
-    z-index: 1;
-    inset: auto 0 0;
-    width: min(100%, 560px);
-    height: max(12px, env(safe-area-inset-bottom));
-    margin: 0 auto;
-    background: var(--surface);
-  }
-
-  /* No dimming: while the sheet slides in, Safari reads the backdrop and would flash its toolbar strip grey. */
-  .guide-sheet::backdrop {
-    background: transparent;
-  }
-
-  .guide-sheet__head {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px 6px 24px;
-  }
-
-  .guide-sheet__title {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  /* The site's round icon button (SettingsIconButton), as in the header. */
-  .lumno-settings-icon-button.guide-sheet__close {
-    flex: none;
+    display: none;
   }
 
   .guide-outline-sheet ol {
@@ -1171,16 +1062,29 @@
   }
 }
 
-@keyframes guide-sheet-in {
-  from {
-    transform: translateY(24px);
-    opacity: 0;
+/* Phones, where the lists come from the bottom edge (drawer.css). */
+@media (max-width: 760px) {
+  .guide-sheet {
+    max-height: min(78dvh, 640px);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .guide-sheet[open] {
-    animation: none;
+  /*
+   * Safari 26 tints the strip under its bottom toolbar from whatever it hits 4px above the viewport's edge. A hit on
+   * the dialog (or its pseudo-elements) reads as its ::backdrop, so a real fixed element sits there instead, above the
+   * list's scrolled-away rows, which Safari's hit test also sees.
+   */
+  .guide-sheet__floor {
+    position: fixed;
+    z-index: 1;
+    inset: auto 0 0;
+    display: block;
+    height: max(8px, env(safe-area-inset-bottom));
+    background: #fff;
+  }
+
+  /* No dimming: while the sheet slides in, Safari reads the backdrop and would flash its toolbar strip grey. */
+  .guide-sheet::backdrop {
+    background: transparent;
   }
 }
 
@@ -1262,10 +1166,6 @@
     .guide-dock__button--outline .guide-dock__label {
       display: none;
     }
-  }
-
-  .guide-pages-sheet[open] {
-    max-height: min(78vh, 640px);
   }
 
   .guide-nav--sheet {

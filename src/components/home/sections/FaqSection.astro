@@ -20,8 +20,11 @@ interface Props {
   /** `guideHref` is the resolved path of `guide`, the help center page linked after the answer. */
   items: (HomeFaqItem & { guideHref?: string })[];
   /** The help center's FAQ, for questions the list doesn't cover. */
-  more: { lead: string; link: string; href: string };
+  more: { lead: string; link: string; expand: string; href: string };
 }
+
+/** Questions in view before the list is expanded. */
+const SHOWN = 6;
 
 const { title, askLabel, askHref, group, items, more } = Astro.props;
 
@@ -33,6 +36,10 @@ type AnswerPart = { kind: "text" | "code"; value: string } | { kind: "keys"; val
 
 /** "Ctrl + Shift + K" stays on one line. */
 const joinShortcuts = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
+
+/** Short hyphenated words ("Puis-je") stay whole: a word joiner follows each hyphen. */
+const joinHyphens = (text: string) =>
+  text.replace(/\p{L}+(?:-\p{L}+)+/gu, (word) => (word.length <= 14 ? word.replaceAll("-", "-\u2060") : word));
 
 const SHORTCUT = /((?:[⌘⇧⌥⌃] )+[A-Z])/;
 
@@ -96,48 +103,69 @@ function parseAnswer(answer: string): AnswerPart[] {
     </header>
 
     <div class="faq__list" data-faq>
-      {items.map((item, index) => (
-        <details class="faq__item" open={index === 0} data-reveal data-faq-item>
-          <summary>
-            <span class="faq__question">{splitLongClauses(joinShortcuts(item.question), 14).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
-            <span class="faq__toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="faq__answer">
-            <p>
-              {parseAnswer(item.answer).map((part) =>
-                part.kind === "code" ? (
-                  <code>{part.value}</code>
-                ) : part.kind === "keys" ? (
-                  <span class="faq__keys">
-                    {part.value.map((key) => <kbd class="home-kbd">{key}</kbd>)}
-                  </span>
-                ) : (
-                  part.value
-                ),
-              )}
-              {item.guide && item.guideHref && (
-                <>
-                  {" "}<a
-                    class="faq__guide"
-                    href={item.guideHref}
-                    data-analytics-event="open_help_center"
-                    data-analytics-category="cta"
-                    data-analytics-label={`home_faq_${item.guide.slug}`}
-                  >{item.guide.label}</a>
-                </>
-              )}
-            </p>
-          </div>
-        </details>
+      {[items.slice(0, SHOWN), items.slice(SHOWN)].map((questions, group) => (
+        <div class="faq__group" id={group ? "faq-rest" : undefined} data-collapsed={group ? "" : undefined}>
+          {questions.map((item, index) => (
+            <details class="faq__item" open={group === 0 && index === 0} data-reveal data-faq-item>
+              <summary>
+                <span class="faq__question">{splitLongClauses(joinHyphens(joinShortcuts(item.question)), 14).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
+                <span class="faq__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  {parseAnswer(item.answer).map((part) =>
+                    part.kind === "code" ? (
+                      <code>{part.value}</code>
+                    ) : part.kind === "keys" ? (
+                      <span class="faq__keys">
+                        {part.value.map((key) => <kbd class="home-kbd">{key}</kbd>)}
+                      </span>
+                    ) : (
+                      part.value
+                    ),
+                  )}
+                  {item.guide && item.guideHref && (
+                    <>
+                      {" "}<a
+                        class="faq__guide"
+                        href={item.guideHref}
+                        data-analytics-event="open_help_center"
+                        data-analytics-category="cta"
+                        data-analytics-label={`home_faq_${item.guide.slug}`}
+                      >{item.guide.label}</a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </details>
+          ))}
+        </div>
       ))}
-      <p class="faq__more" data-reveal>
-        {more.lead}<a
-          href={more.href}
-          data-analytics-event="open_help_center"
+      <noscript><style is:inline>.faq__group[data-collapsed]{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}.faq__expand{display:none!important}</style></noscript>
+      <div class="faq__foot" data-reveal>
+        <SettingsButton
+          variant="secondary"
+          className="hero-actions-button faq__expand"
+          iconClass="ri-arrow-down-s-line"
+          iconPosition="end"
+          aria-controls="faq-rest"
+          aria-expanded="false"
+          data-faq-expand
+          data-analytics-event="expand_faq"
           data-analytics-category="cta"
-          data-analytics-label="home_faq_more"
-        >{more.link}</a>
-      </p>
+          data-analytics-label="home_faq_expand"
+        >
+          {more.expand}
+        </SettingsButton>
+        <p class="faq__more">
+          <span>{more.lead}</span><a
+            href={more.href}
+            data-analytics-event="open_help_center"
+            data-analytics-category="cta"
+            data-analytics-label="home_faq_more"
+          >{more.link}</a>
+        </p>
+      </div>
     </div>
   </div>
 </section>
@@ -196,7 +224,8 @@ function parseAnswer(answer: string): AnswerPart[] {
     transition: background-color 280ms ease, box-shadow 280ms ease;
   }
 
-  .faq__item + .faq__item::before {
+  .faq__item + .faq__item::before,
+  .faq__group + .faq__group > .faq__item:first-child::before {
     content: "";
     position: absolute;
     top: 0;
@@ -217,9 +246,22 @@ function parseAnswer(answer: string): AnswerPart[] {
   .faq__list:not([data-enhanced]) .faq__item[open] + .faq__item::before,
   .faq__item[data-expanded="true"]::before,
   .faq__item[data-expanded="true"] + .faq__item::before,
-  .faq__list:not([data-enhanced]) .faq__item[open] + .faq__more::before,
-  .faq__item[data-expanded="true"] + .faq__more::before {
+  .faq__group:has(> .faq__item:last-child[data-expanded="true"]) + .faq__group > .faq__item:first-child::before,
+  .faq__group:has(> .faq__item:last-child[data-expanded="true"]) + .faq__foot::before,
+  .faq__group[data-collapsed] ~ .faq__foot::before {
     opacity: 0;
+  }
+
+  /* The questions past the first few: one more row fades out until the button below shows them all. */
+  .faq__group[data-collapsed] {
+    max-height: 76px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000, transparent);
+    mask-image: linear-gradient(#000, transparent);
+  }
+
+  .faq__list:not(:has([data-collapsed])) :global(.faq__expand) {
+    display: none;
   }
 
   summary {
@@ -227,9 +269,9 @@ function parseAnswer(answer: string): AnswerPart[] {
     align-items: center;
     justify-content: space-between;
     gap: var(--home-space-6);
-    padding: 22px var(--faq-pad);
+    padding: 20px var(--faq-pad);
     color: var(--home-ink);
-    font-size: var(--home-title-sm);
+    font-size: 16px;
     font-weight: 500;
     line-height: 1.5;
     cursor: pointer;
@@ -247,9 +289,9 @@ function parseAnswer(answer: string): AnswerPart[] {
     border-radius: var(--home-radius-lg);
   }
 
-  /* A question that runs to two lines splits evenly instead of leaving its last word alone. */
+  /* Lines fill up before they break; pretty only keeps the last word from sitting alone. */
   .faq__question {
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   /* data-script lives on <body>, outside this component, so it must be :global to match. */
@@ -347,22 +389,27 @@ function parseAnswer(answer: string): AnswerPart[] {
   }
 
   /* A quiet closing line under the last row, on the same hairline rhythm. */
-  .faq__more {
+  .faq__foot {
     position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--home-space-4) var(--home-space-5);
+    padding: 20px var(--faq-pad) 0;
+  }
+
+  /* Narrow: the link moves to its own line before either part breaks inside. */
+  .faq__more {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.3em;
     margin: 0;
-    padding: 22px var(--faq-pad) 0;
     color: var(--text-sub, #626870);
     font-size: var(--home-body);
     line-height: 1.6;
-    text-wrap: var(--home-copy-wrap);
   }
 
-  /* Phones: the link moves to its own line before it breaks inside. */
-  .faq__more a {
-    display: inline-block;
-  }
-
-  .faq__more::before {
+  .faq__foot::before {
     content: "";
     position: absolute;
     top: 0;
@@ -418,12 +465,18 @@ function parseAnswer(answer: string): AnswerPart[] {
     }
 
     summary {
-      padding-block: 18px;
-      font-size: 16px;
+      gap: var(--home-space-3);
+      padding-block: 16px;
+      font-size: 15px;
     }
 
     .faq__answer p {
       padding-right: var(--faq-pad);
+      font-size: 14px;
+    }
+
+    .faq__more {
+      font-size: 14px;
     }
 
     .faq__answer code {
@@ -450,6 +503,24 @@ function parseAnswer(answer: string): AnswerPart[] {
     items.forEach((item) => {
       item.dataset.expanded = String(item.open);
     });
+
+    // The faded rows can't be reached until the list is expanded; then the first new one takes the focus.
+    const rest = list.querySelector<HTMLElement>("[data-collapsed]");
+    const expandButton = list.querySelector<HTMLElement>("[data-faq-expand]");
+    if (rest && expandButton) {
+      rest.inert = true;
+      expandButton.addEventListener("click", () => {
+        const from = rest.getBoundingClientRect().height;
+        rest.inert = false;
+        delete rest.dataset.collapsed;
+        rest.querySelector("summary")?.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
+        if (reduceMotion.matches) return;
+        rest.animate(
+          { height: [`${from}px`, `${rest.scrollHeight}px`], overflow: ["hidden", "hidden"] },
+          { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+        );
+      });
+    }
 
     const settle = (item: HTMLDetailsElement) => {
       running.get(item)?.forEach((animation) => animation.cancel());

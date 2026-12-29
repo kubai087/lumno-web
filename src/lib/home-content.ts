@@ -243,7 +243,8 @@ type HomeContent = {
   faqAskLabel: string;
   faqItems: HomeFaqItem[];
   /** Closes the list and points to the help center's FAQ; `lead` carries its own trailing space where the script needs one. */
-  faqMore: { lead: string; link: string };
+  /** `expand` shows the rest of the list. */
+  faqMore: { lead: string; link: string; expand: string };
   /** Under the hero title where the closing CTA repeats it. */
   finalDescription: string;
 
@@ -547,6 +548,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "支持 Chrome、Edge、Dia、Brave、Vivaldi 等 Chromium 内核浏览器，以及 Firefox 140 及以上版本和 Zen 等基于 Firefox 的浏览器，暂不支持 Safari。在 Dia 中可使用命令栏，新标签页暂不可用。",
       },
       {
+        question: "Lumno 会上传我的浏览数据吗？",
+        answer:
+          "不会。标签页、书签和历史记录都在本地检索。只有在网页搜索或 AI 搜索时，你输入的内容才会发送给你选择的搜索引擎或 AI 网站。",
+      },
+      {
+        question: "Lumno 免费吗？需要注册吗？",
+        answer:
+          "完全免费，代码在 GitHub 以 GPL-3.0 协议开源。Lumno 没有账号系统，安装后即可使用，无需注册。",
+      },
+      {
         question: "Firefox 版有什么不同？",
         answer:
           "主要功能和 Chrome 版相同，从 Firefox 附加组件安装，Zen、LibreWolf 等基于 Firefox 的浏览器也能使用。受 Firefox 限制，网页剪裁和视频自动画中画无法使用，`about:` 页面、附加组件网站和本地文件中也无法唤出命令栏。",
@@ -588,18 +599,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "可以。默认通过浏览器账号同步；开启 WebDAV（支持坚果云和自建服务器）后，还能在不同浏览器之间同步图标和壁纸。",
       },
-      {
-        question: "Lumno 会上传我的浏览数据吗？",
-        answer:
-          "不会。标签页、书签和历史记录都在本地检索。只有在网页搜索或 AI 搜索时，你输入的内容才会发送给你选择的搜索引擎或 AI 网站。",
-      },
-      {
-        question: "Lumno 免费吗？需要注册吗？",
-        answer:
-          "完全免费，代码在 GitHub 以 GPL-3.0 协议开源。Lumno 没有账号系统，安装后即可使用，无需注册。",
-      },
     ],
-    faqMore: { lead: "没有找到你关心的问题？", link: "去帮助中心看看" },
+    faqMore: { lead: "没有找到你关心的问题？", link: "去帮助中心看看", expand: "查看更多" },
     finalDescription: "开源浏览器命令栏与新标签页",
 
     footerTagline: "开源的浏览器命令栏、聚焦搜索与极简新标签页",
@@ -895,6 +896,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "支援 Chrome、Edge、Dia、Brave、Vivaldi 等 Chromium 核心瀏覽器，以及 Firefox 140 以上版本與 Zen 等以 Firefox 為基礎的瀏覽器，目前不支援 Safari。在 Dia 中可使用命令列，新分頁暫時無法使用。",
       },
       {
+        question: "Lumno 會上傳我的瀏覽資料嗎？",
+        answer:
+          "不會。分頁、書籤與瀏覽紀錄都在本機檢索。只有在網頁搜尋或 AI 搜尋時，你輸入的內容才會傳送給你選擇的搜尋引擎或 AI 網站。",
+      },
+      {
+        question: "Lumno 免費嗎？需要註冊嗎？",
+        answer:
+          "完全免費，程式碼在 GitHub 以 GPL-3.0 授權開源。Lumno 沒有帳號系統，安裝後即可使用，不需要註冊。",
+      },
+      {
         question: "Firefox 版有什麼不同？",
         answer:
           "主要功能和 Chrome 版相同，從 Firefox 附加元件安裝，Zen、LibreWolf 等以 Firefox 為基礎的瀏覽器也能使用。受 Firefox 限制，網頁剪裁與影片自動子母畫面無法使用，`about:` 頁面、附加元件網站和本機檔案中也無法叫出命令列。",
@@ -936,18 +947,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "可以。預設透過瀏覽器帳號同步；開啟 WebDAV（支援堅果雲與自架伺服器）後，還能在不同瀏覽器之間同步圖示與桌布。",
       },
-      {
-        question: "Lumno 會上傳我的瀏覽資料嗎？",
-        answer:
-          "不會。分頁、書籤與瀏覽紀錄都在本機檢索。只有在網頁搜尋或 AI 搜尋時，你輸入的內容才會傳送給你選擇的搜尋引擎或 AI 網站。",
-      },
-      {
-        question: "Lumno 免費嗎？需要註冊嗎？",
-        answer:
-          "完全免費，程式碼在 GitHub 以 GPL-3.0 授權開源。Lumno 沒有帳號系統，安裝後即可使用，不需要註冊。",
-      },
     ],
-    faqMore: { lead: "沒有找到你想問的問題？", link: "到說明中心看看" },
+    faqMore: { lead: "沒有找到你想問的問題？", link: "到說明中心看看", expand: "查看更多" },
     finalDescription: "開源瀏覽器命令列與新分頁",
 
     footerTagline: "開源的瀏覽器命令列、聚焦搜尋與極簡新分頁",
@@ -1240,6 +1241,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Chromium browsers that install Chrome extensions, including Chrome, Edge, Dia, Brave, and Vivaldi, plus Firefox 140 or later and Firefox-based browsers like Zen. Safari isn’t supported yet. In Dia, you get the command bar but not Lumno’s new tab.",
       },
       {
+        question: "Does Lumno upload my browsing data?",
+        answer:
+          "No. Tabs, bookmarks, and history are searched locally. Only when you run a web or AI search is what you type sent to the search engine or AI site you picked.",
+      },
+      {
+        question: "Is Lumno free? Do I need an account?",
+        answer:
+          "Completely free, and open source under GPL-3.0 on GitHub. There’s no account to create: install it and start using it.",
+      },
+      {
         question: "How is the Firefox version different?",
         answer:
           "The main features match the Chrome version. Install it from Firefox Add-ons, including in Firefox-based browsers like Zen and LibreWolf. Firefox’s limits mean Web Clip and Auto Picture-in-Picture aren’t available, and the command bar can’t open on `about:` pages, the add-ons site, or local files.",
@@ -1281,18 +1292,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "Yes. Settings sync through your browser account by default. Turn on WebDAV (Nutstore or your own server) to also sync icons and wallpapers between different browsers.",
       },
-      {
-        question: "Does Lumno upload my browsing data?",
-        answer:
-          "No. Tabs, bookmarks, and history are searched locally. Only when you run a web or AI search is what you type sent to the search engine or AI site you picked.",
-      },
-      {
-        question: "Is Lumno free? Do I need an account?",
-        answer:
-          "Completely free, and open source under GPL-3.0 on GitHub. There’s no account to create: install it and start using it.",
-      },
     ],
-    faqMore: { lead: "Didn’t find your question? ", link: "Browse the Help Center" },
+    faqMore: { lead: "Didn’t find your question? ", link: "Browse the Help Center", expand: "More questions" },
     finalDescription: "Open-source command bar and new tab for your browser.",
 
     footerTagline: "An open-source command bar and minimalist new tab for your browser.",
@@ -1578,6 +1579,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Chrome、Edge、Dia、Brave、Vivaldi など、Chrome 拡張機能を入れられる Chromium 系ブラウザに加え、Firefox 140 以降と Zen などの Firefox 系ブラウザで使えます。Safari には未対応です。Dia ではコマンドバーは使えますが、Lumno の新しいタブは使えません。",
       },
       {
+        question: "閲覧データがアップロードされることはありますか？",
+        answer:
+          "ありません。タブ、ブックマーク、履歴はすべて端末内で検索します。Web 検索や AI 検索をしたときだけ、入力した内容があなたの選んだ検索エンジンや AI サイトに送られます。",
+      },
+      {
+        question: "Lumno は無料ですか？ 登録は必要ですか？",
+        answer:
+          "完全に無料です。ソースコードは GPL-3.0 ライセンスで GitHub に公開しています。アカウントの仕組みはないので、インストールすればすぐに使えます。",
+      },
+      {
         question: "Firefox 版は何が違いますか？",
         answer:
           "主な機能は Chrome 版と同じで、Firefox アドオンからインストールできます。Zen や LibreWolf などの Firefox 系ブラウザでも使えます。Firefox の制限により、Webクリップと自動ピクチャー・イン・ピクチャーは使えず、`about:` ページ、アドオンサイト、ローカルファイルではコマンドバーを開けません。",
@@ -1619,18 +1630,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "できます。初期設定ではブラウザのアカウントで同期されます。WebDAV（NAS や自前のサーバーなど）をオンにすると、アイコンや壁紙も別のブラウザ間で同期できます。",
       },
-      {
-        question: "閲覧データがアップロードされることはありますか？",
-        answer:
-          "ありません。タブ、ブックマーク、履歴はすべて端末内で検索します。Web 検索や AI 検索をしたときだけ、入力した内容があなたの選んだ検索エンジンや AI サイトに送られます。",
-      },
-      {
-        question: "Lumno は無料ですか？ 登録は必要ですか？",
-        answer:
-          "完全に無料です。ソースコードは GPL-3.0 ライセンスで GitHub に公開しています。アカウントの仕組みはないので、インストールすればすぐに使えます。",
-      },
     ],
-    faqMore: { lead: "お探しの質問が見つかりませんか？", link: "ヘルプセンターを見る" },
+    faqMore: { lead: "お探しの質問が見つかりませんか？", link: "ヘルプセンターを見る", expand: "もっと見る" },
     finalDescription: "オープンソースのコマンドバーと新しいタブ。",
 
     footerTagline: "ブラウザのためのオープンソースのコマンドバーと、シンプルな新しいタブ。",
@@ -1916,6 +1917,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Chrome, Edge, Dia, Brave, Vivaldi 등 Chrome 확장 프로그램을 설치할 수 있는 Chromium 기반 브라우저와 Firefox 140 이상, Zen 같은 Firefox 기반 브라우저를 지원합니다. Safari는 아직 지원하지 않습니다. Dia에서는 커맨드 바만 쓸 수 있고 Lumno 새 탭은 쓸 수 없습니다.",
       },
       {
+        question: "Lumno가 제 방문 기록을 업로드하나요?",
+        answer:
+          "아니요. 탭, 북마크, 방문 기록은 모두 기기 안에서 검색합니다. 웹 검색이나 AI 검색을 할 때만 입력한 내용이 사용자가 고른 검색 엔진이나 AI 사이트로 전송됩니다.",
+      },
+      {
+        question: "Lumno는 무료인가요? 가입해야 하나요?",
+        answer:
+          "완전히 무료이며, GitHub에 GPL-3.0 라이선스로 소스 코드가 공개되어 있습니다. 따로 계정이 없어서 설치하면 바로 쓸 수 있습니다.",
+      },
+      {
         question: "Firefox 버전은 무엇이 다른가요?",
         answer:
           "주요 기능은 Chrome 버전과 같습니다. Firefox 부가 기능에서 설치할 수 있고, Zen, LibreWolf 같은 Firefox 기반 브라우저에서도 쓸 수 있습니다. Firefox의 제약으로 웹 클립과 자동 PIP는 쓸 수 없고, `about:` 페이지, 부가 기능 사이트, 로컬 파일에서는 커맨드 바를 열 수 없습니다.",
@@ -1957,18 +1968,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "네. 기본적으로 브라우저 계정으로 동기화됩니다. WebDAV(NAS나 직접 운영하는 서버 등)를 켜면 아이콘과 배경화면도 다른 브라우저 사이에서 동기화할 수 있습니다.",
       },
-      {
-        question: "Lumno가 제 방문 기록을 업로드하나요?",
-        answer:
-          "아니요. 탭, 북마크, 방문 기록은 모두 기기 안에서 검색합니다. 웹 검색이나 AI 검색을 할 때만 입력한 내용이 사용자가 고른 검색 엔진이나 AI 사이트로 전송됩니다.",
-      },
-      {
-        question: "Lumno는 무료인가요? 가입해야 하나요?",
-        answer:
-          "완전히 무료이며, GitHub에 GPL-3.0 라이선스로 소스 코드가 공개되어 있습니다. 따로 계정이 없어서 설치하면 바로 쓸 수 있습니다.",
-      },
     ],
-    faqMore: { lead: "찾는 질문이 없나요? ", link: "도움말 센터 보기" },
+    faqMore: { lead: "찾는 질문이 없나요? ", link: "도움말 센터 보기", expand: "더 보기" },
     finalDescription: "오픈 소스 브라우저 커맨드 바와 새 탭.",
 
     footerTagline: "오픈 소스 브라우저 커맨드 바와 미니멀한 새 탭.",
@@ -2265,6 +2266,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Chromium-Browser, die Chrome-Erweiterungen installieren können, etwa Chrome, Edge, Dia, Brave und Vivaldi, dazu Firefox ab Version 140 und Firefox-basierte Browser wie Zen. Safari wird noch nicht unterstützt. In Dia gibt es die Befehlsleiste, aber nicht den neuen Tab von Lumno.",
       },
       {
+        question: "Lädt Lumno meine Browserdaten hoch?",
+        answer:
+          "Nein. Tabs, Lesezeichen und Verlauf werden lokal durchsucht. Nur bei einer Web- oder KI-Suche geht deine Eingabe an die Suchmaschine oder KI-Website, die du gewählt hast.",
+      },
+      {
+        question: "Ist Lumno kostenlos? Brauche ich ein Konto?",
+        answer:
+          "Komplett kostenlos – und Open Source unter GPL-3.0 auf GitHub. Ein Konto gibt es nicht: installieren und loslegen.",
+      },
+      {
         question: "Was ist bei der Firefox-Version anders?",
         answer:
           "Die wichtigsten Funktionen sind dieselben wie in der Chrome-Version. Du installierst sie über Firefox-Add-ons, auch in Firefox-basierten Browsern wie Zen und LibreWolf. Wegen der Grenzen von Firefox fehlen Web Clip und automatisches Bild-in-Bild, und auf `about:`-Seiten, der Add-ons-Website und lokalen Dateien lässt sich die Befehlsleiste nicht öffnen.",
@@ -2306,18 +2317,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "Ja. Standardmäßig synchronisieren sie sich über dein Browserkonto. Mit WebDAV (z. B. ein NAS oder ein eigener Server) gleichst du zusätzlich Symbole und Hintergründe zwischen verschiedenen Browsern ab.",
       },
-      {
-        question: "Lädt Lumno meine Browserdaten hoch?",
-        answer:
-          "Nein. Tabs, Lesezeichen und Verlauf werden lokal durchsucht. Nur bei einer Web- oder KI-Suche geht deine Eingabe an die Suchmaschine oder KI-Website, die du gewählt hast.",
-      },
-      {
-        question: "Ist Lumno kostenlos? Brauche ich ein Konto?",
-        answer:
-          "Komplett kostenlos – und Open Source unter GPL-3.0 auf GitHub. Ein Konto gibt es nicht: installieren und loslegen.",
-      },
     ],
-    faqMore: { lead: "Deine Frage ist nicht dabei? ", link: "Zur Hilfe" },
+    faqMore: { lead: "Deine Frage ist nicht dabei? ", link: "Zur Hilfe", expand: "Weitere Fragen" },
     finalDescription: "Open-Source-Befehlsleiste und neuer Tab für deinen Browser.",
 
     footerTagline: "Eine Open-Source-Befehlsleiste und ein minimalistischer neuer Tab für deinen Browser.",
@@ -2614,6 +2615,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Les navigateurs Chromium qui acceptent les extensions Chrome, dont Chrome, Edge, Dia, Brave et Vivaldi, ainsi que Firefox 140 ou plus récent et les navigateurs basés sur Firefox comme Zen. Safari n’est pas encore pris en charge. Dans Dia, vous avez la barre de commande, mais pas le nouvel onglet de Lumno.",
       },
       {
+        question: "Lumno envoie-t-il mes données de navigation ?",
+        answer:
+          "Non. Onglets, favoris et historique sont recherchés en local. Ce que vous tapez n’est envoyé au moteur de recherche ou au site d’IA choisi que lorsque vous lancez une recherche web ou IA.",
+      },
+      {
+        question: "Lumno est-il gratuit\u00A0? Faut-il créer un compte\u00A0?",
+        answer:
+          "Entièrement gratuit, et son code est ouvert sous licence GPL-3.0 sur GitHub. Aucun compte n’est nécessaire\u00A0: installez-le et c’est parti.",
+      },
+      {
         question: "Qu’est-ce qui change avec la version Firefox ?",
         answer:
           "Les fonctions principales sont les mêmes que dans la version Chrome. Installez-la depuis les modules complémentaires Firefox, y compris dans les navigateurs basés sur Firefox comme Zen et LibreWolf. En raison des limites de Firefox, Web Clip et le picture-in-picture automatique ne sont pas disponibles, et la barre de commande ne s’ouvre ni sur les pages `about:`, ni sur le site des modules complémentaires, ni dans les fichiers locaux.",
@@ -2655,18 +2666,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "Oui. Par défaut, ils se synchronisent via votre compte de navigateur. Activez WebDAV (un NAS ou votre propre serveur, par exemple) pour synchroniser aussi icônes et fonds d’écran entre différents navigateurs.",
       },
-      {
-        question: "Lumno envoie-t-il mes données de navigation ?",
-        answer:
-          "Non. Onglets, favoris et historique sont recherchés en local. Ce que vous tapez n’est envoyé au moteur de recherche ou au site d’IA choisi que lorsque vous lancez une recherche web ou IA.",
-      },
-      {
-        question: "Lumno est-il gratuit\u00A0? Faut-il créer un compte\u00A0?",
-        answer:
-          "Entièrement gratuit, et son code est ouvert sous licence GPL-3.0 sur GitHub. Aucun compte n’est nécessaire\u00A0: installez-le et c’est parti.",
-      },
     ],
-    faqMore: { lead: "Vous ne trouvez pas votre question\u00A0? ", link: "Consulter le centre d’aide" },
+    faqMore: { lead: "Vous ne trouvez pas votre question\u00A0? ", link: "Consulter le centre d’aide", expand: "Plus de questions" },
     finalDescription: "Barre de commande et nouvel onglet open source pour votre navigateur.",
 
     footerTagline: "Une barre de commande et un nouvel onglet minimaliste, open source, pour votre navigateur.",
@@ -2963,6 +2964,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Los navegadores Chromium que instalan extensiones de Chrome, como Chrome, Edge, Dia, Brave y Vivaldi, además de Firefox 140 o posterior y navegadores basados en Firefox como Zen. Safari aún no es compatible. En Dia tienes la barra de comandos, pero no la nueva pestaña de Lumno.",
       },
       {
+        question: "¿Lumno sube mis datos de navegación?",
+        answer:
+          "No. Las pestañas, los marcadores y el historial se buscan en tu dispositivo. Solo cuando haces una búsqueda web o con IA se envía lo que escribes al buscador o sitio de IA que hayas elegido.",
+      },
+      {
+        question: "¿Lumno es gratis? ¿Hace falta una cuenta?",
+        answer:
+          "Totalmente gratis, y de código abierto con licencia GPL-3.0 en GitHub. No hay cuentas: lo instalas y ya puedes usarlo.",
+      },
+      {
         question: "¿Qué cambia en la versión para Firefox?",
         answer:
           "Las funciones principales son las mismas que en la versión para Chrome. Instálala desde Complementos de Firefox, también en navegadores basados en Firefox como Zen y LibreWolf. Por las limitaciones de Firefox, Web Clip y la imagen en imagen automática no están disponibles, y la barra de comandos no se abre en páginas `about:`, en el sitio de complementos ni en archivos locales.",
@@ -3004,18 +3015,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "Sí. Por defecto se sincronizan con tu cuenta del navegador. Activa WebDAV (por ejemplo, un NAS o tu propio servidor) para sincronizar también iconos y fondos entre distintos navegadores.",
       },
-      {
-        question: "¿Lumno sube mis datos de navegación?",
-        answer:
-          "No. Las pestañas, los marcadores y el historial se buscan en tu dispositivo. Solo cuando haces una búsqueda web o con IA se envía lo que escribes al buscador o sitio de IA que hayas elegido.",
-      },
-      {
-        question: "¿Lumno es gratis? ¿Hace falta una cuenta?",
-        answer:
-          "Totalmente gratis, y de código abierto con licencia GPL-3.0 en GitHub. No hay cuentas: lo instalas y ya puedes usarlo.",
-      },
     ],
-    faqMore: { lead: "¿No encuentras tu pregunta? ", link: "Visita el centro de ayuda" },
+    faqMore: { lead: "¿No encuentras tu pregunta? ", link: "Visita el centro de ayuda", expand: "Más preguntas" },
     finalDescription: "Barra de comandos y nueva pestaña de código abierto para tu navegador.",
 
     footerTagline: "Una barra de comandos y una nueva pestaña minimalista de código abierto para tu navegador.",
@@ -3309,6 +3310,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Navegadores Chromium que instalam extensões do Chrome, como Chrome, Edge, Dia, Brave e Vivaldi, além do Firefox 140 ou mais recente e navegadores baseados no Firefox, como o Zen. Safari ainda não é compatível. No Dia, você usa a barra de comandos, mas não a nova aba do Lumno.",
       },
       {
+        question: "O Lumno envia meus dados de navegação?",
+        answer:
+          "Não. Abas, favoritos e histórico são pesquisados no seu dispositivo. Só quando você faz uma pesquisa na web ou com IA o que você digita vai para o buscador ou site de IA que você escolheu.",
+      },
+      {
+        question: "O Lumno é gratuito? Preciso criar uma conta?",
+        answer:
+          "Totalmente gratuito, e o código é aberto sob a licença GPL-3.0 no GitHub. Não existe conta: é só instalar e usar.",
+      },
+      {
         question: "O que muda na versão para Firefox?",
         answer:
           "Os principais recursos são os mesmos da versão para Chrome. Instale pelos Complementos do Firefox, inclusive em navegadores baseados no Firefox, como Zen e LibreWolf. Por limitações do Firefox, Web Clip e o picture-in-picture automático não estão disponíveis, e a barra de comandos não abre em páginas `about:`, no site de complementos nem em arquivos locais.",
@@ -3350,18 +3361,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "Dá. Por padrão, elas sincronizam pela sua conta do navegador. Ative o WebDAV (um NAS ou seu próprio servidor, por exemplo) para sincronizar também ícones e papéis de parede entre navegadores diferentes.",
       },
-      {
-        question: "O Lumno envia meus dados de navegação?",
-        answer:
-          "Não. Abas, favoritos e histórico são pesquisados no seu dispositivo. Só quando você faz uma pesquisa na web ou com IA o que você digita vai para o buscador ou site de IA que você escolheu.",
-      },
-      {
-        question: "O Lumno é gratuito? Preciso criar uma conta?",
-        answer:
-          "Totalmente gratuito, e o código é aberto sob a licença GPL-3.0 no GitHub. Não existe conta: é só instalar e usar.",
-      },
     ],
-    faqMore: { lead: "Não encontrou sua pergunta? ", link: "Visite a central de ajuda" },
+    faqMore: { lead: "Não encontrou sua pergunta? ", link: "Visite a central de ajuda", expand: "Mais perguntas" },
     finalDescription: "Barra de comandos e nova aba de código aberto para o seu navegador.",
 
     footerTagline: "Uma barra de comandos e uma nova aba minimalista de código aberto para o seu navegador.",
@@ -3655,6 +3656,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Браузеры на Chromium, в которые можно ставить расширения Chrome: Chrome, Edge, Dia, Brave, Vivaldi и другие, а также Firefox 140 и новее и браузеры на основе Firefox, например Zen. Safari пока не поддерживается. В Dia доступна командная панель, но не новая вкладка Lumno.",
       },
       {
+        question: "Lumno отправляет мои данные о просмотре?",
+        answer:
+          "Нет. Вкладки, закладки и история ищутся прямо на устройстве. Введённый текст уходит в выбранный поисковик или сервис ИИ, только когда вы запускаете веб-поиск или поиск с ИИ.",
+      },
+      {
+        question: "Lumno бесплатный? Нужна ли регистрация?",
+        answer:
+          "Полностью бесплатный, с открытым кодом под лицензией GPL-3.0 на GitHub. Аккаунтов нет: установите и пользуйтесь.",
+      },
+      {
         question: "Чем отличается версия для Firefox?",
         answer:
           "Основные функции те же, что и в версии для Chrome. Установите её из дополнений Firefox — в том числе в браузеры на основе Firefox, например Zen и LibreWolf. Из-за ограничений Firefox недоступны Web Clip и авто «картинка в картинке», а командную панель нельзя открыть на страницах `about:`, на сайте дополнений и в локальных файлах.",
@@ -3696,18 +3707,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         answer:
           "Да. По умолчанию они синхронизируются через аккаунт браузера. Включите WebDAV (например, NAS или собственный сервер), чтобы синхронизировать между разными браузерами ещё и значки с фонами.",
       },
-      {
-        question: "Lumno отправляет мои данные о просмотре?",
-        answer:
-          "Нет. Вкладки, закладки и история ищутся прямо на устройстве. Введённый текст уходит в выбранный поисковик или сервис ИИ, только когда вы запускаете веб-поиск или поиск с ИИ.",
-      },
-      {
-        question: "Lumno бесплатный? Нужна ли регистрация?",
-        answer:
-          "Полностью бесплатный, с открытым кодом под лицензией GPL-3.0 на GitHub. Аккаунтов нет: установите и пользуйтесь.",
-      },
     ],
-    faqMore: { lead: "Не нашли свой вопрос? ", link: "Загляните в справку" },
+    faqMore: { lead: "Не нашли свой вопрос? ", link: "Загляните в справку", expand: "Ещё вопросы" },
     finalDescription: "Командная панель и новая вкладка с открытым исходным кодом.",
 
     footerTagline: "Командная панель и минималистичная новая вкладка с открытым исходным кодом.",

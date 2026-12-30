@@ -12,6 +12,8 @@ const svg = await readFile(`${root}src/assets/app-icon.svg`);
 
 const outputs = [
   ["public/apple-touch-icon.png", 180],
+  // Small copies in the homepage's drawings.
+  ["public/assets/app-icon-64.png", 64],
   ["public/assets/app-icon-192.png", 192],
   ["public/assets/app-icon-512.png", 512],
 ];

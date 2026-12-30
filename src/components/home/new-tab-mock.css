@@ -29,9 +29,9 @@
   justify-content: center;
   height: calc(70 * var(--u));
   color: rgb(42 50 68);
+  font-family: "Open Sans Clock", "Open Sans", sans-serif;
   font-size: calc(54 * var(--u));
   font-weight: 320;
-  font-variation-settings: "wdth" 86;
   font-variant-numeric: tabular-nums;
   line-height: 0.86;
   letter-spacing: -0.055em;

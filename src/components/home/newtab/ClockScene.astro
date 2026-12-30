@@ -11,7 +11,7 @@ const { scene, alt } = Astro.props;
 const quotes = scene.quotes || [];
 ---
 
-<!-- The clock ticks with seconds; on Chinese pages the quote under the search box turns over once. -->
+{/* The clock ticks with seconds; on Chinese pages the quote under the search box turns over once. */}
 <div class="nts-scene clk" data-clock-scene role="img" aria-label={alt}>
   <div class="nts-line nts-line--clock" aria-hidden="true">
     <p class="nts-clock">09:41:<span class="clk-sec" data-seconds>00</span></p>

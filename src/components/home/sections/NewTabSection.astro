@@ -29,19 +29,19 @@ const FILTERS: Exclude<HomeNewTabFilterId, "none">[] = ["blur", "grain", "blocks
 const START_FILTER = "blocks";
 ---
 
-<!--
+{/*
   Same card language as the command bar section: a near-neutral grey card
   that is the same strength all round, the picture on top and the copy underneath.
   Switches use the extension's settings tabs (extension-settings/settings-kit.css).
--->
+*/}
 <div class="nt-features">
-  <!-- Part one: wallpapers, shown by the filter lab. -->
+  {/* Part one: wallpapers, shown by the filter lab. */}
   <div class="nt-part">
     <NewTabPartHead title={content.wallpaperPart.title} lead={content.wallpaperPart.lead} />
   </div>
 
   <article class="nt-showcase" data-reveal="panel" data-nt-switcher data-autoplay="2600" data-start={FILTERS.indexOf(START_FILTER)}>
-    <!-- Before/after: the original underneath, the picked filter clipped to the right of the divider. -->
+    {/* Before/after: the original underneath, the picked filter clipped to the right of the divider. */}
     <div class="nt-stage nt-compare" data-nt-compare>
       <div class="nt-screen nt-screen--lab" id="nt-filter-panel" role="tabpanel" aria-label={content.filters.alt}>
         <div class="nt-compare__layer">
@@ -56,7 +56,7 @@ const START_FILTER = "blocks";
             decoding="async"
           />
         </div>
-        <!-- Slides behind the first one yield to the pictures on screen on a slow connection. -->
+        {/* Slides behind the first one yield to the pictures on screen on a slow connection. */}
         <div class="nt-compare__layer nt-compare__layer--fx">
           {FILTERS.map((id) => (
             <img
@@ -93,8 +93,8 @@ const START_FILTER = "blocks";
       </div>
     </div>
 
-    <!-- The part heading above already names this card, so the footer is only the switch:
-         tabs on the left, the active filter's line on the right. -->
+    {/* The part heading above already names this card, so the footer is only the switch:
+         tabs on the left, the active filter's line on the right. */}
     <div class="nt-copy nt-switch">
       <div class="lumno-settings-kit lumno-settings-tabs home-switch nt-tabs" role="tablist" aria-label={content.filters.tablistLabel}>
         {FILTERS.map((id) => (
@@ -119,7 +119,7 @@ const START_FILTER = "blocks";
     </div>
   </article>
 
-  <!-- Part two: everything on the page, as a carousel of animated cards (components/home/newtab). -->
+  {/* Part two: everything on the page, as a carousel of animated cards (components/home/newtab). */}
   <NewTabCarousel content={content} locale={locale} />
 </div>
 

@@ -24,19 +24,19 @@ const PEEK = REFERENCE_LINKS.slice(0, 3);
 const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-line", "ri-more-line"];
 ---
 
-<!--
+{/*
   One new tab page with its bookmarks in each of the three layouts, at the
   extension's real sizes. The clock and the search box stay where they are; the
   card's layout tabs (NewTabFeatureCard) change the bookmarks around them. The
   first pass walks through all three and plays each one's move; once a visitor
   picks a tab, only that layout plays. It rests on the top bar with its
   dropdown open, the server markup.
--->
+*/}
 <div class="nts-scene bm" data-bookmarks-scene data-layout="top" role="img" aria-label={alt}>
   <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock">09:41</p></div>
   <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
 
-  <!-- Folders: click in, and the crumbs follow. -->
+  {/* Folders: click in, and the crumbs follow. */}
   <div class="bm-view bm-section" data-view="folder" data-active="false" aria-hidden="true">
     <div class="nts-head">
       <span class="bm-crumbs" data-crumbs data-level="child">
@@ -57,7 +57,7 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
     </div>
   </div>
 
-  <!-- Nested menus: rest on a folder, then open the folder inside it. -->
+  {/* Nested menus: rest on a folder, then open the folder inside it. */}
   <div class="bm-view bm-section" data-view="list" data-active="false" aria-hidden="true">
     <div class="nts-head">
       <span class="bm-crumbs"><span>{scene.bookmarksHeading}</span></span>
@@ -87,10 +87,10 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
     </div>
   </div>
 
-  <!-- Top bar, with the first folder dropped down from it. -->
+  {/* Top bar, with the first folder dropped down from it. */}
   <div class="bm-view" data-view="top" data-active="true" aria-hidden="true">
     <div class="nts-line nts-line--row bm-shortcuts"><SceneShortcuts /></div>
-    <!-- bookmarks-topbar.css, floating layout: 40px frosted bar, 28px items. -->
+    {/* bookmarks-topbar.css, floating layout: 40px frosted bar, 28px items. */}
     <div class="bm-bar">
       <div class="bm-bar__items">
         {scene.folders.slice(0, 6).map((name, index) => (

@@ -28,13 +28,13 @@ const BOOKMARK_VIEWS: HomeNewTabBookmarkView[] = ["folder", "list", "top"];
 const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
 ---
 
-<!--
+{/*
   One feature on a painting, as the hero is: the copy in the sky, the
   extension's UI at its real sizes under it (scaled as one drawing, .home-art),
   and the scenery left open along the foot. The drawing plays once when first
   seen; resting the pointer on the card replays it. Where the feature is the
   wallpaper itself, the whole card changes with it.
--->
+*/}
 <article class="ntf home-card" aria-labelledby={`ntf-title-${id}`} data-theme={id === "dark" ? "dark" : undefined}>
   {id in CARD_PAINTINGS && (() => {
     const { name, x } = CARD_PAINTINGS[id as keyof typeof CARD_PAINTINGS];

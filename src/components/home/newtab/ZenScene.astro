@@ -14,11 +14,11 @@ const { scene, alt } = Astro.props;
 const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-line", "ri-more-line"];
 ---
 
-<!--
+{/*
   The busy page first: search on top, shortcuts and bookmarks under it. /zen
   brings up the extension's own suggestion row, Enter tucks everything else
   away and the search box settles in the middle. Server markup is that Zen state.
--->
+*/}
 <div class="nts-scene zen" data-zen-scene data-zen="on" role="img" aria-label={alt}>
   <div class="zen-page" aria-hidden="true">
     <div class="zen-tuck zen-tiles" style="--order: 1"><SceneShortcuts /></div>
@@ -33,7 +33,7 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
       </div>
     </div>
     <div class="zen-search" data-badge-off={scene.zenOff}>
-      <!-- newtab.css suggestions surface: the box grows down into one panel. -->
+      {/* newtab.css suggestions surface: the box grows down into one panel. */}
       <div class="zen-suggest" data-suggest>
         <span class="zen-suggest__row" data-suggest-row>
           <img src="/assets/feature-newtab/lumno.png" width="24" height="24" alt="" loading="lazy" decoding="async" draggable="false" />

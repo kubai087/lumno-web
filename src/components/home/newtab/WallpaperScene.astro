@@ -14,9 +14,9 @@ const copy = PANEL_COPY[locale];
 const thumbs = [...PANEL_WALLPAPERS.map(({ name }) => name), ...MORE_WALLPAPERS];
 ---
 
-<!-- The appearance panel, on the wallpaper it sets: picking a built-in changes the card's own painting. -->
+{/* The appearance panel, on the wallpaper it sets: picking a built-in changes the card's own painting. */}
 <div class="nts-scene wp" data-wallpaper-scene role="img" aria-label={alt}>
-  <!-- newtab.css .x-nt-wallpaper-panel: 424px wide, 20px padding, 18px radius, hairline, soft drop. -->
+  {/* newtab.css .x-nt-wallpaper-panel: 424px wide, 20px padding, 18px radius, hairline, soft drop. */}
   <div class="wp-panel" aria-hidden="true">
     <div class="wp-row">
       <span class="wp-title">{copy.title}</span>

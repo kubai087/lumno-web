@@ -8,8 +8,11 @@ scripts/font-sources. Needs fontTools + brotli:
 
 - Open Sans: the variable TTF (wdth + wght axes) is split into WOFF2 files by
   Google Fonts' unicode-range buckets, so a page only downloads the scripts it
-  renders. The ranges here must match the @font-face blocks in
-  src/styles/site.css and public/assets/fonts/open-sans/open-sans.css.
+  renders. The ranges and weights here must match the @font-face blocks in
+  src/styles/site.css and public/assets/fonts/open-sans/open-sans.css. The width
+  axis and the weights the site never sets are dropped: they made up two thirds
+  of each file. The new tab clock, the one condensed and light text, gets a
+  file of its own with nothing but its digits.
 - Remix Icon: only the brand marks Kubai Icons has no drawing for (see
   scripts/generate-kubai-icons.mjs) are kept, both in the font and in the
   stylesheet. Rerun after using a new one; tests/font-assets.test.mjs fails
@@ -21,6 +24,7 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "scripts" / "font-sources"
@@ -34,6 +38,12 @@ OPEN_SANS_RANGES = {
     "greek": "U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF, U+1F00-1FFF",
     "vietnamese": "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
 }
+
+# The weights the site sets, at normal width.
+OPEN_SANS_AXES = {"wdth": 100, "wght": (400, 700)}
+# The clock's digits, as the extension sets them.
+OPEN_SANS_CLOCK_AXES = {"wdth": 86, "wght": 320}
+OPEN_SANS_CLOCK_TEXT = "0123456789:"
 
 
 def parse_ranges(css_ranges):
@@ -62,16 +72,18 @@ def fix_side_bearings(font):
         hmtx[name] = (advance, glyph.xMin)
 
 
-def write_woff2(source, unicodes, target, keep_all_features, fix_bearings=False):
+def write_woff2(source, unicodes, target, features, fix_bearings=False, axes=None):
     options = subset.Options()
     options.flavor = "woff2"
-    options.layout_features = ["*"] if keep_all_features else []
+    options.layout_features = features
     options.notdef_outline = True
     options.name_IDs = ["*"]
     font = TTFont(source)
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=unicodes)
     subsetter.subset(font)
+    if axes:
+        font = instancer.instantiateVariableFont(font, axes)
     if fix_bearings:
         fix_side_bearings(font)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -84,7 +96,14 @@ def subset_open_sans():
     source = SOURCES / "OpenSans-VariableFont-wdth-wght.ttf"
     for name, ranges in OPEN_SANS_RANGES.items():
         target = PUBLIC_ASSETS / "fonts" / "open-sans" / f"open-sans-{name}.woff2"
-        write_woff2(source, parse_ranges(ranges), target, keep_all_features=True)
+        write_woff2(source, parse_ranges(ranges), target, features=["*"], axes=OPEN_SANS_AXES)
+    write_woff2(
+        source,
+        [ord(character) for character in OPEN_SANS_CLOCK_TEXT],
+        PUBLIC_ASSETS / "fonts" / "open-sans" / "open-sans-clock.woff2",
+        features=["kern", "tnum"],
+        axes=OPEN_SANS_CLOCK_AXES,
+    )
 
 
 def used_icon_classes():
@@ -113,7 +132,7 @@ def subset_remixicon():
         SOURCES / "remixicon.full.woff2",
         [int(code, 16) for _, code in kept],
         PUBLIC_ASSETS / "remixicon.woff2",
-        keep_all_features=False,
+        features=[],
         fix_bearings=True,
     )
     print(f"public/assets/remixicon.css: {len(kept)} icons")

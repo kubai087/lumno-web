@@ -16,11 +16,11 @@ const { toolsPart } = content;
 const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", "zen"];
 ---
 
-<!--
+{/*
   What the new tab holds, in the Raycast store's manner: a heading with arrows
   that step one card, over a track that runs past the content column to the
   edge of the window. The arrows hide when every card already fits.
--->
+*/}
 <section class="ntc" data-ntc aria-label={toolsPart.title}>
   <NewTabPartHead title={toolsPart.title} lead={toolsPart.lead}>
     <div class="ntc-nav" data-ntc-nav>

@@ -12,7 +12,7 @@ interface Props {
 const { scene, alt } = Astro.props;
 ---
 
-<!-- A pointer sweeps the shortcut row; a real mouse over the card takes over. -->
+{/* A pointer sweeps the shortcut row; a real mouse over the card takes over. */}
 <div class="nts-scene dock" data-dock-scene role="img" aria-label={alt}>
   <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock">09:41</p></div>
   <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>

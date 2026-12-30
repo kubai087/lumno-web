@@ -45,6 +45,11 @@ test("Open Sans ships as per-script WOFF2 subsets instead of the full TTF", () =
     assert.equal(css.match(/unicode-range:/g)?.length, fontFiles.length);
   }
 
+  // Only the clock is condensed and light: its digits are a file of their own, and the rest leave those axes out.
+  assert.ok(fs.existsSync(path.join(workspaceRoot, "public/assets/fonts/open-sans/open-sans-clock.woff2")));
+  assert.match(readSource("src/styles/site.css"), /font-family: "Open Sans Clock";\s*src: url\("\/assets\/fonts\/open-sans\/open-sans-clock\.woff2"\)/);
+  assert.deepEqual(sourceFiles("src").filter((file) => /font-variation-settings|font-stretch/.test(readSource(file))), []);
+
   const usesFullFont = sourceFiles("src").filter((file) => readSource(file).includes("OpenSans-VariableFont"));
   assert.deepEqual(usesFullFont, []);
 });

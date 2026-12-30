@@ -77,9 +77,9 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
       />
       <kbd class="guide-search__hint" aria-hidden="true">/</kbd>
       <div class="guide-search__results" id="guide-search-results" role="listbox" hidden></div>
-      <!-- The passage around a result's match, beside the list while a result is hovered or picked with the arrow keys. -->
+      {/* The passage around a result's match, beside the list while a result is hovered or picked with the arrow keys. */}
       <div class="guide-search__peek" id="guide-search-peek" role="tooltip" hidden></div>
-      <!-- Nothing matches: the ways to ask instead, the same channels as the extension's help search. -->
+      {/* Nothing matches: the ways to ask instead, the same channels as the extension's help search. */}
       <template data-guide-search-feedback>
         <p class="guide-search__group">{ui.searchEmpty}</p>
         {community.kind === "group" && (
@@ -126,12 +126,12 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
       </template>
     </div>
 
-    <!-- The pages, wiki style; phones open the same list as a sheet from the bottom bar. -->
+    {/* The pages, wiki style; phones open the same list as a sheet from the bottom bar. */}
     <div class="guide-nav-frame">
     <div class="guide-nav">
       <GuideNavList locale={locale} current={current} />
     </div>
-    <!-- When the list overflows, these step it up or down; mouse only, since keyboard focus scrolls it anyway. -->
+    {/* When the list overflows, these step it up or down; mouse only, since keyboard focus scrolls it anyway. */}
     <button type="button" class="guide-nav-step guide-nav-step--up" data-guide-nav-step="-1" tabindex="-1" aria-hidden="true">
       <i class="ri-arrow-up-s-line"></i>
     </button>

@@ -17,11 +17,11 @@ interface Props {
 const { content, aiIntent, utilities, locale } = Astro.props;
 ---
 
-<!--
+{/*
   What Lumno does on the page itself, without the command bar or the new tab:
   asking AI about a selection leads, then two features for reading and two for
   watching.
--->
+*/}
 <section id="page-tools" class="home-section page-tools" aria-labelledby="page-tools-title">
   <header class="home-section__head">
     <p class="home-eyebrow" data-reveal="text">{content.eyebrow}</p>

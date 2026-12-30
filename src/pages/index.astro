@@ -602,6 +602,7 @@ import LanguageHint from "../components/LanguageHint.astro";
       import "../scripts/language-preference";
       import "../scripts/language-runtime";
       import "../scripts/home-reveal";
+      import "../scripts/offscreen-rest";
       import { warmUpEffects } from "../scripts/effect-warmup";
 
       warmUpEffects();
@@ -1089,14 +1090,6 @@ import LanguageHint from "../components/LanguageHint.astro";
         to {
           clip-path: inset(-40px round var(--home-radius-xl));
         }
-      }
-
-      /*
-       * The painting further down waits for the intro to end: while the
-       * page is hidden it would only take bandwidth from the hero's own painting.
-       */
-      html[data-home-intro-js] body:not([data-home-intro="complete"]) .ai-intent-demo__wallpaper {
-        background-image: none;
       }
 
       html[data-home-intro-js] body[data-home-intro="pending"] .hero-demo-page-switcher,

@@ -126,8 +126,8 @@ import LanguageHint from "../components/LanguageHint.astro";
     <link rel="stylesheet" href="/assets/remixicon.css" />
     <slot name="head" />
   </head>
-  <!-- No hero install button here, so the bar keeps its own from the start (keepInstall). -->
   <body class="has-nav-install is-nav-install-settled" data-locale={locale} data-script={getLocaleScript(locale)}>
+    {/* No hero install button here, so the bar keeps its own from the start (keepInstall). */}
     <SiteHeader
       locale={locale}
       routeLanguageMap={routeLanguageMap}
@@ -140,7 +140,7 @@ import LanguageHint from "../components/LanguageHint.astro";
       <slot />
     </main>
 
-    <!-- The homepage footer: crawlable links to every page and language. -->
+    {/* The homepage footer: crawlable links to every page and language. */}
     <PageFooter locale={locale} routeLanguageMap={routeLanguageMap} analyticsScope={analyticsScope} />
 
     <script>

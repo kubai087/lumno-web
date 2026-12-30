@@ -591,7 +591,16 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       data-scenario={scenario}
     >
       <div className="ai-intent-demo__stage home-media">
-        <div className="ai-intent-demo__wallpaper" aria-hidden="true" />
+        {/* An image, not a CSS background: those are fetched with the page, seven screens early. */}
+        <img
+          alt=""
+          className="ai-intent-demo__wallpaper"
+          decoding="async"
+          height={1152}
+          loading="lazy"
+          src="/assets/lumno-newtab-monet-coastal-white.webp"
+          width={2048}
+        />
 
         <div ref={frameRef} className="ai-intent-demo__window">
           <div className="ai-intent-demo__tabs" aria-hidden="true">

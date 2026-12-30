@@ -570,6 +570,16 @@ html[data-platform="other"] [data-key-mac] {
   position: absolute;
 }
 
+/* Endless loops rest while they are off screen (scripts/offscreen-rest.ts). */
+[data-offscreen] :is(
+  .ov-caret,
+  .lumno-overlay-query-caret,
+  .site-search-demo-query-caret,
+  .ai-intent-demo__spinner
+) {
+  animation-play-state: paused !important;
+}
+
 /*
  * Scroll entrance: anything marked [data-reveal] comes in the first time it
  * scrolls into view (scripts/home-reveal.ts, which also sets the pace between

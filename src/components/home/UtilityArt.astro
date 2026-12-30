@@ -105,7 +105,7 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
         <div class="ua-map__row ua-map__row--head">
           <span />
           <span class="ua-map__brand"><SceneFavicon icon="arc" />Arc</span>
-          <span class="ua-map__brand"><img src="/assets/app-icon-192.png" width="18" height="18" alt="" loading="lazy" decoding="async" />Lumno</span>
+          <span class="ua-map__brand"><img src="/assets/app-icon-64.png" width="18" height="18" alt="" loading="lazy" decoding="async" />Lumno</span>
         </div>
         {ARC_ROWS.map(({ arc, lumno }, i) => (
           <div class="ua-map__row" style={`--i: ${i}`}>
@@ -159,7 +159,7 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
         <span class="ua-lp__scrim" />
         <div class="ua-lp__panel">
           <span class="ua-lp__site"><SceneFavicon icon="medium" />Medium</span>
-          <span class="ua-lp__picture" style={`--picture: url("${wallpaper("white-linocut-topographic")}")`} />
+          <img class="ua-lp__picture" src={wallpaper("white-linocut-topographic")} width="1280" height="720" alt="" loading="lazy" decoding="async" />
         </div>
         <span class="ua-lp__controls">
           <i class="ri-close-line" />
@@ -427,9 +427,9 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
   .ua-newtab__clock {
     margin-top: 34px;
     color: var(--clock-ink);
+    font-family: "Open Sans Clock", "Open Sans", sans-serif;
     font-size: 46px;
     font-weight: 320;
-    font-variation-settings: "wdth" 86;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.055em;
     line-height: 0.86;
@@ -629,7 +629,7 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     width: 14px;
     height: 14px;
     border-radius: 4px;
-    background: url("/assets/app-icon-192.png") center / contain no-repeat;
+    background: url("/assets/app-icon-64.png") center / contain no-repeat;
   }
 
   /* ---------- Coming from Arc: the old shortcut on the left, Lumno's on the right ---------- */
@@ -865,7 +865,11 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
   .ua-lp__picture {
     display: block;
     flex: 1;
-    background: var(--ui-100) var(--picture) 0 100% / cover no-repeat;
+    width: 100%;
+    min-height: 0;
+    background: var(--ui-100);
+    object-fit: cover;
+    object-position: 0 100%;
   }
 
   .ua-lp__site {

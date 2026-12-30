@@ -37,11 +37,11 @@ const POINTS: HomeTrustId[] = ["local", "source", "optional"];
     </SettingsButton>
   </header>
 
-  <!--
+  {/*
     Three cards: copy on top, an illustration in a white panel inset from the
     top and sides and running off the bottom. Where three don't fit across,
     they stay in one row and slide sideways.
-  -->
+  */}
   <ul class="open-source__cards" data-reveal="row">
     {POINTS.map((id) => (
       <li class="os-card home-card" data-os-card data-point={id}>

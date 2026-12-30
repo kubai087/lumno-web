@@ -205,35 +205,75 @@ function composeNumberD(segments: string[], numbers: number[]) {
   return output + (segments[numbers.length] || "");
 }
 
-function isClosed(d: string) {
-  return /[zZ]\s*$/.test(d.trim());
+/** Straight pieces each curve is measured in: within a thousandth of a pixel of the browser's own measure. */
+const CURVE_STEPS = 48;
+
+/** The outline as short straight pieces. The icon's paths only use absolute M, L, H, V, C and Z. */
+function flattenPath(d: string) {
+  const points: Point[] = [];
+  let start: Point = { x: 0, y: 0 };
+  let from: Point = start;
+  const lineTo = (x: number, y: number) => {
+    from = { x, y };
+    points.push(from);
+  };
+  for (const [, command, args] of d.matchAll(/([MLHVCZ])([^MLHVCZ]*)/gi)) {
+    const n = (args.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || []).map(Number);
+    if (command === "M") {
+      lineTo(n[0], n[1]);
+      start = from;
+    } else if (command === "L") {
+      for (let i = 0; i < n.length; i += 2) lineTo(n[i], n[i + 1]);
+    } else if (command === "H") {
+      n.forEach((x) => lineTo(x, from.y));
+    } else if (command === "V") {
+      n.forEach((y) => lineTo(from.x, y));
+    } else if (command === "C") {
+      for (let i = 0; i < n.length; i += 6) {
+        const { x, y } = from;
+        for (let step = 1; step <= CURVE_STEPS; step += 1) {
+          const t = step / CURVE_STEPS;
+          const u = 1 - t;
+          const [a, b, c, e] = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+          lineTo(a * x + b * n[i] + c * n[i + 2] + e * n[i + 4], a * y + b * n[i + 1] + c * n[i + 3] + e * n[i + 5]);
+        }
+      }
+    } else if (command === "Z") {
+      lineTo(start.x, start.y);
+    } else {
+      // Relative commands: nothing here draws with them.
+      return null;
+    }
+  }
+  return points;
 }
 
-function samplePoints(svg: SVGSVGElement, d: string, sampleCount: number) {
-  const count = Math.max(8, sampleCount | 0);
-  const temp = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  temp.setAttribute("d", d);
-  temp.setAttribute("fill", "none");
-  temp.setAttribute("stroke", "none");
-  temp.style.opacity = "0";
-  temp.style.pointerEvents = "none";
-  svg.appendChild(temp);
-  try {
-    const total = temp.getTotalLength();
-    if (!Number.isFinite(total) || total <= 0) return null;
-    const closed = isClosed(d);
-    const points: Point[] = [];
-    const divisor = closed ? count : Math.max(1, count - 1);
-    for (let i = 0; i < count; i += 1) {
-      const point = temp.getPointAtLength(Math.max(0, Math.min(total, (total * i) / divisor)));
-      points.push({ x: point.x, y: point.y });
-    }
-    return { points, closed };
-  } catch {
-    return null;
-  } finally {
-    svg.removeChild(temp);
+/**
+ * Evenly spaced points along a path. Worked out here rather than with
+ * getPointAtLength, which walks the whole path again for every point and kept
+ * the main thread busy for half a second on a phone.
+ */
+function samplePoints(d: string, count: number) {
+  const outline = flattenPath(d);
+  if (!outline || outline.length < 2) return null;
+  const lengths = [0];
+  for (let i = 1; i < outline.length; i += 1) {
+    lengths.push(lengths[i - 1] + Math.hypot(outline[i].x - outline[i - 1].x, outline[i].y - outline[i - 1].y));
   }
+  const total = lengths[lengths.length - 1];
+  if (!Number.isFinite(total) || total <= 0) return null;
+  const closed = /[zZ]\s*$/.test(d);
+  const gap = total / (closed ? count : count - 1);
+  const points: Point[] = [];
+  let piece = 1;
+  for (let i = 0; i < count; i += 1) {
+    const distance = Math.min(total, gap * i);
+    while (piece < outline.length - 1 && lengths[piece] < distance) piece += 1;
+    const length = lengths[piece] - lengths[piece - 1];
+    const t = length ? (distance - lengths[piece - 1]) / length : 0;
+    points.push({ x: lerp(outline[piece - 1].x, outline[piece].x, t), y: lerp(outline[piece - 1].y, outline[piece].y, t) });
+  }
+  return { points, closed };
 }
 
 function alignClosedPoints(source: Point[], target: Point[]) {
@@ -265,24 +305,22 @@ function alignClosedPoints(source: Point[], target: Point[]) {
   return best;
 }
 
-// Every folder icon morphs between the same two shapes, and measuring them is slow: each pair is worked out once.
+// Every folder icon morphs between the same two shapes: each pair is worked out once.
 const pointTemplates = new Map<string, MorphTemplate | null>();
 
-function buildPointTemplate(pathEl: SVGPathElement, fromD: string, toD: string): MorphTemplate | null {
+function buildPointTemplate(fromD: string, toD: string): MorphTemplate | null {
   const key = `${fromD}|${toD}`;
   const known = pointTemplates.get(key);
   if (known !== undefined) return known;
-  const template = measurePointTemplate(pathEl, fromD, toD);
+  const template = measurePointTemplate(fromD, toD);
   // A morph turned back midway starts from a shape of its own; those aren't worth keeping.
   if (pointTemplates.size < 16) pointTemplates.set(key, template);
   return template;
 }
 
-function measurePointTemplate(pathEl: SVGPathElement, fromD: string, toD: string): MorphTemplate | null {
-  const svg = pathEl.closest("svg");
-  if (!svg) return null;
-  const from = samplePoints(svg, fromD, MORPH_POINT_SAMPLE_COUNT);
-  const to = samplePoints(svg, toD, MORPH_POINT_SAMPLE_COUNT);
+function measurePointTemplate(fromD: string, toD: string): MorphTemplate | null {
+  const from = samplePoints(fromD, MORPH_POINT_SAMPLE_COUNT);
+  const to = samplePoints(toD, MORPH_POINT_SAMPLE_COUNT);
   if (!from || !to || from.points.length !== to.points.length) return null;
   const closed = from.closed && to.closed;
   const toPoints = closed && from.points.length > 4 ? alignClosedPoints(from.points, to.points) : to.points;
@@ -445,7 +483,7 @@ function showShade(icon: Element, name: "shadow" | "highlight", shown: "closed" 
 }
 
 function animatePart(part: Part, fromD: string, toD: string) {
-  const template = buildNumberTemplate(fromD, toD) || buildPointTemplate(part.pathEl, fromD, toD);
+  const template = buildNumberTemplate(fromD, toD) || buildPointTemplate(fromD, toD);
   if (!template) {
     part.pathEl.setAttribute("d", toD);
     return;
@@ -554,20 +592,6 @@ export function setFolderOpen(icon: Element, open: boolean) {
     part.pathEl.setAttribute("d", d);
     part.linkedFollowers.forEach((el) => el.setAttribute("d", d));
   });
-}
-
-/** Works out the morphs ahead of the first one, a piece at a time while the page is idle. */
-export function warmFolderMorph(icon: Element) {
-  const parts = init(icon)?.parts.filter((part) => part.partName !== "upper-overlay") ?? [];
-  const jobs = parts.flatMap(({ pathEl, baseD, hoverD }) => [[baseD, hoverD], [hoverD, baseD]].map(([from, to]) => () => {
-    if (!buildNumberTemplate(from, to)) buildPointTemplate(pathEl, from, to);
-  }));
-  const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));
-  const next = () => {
-    jobs.shift()?.();
-    if (jobs.length) idle(next);
-  };
-  idle(next);
 }
 
 /** Opens or closes an icon with the extension's morph. */

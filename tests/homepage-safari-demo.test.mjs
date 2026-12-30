@@ -94,8 +94,9 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
   assert.match(styles, /:not\(\[data-intro-ready\]\) \.hero-safari-screen \*,[\s\S]*?animation-play-state: paused !important;/);
   assert.match(source, /--hero-intro-art-height/);
   assert.match(source, /<link rel="preload" as="image" href="\/assets\/settings-bg-light-monet-newtab\.webp" type="image\/webp" fetchpriority="high" \/>/);
-  // Paintings further down wait for the intro instead of competing with the hero's.
-  assert.match(source, /body:not\(\[data-home-intro="complete"\]\) \.ai-intent-demo__wallpaper \{\s*background-image: none;/);
+  // Paintings further down load when they come near instead of competing with the hero's.
+  assert.match(readSource("src/components/home/AiIntentDemo.tsx"), /className="ai-intent-demo__wallpaper"\s+decoding="async"\s+height=\{1152\}\s+loading="lazy"/);
+  assert.match(readSource("src/components/home/UtilityArt.astro"), /<img class="ua-lp__picture"[^\n]*loading="lazy"/);
   // A hidden Russian label must not pull the Cyrillic Open Sans cut onto other locales.
   assert.match(readSource("src/styles/locale-fonts.css"), /:root:not\(:lang\(ru\)\) :is\(\.lang-select \[data-lang-value="ru"\], \.site-footer__languages \[data-lang-value="ru"\]\)/);
   // The intro replays only after the homepage has gone unseen for a while; refreshes inside that window skip it.

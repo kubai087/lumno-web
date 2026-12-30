@@ -1425,13 +1425,63 @@ import LanguageHint from "../components/LanguageHint.astro";
         }
       }
 
-      @media (min-width: 761px) and (max-height: 740px) {
+      /*
+       * Screens shorter than 960px: the copy and the space around it step down with the
+       * height, down to a 700px window, so the demo card gets the room and stays a picture
+       * instead of a strip. --hero-room is what the window has above that 700px.
+       */
+      @media (min-width: 761px) and (max-height: 960px) {
         .hero-section {
-          padding-top: 80px;
+          --hero-room: clamp(0px, 100svh - 700px, 260px);
+          padding-top: calc(80px + var(--hero-room) * 0.154);
+          padding-bottom: min(clamp(var(--home-gutter), calc((100% - var(--home-column)) / 2), 40px), calc(20px + var(--hero-room) / 13));
+        }
+
+        .hero-open-source {
+          margin-bottom: min(var(--home-eyebrow-gap), calc(8px + var(--hero-room) / 21));
+        }
+
+        .hero-copy h1 {
+          font-size: min(clamp(36px, 3.6vw, 48px), calc(34px + var(--hero-room) * 0.054));
+        }
+
+        .hero-copy h1.hero-title-serif {
+          font-size: min(clamp(44px, 4.4vw, 62px), calc(42px + var(--hero-room) * 0.077));
+        }
+
+        .hero-title-app-icon {
+          --hero-icon-box: min(clamp(40px, 3.5vw, 48px), calc(36px + var(--hero-room) * 0.046));
+        }
+
+        .hero-copy > p {
+          /* Wide enough for every language's two sentences to take a line each. */
+          max-width: 720px;
+          margin-top: min(var(--home-lead-gap), calc(6px + var(--hero-room) / 18));
+          font-size: min(clamp(16px, 1.35vw, 18px), calc(15px + var(--hero-room) / 86));
+          line-height: calc(1.5em + var(--hero-room) / 65);
+        }
+
+        /* The longest first sentence. */
+        .hero-copy > p:lang(fr) {
+          max-width: 760px;
+          font-size: min(16px, calc(15px + var(--hero-room) / 86));
+        }
+
+        .hero-actions {
+          margin-top: min(var(--home-actions-gap), calc(14px + var(--hero-room) / 18));
         }
 
         .hero-demo-slot {
-          margin-top: 40px;
+          /* Never flatter than 3.8 to 1; the hero runs a little past the fold instead. */
+          min-height: max(300px, calc(100cqw / 3.8));
+          margin-top: min(clamp(44px, 4vw, 64px), calc(22px + var(--hero-room) * 0.154));
+        }
+      }
+
+      /* Short and upright: the card takes what the smaller copy leaves. */
+      @media (min-width: 761px) and (max-height: 960px) and (max-aspect-ratio: 1 / 1) {
+        .hero-demo-slot {
+          height: calc(100svh - 350px - var(--hero-room) * 0.55);
         }
       }
 

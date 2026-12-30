@@ -116,6 +116,13 @@ const segments = Object.fromEntries(
     text-align: center;
   }
 
+  @media (min-width: 521px) and (max-height: 720px) {
+    .not-found { padding: 24px 32px 20px; }
+    .not-found .not-found__body { margin-top: 8px; }
+    .not-found .not-found__actions { margin-top: 18px; }
+    .not-found .not-found__popular { margin-top: 18px; padding-top: 14px; }
+  }
+
   .not-found__code {
     margin: 0;
     color: var(--plain-soft);

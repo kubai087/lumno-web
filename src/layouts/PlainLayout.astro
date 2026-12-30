@@ -184,6 +184,13 @@ const { title, description } = Astro.props;
     .plain-layout { padding: 32px 0 48px; }
   }
 
+  /* Short windows: the card fits without scrolling. */
+  @media (min-width: 521px) and (max-height: 720px) {
+    .plain-layout { gap: 16px; padding: 24px 0; }
+    .plain-brand-mark { width: 42px; height: 46px; }
+    .plain-brand-wordmark { width: 108px; }
+  }
+
   @media (max-width: 520px) {
     body.plain-page { background-attachment: scroll; background-position: 58% center; }
     .plain-layout { width: min(100vw - 20px, 500px); padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: max(28px, env(safe-area-inset-bottom)); gap: 20px; }

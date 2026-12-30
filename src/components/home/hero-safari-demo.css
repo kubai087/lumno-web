@@ -406,7 +406,7 @@ html.dark .hero-safari-dither {
         --onboarding-overlay-enter-scale: 0.945;
         --x-ov-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
         --x-ov-border: rgba(0, 0, 0, 0.14);
-        --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 6px -1px rgba(15, 23, 42, 0.11), 0 20px 48px -8px rgba(15, 23, 42, 0.15), 0 56px 120px -20px rgba(15, 23, 42, 0.18);
+        --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(15, 23, 42, 0.06), 0 10px 28px -10px rgba(15, 23, 42, 0.1);
         --x-ov-text: #111827;
         --x-ov-subtext: #6b7280;
         --x-ov-link: #2563eb;
@@ -713,7 +713,7 @@ html.dark .hero-safari-dither {
           var(--x-ov-content-radius) var(--x-ov-content-radius) 0 0;
         --x-ov-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
         --x-ov-border: rgba(0, 0, 0, 0.14);
-        --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 6px -1px rgba(15, 23, 42, 0.11), 0 20px 48px -8px rgba(15, 23, 42, 0.15), 0 56px 120px -20px rgba(15, 23, 42, 0.18);
+        --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 1px 3px rgba(15, 23, 42, 0.06), 0 10px 28px -10px rgba(15, 23, 42, 0.1);
         --x-ov-text: #111827;
         --x-ov-subtext: #6b7280;
         --x-ov-link: #2563eb;
@@ -1437,15 +1437,26 @@ html.dark .hero-safari-dither {
   }
 }
 
-@media (min-width: 761px) and (max-height: 940px) {
+/* Upright tablets: the panel starts higher, clear of the scene switcher. */
+@media (min-width: 761px) and (max-aspect-ratio: 1 / 1) {
+  .lumno-overlay-panel,
+  .site-search-demo-stack {
+    top: 12%;
+  }
+}
+
+/* Shorter screens: the panel steps down with the card, and stays clear of the scene switcher. */
+@media (min-width: 761px) and (max-height: 990px) {
   .lumno-overlay-panel {
     --onboarding-overlay-scale: 0.88;
     --onboarding-overlay-enter-scale: 0.866;
-    top: 14%;
+    top: 12%;
+    /* Leaves the switcher its room at the card's foot, in the panel's own size. */
+    max-height: min(420px, calc((88% - 62px) / var(--onboarding-overlay-scale)));
   }
 
   .site-search-demo-stack {
-    top: 14%;
+    top: 12%;
     transform: translateX(-50%) scale(0.82);
   }
 
@@ -1455,19 +1466,39 @@ html.dark .hero-safari-dither {
   }
 }
 
-@media (min-width: 761px) and (max-height: 830px) {
+@media (min-width: 761px) and (max-height: 830px), (min-width: 761px) and (max-height: 1000px) and (max-aspect-ratio: 1 / 1) {
   .lumno-overlay-panel {
     --onboarding-overlay-scale: 0.78;
     --onboarding-overlay-enter-scale: 0.768;
+    top: 8%;
+    max-height: min(420px, calc((92% - 58px) / var(--onboarding-overlay-scale)));
   }
 
   .site-search-demo-stack {
+    top: 8%;
     transform: translateX(-50%) scale(0.72);
   }
 
   .site-search-demo-scope-menu {
     height: min(180px, 32vh);
     max-height: min(180px, 32vh);
+  }
+}
+
+/* The lowest cards: whole rows, one or two fewer, instead of a last row cut in half. */
+@media (min-width: 761px) and (max-height: 720px) {
+  .lumno-overlay-results .lumno-overlay-result:nth-child(n + 5) {
+    display: none !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1320px) and (max-height: 650px) {
+  .site-search-demo-stack {
+    transform: translateX(-50%) scale(0.64);
+  }
+
+  .lumno-overlay-results .lumno-overlay-result:nth-child(n + 4) {
+    display: none !important;
   }
 }
 
@@ -1611,7 +1642,7 @@ html.dark :is(.lumno-overlay-panel, .site-search-demo-surface) {
   --x-ov-bg: rgba(20, 20, 20, 0.94);
   --x-ov-mode-menu-bg: #141414;
   --x-ov-border: rgba(255, 255, 255, 0.16);
-  --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.32), 0 20px 48px -8px rgba(0, 0, 0, 0.42), 0 56px 120px -20px rgba(0, 0, 0, 0.5);
+  --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.2), 0 10px 28px -10px rgba(0, 0, 0, 0.32);
   --x-ov-text: #e5e7eb;
   --x-ov-subtext: #9ca3af;
   --x-ov-link: #d1d5db;
@@ -1630,6 +1661,15 @@ html.dark :is(.lumno-overlay-panel, .site-search-demo-surface) {
   --x-ext-key-bg: rgba(255, 255, 255, 0.12);
   --x-ext-key-text: #f8fafc;
   --x-ext-key-border: rgba(255, 255, 255, 0.16);
+}
+
+/*
+ * The site's tag in the dark, as the extension works it out (shared/search/input-mode/colors.ts):
+ * the accent over the panel, and text lightened until it reads. GitHub's accent is nearly black.
+ */
+html.dark .site-search-demo-mode-prefix {
+  background: rgba(var(--site-search-demo-brand-accent-rgb, 59, 130, 246), 0.14);
+  color: rgb(127, 130, 134);
 }
 
 /*

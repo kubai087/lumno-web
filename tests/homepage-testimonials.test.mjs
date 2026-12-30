@@ -157,7 +157,18 @@ test("homepage places the new-tab showcase and the page tools before the review 
   assert.match(source, /padding: 120px 0 clamp\(var\(--home-gutter\), calc\(\(100% - var\(--home-column\)\) \/ 2\), 40px\);/);
   assert.match(source, /height: max\(300px, calc\(100svh - 546px\)\)/);
   assert.match(source, /@media \(max-width: 760px\)[\s\S]*?\.hero-demo-slot \{[\s\S]*?height: calc\(60px \+ 353px \* var\(--home-ui-scale\)\);[\s\S]*?max-height: none;/);
-  assert.match(source, /@media \(min-width: 761px\) and \(max-height: 740px\)/);
+});
+
+test("short screens give the hero card the room", () => {
+  const source = readSource("src/pages/index.astro");
+  const styles = readSource("src/components/home/hero-safari-demo.css");
+  const short = source.slice(source.indexOf("@media (min-width: 761px) and (max-height: 960px)"));
+
+  assert.match(short, /--hero-room: clamp\(0px, 100svh - 700px, 260px\);/);
+  assert.match(short, /\.hero-demo-slot \{[\s\S]*?min-height: max\(300px, calc\(100cqw \/ 3\.8\)\);/);
+  // The panel's cap is in its own unscaled size, so no result row is cut in half.
+  assert.match(styles, /max-height: min\(420px, calc\(\(88% - 62px\) \/ var\(--onboarding-overlay-scale\)\)\);/);
+  assert.match(styles, /\.lumno-overlay-result:nth-child\(n \+ 5\) \{\s*display: none !important;/);
 });
 
 test("review marquee copy is localized for every homepage locale", () => {

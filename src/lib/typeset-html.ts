@@ -17,8 +17,15 @@ function lastWords(text: string, locale: SupportedLocale): string {
 }
 
 /**
+ * Drawn keys (GuideArticle.astro) with what follows them unspaced: punctuation, or a Korean particle.
+ * Browsers may break a line after a box, which would open the next one with a full stop.
+ */
+const KEYS_WITH_TAIL =
+  /((?:<span class="guide-keys"[^>]*>(?:<kbd\b[^>]*>(?:(?!<\/kbd>).)*<\/kbd>)+<\/span>)+)([.,;:!?)\]…。，、；：！？）」』]+|[\uac00-\ud7a3]+[.,]?)/g;
+
+/**
  * Readies HTML made from our own Markdown for reading: words that belong
- * together share a line (keepTogether), and a Chinese or Japanese paragraph
+ * together share a line (keepTogether), keys keep the mark after them, and a Chinese or Japanese paragraph
  * doesn't end on a line of one or two characters.
  */
 export function typesetHtml(html: string, locale: SupportedLocale): string {
@@ -33,7 +40,8 @@ export function typesetHtml(html: string, locale: SupportedLocale): string {
       }
       return verbatim ? part : keepTogether(part, locale);
     })
-    .join("");
+    .join("")
+    .replace(KEYS_WITH_TAIL, '<span class="keep-together">$1$2</span>');
   if (!/^(?:zh|ja)/.test(locale)) return tied;
   return tied.replace(
     /([^<>]+?)([。！？」』）]*(?:<\/a>|<\/strong>)?[。！？」』）]*)(?=\s*(?:<\/(?:p|li|td)>|$))/g,

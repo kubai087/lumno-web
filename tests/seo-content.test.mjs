@@ -66,7 +66,7 @@ test("release page exposes GitHub releases as an ItemList schema", () => {
   assert.match(source, /<time class="entry-date" datetime=\{item\.date \|\| undefined\}>\{formatDate\(item\.date, uiLocale\)\}<\/time>/);
   assert.match(source, /<article class="entry" id=\{anchor\}>/);
   // Crawlers read localized labels without running the i18n script.
-  assert.match(source, /\{initialUi\.featuresLabel\} \(\{localeContent\.features\.length\}\)/);
+  assert.match(source, /\{initialUi\.featuresLabel\}<\/span>\s*<span class="accordion-count">\{localeContent\.features\.length\}<\/span>/);
   assert.match(source, /\{initialUi\.githubPublished\}/);
   // The retired onboarding bundle no longer ships the shared icon font.
   assert.doesNotMatch(source, /\/onboarding\/assets\//);

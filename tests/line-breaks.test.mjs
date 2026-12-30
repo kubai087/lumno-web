@@ -48,6 +48,10 @@ test("long text keeps code as written and its last words in one piece", () => {
     typesetHtml("<p>按 <code>Ctrl + K</code>，详见<a href=\"/x\">修改快捷键</a>。</p>", "zh-CN"),
     "<p>按 <code>Ctrl + K</code>，详见<a href=\"/x\"><span class=\"keep-together\">修改快捷键</span></a>。</p>",
   );
+  const keys = '<span class="guide-keys"><kbd class="home-kbd">⌘</kbd><kbd class="home-kbd">K</kbd></span>';
+  assert.equal(typesetHtml(`<p>Drücke ${keys}. Dann</p>`, "de"), `<p>Drücke <span class="keep-together">${keys}.</span> Dann</p>`);
+  assert.equal(typesetHtml(`<p>${keys}를 누르면</p>`, "ko"), `<p><span class="keep-together">${keys}를</span> 누르면</p>`);
+  assert.equal(typesetHtml(`<p>${keys} drücken</p>`, "de"), `<p>${keys} drücken</p>`);
   assert.equal(typesetHtml("<p>Appuyez sur Entrée !</p>", "fr"), "<p>Appuyez sur Entrée\u00a0!</p>");
 });
 

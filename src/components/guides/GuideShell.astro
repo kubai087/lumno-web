@@ -1,6 +1,7 @@
 ---
 import { marked } from "marked";
 import "../../styles/drawer.css";
+import "../../styles/reading.css";
 import "../../styles/guides.css";
 import {
   GUIDES_LAST_UPDATED,
@@ -172,7 +173,7 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
   </div>
 
   <article class="guide__article">
-    <header class="guide__head" data-analytics-place="help_head">
+    <header class="guide__head reading" data-analytics-place="help_head">
       <h1>{title}</h1>
       <p class="guide__meta">
         <time datetime={updated}>{updatedText ?? ui.updatedLabel.replace("{date}", displayUpdated)}</time>
@@ -181,7 +182,7 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
       <slot name="note" />
     </header>
 
-    <div class="guide__body">
+    <div class="guide__body reading">
       <slot />
     </div>
 

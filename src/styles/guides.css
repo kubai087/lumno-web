@@ -1,7 +1,7 @@
 /*
  * Help center: a small wiki. The page list on the left, the article in a
- * 720px column under a wallpaper banner, a quiet outline on the right.
- * Plain help-document type (16px body, even spacing, one heading weight) and the
+ * 640px column under a wallpaper banner, a quiet outline on the right.
+ * Plain help-document type (reading.css sets the lines for each language) and the
  * logo's blue as the one accent: a deeper shade for text (AA on white), the logo
  * tone itself for marks that carry no text.
  */
@@ -60,7 +60,7 @@ html.dark :is(.guide, .guide-dock, .guide-sheet) {
 
 .guide {
   display: grid;
-  grid-template-columns: 220px minmax(0, 720px) 180px;
+  grid-template-columns: 220px minmax(0, 40rem) 180px;
   grid-template-areas:
     "nav banner banner"
     "nav article toc";
@@ -448,14 +448,11 @@ html.dark :is(.guide, .guide-dock, .guide-sheet) {
 
 /*
  * Type steps down one size per level: group, sub-section, page. Size alone is a
- * weak divider, so the space above each level grows with its rank and a hairline
- * still splits the groups. The current page sits on a soft grey pill, and rows
+ * weak divider, so the space above each level grows with its rank. The current page sits on a soft grey pill, and rows
  * keep a gap so hover and current pills never touch.
  */
 .guide-nav__group + .guide-nav__group {
-  margin-top: 28px;
-  padding-top: 28px;
-  border-top: 1px solid var(--guide-line);
+  margin-top: 36px;
 }
 
 .guide-nav__group-title {
@@ -491,6 +488,12 @@ html.dark :is(.guide, .guide-dock, .guide-sheet) {
 .guide__toc a {
   text-wrap: balance;
   line-break: strict;
+}
+
+/* Chinese ones break after a comma rather than inside a word. */
+:lang(zh) :is(.guide-nav a, .guide__toc a) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 @supports (word-break: auto-phrase) {
@@ -558,14 +561,11 @@ html.dark .guide__banner img:has(+ img) {
 .guide__head h1 {
   margin: 0;
   color: var(--guide-ink);
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
 }
 
 [data-script="cjk"] .guide__head h1 {
-  letter-spacing: 0;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -574,6 +574,7 @@ html.dark .guide__banner img:has(+ img) {
   margin: 12px 0 0;
   color: var(--guide-muted);
   font-size: 14px;
+  line-height: 1.5;
 }
 
 .guide__meta-extra {
@@ -650,35 +651,30 @@ html.dark .guide__banner img:has(+ img) {
 }
 
 .guide__body {
-  margin-top: 28px;
+  margin-top: 32px;
   color: var(--guide-text);
-  font-size: 16px;
-  line-height: 1.75;
-  /* Keeps a paragraph from ending on a line of one or two characters. */
-  text-wrap: pretty;
 }
 
-[data-script="cjk"] .guide__body {
-  line-break: strict;
-}
-
+/* Four times as much space above a heading as below it. */
 .guide__body h2 {
-  margin: 40px 0 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--guide-line);
+  margin: 56px 0 14px;
   color: var(--guide-ink);
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.4;
   scroll-margin-top: 96px;
 }
 
 .guide__body h3 {
-  margin: 24px 0 8px;
+  margin: 32px 0 8px;
   color: var(--guide-ink);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.6;
+}
+
+/* A sub-section right under its section's heading belongs to it. */
+.guide__body h2 + h3,
+.guide__body h2 + .guide__faq > h3 {
+  margin-top: 20px;
 }
 
 .guide__body p,
@@ -699,7 +695,7 @@ html.dark .guide__banner img:has(+ img) {
 }
 
 .guide__body li + li {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .guide__body ul li::marker {
@@ -754,8 +750,6 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
   border-radius: 5px;
   background: var(--surface-soft);
   color: var(--guide-ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.85em;
   white-space: nowrap;
 }
 
@@ -860,7 +854,7 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
 
 /* Screenshots: a hairline and a small radius, no lift; they open full size. */
 .guide-shot {
-  margin: 24px 0;
+  margin: 28px 0;
 }
 
 .guide-shot__zoom {
@@ -884,11 +878,12 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
 }
 
 .guide-shot figcaption {
-  margin-top: 8px;
+  margin-top: 10px;
   color: var(--guide-muted);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.5;
   text-align: center;
+  text-wrap: balance;
 }
 
 .guide__faq p {
@@ -1013,7 +1008,7 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
 
 @media (max-width: 1240px) {
   .guide {
-    grid-template-columns: 220px minmax(0, 720px);
+    grid-template-columns: 220px minmax(0, 40rem);
     grid-template-areas:
       "nav banner"
       "nav article";
@@ -1151,7 +1146,7 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
       "nav"
       "banner"
       "article";
-    width: min(100% - 32px, 720px);
+    width: min(100% - 32px, 40rem);
     padding-top: calc(96px + var(--top-nav-safe-shift));
   }
 
@@ -1251,10 +1246,11 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
   }
 
   .guide__head h1 {
-    font-size: 26px;
+    font-size: 28px;
   }
 
   .guide__body h2 {
+    margin-top: 48px;
     font-size: 20px;
   }
 

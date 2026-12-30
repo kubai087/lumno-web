@@ -10,6 +10,7 @@ import "../../styles/globals.css";
 import "../../styles/kubai-icons.css";
 import "../../styles/home.css";
 import "../../styles/locale-fonts.css";
+import "../../styles/reading.css";
 import { fetchReleases, formatDate, isReleaseNoteLocale, parseReleaseBody } from "../../lib/releases";
 import { getStoreVersions } from "../../lib/store-versions";
 import { FIREFOX_FIRST_RELEASE, STORE_STATUS_LABELS, getStoreStatus } from "../../lib/store-status";
@@ -453,11 +454,11 @@ const STORE_CHIPS = [
       :root {
         --text: var(--text-main);
         --muted: var(--ui-500);
-        --chip-bg: var(--ui-50);
-        --published-bg: #ecfdf3;
-        --published-text: #027a48;
-        --reviewing-bg: #fff8eb;
-        --reviewing-text: #b54708;
+        --chip-bg: var(--ui-100);
+        --published-bg: #def7e8;
+        --published-text: #05532f;
+        --reviewing-bg: #fdefd2;
+        --reviewing-text: #7a2e0e;
         /* The shared top bar: a 58px pill, 6px from the top. */
         --release-header-offset: calc(64px + var(--top-nav-safe-shift));
         --safe-area-bottom: 0px;
@@ -465,10 +466,10 @@ const STORE_CHIPS = [
       }
 
       :root.dark {
-        --published-bg: #16281f;
-        --published-text: #7fd3ab;
-        --reviewing-bg: #2b2114;
-        --reviewing-text: #f0b970;
+        --published-bg: #17301f;
+        --published-text: #a3e6c4;
+        --reviewing-bg: #35270f;
+        --reviewing-text: #f7cf94;
       }
 
       * {
@@ -512,8 +513,9 @@ const STORE_CHIPS = [
         font-family: "Open Sans", var(--font-cjk, "PingFang SC", "Microsoft YaHei"), "Segoe UI", system-ui, sans-serif;
       }
 
+      /* The version's column, the gap and one reading column (reading.css), inside main's own padding. */
       .container {
-        max-width: 1024px;
+        max-width: calc(200px + 40rem + 48px);
         margin: 0 auto;
       }
 
@@ -529,7 +531,7 @@ const STORE_CHIPS = [
       }
 
       .top-banner {
-        margin: 0 0 24px;
+        margin: 0 0 40px;
         width: 100%;
         max-width: 100%;
         min-width: 0;
@@ -655,10 +657,11 @@ const STORE_CHIPS = [
 
       .entry-date {
         display: block;
-        margin-top: 2px;
-        color: var(--text-sub);
-        font-size: 13px;
-        line-height: 20px;
+        color: var(--ui-700);
+        font-size: 14px;
+        line-height: 22px;
+        font-variant-numeric: tabular-nums;
+        text-autospace: normal;
       }
 
       .entry-version {
@@ -669,35 +672,15 @@ const STORE_CHIPS = [
         font-variant-numeric: tabular-nums;
       }
 
+      /* Versions are set apart by space alone, three times what stands between the parts of one. */
       .entry-main {
         flex: 1;
-        position: relative;
-        padding-bottom: 72px;
+        min-width: 0;
+        padding-bottom: 104px;
       }
 
-      .entry-main::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 18px;
-        width: 1px;
-        height: 100%;
-        background: var(--line-strong);
-      }
-
-      .entry-dot {
-        position: absolute;
-        left: -4px;
-        top: 14px;
-        width: 9px;
-        height: 9px;
-        border-radius: 999px;
-        --lumno-corner-shape: round;
-        background: var(--ui-900);
-      }
-
-      .entry-content {
-        padding-left: 30px;
+      .entry:last-child .entry-main {
+        padding-bottom: 0;
       }
 
       .entry-title {
@@ -720,23 +703,23 @@ const STORE_CHIPS = [
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        height: 24px;
-        padding: 0 10px;
+        height: 26px;
+        padding: 0 11px;
         border-radius: 999px;
         --lumno-corner-shape: round;
         background: var(--chip-bg);
-        color: var(--text-sub);
-        font-size: 12px;
+        color: var(--ui-800);
+        font-size: 13px;
         font-weight: 500;
       }
 
       .chip-status {
         gap: 5px;
-        padding-left: 8px;
+        padding-left: 9px;
       }
 
       .chip-status i {
-        font-size: 13px;
+        font-size: 14px;
       }
 
       .chip-store-name {
@@ -755,7 +738,7 @@ const STORE_CHIPS = [
 
       .chip-github {
         background: var(--ui-100);
-        color: var(--ui-700);
+        color: var(--ui-800);
       }
 
       .chip-store.is-published {
@@ -772,9 +755,6 @@ const STORE_CHIPS = [
       .entry-summary {
         margin-top: 20px;
         color: var(--text);
-        line-height: 1.7;
-        font-size: 16px;
-        text-wrap: pretty;
       }
 
       :global(.entry-summary ul) {
@@ -786,7 +766,7 @@ const STORE_CHIPS = [
       }
 
       :global(.entry-summary p) {
-        margin: 0 0 10px;
+        margin: 0 0 16px;
       }
 
       :global(.entry-summary p:last-child) {
@@ -795,18 +775,17 @@ const STORE_CHIPS = [
 
       :global(.entry-summary a) {
         color: var(--ui-accent);
-        text-decoration: none;
+        text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
+        text-underline-offset: 4px;
       }
 
       :global(.entry-summary a:hover) {
-        text-decoration: underline;
+        text-decoration-color: currentColor;
       }
 
       :global(.entry-summary code) {
-        font-size: 0.95em;
-        font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
         background: var(--ui-100);
-        border: 1px solid var(--ui-200);
+        color: var(--text);
         border-radius: 6px;
         padding: 1px 5px;
       }
@@ -823,25 +802,26 @@ const STORE_CHIPS = [
       :global(.entry-summary pre code) {
         display: block;
         padding: 0;
-        border: 0;
         background: transparent;
       }
 
       .accordion-group {
-        margin-top: 32px;
+        margin-top: 36px;
         display: grid;
-        gap: 28px;
+        gap: 36px;
       }
 
-
+      /* The label at the text's own size: its weight and the space around it make it a heading. */
       .accordion > summary {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
         cursor: pointer;
-        padding: 0 0 8px;
-        border-bottom: 1px solid var(--line-strong);
         color: var(--text);
         font-size: 17px;
         font-weight: 600;
-        line-height: 24px;
+        line-height: 26px;
         list-style: none;
       }
 
@@ -849,17 +829,27 @@ const STORE_CHIPS = [
         display: none;
       }
 
-      .accordion > summary::after {
-        content: "+";
-        float: right;
+      .accordion-count {
         color: var(--text-sub);
         font-weight: 400;
-        transition: transform 220ms ease;
+        font-variant-numeric: tabular-nums;
       }
 
-      .accordion[open] > summary::after {
-        content: "−";
-        transform: rotate(180deg);
+      .accordion > summary > i {
+        color: var(--text-sub);
+        font-size: 18px;
+        transform: rotate(-90deg);
+        transition: transform 220ms ease, color 160ms ease;
+      }
+
+      .accordion[open] > summary > i {
+        transform: none;
+      }
+
+      @media (hover: hover) {
+        .accordion > summary:hover > i {
+          color: var(--text);
+        }
       }
 
       .accordion-panel {
@@ -871,20 +861,17 @@ const STORE_CHIPS = [
       .accordion-list {
         overflow: hidden;
         margin: 0;
-        padding: 14px 0 0 18px;
-        color: var(--ui-700);
-        font-size: 15px;
-        line-height: 1.7;
-        text-wrap: pretty;
+        padding: 10px 0 0 1.25em;
+        color: var(--ui-800);
         list-style: disc;
       }
 
       .accordion-list li + li {
-        margin-top: 10px;
+        margin-top: 12px;
       }
 
       .accordion-list li::marker {
-        color: var(--ui-500);
+        color: var(--ui-600);
       }
 
       :global(.accordion-list strong) {
@@ -894,27 +881,27 @@ const STORE_CHIPS = [
 
       :global(.accordion-list a) {
         color: var(--ui-accent);
-        text-decoration: none;
+        text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
+        text-underline-offset: 4px;
       }
 
       :global(.accordion-list a:hover) {
-        text-decoration: underline;
+        text-decoration-color: currentColor;
       }
 
       :global(.accordion-list code) {
-        font-size: 12px;
         background: var(--ui-100);
-        border: 1px solid var(--ui-200);
+        color: var(--text);
         border-radius: 6px;
         padding: 1px 5px;
       }
 
-      :global(html.dark :is(.entry-summary, .accordion-list) :is(code, pre)) {
+      :global(html.dark .entry-summary pre) {
         border-color: transparent;
       }
 
       .entry-link {
-        margin-top: 24px;
+        margin-top: 32px;
       }
 
       /* The extension's link button: words and an arrow, no surface. */
@@ -923,7 +910,7 @@ const STORE_CHIPS = [
         align-items: center;
         gap: 4px;
         min-height: 24px;
-        color: var(--text-sub);
+        color: var(--ui-700);
         font-size: 14px;
         line-height: 1.2;
         text-decoration: none;
@@ -940,15 +927,6 @@ const STORE_CHIPS = [
         }
       }
 
-      .entry:last-child .entry-main::before {
-        height: calc(100% - 18px);
-      }
-
-      .empty .entry-main::before,
-      .empty .entry-dot {
-        display: none;
-      }
-
       @media (min-width: 768px) {
         .entry-wrap {
           flex-direction: row;
@@ -956,7 +934,7 @@ const STORE_CHIPS = [
         }
 
         .entry-side {
-          width: 192px;
+          width: 200px;
         }
 
         .entry-side-sticky {
@@ -964,13 +942,6 @@ const STORE_CHIPS = [
           top: calc(var(--release-header-offset) + 24px);
         }
 
-        .entry-main {
-          padding-left: 32px;
-        }
-
-        .entry-content {
-          padding-left: 0;
-        }
       }
 
       @media (max-width: 767px) {
@@ -981,11 +952,6 @@ const STORE_CHIPS = [
 
         .top-banner {
           min-height: 0;
-        }
-
-        .entry-main::before,
-        .entry-dot {
-          display: none;
         }
 
         .entry-side-sticky {
@@ -999,12 +965,12 @@ const STORE_CHIPS = [
           gap: 4px;
         }
 
-        .entry-main {
-          padding-bottom: 56px;
+        .top-banner {
+          margin-bottom: 28px;
         }
 
-        .entry-content {
-          padding-left: 0;
+        .entry-main {
+          padding-bottom: 80px;
         }
 
         .entry-title {
@@ -1069,9 +1035,8 @@ const STORE_CHIPS = [
                     </aside>
 
                     <div class="entry-main">
-                      <span class="entry-dot" aria-hidden="true"></span>
                       <div class="entry-content">
-                        <h2 class="entry-title">{item.name}</h2>
+                        <h2 class="entry-title" lang="en">{item.name}</h2>
 
                         <div class="chip-row">
                           {item.parsed.tags.map((releaseTag) => (
@@ -1111,14 +1076,18 @@ const STORE_CHIPS = [
                           })}
                         </div>
 
-                        <div class="entry-localized" data-release-locale={releaseContentLocale}>
+                        <div class="entry-localized reading" lang={releaseContentLocale} data-release-locale={releaseContentLocale}>
                           {localeContent.summary && <div class="entry-summary" set:html={typesetHtml(renderMdBlock(localeContent.summary), releaseContentLocale)}></div>}
 
                           {(localeContent.features.length > 0 || localeContent.bugFixes.length > 0) && (
                             <div class="accordion-group">
                               {localeContent.features.length > 0 && (
                                 <details class="accordion" open>
-                                  <summary data-i18n="features_label" data-count={localeContent.features.length}>{initialUi.featuresLabel} ({localeContent.features.length})</summary>
+                                  <summary lang={uiLocale}>
+                                    <span data-i18n="features_label">{initialUi.featuresLabel}</span>
+                                    <span class="accordion-count">{localeContent.features.length}</span>
+                                    <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+                                  </summary>
                                   <div class="accordion-panel">
                                     <ul class="accordion-list">
                                       {localeContent.features.map((feature) => (
@@ -1131,7 +1100,11 @@ const STORE_CHIPS = [
 
                               {localeContent.bugFixes.length > 0 && (
                                 <details class="accordion" open>
-                                  <summary data-i18n="bug_fixes_label" data-count={localeContent.bugFixes.length}>{initialUi.bugFixesLabel} ({localeContent.bugFixes.length})</summary>
+                                  <summary lang={uiLocale}>
+                                    <span data-i18n="bug_fixes_label">{initialUi.bugFixesLabel}</span>
+                                    <span class="accordion-count">{localeContent.bugFixes.length}</span>
+                                    <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+                                  </summary>
                                   <div class="accordion-panel">
                                     <ul class="accordion-list">
                                       {localeContent.bugFixes.map((fix) => (
@@ -1275,12 +1248,6 @@ const STORE_CHIPS = [
           }
           if (node.tagName === "TITLE") {
             document.title = value;
-            return;
-          }
-
-          const count = node.getAttribute("data-count");
-          if (count && (key === "features_label" || key === "bug_fixes_label")) {
-            node.textContent = `${value} (${count})`;
             return;
           }
 

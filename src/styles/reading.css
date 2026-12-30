@@ -1,0 +1,71 @@
+/*
+ * Long text: the help center, the privacy policy and the release notes.
+ *
+ * Space tells the levels apart before size or colour does, so a heading stands
+ * close to what it opens and far from what came before, with no rule between.
+ * The rest depends on the script and follows the element's own language: a page
+ * in one language can hold notes written in another.
+ *
+ *   --reading-measure         the longest line: 40 Chinese characters, or about 70 Latin letters
+ *   --reading-leading         line height of the text
+ *   --reading-title-leading   line height of headings, tighter as they are larger
+ *   --reading-title-tracking  letter spacing of headings; only alphabets close up
+ */
+.reading {
+  --reading-measure: 40rem;
+  --reading-leading: 1.65;
+  --reading-title-leading: 1.3;
+  --reading-title-tracking: -0.015em;
+  font-size: 16px;
+  line-height: var(--reading-leading);
+  overflow-wrap: break-word;
+  /* No paragraph ends on a line of one short word. */
+  text-wrap: pretty;
+}
+
+/* Characters fill their square, so the lines need more air and the letters none taken away. */
+.reading:is(:lang(zh), :lang(ja)) {
+  --reading-leading: 1.75;
+  --reading-title-leading: 1.4;
+  --reading-title-tracking: 0;
+  line-break: strict;
+  /* A quarter space where Chinese or Japanese meets Latin letters and numbers, unless one is typed. */
+  text-autospace: normal;
+}
+
+.reading:lang(ko) {
+  --reading-leading: 1.7;
+  --reading-title-leading: 1.4;
+  --reading-title-tracking: 0;
+}
+
+/* Cyrillic is wide and even in height: a little more leading keeps the lines apart. */
+.reading:lang(ru) {
+  --reading-leading: 1.7;
+  --reading-title-tracking: -0.01em;
+}
+
+.reading :is(h1, h2, h3) {
+  line-height: var(--reading-title-leading);
+  letter-spacing: var(--reading-title-tracking);
+  text-wrap: balance;
+}
+
+/* A monospaced face looks larger than the text at the same size. */
+.reading code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  text-autospace: no-autospace;
+}
+
+/* German compounds leave deep notches in a phone's narrow column. */
+@media (max-width: 760px) {
+  .reading:lang(de) {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+
+  .reading :is(h1, h2, h3, a, code) {
+    hyphens: manual;
+  }
+}

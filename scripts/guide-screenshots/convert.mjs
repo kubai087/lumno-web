@@ -12,7 +12,7 @@ const only = new Set(process.argv.slice(3));
 const source = path.join(os.tmpdir(), "lumno-guide-shots", locale);
 const target = path.join(REPO, "public/assets/guides", locale);
 const manifestPath = path.join(REPO, "src/content/guides/screenshots.json");
-// Twice the 720px reading column, for sharp text on high-density screens.
+// Over twice the 640px reading column, for sharp text on high-density screens and enlarged.
 // Narrower captures (a side panel, a dialog) keep their size and show at half of it.
 const WIDTH = 1440;
 

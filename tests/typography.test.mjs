@@ -40,3 +40,35 @@ test("shared components use Lumno's own tokens and typeface", () => {
   assert.match(source, /--font-sans: "Open Sans"/);
   assert.doesNotMatch(source, /Geist/);
 });
+
+test("long text is set by the language it is written in", () => {
+  const read = (file) => fs.readFileSync(path.join(workspaceRoot, file), "utf8");
+  const reading = read("src/styles/reading.css");
+  assert.match(reading, /--reading-measure: 40rem;/);
+  // Only alphabets close up their headings.
+  for (const selector of [".reading:is(:lang(zh), :lang(ja))", ".reading:lang(ko)"]) {
+    const block = reading.slice(reading.indexOf(selector), reading.indexOf("}", reading.indexOf(selector)));
+    assert.match(block, /--reading-title-tracking: 0;/, selector);
+  }
+  assert.match(read("src/components/guides/GuideShell.astro"), /class="guide__head reading"[\s\S]*class="guide__body reading"/);
+  // Pages in a language without notes of its own show the English ones, and say so.
+  assert.match(read("src/pages/release/index.astro"), /class="entry-localized reading" lang=\{releaseContentLocale\}/);
+});
+
+test("release notes keep their small text at a contrast of 7 to 1", () => {
+  const source = fs.readFileSync(path.join(workspaceRoot, "src/pages/release/index.astro"), "utf8");
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
+      .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const name of ["published", "reviewing"]) {
+    const colours = (part) => [...source.matchAll(new RegExp(`--${name}-${part}: (#[0-9a-f]{6});`, "g"))].map(([, hex]) => hex);
+    const [faces, words] = [colours("bg"), colours("text")];
+    assert.equal(faces.length, 2, `${name} in both themes`);
+    faces.forEach((face, index) => {
+      const [light, dark] = [luminance(face), luminance(words[index])].sort((a, b) => b - a);
+      assert.ok((light + 0.05) / (dark + 0.05) >= 7, `${name} ${words[index]} on ${face}`);
+    });
+  }
+});

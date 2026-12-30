@@ -7,6 +7,9 @@ import {
 import type { CommunityPanel } from "../../lib/community-panel";
 import { communityTriggerAttributes } from "../home/CommunityPanel";
 import "./home-nav-ghost-links.css";
+import type { SupportedLocale } from "../../lib/locales";
+import { THEME_COPY } from "../../lib/theme-copy";
+import { getThemeItems } from "../site/theme-items";
 
 /*
  * Rendered to static HTML (no hydration): the phone menu runs on
@@ -39,6 +42,7 @@ interface Props {
   releaseLabel: string;
   helpHref: string;
   helpLabel: string;
+  locale: SupportedLocale;
   /** The help center opens beside the page, except from inside it. */
   helpInNewTab: boolean;
   communityLabel: string;
@@ -57,6 +61,7 @@ export default function HomeNavGhostLinks({
   helpHref,
   helpLabel,
   helpInNewTab,
+  locale,
   communityLabel,
   communityPanel,
   contactLabel,
@@ -127,7 +132,7 @@ export default function HomeNavGhostLinks({
     label: link.label,
     iconClass: link.iconClass,
     href: link.href,
-    ...(opensNewTab(link) ? { target: "_blank", rel: "noreferrer noopener", meta: NEW_TAB_MARK } : {}),
+    ...(opensNewTab(link) ? { target: "_blank", rel: "noreferrer noopener", meta: link.value === "help" ? undefined : NEW_TAB_MARK } : {}),
     analyticsEvent: link.analyticsEvent,
     analyticsCategory: link.analyticsCategory,
     analyticsLabel: link.analyticsLabel,
@@ -141,9 +146,14 @@ export default function HomeNavGhostLinks({
         }
       : {}),
   }));
-  const menuItems: ReadonlyArray<SettingsSelectItem<string>> = profilesListed
-    ? [...menuLinks, ...contactMenuItems.map((item, index) => (index === 0 ? { ...item, groupLabel: contactLabel } : item))]
-    : menuLinks;
+  const underHeading = (items: ReadonlyArray<SettingsSelectItem<string>>, groupLabel: string) =>
+    items.map((item, index) => (index === 0 ? { ...item, groupLabel } : item));
+  // The theme closes the menu on phones, where the bar has no room for its own button (SiteHeader.astro).
+  const menuItems: ReadonlyArray<SettingsSelectItem<string>> = [
+    ...menuLinks,
+    ...(profilesListed ? underHeading(contactMenuItems, contactLabel) : []),
+    ...underHeading(getThemeItems(locale), THEME_COPY[locale].label),
+  ];
 
   return (
     <>

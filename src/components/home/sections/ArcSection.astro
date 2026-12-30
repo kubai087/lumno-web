@@ -3,8 +3,9 @@ import { BROWSER_LOGOS } from "../../../lib/browser-logos";
 import { getGuidePath, type GuideSlug } from "../../../lib/guides";
 import type { HOME_CONTENT, HomeArcRowId } from "../../../lib/home-content";
 import type { SupportedLocale } from "../../../lib/locales";
-import { MOD_KEY, SHIFT_KEY, TAB_SWITCHER_KEYS, type PlatformKey } from "../../../lib/shortcut-keys";
 import arcLogo from "../../../assets/home-favicons/arc.svg?raw";
+import arcMark from "../../../assets/home-icons/arc-mark.svg?raw";
+import lumnoMark from "../../../assets/home-icons/lumno-mark.svg?raw";
 import { SettingsButton } from "../../extension-settings/SettingsKit";
 import GuideMark from "../GuideMark.astro";
 
@@ -17,48 +18,55 @@ type Home = (typeof HOME_CONTENT)["en"];
 
 interface Props {
   content: Home["arc"];
-  browsers: Pick<Home["openSource"], "browsersLabel" | "browserNames">;
+  browsers: Pick<Home["openSource"], "browserNames">;
   locale: SupportedLocale;
 }
 
 const { content, browsers, locale } = Astro.props;
 const { rows, states } = content;
 
-const same = (key: string): PlatformKey => ({ mac: key, other: key });
-
-/** `true` is a check: the feature is there and has no keys of its own. */
-type Cell = PlatformKey[] | string | true;
-const ROWS: Array<{ id: HomeArcRowId; slug: GuideSlug; anchor?: string; arc: Cell; lumno: Cell }> = [
-  { id: "commandBar", slug: "search-tabs-bookmarks-history", arc: [MOD_KEY, same("T")], lumno: [MOD_KEY, SHIFT_KEY, same("K")] },
-  { id: "tabSwitcher", slug: "tab-switcher", arc: [{ mac: "⌃", other: "Ctrl" }, same("Tab")], lumno: TAB_SWITCHER_KEYS },
-  { id: "splitView", slug: "browser-compatibility", anchor: "split-view", arc: true, lumno: [{ mac: "⌥", other: "Alt" }, { mac: "↩", other: "Enter" }] },
-  { id: "copyUrl", slug: "keyboard-shortcuts", arc: [MOD_KEY, SHIFT_KEY, same("C")], lumno: states.custom },
-  { id: "pinned", slug: "arc-command-bar", anchor: "mapping", arc: true, lumno: states.settings },
-  { id: "autoPip", slug: "auto-pip", arc: true, lumno: states.byDefault },
-  { id: "sidebar", slug: "arc-command-bar", anchor: "limits", arc: true, lumno: states.browser },
+/** Arc has all of them; `lumno` says which come with the extension. */
+const ROWS: Array<{ id: HomeArcRowId; slug: GuideSlug; anchor?: string; lumno: boolean }> = [
+  { id: "commandBar", slug: "search-tabs-bookmarks-history", lumno: true },
+  { id: "tabSwitcher", slug: "tab-switcher", lumno: true },
+  { id: "splitView", slug: "browser-compatibility", anchor: "split-view", lumno: true },
+  { id: "copyUrl", slug: "keyboard-shortcuts", lumno: true },
+  { id: "pinned", slug: "arc-command-bar", anchor: "mapping", lumno: true },
+  { id: "autoPip", slug: "auto-pip", lumno: true },
+  { id: "sidebar", slug: "arc-command-bar", anchor: "limits", lumno: false },
 ];
 const guide = (slug: GuideSlug, anchor?: string) => `${getGuidePath(locale, slug)}${anchor ? `#${anchor}` : ""}`;
 
 const logos = browsers.browserNames.filter((name) => BROWSER_LOGOS[name]);
-// Arc's logo stands right after its name.
-const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) => part.trim());
+/** Each logo's colour on the ring, and the scale that evens out the margins in its file. */
+const LOGO_LOOKS: Record<string, { light: string; fit?: number }> = {
+  Chrome: { light: "#ea4335" },
+  Edge: { light: "#1fb59f" },
+  Firefox: { light: "#ff7a1f" },
+  Dia: { light: "#e9a23b", fit: 1.14 },
+  Brave: { light: "#fb542b" },
+  Comet: { light: "#7b8088", fit: 0.92 },
+  Helium: { light: "#3550d0", fit: 0.92 },
+  "ego lite": { light: "#5f646c", fit: 0.98 },
+  Aside: { light: "#5f646c", fit: 0.98 },
+};
+const lookOf = (name: string) => LOGO_LOOKS[name] ?? { light: "#7b8088" };
+// Arc's logo stands in for its name.
+const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim());
 ---
 
 <section id="arc" class="home-section arc" aria-labelledby="arc-title">
-  <header class="arc__head">
-    <div>
-      <h2 id="arc-title" class="home-h2 arc__title" data-reveal="text"><span class="home-title-clause">{beforeArc}</span><span class="arc__logo" aria-hidden="true" set:html={arcLogo} />{afterArc && <span class="home-title-clause">{afterArc}</span>}</h2>
-      <p class="home-lead" data-reveal="text">{content.lead}</p>
-    </div>
+  <header class="home-section__bar">
+    <h2 id="arc-title" class="home-h2" data-reveal="text">{beforeArc && <span class="home-title-clause">{beforeArc}</span>}<span class="arc__logo"><span class="sr-only">Arc</span><Fragment set:html={arcLogo} /></span>{afterArc && <span class="home-title-clause">{afterArc}</span>}</h2>
     <SettingsButton
       as="a"
       variant="secondary"
-      className="hero-actions-button arc__guide"
+      className="hero-actions-button home-new-tab"
+      iconClass="ri-external-link-line"
+      iconPosition="end"
       href={guide("arc-command-bar")}
       target="_blank"
       rel="noopener"
-      iconClass="ri-external-link-line"
-      iconPosition="end"
       data-analytics-event="open_arc_guide"
       data-analytics-category="cta"
       data-analytics-label="home_arc_guide"
@@ -72,45 +80,42 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
     {/* The browsers ride an arc over Lumno; the one at the top is the one named below. */}
     <div class="arc__show">
       <div class="arc__sky" role="img" aria-label={browsers.browserNames.join(", ")} style={`--count: ${logos.length}`} data-arc-wheel>
-        <span class="arc__ring"></span>
+        {/* The ring, and a band of fine dots inside it: the browser at the top lights them in its colour. */}
+        <span class="arc__ring">
+          {logos.map((name, index) => (
+            <span class="arc__light" style={`--i: ${index}; --light: ${lookOf(name).light}`} data-arc-light data-current={String(index === 0)}></span>
+          ))}
+        </span>
         {logos.map((name, index) => (
-          <span class="arc__tile" style={`--i: ${index}`} data-arc-tile={name} data-current={String(index === 0)}>
-            <img src={BROWSER_LOGOS[name]} width="40" height="40" alt="" loading="lazy" decoding="async" />
+          <span class="arc__tile" style={`--i: ${index}; --fit: ${lookOf(name).fit ?? 1}`} data-arc-tile={name} data-current={String(index === 0)}>
+            <img src={BROWSER_LOGOS[name]} width="64" height="64" alt="" loading="lazy" decoding="async" />
           </span>
         ))}
       </div>
-      <img class="arc__lumno" src="/assets/app-icon-192.png" width="120" height="120" alt="" loading="lazy" decoding="async" />
+      <img class="arc__lumno" src="/assets/app-icon-192.png" width="104" height="104" alt="" loading="lazy" decoding="async" />
       <p class="arc__pair" aria-hidden="true"><span data-arc-name>{logos[0]}</span> + Lumno</p>
-      <p class="arc__support">{browsers.browsersLabel}</p>
     </div>
 
     <table class="arc__table">
       <thead>
         <tr>
-          <td></td>
-          <th scope="col">Arc</th>
-          <th scope="col">Lumno</th>
+          <th class="arc__compare" scope="col">{content.compareLabel}</th>
+          <th scope="col"><span class="arc__mark" role="img" aria-label="Arc" set:html={arcMark} /></th>
+          <th scope="col"><span class="arc__mark" role="img" aria-label="Lumno" set:html={lumnoMark} /></th>
         </tr>
       </thead>
       <tbody>
-        {ROWS.map(({ id, slug, anchor, arc, lumno }) => (
+        {ROWS.map(({ id, slug, anchor, lumno }) => (
           <tr>
             <th scope="row">
-              <a href={guide(slug, anchor)} target="_blank" rel="noopener">{rows[id].title}<GuideMark locale={locale} /></a>
-              <p>{rows[id].description}</p>
+              <a href={guide(slug, anchor)} target="_blank" rel="noopener"><GuideMark locale={locale}>{rows[id]}</GuideMark></a>
             </th>
-            {[arc, lumno].map((cell) => (
+            {[true, lumno].map((has) => (
               <td>
-                {cell === true ? (
-                  <i class="ri-check-line" role="img" aria-label="✓"></i>
-                ) : typeof cell === "string" ? (
-                  <span class="arc__state">{cell}</span>
+                {has ? (
+                  <i class="ri-check-line" role="img" aria-label={states.yes}></i>
                 ) : (
-                  <span class="arc__keys">
-                    {cell.map(({ mac, other }) => (
-                      <kbd><span data-key-mac data-key-shift={mac === SHIFT_KEY.mac ? "" : undefined}>{mac}</span><span data-key-other>{other}</span></kbd>
-                    ))}
-                  </span>
+                  <span class="arc__none" role="img" aria-label={states.no}></span>
                 )}
               </td>
             ))}
@@ -119,31 +124,17 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
       </tbody>
     </table>
   </div>
-  <p class="arc__note"><i class="ri-information-line" aria-hidden="true"></i>{content.note}</p>
 </section>
 
 <style>
-  .arc__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--home-space-5) var(--home-space-12);
-    margin-bottom: var(--home-head-gap);
-  }
-
-  .arc__head .home-lead {
-    margin-bottom: 0;
-  }
-
-  /* Tilted like the app icon beside the hero's title. */
+  /* The logo's file has its white outline; the shadow makes it show on white paper. */
   .arc__logo {
     display: inline-block;
-    width: 1.02em;
-    height: 0.88em;
-    margin-inline: 0.24em;
-    vertical-align: -0.08em;
-    transform: rotate(8deg);
+    width: 1.33em;
+    height: 1.14em;
+    margin-inline: 0.16em;
+    vertical-align: -0.22em;
+    filter: drop-shadow(0 0.5px 1px rgba(var(--ui-shade), 0.24)) drop-shadow(0 2px 4px rgba(var(--ui-shade), 0.16));
   }
 
   .arc__logo :global(svg) {
@@ -155,7 +146,7 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
 
   .arc__panel {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: var(--home-space-12);
     padding: var(--home-space-10) var(--home-space-12);
@@ -167,15 +158,17 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
     container-type: inline-size;
     display: grid;
     justify-items: center;
+    /* A little above the middle: the ring leaves more air over it than the name does below. */
+    margin-top: calc(var(--home-space-16) * -1);
     text-align: center;
   }
 
   .arc__sky {
     --radius: min(216px, 41cqw);
-    --tile: min(72px, 17cqw);
+    --logo: min(52px, 13cqw);
     position: relative;
     width: 100%;
-    height: calc(var(--radius) + var(--tile) * 0.75);
+    height: calc(var(--radius) + var(--logo));
     overflow: hidden;
     -webkit-mask-image: linear-gradient(#000 62%, transparent 96%);
     mask-image: linear-gradient(#000 62%, transparent 96%);
@@ -185,81 +178,129 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
   .arc__tile {
     position: absolute;
     left: 50%;
-    top: calc(var(--radius) + var(--tile) * 0.75);
+    top: calc(var(--radius) + var(--logo));
   }
 
+  /* Cut out of one disc: the line itself, and the dots that thin out towards the middle. */
   .arc__ring {
+    --cut:
+      radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)),
+      radial-gradient(circle at center, #000 0.9px, transparent 1.3px),
+      radial-gradient(closest-side, transparent 66%, rgb(0 0 0 / 0.9) 97%, transparent 97.5%);
     width: calc(var(--radius) * 2);
     height: calc(var(--radius) * 2);
     margin: calc(var(--radius) * -1) 0 0 calc(var(--radius) * -1);
-    box-sizing: border-box;
-    border: 1.5px solid var(--ui-200);
+    overflow: hidden;
     border-radius: 50%;
     --lumno-corner-shape: round;
+    background: var(--ui-200);
+    -webkit-mask: var(--cut);
+    -webkit-mask-size: auto, 5px 5px, auto;
+    mask: var(--cut);
+    mask-size: auto, 5px 5px, auto;
+    mask-composite: add, intersect;
+  }
+
+  .arc__light,
+  .arc__tile {
+    --angle: calc((var(--i) - var(--turn, 0)) * 360deg / var(--count));
+  }
+
+  /* A stretch of the ring in the browser's colour; it comes round with the browser and goes out as that leaves. */
+  .arc__light {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from -62deg, transparent, var(--light) 62deg, transparent 124deg);
+    opacity: 0;
+    transform: rotate(var(--angle));
+    transition:
+      transform 900ms cubic-bezier(0.45, 0, 0.15, 1),
+      opacity 700ms ease;
+  }
+
+  .arc__light[data-current="true"] {
+    opacity: 1;
   }
 
   /* One step of --turn moves every browser one place along the arc, upright all the way. */
   .arc__tile {
-    --angle: calc((var(--i) - var(--turn, 0)) * 360deg / var(--count));
     display: grid;
     place-items: center;
-    width: var(--tile);
-    height: var(--tile);
-    margin: calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2);
-    border-radius: 28%;
-    background: var(--ui-surface);
-    box-shadow: var(--home-shadow-window);
-    transform: rotate(var(--angle)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1)) scale(0.82);
+    width: var(--logo);
+    height: var(--logo);
+    margin: calc(var(--logo) / -2) 0 0 calc(var(--logo) / -2);
+    transform: rotate(var(--angle)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1)) scale(0.86);
     transition: transform 900ms cubic-bezier(0.45, 0, 0.15, 1);
+  }
+
+  /* The ring stops short of the logo. */
+  .arc__tile::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    --lumno-corner-shape: round;
+    background: var(--home-paper);
   }
 
   .arc__tile[data-current="true"] {
     z-index: 1;
-    transform: rotate(var(--angle)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1)) scale(1.16);
+    transform: rotate(var(--angle)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1)) scale(1.24);
   }
 
   .arc__tile img {
+    position: relative;
     display: block;
-    width: 58%;
-    height: 58%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    transform: scale(var(--fit));
+  }
+
+  /* The one logo whose file is a plain square. */
+  .arc__tile[data-arc-tile="Comet"] img {
+    border-radius: 23%;
+    --lumno-corner-shape: round;
   }
 
   .arc__lumno {
-    --size: min(120px, 30cqw);
+    --size: min(104px, 27cqw);
     position: relative;
     display: block;
     width: var(--size);
     height: var(--size);
-    margin-top: calc(var(--size) * -0.9);
-    border-radius: 23.5%;
+    margin-top: calc(var(--size) * -0.95);
+    /* An app icon's own corner. */
+    border-radius: 28%;
+    --lumno-corner-shape: round;
     box-shadow:
-      0 2px 4px rgba(66, 183, 255, 0.16),
-      0 12px 24px -8px rgba(66, 183, 255, 0.42);
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 6px 14px -6px rgb(0 0 0 / 0.22);
+  }
+
+  /* Raised into the ring, as far as a small ring has room for it. */
+  .arc__lumno,
+  .arc__pair {
+    --lift: clamp(0px, (100cqw - 340px) * 0.26, 26px);
+    translate: 0 calc(var(--lift) * -1);
   }
 
   .arc__pair {
-    margin: var(--home-space-6) 0 0;
+    margin: var(--home-space-6) 0 calc(var(--lift) * -1);
     color: var(--home-ink);
     font-size: var(--home-title-lg);
     font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-  }
-
-  .arc__support {
-    max-width: 340px;
-    margin: var(--home-space-2) 0 0;
-    color: var(--text-sub);
-    font-size: 14px;
-    line-height: 1.6;
-    text-wrap: balance;
+    line-height: var(--home-title-leading);
+    letter-spacing: var(--home-title-tracking);
   }
 
   /* ---------- What carries over ---------- */
 
+  /* Kept narrow, so the eye can follow a row from its title to the checks. */
   .arc__table {
     width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
     border-collapse: separate;
     border-spacing: 0;
     text-align: left;
@@ -267,40 +308,78 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
 
   .arc__table tr > * {
     box-sizing: border-box;
-    padding: 12px 0;
+    padding: 15px 0;
     vertical-align: middle;
   }
 
   .arc__table tbody tr > * {
-    border-top: 1px solid var(--ui-200);
+    border-top: 1px solid var(--home-hairline);
+  }
+
+  /* A wash across the row under the pointer, a little wider than its lines. */
+  .arc__table tbody tr {
+    position: relative;
+    z-index: 0;
+  }
+
+  .arc__table tbody th::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 1px -12px 0;
+    border-radius: var(--home-radius-xs);
+    background: rgba(var(--ui-tint), 0.04);
+    opacity: 0;
+    transition: opacity 140ms ease;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .arc__table tbody tr:hover {
+      z-index: 1;
+    }
+
+    .arc__table tbody tr:hover th::before {
+      opacity: 1;
+    }
   }
 
   .arc__table thead th {
-    width: 116px;
     padding-top: 0;
     color: var(--home-ink);
-    font-size: 14px;
-    font-weight: 600;
   }
 
-  .arc__table thead th:last-child {
-    width: 124px;
+  .arc__table thead th + th {
+    width: 80px;
+    text-align: center;
+  }
+
+  .arc__table .arc__compare {
+    color: var(--text-sub);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: start;
+  }
+
+  .arc__mark {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    vertical-align: top;
+  }
+
+  .arc__mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    shape-rendering: geometricPrecision;
   }
 
   .arc__table tbody th {
     padding-right: var(--home-space-5);
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--home-row-title);
+    font-weight: 500;
     line-height: 1.4;
-  }
-
-  .arc__table tbody th p {
-    margin: 2px 0 0;
-    color: var(--text-sub);
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.5;
-    text-wrap: pretty;
   }
 
   .arc__table a {
@@ -308,83 +387,34 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
     text-decoration: none;
   }
 
-  .arc__table a:focus {
-    outline: none;
-  }
-
-  .arc__table a:focus-visible {
-    border-radius: 4px;
-    outline: 2px solid var(--home-select-ink);
-    outline-offset: 2px;
-  }
-
   .arc__table td {
     color: var(--ui-500);
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1;
+    text-align: center;
   }
 
   .arc__table td:last-child {
-    color: var(--ui-accent);
-  }
-
-  .arc__state {
-    display: block;
     color: var(--home-ink);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
   }
 
-  .arc__keys {
-    display: inline-flex;
-    gap: 4px;
-  }
-
-  .arc__keys kbd {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-width: 28px;
-    height: 28px;
-    padding: 0 7px;
-    border-radius: 9px;
-    background: var(--ui-surface);
-    box-shadow: var(--home-shadow-chip);
-    color: var(--ui-600);
-    font-family: var(--home-key-face);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1;
-  }
-
-  .arc__table td:last-child kbd {
-    background: var(--ui-accent-soft);
-    color: var(--ui-accent);
-  }
-
-  .arc__note {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: var(--home-space-4) 0 0;
-    color: var(--text-soft);
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .arc__note i {
-    flex: none;
-    font-size: 16px;
-    line-height: 1;
+  .arc__none {
+    display: inline-block;
+    width: 12px;
+    height: 1.5px;
+    background: var(--ui-400);
+    vertical-align: middle;
   }
 
   @media (max-width: 1080px) {
     .arc__panel {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--home-space-8);
+      gap: var(--home-space-10);
       padding: var(--home-space-8);
+    }
+
+    .arc__show {
+      margin-top: 0;
     }
   }
 
@@ -393,35 +423,24 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
       padding: var(--home-space-8) var(--home-card-pad) var(--home-space-3);
     }
 
-    /* The feature on a line of its own, the two sides under it. */
-    .arc__table tr {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 10px;
-      padding-block: var(--home-space-4);
-    }
-
-    .arc__table tbody tr {
-      border-top: 1px solid var(--ui-200);
-    }
-
-    .arc__table tr > *,
-    .arc__table tbody tr > *,
-    .arc__table thead th:last-child {
-      display: block;
-      width: auto;
-      padding: 0;
-      border-top: 0;
-    }
-
-    .arc__table thead td {
-      display: none;
+    .arc__table thead th + th {
+      width: 52px;
     }
 
     .arc__table tbody th {
-      grid-column: 1 / -1;
-      padding-right: 0;
+      padding-right: var(--home-space-3);
       overflow-wrap: anywhere;
+    }
+
+    /* Katakana names stay whole. */
+    .arc__table tbody th:lang(ja) {
+      word-break: keep-all;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .arc__table thead th + th {
+      width: 44px;
     }
   }
 </style>
@@ -429,34 +448,37 @@ const [beforeArc, afterArc = ""] = content.title.split(/(?<=Arc)/).map((part) =>
 <script>
   import { whenArrived } from "../../../scripts/reveal-arrival";
 
-  /* Every two seconds the next browser comes to the top, while the panel is on screen. */
+  /* Soon after the panel has come in, and every two seconds from then on, the next browser comes to the top. */
   const wheel = document.querySelector<HTMLElement>("[data-arc-wheel]");
   const panel = wheel?.closest<HTMLElement>("[data-arc]");
   const pairName = panel?.querySelector<HTMLElement>("[data-arc-name]");
 
   if (wheel && panel && pairName && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const tiles = Array.from(wheel.querySelectorAll<HTMLElement>("[data-arc-tile]"));
+    const lights = Array.from(wheel.querySelectorAll<HTMLElement>("[data-arc-light]"));
     const STEP = 2000;
+    const FIRST = 200;
     let turn = 0;
     let timer = 0;
     let onScreen = false;
 
     const step = () => {
+      timer = window.setTimeout(step, STEP);
       turn += 1;
       const current = turn % tiles.length;
       wheel.style.setProperty("--turn", String(turn));
-      tiles.forEach((tile, index) => (tile.dataset.current = String(index === current)));
+      [tiles, lights].forEach((parts) => parts.forEach((part, index) => (part.dataset.current = String(index === current))));
       // The name changes as its browser reaches the top.
       window.setTimeout(() => (pairName.textContent = tiles[current].dataset.arcTile || ""), 420);
     };
 
     new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
       if (!onScreen) return;
       whenArrived(panel, () => {
-        window.clearInterval(timer);
-        if (onScreen) timer = window.setInterval(step, STEP);
+        window.clearTimeout(timer);
+        if (onScreen) timer = window.setTimeout(step, FIRST);
       });
     }).observe(wheel);
   }

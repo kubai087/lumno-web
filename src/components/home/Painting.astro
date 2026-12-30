@@ -2,7 +2,10 @@
 /*
  * A wallpaper as the ground of a card or a drawing, in the hero painting's
  * ordered dither (lib/ordered-dither.ts). It fills its positioned parent. The
- * picture shows until the canvas over it is painted, and without scripts.
+ * picture shows until the canvas over it is painted, and without scripts. With
+ * a night picture it changes to it in the dark theme; only the one on show is
+ * loaded. The picture is taller than its frame and drifts as the page scrolls
+ * (scripts/picture-drift.ts).
  */
 import type { HTMLAttributes } from "astro/types";
 
@@ -14,16 +17,21 @@ export interface Picture {
 }
 
 interface Props extends HTMLAttributes<"span">, Picture {
-  /** Set on a night picture, for the finer dither its dark range needs. */
-  tone?: "night";
+  /** The same picture at night, cropped alike. */
+  night?: string;
 }
 
-const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
+const { src, x = 0.5, y = 1, night, class: className, ...rest } = Astro.props;
+const pictures = night ? [src, night] : [src];
 ---
 
-<span class:list={["painting", className]} data-painting data-x={x} data-y={y} data-tone={tone} aria-hidden="true" {...rest}>
-  <img src={src} alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false" style={`object-position: ${x * 100}% ${y * 100}%`} />
-  <canvas></canvas>
+<span class:list={["painting", className]} data-painting data-x={x} data-y={y} data-night={night ? "" : undefined} aria-hidden="true" {...rest}>
+  <span class="painting__ground" data-picture-drift>
+    {pictures.map((picture) => (
+      <img src={picture} alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false" style={`object-position: ${x * 100}% ${y * 100}%`} />
+    ))}
+    <canvas></canvas>
+  </span>
 </span>
 
 <style>
@@ -50,6 +58,11 @@ const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
     object-fit: cover;
   }
 
+  :global(html:not(.dark)) .painting[data-night] img:nth-of-type(2),
+  :global(html.dark) .painting[data-night] img:nth-of-type(1) {
+    display: none;
+  }
+
   .painting canvas {
     image-rendering: pixelated;
     opacity: 0;
@@ -70,10 +83,10 @@ const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
 </style>
 
 <script>
-  import { DAY_TONE, NIGHT_TONE, buildDitherTable, ditherGrid, paintDitheredImage } from "../../lib/ordered-dither";
+  import { DAY_CELL, DAY_TONE, NIGHT_CARD_TONE, NIGHT_CELL, buildDitherTable, buildNightTable, ditherGrid, paintDitheredImage } from "../../lib/ordered-dither";
+  import { THEME_EVENT, THEME_SOON_EVENT, isDarkTheme } from "../../lib/theme";
   import type { PaintingReply, PaintingRequest } from "../../scripts/painting-worker";
 
-  const CELL = 2;
   const RESIZE_DEBOUNCE_MS = 90;
 
   // Paintings come in while the page scrolls, so a worker draws them and the page only shows the result.
@@ -112,16 +125,19 @@ const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
   };
 
   document.querySelectorAll<HTMLElement>("[data-painting]").forEach((painting) => {
-    const image = painting.querySelector("img")!;
+    const [dayImage, nightImage] = painting.querySelectorAll("img");
     const canvas = painting.querySelector("canvas")!;
-    const night = painting.dataset.tone === "night";
+    const ground = painting.querySelector<HTMLElement>("[data-picture-drift]")!;
+    const isNight = () => Boolean(nightImage) && isDarkTheme();
+    const cell = () => (isNight() ? NIGHT_CELL : DAY_CELL);
+    const onShow = () => (isNight() ? nightImage : dayImage);
     const focus = { x: Number(painting.dataset.x), y: Number(painting.dataset.y) };
     let timer: number | undefined;
     let current = 0;
 
     const paintOnPage = () => {
-      const table = buildDitherTable(night ? NIGHT_TONE : DAY_TONE);
-      if (paintDitheredImage(canvas, image, painting.offsetWidth, painting.offsetHeight, CELL, table, focus)) {
+      const table = isNight() ? buildNightTable(NIGHT_CARD_TONE) : buildDitherTable(DAY_TONE);
+      if (paintDitheredImage(canvas, onShow(), ground.offsetWidth, ground.offsetHeight, cell(), table, focus)) {
         painting.dataset.ready = "";
       }
     };
@@ -129,8 +145,9 @@ const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
 
     const paint = () => {
       if (!worker) return paintHere();
-      const width = painting.offsetWidth;
-      const height = painting.offsetHeight;
+      const image = onShow();
+      const width = ground.offsetWidth;
+      const height = ground.offsetHeight;
       if (width < 1 || height < 1 || !image.naturalWidth) return;
       const id = ++lastId;
       current = id;
@@ -145,20 +162,40 @@ const { src, x = 0.5, y = 1, tone, class: className, ...rest } = Astro.props;
           painting.dataset.ready = "";
         },
       });
-      const request: PaintingRequest = { id, src: image.currentSrc, ...ditherGrid(width, height, CELL), night, focus };
+      const request: PaintingRequest = { id, src: image.currentSrc, ...ditherGrid(width, height, cell()), night: isNight(), focus };
       worker.postMessage(request);
     };
-    if (image.complete) paint();
-    else image.addEventListener("load", paint, { once: true });
+    const load = () => {
+      const image = onShow();
+      // Asked for while the other picture was loading: that one is no longer on show.
+      const ready = () => image === onShow() && paint();
+      if (image.complete && image.naturalWidth) ready();
+      else image.addEventListener("load", ready, { once: true });
+    };
+    load();
+    if (nightImage) {
+      let shownNight = isNight();
+      document.addEventListener(THEME_EVENT, () => {
+        if (isNight() === shownNight) return;
+        shownNight = !shownNight;
+        // The new picture itself stands in until its canvas is drawn: the old one would shine through the new theme.
+        delete painting.dataset.ready;
+        load();
+      });
+      document.addEventListener(THEME_SOON_EVENT, () => {
+        const { top, bottom } = painting.getBoundingClientRect();
+        if (bottom > 0 && top < window.innerHeight) new Image().src = (isNight() ? dayImage : nightImage).src;
+      });
+    }
 
     let size = "";
     new ResizeObserver(() => {
-      const next = `${painting.offsetWidth}x${painting.offsetHeight}`;
+      const next = `${ground.offsetWidth}x${ground.offsetHeight}`;
       if (size && next !== size) {
         window.clearTimeout(timer);
         timer = window.setTimeout(paint, RESIZE_DEBOUNCE_MS);
       }
       size = next;
-    }).observe(painting);
+    }).observe(ground);
   });
 </script>

@@ -26,7 +26,7 @@ Lumno 不运营存放用户数据的服务器。若重新引入账号、云端�
 | 更新提示与社区链接请求 | `lumno-extension/src/shared/update-notice.js`、`src/shared/community-links.js` |
 | 浏览器同步键 | `lumno-extension/src/shared/settings.js` 中的 `CHROME_SYNC_STORAGE_KEYS` |
 | 壁纸与每日一言请求 | `lumno-extension/src/newtab/remote-content.js`、`docs/chrome-web-store-data-disclosure.md` 中的数据保留与公开链接一节 |
-| 官网统计 | `src/components/SeoHead.astro` |
+| 官网统计 | `src/components/SeoHead.astro`、`src/components/Analytics.astro`、`src/scripts/analytics.ts` |
 
 ## 必须触发政策复查的变更
 

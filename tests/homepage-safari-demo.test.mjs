@@ -93,10 +93,13 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
   assert.match(styles, /html\[data-home-intro-js\] \.hero-safari-demo\[data-home-intro="pending"\]:not\(\[data-intro-ready\]\) \.hero-safari-visual \{[\s\S]*?visibility: visible;/);
   assert.match(styles, /:not\(\[data-intro-ready\]\) \.hero-safari-screen \*,[\s\S]*?animation-play-state: paused !important;/);
   assert.match(source, /--hero-intro-art-height/);
-  assert.match(source, /<link rel="preload" as="image" href="\/assets\/settings-bg-light-monet-newtab\.webp" type="image\/webp" fetchpriority="high" \/>/);
+  // Only the painting this theme shows is preloaded.
+  assert.match(
+    source,
+    /rel: "preload",\s*as: "image",\s*type: "image\/webp",\s*fetchPriority: "high",\s*href: document\.documentElement\.classList\.contains\("dark"\)\s*\? "\/assets\/settings-bg-dark-monet-newtab\.webp"\s*: "\/assets\/settings-bg-light-monet-newtab\.webp"/,
+  );
   // Paintings further down load when they come near instead of competing with the hero's.
-  assert.match(readSource("src/components/home/AiIntentDemo.tsx"), /className="ai-intent-demo__wallpaper"\s+decoding="async"\s+height=\{1152\}\s+loading="lazy"/);
-  assert.match(readSource("src/components/home/UtilityArt.astro"), /<img class="ua-lp__picture"[^\n]*loading="lazy"/);
+  assert.match(readSource("src/components/home/AiIntentDemo.tsx"), /className="ai-intent-demo__wallpaper"\s+decoding="async"\s+height=\{1152\}\s+key=\{src\}\s+loading="lazy"/);
   // A hidden Russian label must not pull the Cyrillic Open Sans cut onto other locales.
   assert.match(readSource("src/styles/locale-fonts.css"), /:root:not\(:lang\(ru\)\) :is\(\.lang-select \[data-lang-value="ru"\], \.site-footer__languages \[data-lang-value="ru"\]\)/);
   // The intro replays only after the homepage has gone unseen for a while; refreshes inside that window skip it.
@@ -246,10 +249,11 @@ test("community entries open one accessible drawer", () => {
   assert.match(panel, /title=\{title\}/);
   assert.match(drawer, /<DialogPrimitive\.Title className="site-drawer__title">\{title\}/);
   assert.doesNotMatch(panel, /DialogDescription/);
-  // Chinese: the GitHub note sits right under the QR, then the follow row.
-  assert.match(panel, /\{qr && \([\s\S]*?\{note && \([\s\S]*?\{followLabel \? \(/);
+  // Chinese: the QR and the GitHub note under it. Elsewhere: the rows of links.
+  assert.match(panel, /\{qr && \([\s\S]*?\{note && \([\s\S]*?\{links\.length > 0 && \(/);
+  assert.match(panel, /className="site-drawer--center"/);
   assert.match(panel, /closeLabel=\{closeLabel\}/);
-  assert.match(panel, /width="866"[\s\S]*?height="1280"/);
+  assert.match(panel, /width="815"[\s\S]*?height="1280"/);
   // WeChat can't join a group from a link: phones get a hint for reading the QR on the same screen.
   assert.match(panel, /matchMedia\("\(pointer: coarse\)"\)[\s\S]*?\/MicroMessenger\/i\.test\(navigator\.userAgent\) \? qr\.wechatHint : qr\.phoneHint/);
   assert.match(panel, /\{qr && \([\s\S]*?\{hint && <p[\s\S]*?\{note && \(/);
@@ -258,8 +262,9 @@ test("community entries open one accessible drawer", () => {
   assert.match(panelRoot, /<Drawer open=\{open\} onOpenChange=\{setOpen\}>[\s\S]*?<CommunityPanel/);
   assert.match(triggerScript, /\[data-community-trigger\]/);
   assert.match(triggerScript, /import\("\.\.\/components\/home\/community-panel-root"\)/);
-  // From the right on wide screens, from the bottom edge on phones, in place with reduced motion.
-  assert.match(drawerStyles, /--drawer-from: translateX\(100%\);/);
+  // From the right on wide screens (the community panel in the middle), from the bottom edge on phones, in place with reduced motion.
+  assert.match(drawerStyles, /--drawer-from: translateX\(calc\(100% \+ var\(--drawer-gap\)\)\);/);
+  assert.match(drawerStyles, /@media \(min-width: 761px\) \{\s*\.site-drawer--center \{[\s\S]*?margin: auto;/);
   assert.match(drawerStyles, /@media \(max-width: 760px\) \{\s*\.site-drawer \{[\s\S]*?--drawer-from: translateY\(100%\);/);
   assert.match(drawerStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.site-drawer \{\s*--drawer-from: none;/);
   assert.match(
@@ -309,12 +314,14 @@ test("homepage install tooltip communicates broad Chromium browser support", () 
   assert.doesNotMatch(installTooltipStyles, /\.hero-browser-tooltip\s*\{/);
   assert.doesNotMatch(installTooltipStyles, /background:\s*#fff|box-shadow:/);
   assert.match(sharedTooltip, /className=\{cn\(\s*"lumno-tooltip-content"/);
-  assert.doesNotMatch(sharedTooltip, /bg-foreground|text-background|TooltipPrimitive\.Arrow/);
-  assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-top:\s*var\(--ui-surface\)/);
-  assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-bottom:\s*var\(--ui-50\)/);
-  assert.match(sharedTooltipStyles, /--lumno-tooltip-text:\s*var\(--ui-600\)/);
+  assert.doesNotMatch(sharedTooltip, /bg-foreground|text-background/);
+  assert.match(sharedTooltip, /<TooltipPrimitive\.Arrow asChild>/);
+  // The extension's own tooltip colours.
+  assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-top:\s*#ffffff/);
+  assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-bottom:\s*#f7f9fc/);
+  assert.match(sharedTooltipStyles, /--lumno-tooltip-text:\s*#556070/);
   assert.match(sharedTooltipStyles, /border-radius:\s*10px/);
-  assert.match(sharedTooltipStyles, /0 16px 36px rgba\(var\(--ui-shade\), 0\.08\)/);
+  assert.match(sharedTooltipStyles, /0 16px 36px rgba\(17, 24, 39, 0\.08\)/);
   assert.doesNotMatch(installTooltip, /function (Chrome|Edge|Comet|Brave|Opera|Helium)Logo/);
 });
 
@@ -347,7 +354,8 @@ test("dither rendering is throttled and paints a single low-resolution buffer", 
   assert.match(dither, /requestAnimationFrame\(paint\)/);
   assert.doesNotMatch(dither, /useState|setDimensions/);
   // One canvas, painted in place from a lookup table built once per setting.
-  assert.match(dither, /const table = buildDitherTable\(\{ brightness, contrast, grain \}\)/);
+  assert.match(dither, /const dayTable = buildDitherTable\(\{ brightness, contrast, grain \}\)/);
+  assert.match(dither, /const nightTable = buildNightTable\(NIGHT_TONE\)/);
   assert.match(ditherPaint, /new Uint8ClampedArray\(16 \* 256\)/);
   assert.match(ditherPaint, /context\.putImageData\(frame, 0, 0\)/);
   assert.doesNotMatch(ditherPaint, /createElement\("canvas"\)|fillRect\(/);
@@ -578,9 +586,8 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.doesNotMatch(component, /hero-demo-page-indicator/);
   assert.doesNotMatch(styles, /hero-demo-page-indicator/);
   assert.doesNotMatch(switcherStyles, /backdrop-filter/);
-  assert.match(styles, /hero-demo-page-button:focus-visible/);
   assert.match(homepage, /height: max\(300px, calc\(100svh - 546px\)\);/);
-  assert.match(homepage, /\.hero-demo-slot \{\s*height: 320px;\s*max-height: none;/);
+  assert.match(homepage, /\.hero-demo-slot \{\s*height: calc\(60px \+ 353px \* var\(--home-ui-scale\)\);\s*max-height: none;/);
   assert.match(
     styles,
     /@media \(max-width: 760px\)[\s\S]*?\.lumno-settings-tabs\.hero-demo-page-switcher \{[\s\S]*?top: calc\(100% \+ 16px\);[\s\S]*?width: max-content;[\s\S]*?max-width: calc\(100vw - 32px\);/,

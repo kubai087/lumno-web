@@ -245,10 +245,10 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "Sélectionner un autre texte",
     segments: [
-      { text: "Pourquoi le ciel est-il bleu\\u00A0?", scenario: 0 },
+      { text: "Pourquoi le ciel est-il bleu\u00A0?", scenario: 0 },
       { text: " Les molécules de l’air dispersent la lumière du soleil dans toutes les directions, d’autant plus que la longueur d’onde est courte. C’est la " },
       { text: "diffusion Rayleigh", scenario: 1 },
-      { text: ". Un manuel japonais l’explique ainsi\\u00A0: " },
+      { text: ". Un manuel japonais l’explique ainsi\u00A0: " },
       { text: "青い光は波長が短いため、赤い光よりも強く散乱されます。", scenario: 2 },
     ],
     sendingLabel: "Ouverture en arrière-plan…",
@@ -376,6 +376,9 @@ interface SentTab {
 interface AiIntentDemoProps {
   locale: SupportedLocale;
 }
+
+/** The article quotes a Japanese or an English textbook; its lines break by that language's rules. */
+const quoteLanguage = (text: string) => (/^[\u3040-\u9fff].*[\u3040-\u30ff]/.test(text) ? "ja" : undefined);
 
 export function AiIntentDemo({ locale }: AiIntentDemoProps) {
   const copy = COPY[locale];
@@ -512,13 +515,15 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       if (frameRect.width <= 0) {
         return;
       }
+      // The window may be zoomed (ai-intent-demo.css): positions in it are set at the sizes it is drawn in.
+      const scale = frameRect.width / frame.offsetWidth || 1;
       const local = (rect: DOMRect) => ({
-        left: rect.left - frameRect.left,
-        top: rect.top - frameRect.top,
-        right: rect.right - frameRect.left,
-        bottom: rect.bottom - frameRect.top,
-        x: rect.left - frameRect.left + rect.width / 2,
-        y: rect.top - frameRect.top + rect.height / 2,
+        left: (rect.left - frameRect.left) / scale,
+        top: (rect.top - frameRect.top) / scale,
+        right: (rect.right - frameRect.left) / scale,
+        bottom: (rect.bottom - frameRect.top) / scale,
+        x: (rect.left - frameRect.left + rect.width / 2) / scale,
+        y: (rect.top - frameRect.top + rect.height / 2) / scale,
       });
 
       // The mark sits just under the end of the selection and the toolbar unfolds
@@ -531,9 +536,9 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       if (lastLine && surface) {
         const line = local(lastLine);
         const half = surface.offsetHeight / 2;
-        const anchorX = Math.min(Math.max(line.right + 10, surface.offsetWidth + 14), frameRect.width - 14);
+        const anchorX = Math.min(Math.max(line.right + 10, surface.offsetWidth + 14), frame.offsetWidth - 14);
         let anchorY = line.bottom + half + 4;
-        if (anchorY + half > frameRect.height - 12) {
+        if (anchorY + half > frame.offsetHeight - 12) {
           anchorY = line.top - half - 4;
         }
         set("--anchor-x", anchorX);
@@ -592,15 +597,21 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
     >
       <div className="ai-intent-demo__stage">
         {/* An image, not a CSS background: those are fetched with the page, seven screens early. */}
-        <img
-          alt=""
-          className="ai-intent-demo__wallpaper"
-          decoding="async"
-          height={1152}
-          loading="lazy"
-          src="/assets/lumno-newtab-monet-coastal-white.webp"
-          width={2048}
-        />
+        {/* scripts/picture-drift.ts moves it, and may have started before this hydrates. */}
+        <span className="ai-intent-demo__ground" data-picture-drift="" suppressHydrationWarning>
+          {["/assets/lumno-newtab-monet-coastal-white.webp", "/assets/lumno-newtab-dark-monet-coastal.webp"].map((src) => (
+            <img
+              alt=""
+              className="ai-intent-demo__wallpaper"
+              decoding="async"
+              height={1152}
+              key={src}
+              loading="lazy"
+              src={src}
+              width={2048}
+            />
+          ))}
+        </span>
 
         <div ref={frameRef} className="ai-intent-demo__window">
           <div className="ai-intent-demo__tabs" aria-hidden="true">
@@ -657,7 +668,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
             <p className="ai-intent-demo__body">
               {copy.segments.map((segment, index) =>
                 segment.scenario === scenario ? (
-                  <span key={index}>
+                  <span key={index} lang={quoteLanguage(segment.text)}>
                     <span ref={selectedRef} className="ai-intent-demo__selection">
                       {segment.text.slice(0, selected)}
                     </span>
@@ -665,7 +676,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
                     {segment.text.slice(selected)}
                   </span>
                 ) : (
-                  <span key={index}>{segment.text}</span>
+                  <span key={index} lang={quoteLanguage(segment.text)}>{segment.text}</span>
                 ),
               )}
             </p>

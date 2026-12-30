@@ -10,6 +10,41 @@ type ReviewTranslations = Record<Exclude<SupportedLocale, "zh-CN">, string>;
  * only; the build logs it so it can be translated.
  */
 const REVIEW_TRANSLATIONS: Record<string, ReviewTranslations> = {
+  "简约风格 功能也够用 很棒": {
+    "zh-TW": "簡約風格，功能也夠用，很棒",
+    en: "Clean, minimal style with all the features I need. Great work.",
+    ja: "シンプルなデザインで機能も十分。とても良いです",
+    ko: "미니멀한 스타일에 기능도 충분해요. 정말 좋아요",
+    de: "Minimalistischer Stil und genau die Funktionen, die man braucht. Top.",
+    fr: "Style minimaliste, fonctionnalités largement suffisantes. Super.",
+    es: "Estilo minimalista y con funciones de sobra. Genial.",
+    "pt-BR": "Estilo minimalista e com todas as funções que eu preciso. Ótimo.",
+    ru: "Минималистичный стиль и всё нужное есть. Отлично.",
+  },
+  "很好用，UI很美观，交互也很顺手，能感受到作者的专业和用心👍🏻👍🏻👍🏻🌷": {
+    "zh-TW": "很好用，UI 很美觀，互動也很順手，能感受到作者的專業和用心👍🏻👍🏻👍🏻🌷",
+    en: "Super handy, gorgeous UI, and intuitive interactions. You can really feel the developer’s craft and care 👍🏻👍🏻👍🏻🌷",
+    ja: "とても使いやすく、UI もきれいで操作感も自然。作者さんのプロ意識と丁寧さが伝わってきます 👍🏻👍🏻👍🏻🌷",
+    ko: "정말 쓰기 편하고 UI도 예쁘고 인터랙션도 자연스러워요. 개발자분의 전문성과 정성이 느껴집니다 👍🏻👍🏻👍🏻🌷",
+    de: "Super praktisch, wunderschöne Oberfläche und sehr angenehme Bedienung. Man spürt die Sorgfalt und Professionalität 👍🏻👍🏻👍🏻🌷",
+    fr: "Très agréable à utiliser, superbe interface et interactions fluides. On sent vraiment le soin et le professionnalisme 👍🏻👍🏻👍🏻🌷",
+    es: "Muy práctico, con una interfaz preciosa e interacciones muy fluidas. Se nota el oficio y el mimo con que está hecho 👍🏻👍🏻👍🏻🌷",
+    "pt-BR": "Muito bom de usar, interface linda e interações superfluidas. Dá para sentir o capricho e o profissionalismo 👍🏻👍🏻👍🏻🌷",
+    ru: "Очень удобно, красивый интерфейс и приятное управление. Чувствуется профессионализм и внимание к деталям 👍🏻👍🏻👍🏻🌷",
+  },
+  "Lumno 是一款轻量、开源的浏览器命令栏插件，按快捷键即可快速搜索标签页、书签和历史，还支持 B站、知乎等站内搜索及 AI 问答。中文兼容好，数据本地处理不上传，适合追求效率又在意隐私的用户。": {
+    "zh-TW":
+      "Lumno 是一款輕量、開源的瀏覽器命令列擴充功能，按快速鍵即可快速搜尋分頁、書籤和瀏覽紀錄，也支援 B站、知乎等站內搜尋與 AI 問答。中文相容性好，資料在本機處理不上傳，適合追求效率又重視隱私的使用者。",
+    en: "Lumno is a lightweight, open-source browser command bar. One shortcut searches tabs, bookmarks, and history, with site search for platforms like Bilibili and Zhihu plus AI Q&A. Great Chinese support, and everything stays local with no uploads — ideal if you care about both speed and privacy.",
+    ja: "Lumno は軽量でオープンソースのブラウザ用コマンドバー拡張機能。ショートカットひとつでタブ、ブックマーク、履歴を素早く検索でき、Bilibili や知乎などのサイト内検索や AI 質問にも対応しています。中国語の扱いも優秀で、データはローカル処理のみで送信されないため、効率もプライバシーも重視する人におすすめです。",
+    ko: "Lumno는 가볍고 오픈소스인 브라우저 커맨드 바 확장 프로그램이에요. 단축키로 탭, 북마크, 방문 기록을 빠르게 검색하고, Bilibili나 즈후 같은 사이트 내 검색과 AI 질문도 지원합니다. 중국어 지원도 훌륭하고 모든 데이터를 로컬에서 처리해 업로드하지 않아, 효율성과 프라이버시를 모두 중시하는 분께 잘 맞아요.",
+    de: "Lumno ist eine schlanke, quelloffene Befehlsleiste für den Browser. Ein Kürzel durchsucht Tabs, Lesezeichen und Verlauf, dazu gibt es Seitensuche für Plattformen wie Bilibili und Zhihu sowie KI-Fragen. Sehr gute Unterstützung für Chinesisch, und alle Daten bleiben lokal ohne Upload – ideal für alle, die Tempo und Datenschutz schätzen.",
+    fr: "Lumno est une barre de commandes légère et open source pour le navigateur. Un raccourci permet de chercher rapidement dans les onglets, favoris et historique, avec en plus la recherche sur des sites comme Bilibili ou Zhihu et les questions à l’IA. Excellente prise en charge du chinois, traitement 100 % local sans envoi de données : idéal pour qui recherche à la fois efficacité et confidentialité.",
+    es: "Lumno es una barra de comandos ligera y de código abierto para el navegador. Con un atajo buscas al instante en pestañas, marcadores e historial, además de buscar en sitios como Bilibili o Zhihu y consultar a la IA. Funciona genial con el chino y procesa todo en local sin subir datos: ideal para quienes valoran la eficiencia y la privacidad.",
+    "pt-BR":
+      "O Lumno é uma barra de comandos leve e de código aberto para o navegador. Com um atalho você pesquisa rápido em abas, favoritos e histórico, além de fazer busca em sites como Bilibili e Zhihu e perguntar à IA. Ótimo suporte a chinês e processamento totalmente local, sem enviar dados — ideal para quem busca agilidade e privacidade.",
+    ru: "Lumno — лёгкая командная панель для браузера с открытым кодом. По одному сочетанию клавиш она ищет по вкладкам, закладкам и истории, поддерживает поиск по сайтам вроде Bilibili и Zhihu, а также запросы к ИИ. Отлично работает с китайским языком, всё обрабатывается локально без отправки данных — отличный выбор для тех, кто ценит скорость и приватность.",
+  },
   "作者审美超级好，是一款很精美的产品，满足了很多需求，体验也很棒。期待有更多好的设计和产品！": {
     "zh-TW": "作者的審美超級好，是一款很精緻的產品，滿足了很多需求，用起來也很棒。期待有更多好設計、好產品！",
     en: "The developer has fantastic taste. A beautifully crafted product that covers so many of my needs and feels great to use. Looking forward to more great designs and products!",

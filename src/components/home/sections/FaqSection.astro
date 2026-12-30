@@ -1,6 +1,9 @@
 ---
 import type { HomeFaqItem } from "../../../lib/home-content";
-import { splitLongClauses } from "../../../lib/cjk-breaks";
+import { splitQuestions } from "../../../lib/line-breaks";
+import type { SupportedLocale } from "../../../lib/locales";
+import BreakableText from "../BreakableText.astro";
+import GuideMark from "../GuideMark.astro";
 import TitlePair from "../TitlePair.astro";
 import { CommunityTrigger } from "../CommunityTrigger";
 import type { CommunityPanel } from "../../../lib/community-panel";
@@ -9,6 +12,7 @@ import githubIcon from "../../../assets/home-icons/github-line.svg?raw";
 import wechatIcon from "../../../assets/home-icons/wechat-line.svg?raw";
 
 interface Props {
+  locale: SupportedLocale;
   title: string;
   askLabel: string;
   askHref: string;
@@ -23,19 +27,16 @@ interface Props {
   more: { lead: string; link: string; expand: string; href: string };
 }
 
-/** Questions in view before the list is expanded. */
-const SHOWN = 6;
+const { locale, title, askLabel, askHref, group, items, more } = Astro.props;
 
-const { title, askLabel, askHref, group, items, more } = Astro.props;
+/** Phones fold the last 30% of the questions away until the list is expanded. */
+const SHOWN = items.length - Math.round(items.length * 0.3);
 
 /*
  * Answers are plain strings with two bits of inline markup: `code` for URLs and
  * setting paths, and Mac shortcut runs like "⌘ ⇧ K", which render as keycaps.
  */
 type AnswerPart = { kind: "text" | "code"; value: string } | { kind: "keys"; value: string[] };
-
-/** "Ctrl + Shift + K" stays on one line. */
-const joinShortcuts = (text: string) => text.replaceAll(" + ", "\u00a0+\u00a0");
 
 /** Short hyphenated words ("Puis-je") stay whole: a word joiner follows each hyphen. */
 const joinHyphens = (text: string) =>
@@ -49,7 +50,7 @@ function parseAnswer(answer: string): AnswerPart[] {
     return chunk
       .split(SHORTCUT)
       .map((part, partIndex): AnswerPart =>
-        partIndex % 2 === 1 ? { kind: "keys", value: part.split(" ") } : { kind: "text", value: joinShortcuts(part) },
+        partIndex % 2 === 1 ? { kind: "keys", value: part.split(" ") } : { kind: "text", value: part },
       )
       .filter((part) => part.value.length > 0);
   });
@@ -87,7 +88,7 @@ function parseAnswer(answer: string): AnswerPart[] {
           <SettingsButton
             as="a"
             variant="secondary"
-            className="hero-actions-button"
+            className="hero-actions-button home-new-tab"
             iconSvg={githubIcon}
             href={askHref}
             target="_blank"
@@ -96,7 +97,7 @@ function parseAnswer(answer: string): AnswerPart[] {
             data-analytics-category="cta"
             data-analytics-label="home_faq_ask"
           >
-            {askLabel}
+            {askLabel}<i class="ri-external-link-line" aria-hidden="true"></i>
           </SettingsButton>
         )}
       </div>
@@ -108,7 +109,7 @@ function parseAnswer(answer: string): AnswerPart[] {
           {questions.map((item, index) => (
             <details class="faq__item" open={group === 0 && index === 0} data-reveal data-faq-item>
               <summary>
-                <span class="faq__question">{splitLongClauses(joinHyphens(joinShortcuts(item.question)), 14).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
+                <span class="faq__question">{splitQuestions(joinHyphens(item.question)).map((part) => <><span class="faq__part"><BreakableText text={part} locale={locale} longest={14} /></span>{" "}</>)}</span>
                 <span class="faq__toggle" aria-hidden="true"></span>
               </summary>
               <div class="faq__answer">
@@ -121,7 +122,7 @@ function parseAnswer(answer: string): AnswerPart[] {
                         {part.value.map((key) => <kbd class="home-kbd">{key}</kbd>)}
                       </span>
                     ) : (
-                      part.value
+                      <BreakableText text={part.value} locale={locale} />
                     ),
                   )}
                   {item.guide && item.guideHref && (
@@ -134,7 +135,7 @@ function parseAnswer(answer: string): AnswerPart[] {
                         data-analytics-event="open_help_center"
                         data-analytics-category="cta"
                         data-analytics-label={`home_faq_${item.guide.slug}`}
-                      >{item.guide.label}<i class="ri-external-link-line faq__mark" aria-hidden="true"></i></a>
+                      ><GuideMark locale={locale}>{item.guide.label}</GuideMark></a>
                     </>
                   )}
                 </p>
@@ -143,9 +144,11 @@ function parseAnswer(answer: string): AnswerPart[] {
           ))}
         </div>
       ))}
-      {/* Phones start with every answer closed. Inline, so the list never paints open first. */}
+      {/* Phones start with every answer closed and the last questions folded away; wider screens show the whole
+           list. Inline, so neither ever paints the other way first. */}
       <script is:inline>
         if (matchMedia("(max-width: 620px)").matches) document.querySelector("[data-faq-item][open]")?.removeAttribute("open");
+        else document.getElementById("faq-rest")?.removeAttribute("data-collapsed");
       </script>
       <noscript><style is:inline>.faq__group[data-collapsed]{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}.faq__expand-row{display:none!important}</style></noscript>
       <div class="faq__expand-row" data-reveal>
@@ -173,7 +176,7 @@ function parseAnswer(answer: string): AnswerPart[] {
             data-analytics-event="open_help_center"
             data-analytics-category="cta"
             data-analytics-label="home_faq_more"
-          >{more.link}<i class="ri-external-link-line faq__mark" aria-hidden="true"></i></a>
+          ><GuideMark locale={locale}>{more.link}</GuideMark></a>
         </p>
       </div>
     </div>
@@ -287,7 +290,7 @@ function parseAnswer(answer: string): AnswerPart[] {
     gap: var(--home-space-6);
     padding: 20px var(--faq-pad);
     color: var(--home-ink);
-    font-size: 16px;
+    font-size: var(--home-row-title);
     font-weight: 500;
     line-height: 1.5;
     cursor: pointer;
@@ -300,14 +303,17 @@ function parseAnswer(answer: string): AnswerPart[] {
   }
 
   summary:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: -2px;
     border-radius: var(--home-radius-lg);
   }
 
   /* Lines fill up before they break; pretty only keeps the last word from sitting alone. */
   .faq__question {
     text-wrap: pretty;
+  }
+
+  /* A second question starts on a line of its own unless both fit on one. */
+  .faq__part {
+    display: inline-block;
   }
 
   /* data-script lives on <body>, outside this component, so it must be :global to match. */
@@ -342,6 +348,7 @@ function parseAnswer(answer: string): AnswerPart[] {
     width: 12px;
     height: 2px;
     border-radius: 1px;
+    --lumno-corner-shape: round;
     background: currentColor;
     transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -357,14 +364,14 @@ function parseAnswer(answer: string): AnswerPart[] {
 
   .faq__list:not([data-enhanced]) .faq__item[open] .faq__toggle,
   .faq__item[data-expanded="true"] .faq__toggle {
-    background: var(--home-card);
+    background: var(--control-face);
     color: var(--home-ink);
     box-shadow: var(--home-shadow-chip);
   }
 
   @media (hover: hover) {
     summary:hover .faq__toggle {
-      background: var(--home-card);
+      background: var(--control-face);
       color: var(--home-ink);
       box-shadow: var(--home-shadow-chip);
     }
@@ -372,12 +379,12 @@ function parseAnswer(answer: string): AnswerPart[] {
 
   /*
    * The panel, not the text, tucks up into the summary's bottom padding, so
-   * overflow: hidden never shaves the top of the first line.
+   * the clipping while it moves never shaves the top of the first line. At rest
+   * nothing is clipped: a link's tooltip may stand above the answer.
    */
   .faq__answer {
     --faq-tuck: -8px;
     margin-top: var(--faq-tuck);
-    overflow: hidden;
   }
 
   .faq__answer p {
@@ -385,13 +392,15 @@ function parseAnswer(answer: string): AnswerPart[] {
     padding: 0 calc(var(--faq-pad) + 54px) 26px var(--faq-pad);
     color: var(--text-sub);
     font-size: var(--home-body);
-    line-height: 1.8;
+    line-height: var(--home-body-leading);
     text-wrap: pretty;
   }
 
   :global([data-script="cjk"]) .faq__answer p {
     letter-spacing: 0.01em;
     line-break: strict;
+    word-break: var(--cjk-word-break);
+    overflow-wrap: anywhere;
   }
 
   .faq__answer code {
@@ -422,7 +431,7 @@ function parseAnswer(answer: string): AnswerPart[] {
     margin: 0;
     color: var(--text-sub);
     font-size: var(--home-body);
-    line-height: 1.6;
+    line-height: var(--home-body-leading);
   }
 
   .faq__foot::before {
@@ -439,23 +448,7 @@ function parseAnswer(answer: string): AnswerPart[] {
   .faq__guide {
     color: var(--home-ink);
     font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: var(--home-hairline);
-    text-underline-offset: 3px;
-    transition: text-decoration-color 160ms ease;
-  }
-
-  .faq__mark {
-    display: inline-block;
-    margin-left: 4px;
-    color: var(--text-soft);
-    font-size: 0.92em;
-    vertical-align: -0.1em;
-  }
-
-  .faq__more a:hover,
-  .faq__guide:hover {
-    text-decoration-color: currentColor;
+    text-decoration: none;
   }
 
   .faq__keys {
@@ -491,16 +484,10 @@ function parseAnswer(answer: string): AnswerPart[] {
     summary {
       gap: var(--home-space-3);
       padding-block: 16px;
-      font-size: 15px;
     }
 
     .faq__answer p {
       padding-right: var(--faq-pad);
-      font-size: 14px;
-    }
-
-    .faq__more {
-      font-size: 14px;
     }
 
     .faq__answer code {
@@ -529,11 +516,21 @@ function parseAnswer(answer: string): AnswerPart[] {
     });
 
     // The faded rows can't be reached until the list is expanded; then the first new one takes the focus.
-    const rest = list.querySelector<HTMLElement>("[data-collapsed]");
+    // A window that narrows to a phone's width folds them again, unless the visitor has asked for them.
+    const rest = list.querySelector<HTMLElement>("#faq-rest");
     const expandButton = list.querySelector<HTMLElement>("[data-faq-expand]");
     if (rest && expandButton) {
-      rest.inert = true;
+      const phone = window.matchMedia("(max-width: 620px)");
+      let expanded = false;
+      const fold = () => {
+        const folded = phone.matches && !expanded;
+        rest.inert = folded;
+        rest.toggleAttribute("data-collapsed", folded);
+      };
+      fold();
+      phone.addEventListener("change", fold);
       expandButton.addEventListener("click", () => {
+        expanded = true;
         const from = rest.getBoundingClientRect().height;
         rest.inert = false;
         delete rest.dataset.collapsed;
@@ -575,7 +572,7 @@ function parseAnswer(answer: string): AnswerPart[] {
 
       // The tuck eases in with the height so the row doesn't jump 8px on the first frame.
       const height = panel.animate(
-        { height: [`${from}px`, `${to}px`], marginTop: [fromTuck, expand ? tuck : "0px"] },
+        { height: [`${from}px`, `${to}px`], marginTop: [fromTuck, expand ? tuck : "0px"], overflow: ["hidden", "hidden"] },
         { duration, easing },
       );
       const fade = text.animate(

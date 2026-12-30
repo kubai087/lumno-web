@@ -130,6 +130,7 @@ const { firefox: firefoxStoreVersion } = await getSiteStoreVersions();
   copyright={content.footerCopyright}
   extensionLicense={{ label: content.footerExtensionLicense, href: LICENSE_URL }}
   websiteSource={{ label: content.footerWebsiteSource, href: WEBSITE_GITHUB_URL }}
+  locale={locale}
   languageLabel={content.languageSelectAria}
   languages={LOCALE_CONFIG.map((language) => ({
     code: language.code,

@@ -611,6 +611,7 @@ function SearchCase({
       aria-label={String(item.label || item.modeLabel || 'Site search demo')}
       className="site-search-demo-card"
       data-kind={String(item.kind || '')}
+      data-tint="grey"
       style={getCaseStyle(item, index)}
     >
       <SearchInput item={item} model={model} />

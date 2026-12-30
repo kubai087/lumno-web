@@ -9,6 +9,9 @@
  *
  * A channel's output depends only on its value and its Bayer cell, so the
  * whole treatment is one 16 × 256 lookup table built once per setting.
+ *
+ * Night paintings are snapped by their light instead (NightTone): three channels
+ * stepping apart from each other would scatter coloured specks over a dark sky.
  */
 
 /** The 4×4 Bayer index matrix, row by row. */
@@ -31,10 +34,25 @@ export interface DitherTone {
 }
 
 /**
- * For night paintings, whose whole range sits in the lowest steps: finer steps
- * and a matching nudge, so they keep their colours instead of breaking into specks.
+ * A night painting's grain. Its light is snapped to a few steps and its colour kept,
+ * so the dots are lighter and darker shades of the painting's own blue.
  */
-export const NIGHT_TONE: DitherTone = { brightness: 0, contrast: 1, grain: 0.11, levels: 52 };
+export interface NightTone {
+  /** Steps the light is snapped to: fewer is coarser. */
+  levels: number;
+  /** Below 1, more of the steps lie in the dark, where a night painting has nearly all its light. */
+  curve: number;
+}
+
+/** CSS pixels per dither cell. Dots read smaller in the dark, so a night painting's are larger. */
+export const DAY_CELL = 2;
+export const NIGHT_CELL = 3;
+
+/** The hero painting and the closing panel. */
+export const NIGHT_TONE: NightTone = { levels: 10, curve: 0.6 };
+
+/** The paintings on cards, finer like their day counterparts. */
+export const NIGHT_CARD_TONE: NightTone = { levels: 12, curve: 0.6 };
 
 /**
  * For the paintings on cards: finer steps than the hero painting's, since a card's
@@ -43,8 +61,14 @@ export const NIGHT_TONE: DitherTone = { brightness: 0, contrast: 1, grain: 0.11,
  */
 export const DAY_TONE: DitherTone = { brightness: 0, contrast: 1, grain: 0.2, levels: 28 };
 
+export interface DitherTable {
+  table: Uint8ClampedArray;
+  /** The table is read by a cell's light, and all its channels follow. Otherwise by each channel. */
+  byLight: boolean;
+}
+
 /** Output channel for every (Bayer cell, input channel) pair, at `cell * 256 + value`. */
-export function buildDitherTable({ brightness, contrast, grain, levels = 8 }: DitherTone) {
+export function buildDitherTable({ brightness, contrast, grain, levels = 8 }: DitherTone): DitherTable {
   const table = new Uint8ClampedArray(16 * 256);
   const levelStep = 255 / (levels - 1);
   for (let cell = 0; cell < 16; cell += 1) {
@@ -56,7 +80,20 @@ export function buildDitherTable({ brightness, contrast, grain, levels = 8 }: Di
       table[cell * 256 + value] = Math.round(nudged / levelStep) * levelStep;
     }
   }
-  return table;
+  return { table, byLight: false };
+}
+
+/** Output light for every (Bayer cell, input light) pair. The Bayer pattern spreads over one whole step. */
+export function buildNightTable({ levels, curve }: NightTone): DitherTable {
+  const table = new Uint8ClampedArray(16 * 256);
+  for (let cell = 0; cell < 16; cell += 1) {
+    const nudge = (cell + 0.5) / 16 - 0.5;
+    for (let value = 0; value < 256; value += 1) {
+      const step = Math.round((value / 255) ** curve * (levels - 1) + nudge);
+      table[cell * 256 + value] = (Math.min(levels - 1, Math.max(0, step)) / (levels - 1)) ** (1 / curve) * 255;
+    }
+  }
+  return { table, byLight: true };
 }
 
 /** The part of a painting to keep when its box crops it, as in `object-position`: 0 to 1 on each axis. */
@@ -90,7 +127,7 @@ export function ditherPixels(
   sourceHeight: number,
   columns: number,
   rows: number,
-  table: Uint8ClampedArray,
+  { table, byLight }: DitherTable,
   focus: PaintingFocus = CENTER,
 ) {
   const box = coverBox(sourceWidth, sourceHeight, columns, rows, focus);
@@ -107,6 +144,15 @@ export function ditherPixels(
         continue;
       }
       const offset = BAYER_4X4[patternRow + (x & 3)] * 256;
+      if (byLight) {
+        const light = Math.max(1, Math.round(0.299 * pixels[index] + 0.587 * pixels[index + 1] + 0.114 * pixels[index + 2]));
+        const scale = table[offset + light] / light;
+        pixels[index] *= scale;
+        pixels[index + 1] *= scale;
+        pixels[index + 2] *= scale;
+        pixels[index + 3] = 255;
+        continue;
+      }
       pixels[index] = table[offset + pixels[index]];
       pixels[index + 1] = table[offset + pixels[index + 1]];
       pixels[index + 2] = table[offset + pixels[index + 2]];
@@ -131,20 +177,58 @@ export function ditherGrid(width: number, height: number, cellSize: number) {
  */
 export function paintDitheredImage(
   canvas: HTMLCanvasElement,
-  image: HTMLImageElement,
+  image: HTMLImageElement | ImageBitmap,
   width: number,
   height: number,
   cellSize: number,
-  table: Uint8ClampedArray,
+  table: DitherTable,
   focus: PaintingFocus = CENTER,
 ) {
-  if (width < 1 || height < 1 || image.naturalWidth < 1 || image.naturalHeight < 1) return false;
+  const isBitmap = !("naturalWidth" in image);
+  const [imageWidth, imageHeight] = isBitmap ? [image.width, image.height] : [image.naturalWidth, image.naturalHeight];
+  if (width < 1 || height < 1 || imageWidth < 1 || imageHeight < 1) return false;
   const { columns, rows } = ditherGrid(width, height, cellSize);
   canvas.width = columns;
   canvas.height = rows;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return false;
-  const frame = ditherPixels(context, image, image.naturalWidth, image.naturalHeight, columns, rows, table, focus);
+  // Pictures are scaled smoothly as they are; a bitmap would have pixels skipped.
+  if (isBitmap) context.imageSmoothingQuality = "medium";
+  const frame = ditherPixels(context, image, imageWidth, imageHeight, columns, rows, table, focus);
   context.putImageData(frame, 0, 0);
   return true;
+}
+
+// Shares of the whole change: how far the last row trails the first, and how long one cell takes.
+const TURN_TRAIL = 0.45;
+const TURN_CELL = 0.3;
+
+/** A picture coming up over another one, dot by dot. The two needn't share a grid. */
+export interface PaintingTurn {
+  /** The coming picture; turnPixels sets how much of each cell shows. */
+  frame: ImageData;
+  /** The rows on show, first and last: the change runs over these. */
+  from: number;
+  to: number;
+  /** Runs from the bottom row to the top one. */
+  upward: boolean;
+}
+
+/**
+ * Shows `turn.frame` as far as the change is at `progress` (0 to 1): each cell fades
+ * in when its place in the Bayer pattern is reached, row after row.
+ */
+export function turnPixels({ frame, from, to, upward }: PaintingTurn, progress: number) {
+  const { width, height, data } = frame;
+  const span = Math.max(1, to - from);
+  for (let y = 0; y < height; y += 1) {
+    const place = Math.min(1, Math.max(0, (y - from) / span));
+    const start = (upward ? 1 - place : place) * TURN_TRAIL;
+    const patternRow = (y & 3) * 4;
+    let alpha = y * width * 4 + 3;
+    for (let x = 0; x < width; x += 1, alpha += 4) {
+      const at = start + (BAYER_4X4[patternRow + (x & 3)] / 15) * (1 - TURN_TRAIL - TURN_CELL);
+      data[alpha] = Math.min(1, Math.max(0, (progress - at) / TURN_CELL)) * 255;
+    }
+  }
 }

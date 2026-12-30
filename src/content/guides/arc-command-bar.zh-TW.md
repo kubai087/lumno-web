@@ -14,7 +14,7 @@ Lumno 是獨立的開源專案，與 Arc 及 The Browser Company 沒有任何關
 ## 停止服務後匯出資料 {#export}
 
 - **換到 Dia**：不需要匯出。安裝 Dia 後選擇從 Arc 匯入，Spaces、釘選分頁、資料夾、書籤、瀏覽紀錄、密碼和擴充功能都會一併匯入，Spaces 會變成 Dia 的 Profiles。匯入期間請保留 Arc，詳見 [Move from Arc to Dia](https://resources.arc.net/hc/en-us/articles/44413129117591)。
-- **換到其他瀏覽器**：開啟 Arc，在未登入的畫面中仍然可以匯出資料。匯出的是連結清單而不是書籤檔，需要在新瀏覽器中自行開啟或加入書籤，詳見 [arc.net](https://arc.net/)。
+- **換到其他瀏覽器**：開啟 Arc，在未登入的畫面中仍然可以匯出資料。匯出的是連結清單，需要在新瀏覽器中自行開啟或加入書籤，詳見 [arc.net](https://arc.net/)。
 
 Easel 和 Boost 無法匯出，也不會匯入 Dia。
 

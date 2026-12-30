@@ -14,7 +14,7 @@ Lumno 是独立的开源项目，与 Arc 及 The Browser Company 没有任何关
 ## 停用后导出数据 {#export}
 
 - **换到 Dia**：不需要导出。安装 Dia 后选择从 Arc 导入，Spaces、固定标签页、文件夹、书签、历史记录、密码和扩展都会一并导入，Spaces 会变成 Dia 的 Profiles。导入时 Arc 需要保持安装，详见 [Move from Arc to Dia](https://resources.arc.net/hc/en-us/articles/44413129117591)。
-- **换到其他浏览器**：打开 Arc，在未登录的界面中仍然可以导出数据。导出的是链接列表而不是书签文件，需要在新浏览器中手动打开或加入书签，详见 [arc.net](https://arc.net/)。
+- **换到其他浏览器**：打开 Arc，在未登录的界面中仍然可以导出数据。导出的是链接列表，需要在新浏览器中手动打开或加入书签，详见 [arc.net](https://arc.net/)。
 
 Easel 和 Boost 无法导出，也不会导入 Dia。
 

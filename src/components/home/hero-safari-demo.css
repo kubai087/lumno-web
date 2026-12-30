@@ -168,7 +168,8 @@ html[data-home-intro-skip] .hero-safari-demo[data-home-intro="pending"] .hero-sa
   animation-delay: calc(800ms + (var(--result-index, 0) * 120ms));
 }
 
-html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-intro-ready]) .hero-safari-screen *,
+/* No [data-home-intro] here: next to a `*`, a change of it on the body would restyle the whole page. */
+html[data-home-intro-js] .hero-safari-demo:not([data-intro-ready]) .hero-safari-screen *,
 html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-intro-ready]) .hero-intro-skip-hint {
   animation-play-state: paused !important;
 }
@@ -208,11 +209,17 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
 
 .hero-safari-dither {
   position: absolute;
-  top: 0;
+  /* Without the intro's measurements (a skipped intro, a resized window) the card
+     shows the same crop of the same viewport-sized painting: its foot a little
+     below the card's. What is cropped away above is the room the painting has to
+     move in as the page scrolls (scripts/hero-drift.ts). */
+  --art-below: 40px;
+  --art-height: max(100vh, 100% + var(--art-below) * 2);
+  top: var(--hero-intro-art-top, calc(100% + var(--art-below) - var(--art-height)));
   left: 0;
   /* At least the card's far edges (HeroSafariDemo syncHomeIntroTargetGeometry). */
   width: var(--hero-intro-art-width, 100%);
-  height: var(--hero-intro-art-height, 100%);
+  height: var(--hero-intro-art-height, var(--art-height));
   z-index: 1;
   overflow: hidden;
   border-radius: 0;
@@ -224,6 +231,12 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
     var(--hero-art-placeholder, none) center / cover no-repeat;
 }
 
+html.dark .hero-safari-dither {
+  background:
+    url("/assets/settings-bg-dark-monet-newtab.webp") center / cover no-repeat,
+    var(--hero-art-placeholder, none) center / cover no-repeat;
+}
+
 
 .hero-safari-dither canvas {
   display: block;
@@ -232,6 +245,13 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
   image-rendering: pixelated;
   opacity: 0;
   transition: opacity 480ms ease;
+}
+
+/* The other theme's painting, coming up over this one. */
+.hero-safari-dither canvas.hero-safari-dither__cover {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
 }
 
 /* Until the first dither pass, the container's plain painting shows through. */
@@ -360,11 +380,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
     position: absolute;
     inset: -6px -1px;
   }
-}
-
-.hero-demo-page-button:focus-visible {
-  outline: 2px solid rgba(37, 99, 235, 0.55);
-  outline-offset: 2px;
 }
 
       .bookmark-focus-ui {
@@ -574,6 +589,14 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
       }
 
       #_x_extension_onboarding_overlay_demo_2026_unique_ .lumno-overlay-result .x-ov-suggestion-icon-slot[data-emphasis="true"][data-favicon="false"] {
+        background-color: #ffffff;
+      }
+
+      html.dark #_x_extension_onboarding_overlay_demo_2026_unique_ .lumno-overlay-result .x-ov-suggestion-icon-slot[data-emphasis="true"][data-favicon="false"] {
+        background-color: rgba(255, 255, 255, 0.12);
+      }
+
+      html.dark #_x_extension_onboarding_overlay_demo_2026_unique_ .x-ov-suggestion-item[data-row-state="active"] .x-ov-suggestion-icon-slot[data-favicon="true"] {
         background-color: #ffffff;
       }
 
@@ -1556,11 +1579,6 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
   background: color-mix(in srgb, var(--ui-surface) 94%, transparent);
 }
 
-.hero-intro-skip-hint:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--green-ink, #4d6653) 48%, transparent);
-  outline-offset: 2px;
-}
-
 .hero-safari-demo[data-home-intro="revealing"] .hero-intro-skip-hint {
   opacity: 0;
   pointer-events: none;
@@ -1583,4 +1601,93 @@ html[data-home-intro-js] .hero-safari-demo[data-home-intro="pending"]:not([data-
   .hero-intro-skip-hint {
     animation: none;
   }
+}
+
+/*
+ * The extension's dark panel (overlay/panel/panel-theme.ts), nearly solid: the
+ * glass it has over a page would blur the whole painting through the intro.
+ */
+html.dark :is(.lumno-overlay-panel, .site-search-demo-surface) {
+  --x-ov-bg: rgba(20, 20, 20, 0.94);
+  --x-ov-mode-menu-bg: #141414;
+  --x-ov-border: rgba(255, 255, 255, 0.16);
+  --x-ov-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.32), 0 20px 48px -8px rgba(0, 0, 0, 0.42), 0 56px 120px -20px rgba(0, 0, 0, 0.5);
+  --x-ov-text: #e5e7eb;
+  --x-ov-subtext: #9ca3af;
+  --x-ov-link: #d1d5db;
+  --x-ov-hover-bg: rgba(255, 255, 255, 0.08);
+  --x-ov-tag-bg: rgba(255, 255, 255, 0.12);
+  --x-ov-tag-text: #e5e7eb;
+  --x-ov-bookmark-tag-bg: rgba(255, 255, 255, 0.12);
+  --x-ov-bookmark-tag-text: #e5e7eb;
+  --x-ext-input-text: #e5e7eb;
+  --x-ext-input-icon: #9ca3af;
+  --x-ext-input-icon-hover: #e5e7eb;
+  --x-ext-input-underline: rgba(255, 255, 255, 0.18);
+  --x-ext-input-divider-opacity: 0.35;
+  --x-ext-mark-bg: rgba(148, 163, 184, 0.28);
+  --x-ext-mark-text: #f8fafc;
+  --x-ext-key-bg: rgba(255, 255, 255, 0.12);
+  --x-ext-key-text: #f8fafc;
+  --x-ext-key-border: rgba(255, 255, 255, 0.16);
+}
+
+/*
+ * The active row's colours in the dark, from the extension's favicon theme
+ * builder (shared/favicon/favicon-theme.ts). The light ones are inline, set by
+ * the row's theme, so these have to outrank them.
+ */
+html.dark [data-tint] .x-ov-suggestion-source-tag {
+  --x-ov-suggestion-source-tag-text: var(--x-ov-suggestion-action-button-text) !important;
+}
+
+html.dark [data-tint] .x-ov-suggestion-source-tag[data-tag-type="open-tab"] {
+  --x-ov-suggestion-source-tag-bg: var(--x-ext-tag-bg) !important;
+  --x-ov-suggestion-source-tag-text: var(--x-ext-tag-text) !important;
+  --x-ov-suggestion-source-tag-border: var(--x-ext-tag-border) !important;
+}
+
+html.dark [data-tint="grey"] {
+  --x-ov-suggestion-row-bg: rgb(67, 68, 68) !important;
+  --x-ext-mark-bg: rgb(88, 90, 90) !important;
+  --x-ext-tag-bg: rgb(74, 75, 75) !important;
+  --x-ext-tag-border: rgb(95, 97, 97) !important;
+  --x-ext-key-bg: rgb(61, 61, 62) !important;
+  --x-ext-key-border: rgb(82, 83, 84) !important;
+  --x-ov-suggestion-action-button-bg: rgb(70, 70, 71) !important;
+  --x-ov-suggestion-action-button-text: rgb(177, 180, 182) !important;
+  --x-ov-suggestion-action-button-border: rgb(91, 92, 93) !important;
+  --x-ext-mark-text: #f8fafc !important;
+  --x-ext-tag-text: #f8fafc !important;
+  --x-ext-key-text: #f8fafc !important;
+}
+
+html.dark [data-tint="sky"] {
+  --x-ov-suggestion-row-bg: rgb(61, 72, 79) !important;
+  --x-ext-mark-bg: rgb(73, 95, 108) !important;
+  --x-ext-tag-bg: rgb(66, 80, 90) !important;
+  --x-ext-tag-border: rgb(79, 103, 119) !important;
+  --x-ext-key-bg: rgb(57, 64, 69) !important;
+  --x-ext-key-border: rgb(69, 87, 98) !important;
+  --x-ov-suggestion-action-button-bg: rgb(63, 75, 83) !important;
+  --x-ov-suggestion-action-button-text: rgb(101, 193, 254) !important;
+  --x-ov-suggestion-action-button-border: rgb(75, 98, 112) !important;
+  --x-ext-mark-text: #f8fafc !important;
+  --x-ext-tag-text: #f8fafc !important;
+  --x-ext-key-text: #f8fafc !important;
+}
+
+html.dark [data-tint="blue"] {
+  --x-ov-suggestion-row-bg: rgb(56, 65, 78) !important;
+  --x-ext-mark-bg: rgb(67, 87, 117) !important;
+  --x-ext-tag-bg: rgb(59, 70, 88) !important;
+  --x-ext-tag-border: rgb(70, 92, 127) !important;
+  --x-ext-key-bg: rgb(54, 59, 68) !important;
+  --x-ext-key-border: rgb(65, 81, 107) !important;
+  --x-ov-suggestion-action-button-bg: rgb(57, 66, 81) !important;
+  --x-ov-suggestion-action-button-text: rgb(129, 174, 247) !important;
+  --x-ov-suggestion-action-button-border: rgb(68, 88, 120) !important;
+  --x-ext-mark-text: #f8fafc !important;
+  --x-ext-tag-text: #f8fafc !important;
+  --x-ext-key-text: #f8fafc !important;
 }

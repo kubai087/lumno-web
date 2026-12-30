@@ -1,4 +1,6 @@
 ---
+import TitlePair from "../TitlePair.astro";
+
 interface Props {
   title: string;
   /** Or the "lead" slot, for a line that changes. */
@@ -15,8 +17,8 @@ const { title, lead } = Astro.props;
 */}
 <header class="home-part-head">
   <div class="home-part-head__copy">
-    <h3 class="home-part-head__title" data-reveal="text">{title}</h3>
-    <slot name="lead"><p class="home-part-head__lead" data-reveal="text">{lead}</p></slot>
+    <h3 class="home-part-head__title" data-reveal="text"><TitlePair title={title} /></h3>
+    <slot name="lead"><p class="home-part-head__lead" data-reveal="text">{lead && <TitlePair title={lead} />}</p></slot>
   </div>
   <slot />
 </header>

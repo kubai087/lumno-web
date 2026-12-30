@@ -77,6 +77,7 @@ const start = () => {
 
       // A jump (anchor link, restored scroll) skips whatever lies above the viewport;
       // show those as they are instead of saving an entrance for the way back up.
+      if (window.scrollY <= 0) return;
       pending.forEach((element) => {
         if (element.getBoundingClientRect().bottom > 0) return;
         observer.unobserve(element);

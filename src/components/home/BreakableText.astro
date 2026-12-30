@@ -1,0 +1,22 @@
+---
+import { splitLongClauses } from "../../lib/cjk-breaks";
+import { keepTogether } from "../../lib/line-breaks";
+import type { SupportedLocale } from "../../lib/locales";
+
+interface Props {
+  text: string;
+  locale: SupportedLocale;
+  /** Chinese clauses up to this many characters stay whole. */
+  longest?: number;
+}
+
+const { text, locale, longest = 8 } = Astro.props;
+
+/** A row of emoji, with the closing quote behind it, stays in one piece. */
+const EMOJI = /((?:\p{Extended_Pictographic}[\p{Emoji_Modifier}\uFE0F]*){2,}\p{P}?)/u;
+
+/* Chinese lines break between words (with word-break: keep-all); the other languages break at their spaces. */
+const words = (run: string) => (locale.startsWith("zh") ? splitLongClauses(run, longest) : [run]);
+const runs = keepTogether(text, locale).split(EMOJI);
+---
+{runs.map((run, i) => (i % 2 ? <span style="white-space:nowrap">{run}</span> : words(run).map((part, j) => <>{j > 0 && <wbr />}{part}</>)))}

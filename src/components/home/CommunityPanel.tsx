@@ -1,5 +1,4 @@
 import type { ComponentProps } from "react";
-import xiaohongshuIconSvg from "../../assets/home-icons/xiaohongshu-line.svg?raw";
 import type { CommunityPanel as CommunityPanelContent, CommunityPanelIcon } from "../../lib/community-panel";
 import { DrawerContent } from "../ui/drawer";
 
@@ -23,9 +22,6 @@ export function communityTriggerAttributes(panel: CommunityPanelContent) {
 }
 
 function LinkIcon({ icon }: { icon: CommunityPanelIcon }) {
-  if (icon === "xiaohongshu") {
-    return <span className="community-panel__svg size-[18px] shrink-0" aria-hidden="true" dangerouslySetInnerHTML={{ __html: xiaohongshuIconSvg }} />;
-  }
   return <i className={`${icon === "github" ? "ri-github-line" : "ri-twitter-x-line"} shrink-0 text-[18px] leading-none`} aria-hidden="true" />;
 }
 
@@ -46,7 +42,7 @@ interface CommunityPanelProps {
 }
 
 export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps) {
-  const { title, closeLabel, qr, followLabel, links, note } = panel;
+  const { title, closeLabel, qr, links, note } = panel;
   const hint = qr ? qrHint(qr) : null;
   return (
     <DrawerContent
@@ -54,24 +50,25 @@ export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps)
       title={title}
       closeLabel={closeLabel}
       onCloseAutoFocus={onCloseAutoFocus}
+      className="site-drawer--center"
       bodyClassName="flex flex-col"
     >
       {qr && (
         <img
-          className="mx-auto mt-1 block h-auto w-full max-w-[360px] shrink-0 rounded-lg bg-white"
+          className="mx-auto mt-1 block h-auto w-full max-w-[360px] shrink-0 min-[761px]:max-w-[min(360px,calc((100dvh-210px)*0.676))] rounded-lg bg-white"
           src={qr.src}
           alt={qr.alt}
-          width="866"
+          width="815"
           height="1280"
           loading="lazy"
         />
       )}
       {hint && <p className="mt-3 text-center text-[13px] text-muted-foreground">{hint}</p>}
 
-      {/* Phones keep the panel to the QR: the GitHub note and the follow pills only show from the sm breakpoint up. */}
+      {/* Phones keep the panel to the QR: the GitHub note only shows from the sm breakpoint up. */}
       {note && (
         <a
-          className="mt-4 inline-flex items-center gap-1 self-start max-sm:hidden text-[13px] text-muted-foreground underline-offset-3 hover:text-foreground hover:underline"
+          className="mt-4 inline-flex items-center gap-1 self-center max-sm:hidden text-[13px] text-muted-foreground underline-offset-3 hover:text-foreground hover:underline"
           href={note.href}
           target="_blank"
           rel="noreferrer noopener"
@@ -84,27 +81,7 @@ export function CommunityPanel({ panel, onCloseAutoFocus }: CommunityPanelProps)
         </a>
       )}
 
-      {followLabel ? (
-        // Under the GitHub note: the author's profiles as a quiet row of follow-ups.
-        <div className="mt-3 flex flex-wrap items-center gap-2 max-sm:hidden">
-          <span className="mr-1 text-sm text-muted-foreground">{followLabel}</span>
-          {links.map((link) => (
-            <a
-              key={link.href}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm text-foreground transition-colors hover:bg-black/[0.04]"
-              href={link.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              data-analytics-event={link.analyticsEvent}
-              data-analytics-category="cta"
-              data-analytics-label="community_panel"
-            >
-              <LinkIcon icon={link.icon} />
-              {link.label}
-            </a>
-          ))}
-        </div>
-      ) : (
+      {links.length > 0 && (
         <ul className="mt-1 flex flex-col gap-2">
           {links.map((link) => (
             <li key={link.href}>

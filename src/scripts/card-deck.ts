@@ -1,0 +1,123 @@
+/*
+ * Cards dealt by the scroll, on phones. `[data-card-deck]` holds a pinned block
+ * (`[data-deck-pin]`) with a list of cards lying on one another: while the
+ * block is pinned, scrolling moves the top card off to one side along a curve
+ * and the ones under it rise a place. The scroll position alone says where
+ * every card is, so stopping halfway stops them and scrolling back returns
+ * them. Low windows and reduced motion keep the list's own layout.
+ *
+ * `data-deck` on a card says whether it is on top ("front") or not ("under",
+ * "away"); DECK_FRONT_EVENT tells its demo that its turn has come.
+ */
+import { DECK_FRONT_EVENT } from "./reveal-arrival";
+
+/** The part of each step a card lies still for before it leaves. */
+const HOLD = 0.12;
+/** The part of its way over which a card picks up speed; from there it keeps the scroll's pace. */
+const START = 0.35;
+const TURN_DEG = 9;
+/** How much of the next two cards shows below the top one. */
+const PEEK_PX = 10;
+const SHRINK = 0.045;
+
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+
+const travel = (gone: number) =>
+  (gone < START ? (gone * gone) / (2 * START) : gone - START / 2) / (1 - START / 2);
+
+/** Colour, shadow and fading need repainting, so they move in tenths; the place itself follows every pixel. */
+const tenth = (value: number) => String(Math.round(value * 10) / 10);
+
+document.querySelectorAll<HTMLElement>("[data-card-deck]").forEach((deck) => {
+  const pin = deck.querySelector<HTMLElement>("[data-deck-pin]");
+  const cards = Array.from(pin?.querySelectorAll<HTMLElement>("ul > li") ?? []);
+  if (!pin || cards.length < 2) return;
+
+  const fits = window.matchMedia("(max-width: 700px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
+  const last = cards.length - 1;
+  let request = 0;
+  let near = false;
+  let top = 0;
+  let step = 1;
+  const written = new WeakMap<HTMLElement, Record<string, string>>();
+
+  /** Sets only what has changed since the last frame. */
+  const write = (element: HTMLElement, property: string, value: string) => {
+    const known = written.get(element) ?? {};
+    if (known[property] === value) return;
+    known[property] = value;
+    written.set(element, known);
+    element.style.setProperty(property, value);
+  };
+
+  const draw = () => {
+    request = 0;
+    if (!fits.matches) return;
+    const progress = clamp((top - deck.getBoundingClientRect().top) / step, 0, last);
+    const away = cards.map((_, index) => (index === last ? 0 : clamp((progress - index - HOLD) / (1 - HOLD), 0, 1)));
+    const dealt = away.reduce((sum, part) => sum + part, 0);
+    const front = Math.min(last, Math.round(dealt));
+    const width = window.innerWidth;
+    cards.forEach((card, index) => {
+      const gone = away[index];
+      const depth = Math.max(0, index - dealt);
+      const side = index % 2 ? -1 : 1;
+      const sunk = Math.min(depth, 3);
+      write(card, "translate", `${(side * travel(gone) * width * 1.1).toFixed(2)}px ${(gone * (90 * gone - 30) + sunk * PEEK_PX).toFixed(2)}px`);
+      write(card, "rotate", `${(side * travel(gone) * TURN_DEG).toFixed(3)}deg`);
+      write(card, "scale", (1 - sunk * SHRINK).toFixed(4));
+      write(card, "--deck-depth", tenth(depth));
+      write(card, "--deck-lift", tenth(Math.min(1, gone * 5)));
+      // A covered card shows its foot alone, and that stays plain.
+      const face = card.firstElementChild as HTMLElement;
+      write(face, "opacity", tenth(clamp((1 - depth) * 5, 0, 1)));
+      const place = index === front ? "front" : index < front ? "away" : "under";
+      if (card.dataset.deck === place) return;
+      card.dataset.deck = place;
+      if (place === "front") card.dispatchEvent(new Event(DECK_FRONT_EVENT));
+    });
+  };
+  const requestDraw = () => {
+    if (!request && near) request = requestAnimationFrame(draw);
+  };
+
+  const measure = () => {
+    if (deck.hasAttribute("data-dealing") !== fits.matches) {
+      deck.toggleAttribute("data-dealing", fits.matches);
+      if (!fits.matches) {
+        cards.forEach((card) => {
+          card.removeAttribute("style");
+          card.firstElementChild?.removeAttribute("style");
+          written.delete(card);
+          written.delete(card.firstElementChild as HTMLElement);
+          delete card.dataset.deck;
+          card.dispatchEvent(new Event(DECK_FRONT_EVENT));
+        });
+      }
+    }
+    if (!fits.matches) return;
+    deck.style.setProperty("--deck-height", `${pin.offsetHeight}px`);
+    top = parseFloat(getComputedStyle(pin).top) || 0;
+    step = parseFloat(getComputedStyle(deck, "::after").height) / last || 1;
+    draw();
+  };
+
+  new ResizeObserver(measure).observe(pin);
+  fits.addEventListener("change", measure);
+  window.addEventListener("resize", measure);
+  window.addEventListener("scroll", requestDraw, { passive: true });
+  new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    // Layers of their own only while the deck is on screen or about to be.
+    cards.forEach((card) => (card.style.willChange = near && fits.matches ? "translate, rotate, scale" : ""));
+    requestDraw();
+  }, { rootMargin: "200px 0px" }).observe(deck);
+
+  // The keyboard reaches a card that lies under another: scroll to its turn.
+  cards.forEach((card, index) => {
+    card.addEventListener("focusin", (event) => {
+      if (!fits.matches || card.dataset.deck === "front" || !(event.target as Element).matches(":focus-visible")) return;
+      window.scrollBy({ top: deck.getBoundingClientRect().top - top + index * step, behavior: "instant" });
+    });
+  });
+});

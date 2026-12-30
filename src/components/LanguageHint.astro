@@ -50,7 +50,7 @@ import { SettingsButton, SettingsIconButton } from "./extension-settings/Setting
     box-sizing: border-box;
     width: min(340px, calc(100vw - var(--lang-hint-inset) * 2));
     padding: 16px 44px 14px 18px;
-    border: 1px solid rgba(var(--ui-tint), 0.1);
+    border: 1px solid rgba(var(--ui-tint), min(0.1, var(--line-max)));
     border-radius: 20px;
     background: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-50) 100%);
     box-shadow: 0 16px 36px rgba(var(--ui-shade), 0.08), 0 3px 10px rgba(var(--ui-shade), 0.05);

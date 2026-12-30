@@ -24,7 +24,7 @@
    * same relationship always gets the same distance. Each level is roughly
    * half the one above it, which is what makes the grouping readable:
    *   section-space  top and bottom of every section (twice this between two)
-   *   part-space     before a new part heading inside a section
+   *   part-space     before a new part heading inside a section: the same air as over the section
    *   head-gap       a heading block to the content it introduces
    *   split-gap      a heading column beside its content (AI intent, FAQ)
    *   part-head-gap  a part heading to its cards
@@ -45,7 +45,7 @@
   --home-space-12: 48px;
   --home-space-16: 64px;
   --home-section-space: clamp(88px, 10vw, 136px);
-  --home-part-space: clamp(112px, 12vw, 168px);
+  --home-part-space: var(--home-section-space);
   --home-head-gap: clamp(40px, 5vw, 64px);
   --home-split-gap: clamp(40px, 6vw, 96px);
   --home-part-head-gap: var(--home-space-6);
@@ -98,12 +98,12 @@
   /*
    * Extension UI scale. Illustrations draw the extension at its real sizes
    * (56px search input, 28px panel radius) and scale the drawing, never the
-   * numbers. This factor is for the command bar panels (hero, command bar
-   * cards): up to 760px they share it and widen their design width to fill
-   * the card, so the inputs all read at the same size. On tablets the card
-   * outgrows that, so panels stop at --home-ui-panel-max (as drawn, after the
-   * scale) and centre instead of stretching into long thin bars. Drawings of
-   * whole windows and screens scale with their own width (.home-art).
+   * numbers. Wide windows scale each drawing by its own width (.home-art). Up
+   * to 760px every drawing takes this one factor and widens its design width to
+   * fill its card, so an input, a tile or a line of text is the same size
+   * wherever it is shown. On tablets the hero's stage outgrows its panels, so
+   * they stop at --home-ui-panel-max (as drawn, after the scale) and centre
+   * instead of stretching into long thin bars.
    */
   --home-ui-scale: 1;
   --home-ui-panel-max: 440px;
@@ -118,12 +118,17 @@
    *   part     .home-part-head: claim in ink, the explanation in regular grey
    *            at the same size, for a group of cards inside a section
    *   card     title-lg on feature cards, title-md on carousel cards,
-   *            title-sm on text-only cells and FAQ rows; body under all of them
+   *            title-sm on text-only cells; body under all of them
+   *   row      row-title on rows that open or lead somewhere (FAQ, the Arc table)
+   * Part and card titles share one leading and one tracking.
    */
   --home-part-size: clamp(20px, 2vw, 26px);
   --home-title-lg: clamp(20px, 1.8vw, 24px);
   --home-title-md: 20px;
   --home-title-sm: 17px;
+  --home-row-title: 16px;
+  --home-title-leading: 1.35;
+  --home-title-tracking: -0.02em;
   --home-body: 15px;
   --home-body-leading: 1.65;
   --home-title-gap: var(--home-space-2);
@@ -150,13 +155,13 @@
    * are as pale as the page. Hairlines divide rows (the FAQ, the footer).
    */
   --home-star: #f7b500;
-  --home-hairline: rgba(var(--home-edge), 0.14);
-  --home-shadow-picture: inset 0 0 0 1px rgba(var(--home-edge), 0.07);
-  --home-shadow-control: 0 0 0 1px rgba(var(--home-edge), 0.1), 0 1px 2px rgba(var(--ui-shade), 0.07);
+  --home-hairline: rgba(var(--home-edge), min(0.14, var(--line-max)));
+  --home-shadow-picture: inset 0 0 0 1px rgba(var(--home-edge), min(0.07, var(--ring-max)));
+  --home-shadow-control: var(--control-shadow);
   --home-shadow-chip: 0 1px 2px rgba(var(--ui-shade), 0.12);
   --home-shadow-window: 0 1px 2px rgba(var(--ui-shade), 0.1), 0 2px 6px -1px rgba(var(--ui-shade), 0.12);
   --home-card: var(--ui-surface);
-  --home-card-border: rgba(var(--home-edge), 0.08);
+  --home-card-border: rgba(var(--home-edge), min(0.08, var(--line-max)));
   /* Popovers and sheets that float over the page. */
   --home-shadow-card:
     0 1px 2px rgba(var(--ui-shade), 0.04),
@@ -173,6 +178,22 @@
 /* Section headings share the page's left edge; only the hero and the closing panel are centred. */
 .home-section__head {
   max-width: 720px;
+  margin: 0 0 var(--home-head-gap);
+}
+
+/* The mark at the end of a button that opens a new tab, quieter than its words. */
+.home-new-tab > .ri-external-link-line {
+  color: var(--ui-400);
+  font-size: 16px;
+}
+
+/* A heading with its one action at the other end of the line; under it where they don't fit. */
+.home-section__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--home-space-5) var(--home-space-12);
   margin: 0 0 var(--home-head-gap);
 }
 
@@ -258,6 +279,8 @@ html[data-platform="other"] [data-key-mac] {
  */
 [data-script="cjk"] {
   --cjk-word-break: keep-all;
+  /* Negative tracking crowds Han characters. */
+  --home-title-tracking: 0;
 }
 
 [data-script="cjk"]:lang(ja) {
@@ -335,17 +358,22 @@ html[data-platform="other"] [data-key-mac] {
 
 [data-script="cjk"] .home-lead,
 [data-script="cjk"] .hero-parallax__description,
-[data-script="cjk"] .home-cell__title,
 [data-script="cjk"] .home-cell__text,
 [data-script="cjk"] .ntf-text,
 [data-script="cjk"] .open-source__browsers p,
 [data-script="cjk"] .faq__more,
-[data-script="cjk"] .command-bar .bento h3,
 [data-script="cjk"] .command-bar .bento p {
   word-break: var(--cjk-word-break);
   overflow-wrap: anywhere;
   line-break: strict;
   letter-spacing: 0.01em;
+}
+
+[data-script="cjk"] .home-cell__title,
+[data-script="cjk"] .command-bar .bento h3 {
+  word-break: var(--cjk-word-break);
+  overflow-wrap: anywhere;
+  line-break: strict;
 }
 
 @supports (word-break: auto-phrase) {
@@ -372,7 +400,7 @@ html[data-platform="other"] [data-key-mac] {
   min-width: 1.9em;
   height: 1.9em;
   padding: 0 0.45em;
-  border: 1px solid rgba(var(--home-edge), 0.12);
+  border: 1px solid rgba(var(--home-edge), min(0.12, var(--ring-max)));
   border-bottom-width: 2px;
   border-radius: var(--home-radius-xs);
   background: var(--ui-surface);
@@ -410,6 +438,41 @@ html[data-platform="other"] [data-key-mac] {
   letter-spacing: -0.005em;
 }
 
+/* Here a "g" stands right over a "d", or a "p" over an "f": a little more room between the lines. */
+:root:is(:lang(es), :lang(pt)) #faq-title > .home-title-accent,
+:root:lang(de) #reviews-title > .home-title-accent {
+  margin-top: -0.32em;
+}
+
+/* Set on each card of the deck (scripts/card-deck.ts) and used by that card alone, so a change stops there. */
+@property --deck-depth {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --deck-lift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/*
+ * The slogan on two lines, in the hero on phones and on the closing panel. The
+ * letters of its two lines interlock: the italic line stands one step (in its
+ * own em) in from the roman one, where its ascenders and accents meet a gap
+ * between the descenders above, so that both lines can stand 1.02em apart in
+ * every language. A new slogan needs a new step.
+ */
+:root {
+  --slogan-step: 0.14;
+}
+
+:root:lang(de) { --slogan-step: 0.36; }
+:root:lang(fr) { --slogan-step: 0.59; }
+:root:lang(es) { --slogan-step: 0; }
+:root:lang(ru) { --slogan-step: -0.01; }
+
 /*
  * Alphabetic languages (Latin, Cyrillic) use the hero's editorial serif for
  * section titles. Its medium is as heavy as Cormorant's semibold beside it.
@@ -429,7 +492,8 @@ html[data-platform="other"] [data-key-mac] {
  * shrinks against the rest. `.home-art` turns the width it has (--art-w) into
  * that scale: --art-max where there is room (the page inside just gets wider,
  * as a real one does), and below --art-min, the narrowest width the drawing is
- * composed for, everything shrinks together. The drawing takes
+ * composed for, everything shrinks together. Phones use --home-ui-scale for
+ * all of them instead. The drawing takes
  * width: calc(100% / var(--art-scale)) and transform: scale(var(--art-scale)).
  * --art-fit is the same as a share of the largest size, for its frame.
  */
@@ -459,21 +523,25 @@ html[data-platform="other"] [data-key-mac] {
   :root {
     --home-gutter: 16px;
     --home-section-space: 72px;
-    --home-part-space: 88px;
     --home-head-gap: 32px;
     --home-grid-gap: var(--home-space-3);
     --home-actions-gap: var(--home-space-6);
     --home-control-gap: 10px;
     /* Copy here runs two or three lines, so a full first line would leave a word or two alone on the last. */
     --home-copy-wrap: balance;
-    /* A 42px input with 12px text; the narrowest phones shrink it a little further. */
-    --home-ui-scale: 0.75;
+    --home-ui-scale: 0.69;
   }
 
   @supports (transform: scale(tan(atan2(1px, 2px)))) {
     :root {
-      --home-ui-scale: min(0.75, tan(atan2(100vw - 64px, 420px)));
+      /* The narrowest drawing, a new tab card's page, is composed for 424px and has the window less 96px. */
+      --home-ui-scale: min(0.69, tan(atan2(100vw - 96px, 424px)));
     }
+  }
+
+  /* One scale for every drawing on the page. */
+  .home-art {
+    --art-scale: var(--home-ui-scale);
   }
 
   /*
@@ -481,7 +549,7 @@ html[data-platform="other"] [data-key-mac] {
    * characters in Japanese, about 11em in Latin (German, Spanish).
    */
   [data-script="cjk"] .home-h2 {
-    font-size: min(32px, 8.3vw);
+    font-size: min(32px, 8vw);
   }
 
   [data-script="alphabetic"] .home-h2 {
@@ -519,8 +587,8 @@ html[data-platform="other"] [data-key-mac] {
   margin: 0;
   font-size: var(--home-part-size);
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  line-height: var(--home-title-leading);
+  letter-spacing: var(--home-title-tracking);
   text-wrap: balance;
 }
 
@@ -533,63 +601,36 @@ html[data-platform="other"] [data-key-mac] {
 [data-script="cjk"] .home-part-head__lead {
   word-break: var(--cjk-word-break);
   overflow-wrap: anywhere;
-  letter-spacing: 0;
 }
 
 /*
- * A feature's title that links to its help page, in a new tab. The mark says
- * so; resting on it (or on the card it covers) names what is there.
+ * A link to a help page: its words stand on a faint dashed line, and resting on
+ * them (or on the card the link covers) says there is more to read.
  */
 .guide-mark {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: 1lh;
-  margin-left: 6px;
-  color: var(--text-soft);
-  font-size: 0.88em;
-  font-weight: 400;
-  vertical-align: top;
-  transition: color 160ms ease;
+  text-decoration: underline dashed 1px;
+  text-decoration-color: rgba(var(--ui-tint), 0.3);
+  text-underline-offset: 0.32em;
+  transition: text-decoration-color 160ms ease;
 }
 
-.guide-mark__hint {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  z-index: 2;
-  padding: 4px 8px;
-  border-radius: var(--home-radius-xs);
-  background: var(--ui-900);
-  color: var(--ui-50);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0;
-  white-space: nowrap;
-  opacity: 0;
-  translate: -50% 4px;
-  pointer-events: none;
-  transition:
-    opacity 160ms ease,
-    translate 160ms ease;
+/* An inline box already leaves some air over the letters. */
+.guide-mark > .lumno-tooltip {
+  bottom: calc(100% + 6px);
 }
 
-a:focus-visible > .guide-mark {
-  color: inherit;
-}
-
-a:focus-visible > .guide-mark > .guide-mark__hint {
+a:focus-visible > .guide-mark > .lumno-tooltip {
   opacity: 1;
   translate: -50% 0;
 }
 
 @media (hover: hover) {
   a:hover > .guide-mark {
-    color: inherit;
+    text-decoration-color: rgba(var(--ui-tint), 0.6);
   }
 
-  a:hover > .guide-mark > .guide-mark__hint {
+  a:hover > .guide-mark > .lumno-tooltip {
     opacity: 1;
     translate: -50% 0;
   }
@@ -611,7 +652,7 @@ a:focus-visible > .guide-mark > .guide-mark__hint {
   --lumno-corner-shape: round;
   --lumno-tab-bg: transparent;
   --lumno-tab-inactive-text: var(--text-soft);
-  --lumno-tab-active-bg: var(--home-paper-deep);
+  --lumno-tab-active-bg: var(--tab-face);
   --lumno-tab-active-text: var(--home-ink);
   --lumno-settings-tabs-border-width: 0px;
   --lumno-settings-tabs-padding: 0px;
@@ -620,7 +661,7 @@ a:focus-visible > .guide-mark > .guide-mark__hint {
 }
 
 .lumno-settings-kit.home-switch--on-art {
-  --lumno-tab-bg: var(--ui-surface);
+  --lumno-tab-bg: var(--tab-track);
   --lumno-settings-tabs-padding: 4px;
   box-shadow: var(--home-shadow-control);
 }
@@ -664,8 +705,80 @@ a:focus-visible > .guide-mark > .guide-mark__hint {
   color: var(--home-ink);
   font-size: var(--home-title-sm);
   font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  line-height: var(--home-title-leading);
+  letter-spacing: var(--home-title-tracking);
+}
+
+/* The keys that start a feature, beside or over its title. They go down as its demo uses them. */
+.home-keys {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.home-keys kbd {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--home-radius-sm);
+  background: var(--ui-surface);
+  box-shadow: var(--home-shadow-chip);
+  color: var(--ui-600);
+  font-family: var(--home-key-face);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Phones have no keys to press: there they are a small note. */
+@media (max-width: 760px) {
+  .home-keys {
+    gap: 3px;
+  }
+
+  .home-keys kbd {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+}
+
+/* Lit while the visitor holds the same key down (scripts/key-echo.ts); it goes out more slowly than it comes on. */
+:is(.home-keys kbd, .home-kbd) {
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+:is(.home-keys kbd, .home-kbd)[data-held][data-held] {
+  background: var(--home-ink);
+  color: var(--ui-surface);
+  transition-duration: 60ms;
+}
+
+/* Small links and tabs keep their size on touch screens and get the room of a full control around them. */
+@media (pointer: coarse) {
+  :is(.source-link, .hero-open-source, .faq__ask-link, .faq__more a, .faq__guide, .arc__table a) {
+    position: relative;
+  }
+
+  :is(.source-link, .hero-open-source, .faq__ask-link, .faq__more a, .faq__guide, .arc__table a)::after,
+  :is(.nt-tabs, .ntf-tabs) .lumno-settings-tab::after {
+    content: "";
+    position: absolute;
+    inset: -11px -4px;
+  }
+
+  :is(.nt-tabs, .ntf-tabs) .lumno-settings-tab {
+    position: relative;
+  }
+
+  :is(.nt-tabs, .ntf-tabs) .lumno-settings-tab::after {
+    inset: -8px 0;
+  }
 }
 
 .home-cell__text {
@@ -673,7 +786,7 @@ a:focus-visible > .guide-mark > .guide-mark__hint {
   color: var(--text-sub);
   font-size: var(--home-body);
   line-height: var(--home-body-leading);
-  text-wrap: var(--home-copy-wrap);
+  text-wrap: balance;
 }
 
 /* Unseen samples that get the GPU ready for the page below (scripts/effect-warmup.ts). On top, because what is covered isn't drawn. */
@@ -698,6 +811,11 @@ a:focus-visible > .guide-mark > .guide-mark__hint {
   .ai-intent-demo__spinner
 ) {
   animation-play-state: paused !important;
+}
+
+/* The hero's demo plays for a while whether or not it is in sight; out of sight, none of it is drawn. */
+.hero-demo-slot[data-offscreen] .hero-safari-screen {
+  content-visibility: hidden;
 }
 
 /*
@@ -784,19 +902,40 @@ body .lumno-settings-tabs {
 
 body .lumno-settings-button-secondary {
   border-color: transparent;
-  background: var(--ui-surface);
-  box-shadow: var(--home-shadow-control);
+  background: var(--control-face);
+  color: var(--control-text);
+  box-shadow: var(--control-shadow);
 }
 
 /* On touch screens :hover stays on the last thing tapped, so only a real pointer gets it; a finger gets the press. */
 body .lumno-settings-button-secondary:active:not(:disabled) {
-  background: var(--home-paper);
+  background: var(--control-face-press);
 }
 
 @media (hover: hover) {
   body .lumno-settings-button-secondary:hover:not(:disabled) {
     border-color: transparent;
-    background: var(--home-paper);
-    box-shadow: var(--home-shadow-control);
+    background: var(--control-face-hover);
+    box-shadow: var(--control-shadow-hover);
+  }
+}
+
+/* A picture taller than its frame by --drift at either end: the room it moves in (scripts/picture-drift.ts). */
+[data-picture-drift] {
+  --drift: 48px;
+  position: absolute;
+  inset: calc(var(--drift) * -1) 0;
+  display: block;
+}
+
+@media (max-width: 620px) {
+  [data-picture-drift] {
+    --drift: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-picture-drift] {
+    --drift: 0px;
   }
 }

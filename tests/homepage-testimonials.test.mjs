@@ -100,10 +100,10 @@ test("testimonial marquee fills two continuous lanes with hover-intent pause and
   assert.doesNotMatch(source, /<time\b|chrome-review-card__rating|ratingLabel|dateFormatter/);
   assert.doesNotMatch(source, /reviewRatingLabel:/);
   assert.match(source, /\.chrome-review-card \{[\s\S]*?min-height: 172px/);
-  // Phones swap the marquee for a swipeable row of cards sized to their text.
+  // Phones swap the marquee for a list with every quote in full.
   assert.match(
     source,
-    /@media \(max-width: 760px\)[\s\S]*?\.chrome-review-card \{[\s\S]*?width: min\(80vw, 320px\);[\s\S]*?min-height: 0;[\s\S]*?scroll-snap-align: start;/,
+    /@media \(max-width: 760px\)[\s\S]*?display: grid;[\s\S]*?min-height: 0;[\s\S]*?\.chrome-review-card__quote \{[\s\S]*?display: block;/,
   );
 });
 
@@ -156,7 +156,7 @@ test("homepage places the new-tab showcase and the page tools before the review 
   assert.match(source, /reviews=\{showcaseReviews\}/);
   assert.match(source, /padding: 120px 0 clamp\(var\(--home-gutter\), calc\(\(100% - var\(--home-column\)\) \/ 2\), 40px\);/);
   assert.match(source, /height: max\(300px, calc\(100svh - 546px\)\)/);
-  assert.match(source, /@media \(max-width: 760px\)[\s\S]*?\.hero-demo-slot \{[\s\S]*?height: 320px;[\s\S]*?max-height: none;/);
+  assert.match(source, /@media \(max-width: 760px\)[\s\S]*?\.hero-demo-slot \{[\s\S]*?height: calc\(60px \+ 353px \* var\(--home-ui-scale\)\);[\s\S]*?max-height: none;/);
   assert.match(source, /@media \(min-width: 761px\) and \(max-height: 740px\)/);
 });
 
@@ -164,8 +164,8 @@ test("review marquee copy is localized for every homepage locale", () => {
   const source = readSource("src/lib/home-content.ts");
 
   assert.match(source, /title: "高分好评插件，Build\\u00A0In\\u00A0Public"/);
-  assert.match(source, /title: "來自使用者的真實評價"/);
-  assert.match(source, /title: "What people say\\nabout Lumno\."/);
+  assert.match(source, /title: "高分好評擴充功能，Build\\u00A0In\\u00A0Public"/);
+  assert.match(source, /title: "Top-rated extension,\\nbuilt in public\."/);
   assert.match(source, /eyebrow: "Chrome 应用商店"/);
   assert.match(source, /eyebrow: "Chrome 線上應用程式商店"/);
   assert.match(source, /eyebrow: "Chrome Web Store"/);

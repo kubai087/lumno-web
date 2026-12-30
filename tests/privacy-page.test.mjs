@@ -32,7 +32,7 @@ test("privacy reads inside the help center in every language", () => {
   // Every language has a help center, so the policy reads inside its own language's sidebar.
   assert.match(source, /<GuideShell\s+locale=\{uiLocale\}\s+current="privacy"\s+title=\{content\.title\}/);
   assert.match(source, /updated=\{PRIVACY_LAST_UPDATED\}/);
-  assert.match(source, /<Fragment set:html=\{policyHtml\} \/>/);
+  assert.match(source, /<Fragment set:html=\{typesetHtml\(policyHtml, uiLocale\)\} \/>/);
   // The old standalone layout is gone, and so is marketing chrome.
   assert.doesNotMatch(source, /class="doc"|doc__toc|<style/);
   assert.doesNotMatch(source, /home-cells|page-hero|home-h2|data-reveal|SettingsButton/);
@@ -174,7 +174,7 @@ test("privacy policy documents the no-backend sync model", () => {
   // Accounts, cloud sync, and usage metrics were removed in 0.9.40; sync is the browser's or the user's own WebDAV.
   assert.match(source, /自 0\.9\.40 版本起，扩展已移除账号登录、云端同步和产品使用统计/);
   assert.match(source, /Account sign-in, cloud sync, and product usage analytics were removed from the extension in version 0\.9\.40/);
-  assert.match(source, /应用密码只保存在当前设备/);
+  assert.match(source, /应用密码保存在当前设备/);
   assert.match(source, /app passwords stay in the extension's own storage on the current device/);
   assert.match(source, /WebDAV 不提供端到端加密/);
   assert.match(source, /WebDAV offers no end-to-end encryption/);

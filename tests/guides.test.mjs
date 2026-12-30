@@ -129,7 +129,7 @@ test("pages read like a wiki: search, sidebar, keycaps, zoomable screenshots, pr
 test("guide text is static HTML, never inside a hydrated island", () => {
   const article = readSource("src/components/guides/GuideArticle.astro");
   assert.doesNotMatch(article, /client:(load|idle|visible|media|only)/);
-  assert.match(article, /<Fragment set:html=\{bodyHtml\} \/>/);
+  assert.match(article, /<Fragment set:html=\{typesetHtml\(bodyHtml, locale\)\} \/>/);
   assert.match(article, /<h3>\{item\.question\}<\/h3>\s*<p>\{item\.answer\}<\/p>/);
 });
 
@@ -168,7 +168,9 @@ test("moving between pages switches at once, then glides to the top", () => {
   assert.match(shell, /closest\("\.guide-nav a, \.guide__pager a:not\(\[data-guide-home\]\), \.guide-search__results a"\)/);
   // The first page's left card goes back to the website, as a normal page load.
   assert.match(readSource("src/components/guides/GuideArticle.astro"), /href: buildLocalizedPath\(locale, "\/"\), label: ui\.homeCardLabel, title: ui\.homeCardTitle/);
-  assert.match(shell, /if \(target && target\.matches\("a:not\(\[target\]\)"\)\) goTo\(target\.href\);/);
+  // Enter in the search is a click on the result, so it goes the same way.
+  assert.match(shell, /closest\("[^"]*\.guide-search__results a"\)[\s\S]*?goTo\(link\.href\)/);
+  assert.match(shell, /if \(target\) target\.click\(\);/);
   // The old offset carries over, the new page starts there and scrolls up.
   assert.match(shell, /sessionStorage\.setItem\("lumno-guide-page-scroll"/);
   assert.match(shell, /window\.scrollTo\(\{ top: start, behavior: "instant" \}\);/);

@@ -25,7 +25,9 @@
     corner-shape: var(--lumno-corner-shape) !important;
   }
 
-  :where(*::before, *::after) {
+  /* Not inside :where(), which takes no pseudo-elements: an outline drawn with one has to follow its box. */
+  *::before,
+  *::after {
     corner-shape: var(--lumno-corner-shape) !important;
   }
 

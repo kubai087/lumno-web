@@ -7,8 +7,6 @@ import DarkScene from "./DarkScene.astro";
 import DockScene from "./DockScene.astro";
 import WallpaperScene from "./WallpaperScene.astro";
 import ZenScene from "./ZenScene.astro";
-import Painting from "../Painting.astro";
-import { DAY_NIGHT, PANEL_WALLPAPERS, wallpaper } from "./scene-data";
 import "./newtab-scene.css";
 
 type Content = (typeof HOME_CONTENT)["en"]["newTab"];
@@ -31,21 +29,25 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
 {/*
   One feature on a plain card: the copy, then the extension's UI at its real
   sizes under it (scaled as one drawing, .home-art). The drawing plays once when
-  first seen; resting the pointer on the card replays it. Only the two cards
-  about the wallpaper itself stand on paintings, and change with them.
+  first seen; resting the pointer on the card replays it. The dark mode card
+  turns dark as a whole.
 */}
 <article class="ntf home-card" aria-labelledby={`ntf-title-${id}`} data-theme={id === "dark" ? "dark" : undefined}>
-  {id === "wallpapers" && PANEL_WALLPAPERS.map(({ name, x }, index) => (
-    <Painting class="ntf-wall" src={wallpaper(name)} x={x} data-wall data-active={String(index === 0)} />
-  ))}
-  {id === "dark" && Object.entries(DAY_NIGHT).map(([theme, name]) => (
-    <Painting class="ntf-wall" src={wallpaper(name)} x={0} tone={theme === "dark" ? "night" : undefined} data-wall={theme} data-active={String(theme === "dark")} />
-  ))}
   <div class="ntf-panel">
     <h4 id={`ntf-title-${id}`}>{copy.title}</h4>
     <p class="ntf-text">{copy.description}</p>
+    <div class="ntf-art home-art" data-tabbed={id === "bookmarks" ? "" : undefined}>
+      <div class="ntf-page">
+        {id === "wallpapers" && <WallpaperScene locale={locale} alt={copy.alt} />}
+        {id === "dark" && <DarkScene scene={scene} alt={copy.alt} />}
+        {id === "clock" && <ClockScene scene={scene} alt={copy.alt} />}
+        {id === "bookmarks" && <BookmarksScene scene={scene} alt={copy.alt} />}
+        {id === "dock" && <DockScene scene={scene} alt={copy.alt} />}
+        {id === "zen" && <ZenScene scene={scene} alt={copy.alt} />}
+      </div>
+    </div>
     {id === "bookmarks" && (
-      <div class="lumno-settings-kit lumno-settings-tabs home-switch home-switch--on-art ntf-tabs" role="group" aria-label={copy.label} data-bm-tabs>
+      <div class="lumno-settings-kit lumno-settings-tabs home-switch ntf-tabs" role="group" aria-label={copy.label} data-bm-tabs>
         {BOOKMARK_VIEWS.map((view, index) => (
           <button
             type="button"
@@ -58,16 +60,6 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
         ))}
       </div>
     )}
-    <div class="ntf-art home-art">
-      <div class="ntf-page">
-        {id === "wallpapers" && <WallpaperScene locale={locale} alt={copy.alt} />}
-        {id === "dark" && <DarkScene scene={scene} alt={copy.alt} />}
-        {id === "clock" && <ClockScene scene={scene} alt={copy.alt} />}
-        {id === "bookmarks" && <BookmarksScene scene={scene} alt={copy.alt} />}
-        {id === "dock" && <DockScene scene={scene} alt={copy.alt} />}
-        {id === "zen" && <ZenScene scene={scene} alt={copy.alt} />}
-      </div>
-    </div>
   </div>
 </article>
 
@@ -81,16 +73,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     display: flex;
     width: 100%;
     box-sizing: border-box;
-  }
-
-  /* Several paintings in one card crossfade; the one on top covers the rest. */
-  .ntf :global(.ntf-wall) {
-    opacity: 0;
-    transition: opacity 900ms ease;
-  }
-
-  .ntf :global(.ntf-wall[data-active="true"]) {
-    opacity: 1;
+    transition: background-color 900ms ease;
   }
 
   .ntf-panel {
@@ -111,8 +94,8 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     color: var(--home-ink);
     font-size: var(--home-title-md);
     font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
+    line-height: var(--home-title-leading);
+    letter-spacing: var(--home-title-tracking);
     text-wrap: balance;
     transition: color 900ms ease;
   }
@@ -124,7 +107,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     color: var(--text-sub);
     font-size: var(--home-body);
     line-height: var(--home-body-leading);
-    text-wrap: var(--home-copy-wrap);
+    text-wrap: balance;
     transition: color 900ms ease;
   }
 
@@ -137,17 +120,23 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     color: rgba(243, 244, 246, 0.72);
   }
 
-  /* Layout tabs for the bookmark card: real controls, so they live with the copy. */
+  /* The bookmark card's layout tabs, along its foot: real controls, kept quieter than the page above them. */
   .ntf-tabs {
-    align-self: flex-start;
+    position: absolute;
+    bottom: var(--home-space-5);
+    left: 50%;
     max-width: calc(100% - 2 * var(--pad));
-    margin: var(--home-space-4) var(--pad) 0;
-    --lumno-settings-tabs-padding: 3px;
+    margin: 0;
+    translate: -50% 0;
   }
 
-  /* A compact track: the settings kit's 34px tabs read too tall inside a card. */
+  .ntf-tabs.home-switch.lumno-settings-kit {
+    --lumno-tab-active-bg: rgba(var(--ui-tint), 0.045);
+    --lumno-tab-active-text: var(--text-sub);
+  }
+
   .ntf-tabs .lumno-settings-tab {
-    min-height: 26px;
+    min-height: 28px;
     padding: 0 12px;
     font-size: 12.5px;
   }
@@ -172,6 +161,21 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     flex: none;
     height: calc(var(--home-art-gap) + 372px * var(--art-fit));
     margin-top: auto;
+  }
+
+  /* Deep enough for the longest layout with the tabs clear below it. */
+  .ntf-art[data-tabbed] {
+    height: max(
+      calc(var(--home-art-gap) + 372px * var(--art-fit)),
+      calc(var(--home-art-gap) + 368px * var(--art-scale) + 28px + 2 * var(--home-space-5))
+    );
+  }
+
+  /* Phones: a narrower page (--home-ui-scale), with as many shortcuts as it has room for. */
+  @media (max-width: 760px) {
+    .ntf-art :global(.nts-shortcut:nth-child(n + 7)) {
+      display: none;
+    }
   }
 
   /* On the copy's edges, and as deep as the card. */

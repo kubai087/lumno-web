@@ -17,8 +17,8 @@ const MODES = [
 ---
 
 {/*
-  Day and night: flipping the switch turns the card's own painting, its copy
-  and the page's controls together. Each pass starts on day and ends on night,
+  Day and night: flipping the switch turns the whole card, its copy and
+  the page's controls together. Each pass starts on day and ends on night,
   which is also the resting frame.
 */}
 <div class="nts-scene dk" data-dark-scene role="img" aria-label={alt}>
@@ -55,12 +55,10 @@ const MODES = [
     const tabsEl = root.querySelector<HTMLElement>("[data-tabs]")!;
     const tabs = Array.from(root.querySelectorAll<HTMLElement>("[data-tab]"));
     const cursor = root.querySelector<HTMLElement>("[data-cursor]")!;
-    const walls = Array.from(card.querySelectorAll<HTMLElement>("[data-wall]"));
 
     const show = (theme: "light" | "dark") => {
       card.dataset.theme = theme;
       clock.textContent = theme === "dark" ? "23:30" : "09:41";
-      walls.forEach((wall) => (wall.dataset.active = String(wall.dataset.wall === theme)));
     };
 
     selectTab(tabsEl, tabs.findIndex((tab) => tab.dataset.active === "true"), false);

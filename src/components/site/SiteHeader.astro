@@ -3,6 +3,7 @@ import { getGuideContent, getGuidePath } from "../../lib/guides";
 import HomeNavGhostLinks from "../navigation/HomeNavGhostLinks";
 import InstallMenu from "../navigation/InstallMenu";
 import xiaohongshuIconSvg from "../../assets/home-icons/xiaohongshu-line.svg?raw";
+import HeaderThemeMenu from "./HeaderThemeMenu";
 import LanguageMenu from "../onboarding/LanguageMenu";
 import { COMMUNITY_LINKS } from "../../lib/community";
 import { getCommunityPanel } from "../../lib/community-panel";
@@ -69,6 +70,7 @@ const {
 
 <header
   class="top-nav"
+  data-analytics-place="header"
   data-nav-handoff={handoff}
   data-nav-keep-install={keepInstall ? "" : undefined}
   data-nav-surface={keepInstall ? "hero" : undefined}
@@ -81,10 +83,12 @@ const {
     data-analytics-category="navigation"
     data-analytics-label={`${analyticsScope}_header_brand`}
   >
-    <img src="/assets/lumno-title-figma.svg" width="70" height="17" alt="Lumno" />
+    <img class="top-nav-brand__light" src="/assets/lumno-title-figma.svg" width="70" height="17" alt="Lumno" />
+    <img class="top-nav-brand__dark" src="/assets/lumno-title-dark.svg" width="70" height="17" alt="Lumno" />
   </a>
   <nav class="top-nav-actions" aria-label={content.navigationAria}>
     <HomeNavGhostLinks
+      locale={locale}
       releaseHref={releaseHref}
       releaseLabel={content.navRelease}
       helpHref={helpHref}
@@ -104,6 +108,7 @@ const {
         hrefs={routeLanguageMap}
         iconOnly
       />
+      <HeaderThemeMenu locale={locale} />
       <div class="top-nav-install-slot">
         <InstallMenu
           label={content.installLabel}
@@ -126,8 +131,18 @@ const {
   </nav>
 </header>
 
+{/* A link to another page of the site that the pointer rests on is fetched ahead, so the page is there on the click. */}
+<script
+  is:inline
+  type="speculationrules"
+  set:html={JSON.stringify({
+    prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: "[download], [target=_blank]" } }] }, eagerness: "moderate" }],
+  })}
+/>
+
 <script>
   import "../../scripts/community-panel";
+  import "../../scripts/theme-menu";
   import { enhanceSettingsSelect } from "../../scripts/settings-select-runtime";
 
   /*
@@ -425,7 +440,7 @@ const {
   body.has-nav-install .top-nav {
     position: fixed;
     top: 6px;
-    border-color: rgba(var(--ui-tint), 0.12);
+    border-color: rgba(var(--ui-tint), min(0.12, var(--line-max)));
     background: rgba(var(--ui-surface-rgb), 0.84);
     box-shadow: 0 2px 8px -1px rgba(var(--ui-shade), 0.08), inset 0 1px 0 rgba(var(--ui-gloss), 0.9);
     -webkit-backdrop-filter: blur(18px);
@@ -497,6 +512,11 @@ const {
     height: 17px;
     display: block;
     object-fit: contain;
+  }
+
+  html:not(.dark) .top-nav-brand .top-nav-brand__dark,
+  html.dark .top-nav-brand .top-nav-brand__light {
+    display: none;
   }
 
   .top-nav-actions {
@@ -605,6 +625,28 @@ const {
     display: none;
   }
 
+  /* The button shows the theme on screen. */
+  html:not(.dark) .top-nav-theme > button .ri-moon-line,
+  html.dark .top-nav-theme > button .ri-sun-line {
+    display: none;
+  }
+
+  .top-nav-theme .lumno-settings-select-menu {
+    min-width: 176px;
+  }
+
+  .top-nav [data-theme-choice]:not([data-selected="true"]) .ri-check-line {
+    visibility: hidden;
+  }
+
+  /* Wherever the bar has the button, its menu leaves the theme out. */
+  @media (min-width: 761px) {
+    .top-nav-more-dropdown [data-theme-choice],
+    .top-nav-more-dropdown .lumno-settings-select-group:has(+ [data-theme-choice]) {
+      display: none;
+    }
+  }
+
   .top-nav-more-dropdown {
     min-width: 220px;
   }
@@ -667,7 +709,7 @@ const {
    * so the links stay on the page's centre line, where they were while the bar
    * rested at the top. A narrow window simply caps it at the column.
    */
-  @media (min-width: 961px) {
+  @media (min-width: 1041px) {
     body.has-nav-install .top-nav:not([data-nav-surface="hero"]) {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -705,7 +747,7 @@ const {
   }
 
   /* Below this the four entries (longest in English) would run into the language and install buttons. */
-  @media (min-width: 761px) and (max-width: 960px) {
+  @media (min-width: 761px) and (max-width: 1040px) {
     body.has-nav-install .top-nav-ghost-links {
       display: none;
     }
@@ -767,7 +809,8 @@ const {
       margin-right: 4px;
     }
 
-    .top-nav-ghost-links {
+    .top-nav-ghost-links,
+    .top-nav-theme {
       display: none;
     }
 

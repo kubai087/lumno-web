@@ -1,4 +1,5 @@
 ---
+import Tooltip from "../../ui/Tooltip.astro";
 import type { HOME_CONTENT } from "../../../lib/home-content";
 import { BROWSER_LOGOS } from "../../../lib/browser-logos";
 import SourceLink from "../SourceLink.astro";
@@ -26,6 +27,7 @@ const browsersWithLogo = browsers.browserNames.filter((name) => BROWSER_LOGOS[na
       {browsersWithLogo.map((name) => (
         <li data-name={name}>
           <img src={BROWSER_LOGOS[name]} width="20" height="20" alt={name} loading="lazy" decoding="async" />
+          <Tooltip text={name} hidden />
         </li>
       ))}
     </ul>
@@ -151,34 +153,14 @@ const browsersWithLogo = browsers.browserNames.filter((name) => BROWSER_LOGOS[na
     margin: -1.5px;
   }
 
-  /* Name tag above each logo on hover, or for a moment after a tap on touch screens. */
-  .os-logos li::after {
-    content: attr(data-name);
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    padding: 4px 8px;
-    border-radius: var(--home-radius-xs);
-    background: var(--ui-900);
-    color: var(--ui-50);
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-    opacity: 0;
-    translate: -50% 4px;
-    pointer-events: none;
-    transition:
-      opacity 160ms ease,
-      translate 160ms ease;
-  }
-
+  /* Its name over each logo on hover, or for a moment after a tap on touch screens. */
   @media (hover: hover) {
     .os-logos li:hover {
       z-index: 1;
       transform: translateY(-3px);
     }
 
-    .os-logos li:hover::after {
+    .os-logos li:hover > :global(.lumno-tooltip) {
       opacity: 1;
       translate: -50% 0;
     }
@@ -189,7 +171,7 @@ const browsersWithLogo = browsers.browserNames.filter((name) => BROWSER_LOGOS[na
     transform: translateY(-3px);
   }
 
-  .os-logos li[data-tip]::after {
+  .os-logos li[data-tip] > :global(.lumno-tooltip) {
     opacity: 1;
     translate: -50% 0;
   }
@@ -211,15 +193,22 @@ const browsersWithLogo = browsers.browserNames.filter((name) => BROWSER_LOGOS[na
     }
   }
 
-  /* On a phone the first tag hangs right from its logo, so it never runs past the page edge. */
-  @media (max-width: 760px) {
-    .os-logos li:first-child::after {
-      left: 0;
+  /*
+   * Where the first logo stands near the screen's edge (phones, and wide windows
+   * no wider than the column), its name starts just before it, the arrow still over it.
+   */
+  @media (max-width: 760px), (min-width: 1081px) and (max-width: 1439px) {
+    .os-logos li:first-child > :global(.lumno-tooltip) {
+      left: -10px;
       translate: 0 4px;
     }
 
-    .os-logos li:first-child:is(:hover, [data-tip])::after {
+    .os-logos li:first-child:is(:hover, [data-tip]) > :global(.lumno-tooltip) {
       translate: 0 0;
+    }
+
+    .os-logos li:first-child :global(.lumno-tooltip__arrow) {
+      left: 19px;
     }
   }
 

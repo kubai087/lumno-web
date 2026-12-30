@@ -1,4 +1,5 @@
 ---
+import SceneWordmark from "./SceneWordmark.astro";
 import type { HomeNewTabScene } from "../../../lib/home-content";
 import SceneCursor from "./SceneCursor.astro";
 import SceneSearch from "./SceneSearch.astro";
@@ -14,7 +15,7 @@ const { scene, alt } = Astro.props;
 
 {/* A pointer sweeps the shortcut row; a real mouse over the card takes over. */}
 <div class="nts-scene dock" data-dock-scene role="img" aria-label={alt}>
-  <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock">09:41</p></div>
+  <div class="nts-line nts-line--clock" aria-hidden="true"><SceneWordmark width={126} height={30} /></div>
   <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
   <div class="nts-line nts-line--row dock-row" data-dock-row aria-hidden="true"><SceneShortcuts /></div>
   <span class="nts-tooltip dock-tip" data-tip aria-hidden="true">ChatGPT</span>
@@ -22,6 +23,7 @@ const { scene, alt } = Astro.props;
 </div>
 
 <style>
+  /* The page can open on the wordmark in place of the clock. */
   /* Resting frame: the pointer has just landed on ChatGPT. */
   .dock-row :global(.nts-shortcut:nth-child(5)) {
     --dock-scale: 1.28;

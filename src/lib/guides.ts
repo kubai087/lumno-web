@@ -266,9 +266,9 @@ export function getGuideScreenshot(locale: GuideLocale, name: string) {
   return { src: `/assets/guides/${shotLocale}/${name}.webp`, width: size[0], height: size[1] };
 }
 
-/** A page's banner, cropped from a built-in wallpaper (scripts/guide-screenshots/banners.mjs); `color` paints while it loads. */
+/** A page's banner, cropped from a built-in wallpaper (scripts/guide-screenshots/banners.mjs), and its night version; the colours paint while they load. */
 export function getGuideBanner(key: GuideSlug | "privacy") {
-  const banner = (guideBanners as Record<string, { width: number; height: number; color: string }>)[key];
+  const banner = (guideBanners as Record<string, { width: number; height: number; color: string; colorDark: string }>)[key];
   if (!banner) throw new Error(`Missing guide banner: ${key} (run scripts/guide-screenshots/banners.mjs)`);
-  return { src: `/assets/guides/banners/${key}.webp`, ...banner };
+  return { src: `/assets/guides/banners/${key}.webp`, srcDark: `/assets/guides/banners/${key}-dark.webp`, ...banner };
 }

@@ -1,0 +1,74 @@
+---
+/*
+ * Sets the page's theme before the first paint: the reader's choice from the
+ * theme menus, or the system's when they haven't made one. Place it first in
+ * <head>. window.__lumnoTheme lets the menu (scripts/theme-menu.ts) read and
+ * change the choice; "lumno:theme" on document tells scripts that draw (lib/theme.ts).
+ * A choice made in one tab reaches the site's other open tabs.
+ */
+---
+
+<meta name="theme-color" content="#ffffff" />
+<script is:inline>
+  (() => {
+    const KEY = "lumno-site-theme";
+    const root = document.documentElement;
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    let choice = "system";
+    const read = () => {
+      try {
+        choice = window.localStorage.getItem(KEY) || "system";
+      } catch (_error) {
+        // Storage is blocked: keep the choice this page has.
+      }
+    };
+    const isDark = () => choice === "dark" || (choice !== "light" && system.matches);
+
+    const apply = () => {
+      const dark = isDark();
+      root.classList.toggle("dark", dark);
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#121213" : "#ffffff";
+      document.dispatchEvent(new Event("lumno:theme"));
+    };
+
+    /*
+     * Colours change at once. A hundred elements each easing over in their own time would
+     * flicker, and a picture of the old page fading off the new one shows everything that
+     * has moved in between twice. Only the paintings change over (DitherShader.tsx).
+     */
+    const change = () => {
+      root.dataset.themeSwitching = "";
+      apply();
+      void root.offsetWidth;
+      requestAnimationFrame(() => delete root.dataset.themeSwitching);
+    };
+
+    window.__lumnoTheme = {
+      get: () => (choice === "light" || choice === "dark" ? choice : "system"),
+      set(next) {
+        choice = next;
+        try {
+          if (next === "system") window.localStorage.removeItem(KEY);
+          else window.localStorage.setItem(KEY, next);
+        } catch (_error) {
+          // Storage is blocked: the choice lasts for this page.
+        }
+        change();
+      },
+    };
+    const readAndChange = () => {
+      read();
+      change();
+    };
+    system.addEventListener("change", change);
+    window.addEventListener("storage", (event) => {
+      if (event.key === KEY || event.key === null) readAndChange();
+    });
+    // A page kept for the back button hears nothing while it is away.
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) readAndChange();
+    });
+    read();
+    apply();
+  })();
+</script>

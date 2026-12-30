@@ -18,17 +18,21 @@ const { title, description } = Astro.props;
  *
  * The panel keeps its place and size. While it scrolls in, only its frame
  * opens, from a smaller picture to the whole panel (clip-path, so the dithered
- * canvas is never scaled). The state comes from the scroll position alone.
+ * canvas is never scaled). Its state comes from the scroll position alone. The
+ * painting drifts behind the frame (scripts/picture-drift.ts).
  */
 ---
 
-<section class="home-section final-cta" aria-labelledby="final-title">
+<section class="home-section final-cta" data-analytics-place="closing" aria-labelledby="final-title">
   <div class="final-cta__panel home-media" data-final-panel>
-    <DitherShader
-      className="final-cta__wallpaper"
-      src="/assets/settings-bg-light-monet-newtab.webp"
-      client:visible
-    />
+    <div class="final-cta__ground" data-picture-drift>
+      <DitherShader
+        className="final-cta__wallpaper"
+        src="/assets/settings-bg-light-monet-newtab.webp"
+        nightSrc="/assets/settings-bg-dark-monet-newtab.webp"
+        client:visible
+      />
+    </div>
     <div class="final-cta__copy">
       <h2 id="final-title" class="home-h2" data-reveal="text"><TitlePair title={title} /></h2>
       <p class="home-lead" data-reveal="text">{description}</p>
@@ -51,14 +55,22 @@ const { title, description } = Astro.props;
     text-align: center;
   }
 
-  /* Soft light behind the copy, so it reads on any part of the painting. */
+  .final-cta .final-cta__ground {
+    --drift: 76px;
+  }
+
+  /* Soft light behind the copy, and soft dark at night, so it reads on any part of the painting. */
   .final-cta__panel::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
-    background: radial-gradient(ellipse 52% 42% at 50% 50%, rgba(250, 250, 246, 0.78), rgba(250, 250, 246, 0) 100%);
+    background: radial-gradient(ellipse 52% 42% at 50% 50%, rgba(var(--veil, 250, 250, 246), 0.78), rgba(var(--veil, 250, 250, 246), 0) 100%);
     pointer-events: none;
+  }
+
+  :global(html.dark) .final-cta__panel {
+    --veil: 14, 19, 28;
   }
 
   .final-cta__copy {
@@ -69,6 +81,18 @@ const { title, description } = Astro.props;
   /* The copy follows the painting in, a line at a time, as the hero's does. */
   :global(html[data-home-reveal]) .final-cta__copy > [data-revealed="in"] {
     animation-delay: calc(260ms + var(--reveal-delay, 0ms));
+  }
+
+  /* The slogan's two lines interlock as they do in the hero on phones; the pair stands centred. */
+  :global([data-script="alphabetic"]) .final-cta h2 {
+    width: fit-content;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .final-cta h2 > :global(.home-title-accent) {
+    margin-top: -0.53em;
+    margin-left: calc((var(--slogan-step) - 0.06) * 1em);
   }
 
   .final-cta .home-lead {
@@ -103,9 +127,19 @@ const { title, description } = Astro.props;
   }
 
   @media (max-width: 620px) {
+    .final-cta .final-cta__ground {
+      --drift: 48px;
+    }
+
     .final-cta__panel {
       min-height: 480px;
       padding-inline: var(--home-space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .final-cta .final-cta__ground {
+      --drift: 0px;
     }
   }
 </style>
@@ -121,6 +155,8 @@ const { title, description } = Astro.props;
       frame = 0;
       const { top, width, height } = panel.getBoundingClientRect();
       const screen = window.innerHeight;
+      if (top > screen || top + height < 0) return;
+
       // Starts as the panel comes up from the foot of the window, and is open once it stands around the middle.
       const raw = clamp((screen * 0.95 - top) / (screen * 0.4 + height / 2));
       const open = 1 - (1 - raw) ** 2;
@@ -138,6 +174,6 @@ const { title, description } = Astro.props;
 
     window.addEventListener("scroll", requestDraw, { passive: true });
     window.addEventListener("resize", requestDraw);
-    draw();
+    requestDraw();
   }
 </script>

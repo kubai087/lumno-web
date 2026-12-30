@@ -39,6 +39,8 @@ export interface BookmarkFocusResultTheme {
   tagBg: string;
   tagBorder: string;
   tagText: string;
+  /** Which of the dark palettes in hero-safari-demo.css the row takes. */
+  tint?: "grey" | "sky" | "blue";
 }
 
 export interface BookmarkFocusModel {
@@ -295,6 +297,7 @@ function OverlayResult({
       data-row-state={active ? 'active' : undefined}
       data-command-row={command ? 'true' : undefined}
       data-type={String(result.type || '')}
+      data-tint={active ? theme?.tint : undefined}
       style={style}
     >
       <div className="x-ov-suggestion-left" data-motion="true">

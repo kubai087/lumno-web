@@ -197,7 +197,7 @@ test("homepage navbar matches the content width and reveals after the hero intro
     /body\[data-home-intro="pending"\] \.top-nav \{\s*z-index: 0;\s*\}[\s\S]*?\[data-home-intro="complete"\]\) \.top-nav\[data-nav-surface="hero"\] \{[\s\S]*?animation: home-hero-enter 620ms [^;]*80ms backwards;/,
     "the navbar should stay under the immersive opening and enter during the settle transition",
   );
-  const pendingCopy = source.match(/body\[data-home-intro="pending"\] \.hero-copy > \* \{([^}]*)\}/);
+  const pendingCopy = source.match(/body\[data-home-intro="pending"\] \.hero-copy > :is\([^)]*\) \{([^}]*)\}/);
   assert.ok(pendingCopy, "the hero copy should have a pending state");
   assert.doesNotMatch(pendingCopy[1], /visibility|opacity:/, "the copy should be painted under the artwork before the reveal starts");
   assert.match(
@@ -266,7 +266,7 @@ test("homepage navbar animates in the community action and opens the community p
   );
   assert.match(
     source,
-    /\.top-nav-more-menu\s*\{[\s\S]*?display:\s*none;[\s\S]*?@media \(max-width:\s*760px\)[\s\S]*?\.top-nav-ghost-links\s*\{[\s\S]*?display:\s*none;[\s\S]*?\.top-nav-more-menu\s*\{[\s\S]*?display:\s*block;/,
+    /\.top-nav-more-menu\s*\{[\s\S]*?display:\s*none;[\s\S]*?@media \(max-width:\s*760px\)[\s\S]*?\.top-nav-ghost-links,\s*\.top-nav-theme\s*\{[\s\S]*?display:\s*none;[\s\S]*?\.top-nav-more-menu\s*\{[\s\S]*?display:\s*block;/,
     "mobile should replace the centered links with the overflow menu",
   );
   assert.match(
@@ -283,7 +283,7 @@ test("homepage navbar animates in the community action and opens the community p
   assert.doesNotMatch(source, /\.top-nav-more-dropdown[^{]*\{[^}]*backdrop-filter:/);
   assert.match(
     source,
-    /@media \(min-width:\s*761px\) and \(max-width:\s*960px\)[\s\S]*?body\.has-nav-install \.top-nav-ghost-links\s*\{[\s\S]*?display:\s*none;[\s\S]*?body\.has-nav-install \.top-nav-more-menu\s*\{[\s\S]*?display:\s*block;/,
+    /@media \(min-width:\s*761px\) and \(max-width:\s*1040px\)[\s\S]*?body\.has-nav-install \.top-nav-ghost-links\s*\{[\s\S]*?display:\s*none;[\s\S]*?body\.has-nav-install \.top-nav-more-menu\s*\{[\s\S]*?display:\s*block;/,
     "the primary install state should collapse the centered links before they overlap the right actions",
   );
   assert.match(
@@ -371,8 +371,8 @@ test("mobile release banner cannot expand wider than the viewport", () => {
 test("community entries lead Chinese readers to the WeChat group and everyone else to GitHub and X", () => {
   const panel = fs.readFileSync(path.join(workspaceRoot, "src/lib/community-panel.ts"), "utf8");
   const content = fs.readFileSync(path.join(workspaceRoot, "src/lib/home-content.ts"), "utf8");
-  // Chinese: the group QR, then the author's Xiaohongshu before X, then a quiet GitHub issue link.
-  assert.match(panel, /if \(community\.kind === "group"\)[\s\S]*?qr: \{\s*src: COMMUNITY_LINKS\.wechatQrImagePath,\s*alt: community\.qrAlt,\s*wechatHint: community\.qrWechatHint,\s*phoneHint: community\.qrPhoneHint,\s*\}[\s\S]*?icon: "xiaohongshu"[\s\S]*?icon: "x"[\s\S]*?note: \{ label: community\.issueNote, href: GITHUB_ISSUE_URL/);
+  // Chinese: the group QR, then a quiet GitHub issue link.
+  assert.match(panel, /if \(community\.kind === "group"\)[\s\S]*?qr: \{\s*src: COMMUNITY_LINKS\.wechatQrImagePath,\s*alt: community\.qrAlt,\s*wechatHint: community\.qrWechatHint,\s*phoneHint: community\.qrPhoneHint,\s*\}[\s\S]*?links: \[\],\s*note: \{ label: community\.issueNote, href: GITHUB_ISSUE_URL/);
   // Everyone else: GitHub, then X. No Discord on the site.
   assert.match(panel, /icon: "github"[\s\S]*?icon: "x"/);
   assert.equal((content.match(/kind: "group",/g) || []).length, 2, "zh-CN and zh-TW");

@@ -20,7 +20,7 @@ import privacySummaryPtBr from "../content/privacy-summary.pt-BR.md?raw";
 import privacySummaryRu from "../content/privacy-summary.ru.md?raw";
 import type { SupportedLocale } from "./locales";
 
-export const PRIVACY_LAST_UPDATED = "2026-12-29";
+export const PRIVACY_LAST_UPDATED = "2026-12-31";
 /** The extension version the policy text was checked against. */
 export const PRIVACY_POLICY_VERSION = "1.5.0";
 
@@ -64,7 +64,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
   "zh-CN": {
     pageTitle: "Lumno 隐私政策｜本地处理、浏览器同步与 WebDAV",
     pageDescription:
-      "Lumno 没有账号和服务器，标签页、书签和历史记录只在本机处理，不收集使用数据。隐私政策说明哪些请求会离开你的设备、浏览器同步与 WebDAV 同步的范围，以及你的权利。",
+      "Lumno 没有账号和服务器，标签页、书签和历史记录都在本机处理，使用数据也不收集。隐私政策说明哪些请求会离开你的设备、浏览器同步与 WebDAV 同步的范围，以及你的权利。",
     pageKeywords: ["Lumno 隐私政策", "Chrome 扩展隐私政策", "浏览器扩展隐私声明", "Lumno 隐私", "浏览器扩展隐私", "Chrome 扩展数据"],
     breadcrumbLabel: "隐私政策",
     title: "Lumno 隐私政策",
@@ -77,7 +77,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
   "zh-TW": {
     pageTitle: "Lumno 隱私權政策｜本機處理、瀏覽器同步與 WebDAV",
     pageDescription:
-      "Lumno 沒有帳號和伺服器，分頁、書籤和瀏覽紀錄只在本機處理，不收集使用資料。隱私權政策說明哪些請求會離開你的電腦、瀏覽器同步與 WebDAV 同步的範圍，以及你的權利。",
+      "Lumno 沒有帳號和伺服器，分頁、書籤和瀏覽紀錄都在本機處理，使用資料也不收集。隱私權政策說明哪些請求會離開你的電腦、瀏覽器同步與 WebDAV 同步的範圍，以及你的權利。",
     pageKeywords: ["Lumno 隱私權政策", "Chrome 擴充功能隱私權政策", "瀏覽器擴充功能隱私權聲明", "Lumno 隱私", "瀏覽器擴充功能隱私", "Chrome 擴充功能資料"],
     breadcrumbLabel: "隱私權政策",
     title: "Lumno 隱私權政策",

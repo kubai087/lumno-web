@@ -1,0 +1,88 @@
+---
+import { VIDEO_TINTS } from "./page-tints";
+import "./site-pages.css";
+
+/*
+ * A site's page as a tab's thumbnail shows it: a 16:9 window with only the few
+ * blocks that tell the site apart, clear of the thumbnail's round corners.
+ */
+interface Props {
+  page: "github" | "youtube" | "figma";
+}
+
+const { page } = Astro.props;
+
+const FILES = [52, 78, 40, 64];
+
+const VIDEOS = VIDEO_TINTS.map((tint, index) => ({
+  tint,
+  x: 24 + (index % 2) * 142,
+  y: 44 + Math.floor(index / 2) * 96,
+}));
+---
+
+<svg class="page-thumb" data-site={page} viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+  {page === "github" && (
+    <>
+      <rect width="320" height="180" style="fill: var(--site-page)" />
+      {/* The repository's name, and its files under the button the page is known by. */}
+      <rect width="320" height="34" style="fill: var(--site-head)" />
+      <path d="M0 34.5H320" style="stroke: var(--site-line)" />
+      <circle cx="34" cy="17" r="8" style="fill: var(--site-mark)" />
+      <rect x="50" y="13.5" width="66" height="7" rx="3.5" style="fill: var(--site-name)" />
+      <rect x="248" y="46" width="48" height="16" rx="5" style="fill: var(--site-action)" />
+      <path d="M24.5 180V79a7 7 0 0 1 7-7H288.500a7 7 0 0 1 7 7V180" fill="none" style="stroke: var(--site-line)" />
+      {FILES.map((width, index) => (
+        <g transform={`translate(0 ${72 + index * 28})`}>
+          <path d="M38 8h6l2.5 2.500h8v10H38Z" style="fill: var(--site-folder)" />
+          <rect x="66" y="10.5" width={width} height="7" rx="3.5" style="fill: var(--site-text)" />
+          <path d="M25 28H295" style="stroke: var(--site-row-line)" />
+        </g>
+      ))}
+    </>
+  )}
+
+  {page === "youtube" && (
+    <>
+      <rect width="320" height="180" style="fill: var(--site-page)" />
+      {/* The logo, the search field and the videos. */}
+      <rect x="26" y="12" width="25" height="18" rx="5.5" fill="#f00" />
+      <path d="M35.5 16.500V25.500L43.5 21Z" fill="#fff" />
+      <rect x="95" y="12.5" width="130" height="17" rx="8.5" style="fill: var(--site-field)" />
+      {VIDEOS.map(({ tint, x, y }, index) => (
+        <>
+          <rect x={x} y={y} width="130" height="73" rx="8" style={`--tint: ${tint}; fill: color-mix(in srgb, var(--tint) var(--site-video-strength), var(--site-page))`} />
+          <rect x={x} y={y + 80} width={index % 2 ? 72 : 92} height="7" rx="3.5" style="fill: var(--site-text)" />
+        </>
+      ))}
+    </>
+  )}
+
+  {page === "figma" && (
+    <>
+      <rect width="320" height="180" style="fill: var(--site-page)" />
+      {/* The layers, and the frame picked on the canvas. */}
+      <rect width="84" height="180" style="fill: var(--site-side)" />
+      <path d="M84.5 0V180" style="stroke: var(--site-line)" />
+      <rect y="62" width="84" height="24" style="fill: var(--site-picked)" />
+      {[[24, 40], [24, 34], [34, 36], [34, 28]].map(([x, width], index) => (
+        <rect x={x} y={46.5 + index * 24} width={width} height="7" rx="3.5" style={`fill: ${index === 1 ? "#0d99ff" : "var(--site-text)"}`} />
+      ))}
+      <rect x="122" y="42" width="160" height="96" fill="#fff" />
+      <rect x="146" y="64" width="52" height="52" rx="12" fill="#d9c8fb" />
+      <circle cx="232" cy="90" r="26" fill="#ffc9b8" />
+      <rect x="122" y="42" width="160" height="96" fill="none" stroke="#0d99ff" stroke-width="2.5" />
+      {[[122, 42], [282, 42], [122, 138], [282, 138]].map(([x, y]) => (
+        <rect x={x - 4} y={y - 4} width="8" height="8" fill="#fff" stroke="#0d99ff" stroke-width="2" />
+      ))}
+    </>
+  )}
+</svg>
+
+<style>
+  .page-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

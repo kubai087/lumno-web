@@ -1,9 +1,11 @@
 ---
 import bannerPlaceholder from "../../assets/release-banner-placeholder.jpg?inline";
+import ThemeInit from "../../components/ThemeInit.astro";
 import SeoHead from "../../components/SeoHead.astro";
 import PageFooter from "../../components/site/PageFooter.astro";
 import SiteHeader from "../../components/site/SiteHeader.astro";
 import LanguageHint from "../../components/LanguageHint.astro";
+import { renderReleaseNote } from "../../lib/release-note-html";
 import "../../styles/globals.css";
 import "../../styles/kubai-icons.css";
 import "../../styles/home.css";
@@ -34,6 +36,7 @@ import {
   type SupportedLocale,
 } from "../../lib/locales";
 import { getHomeContent } from "../../lib/home-content";
+import { typesetHtml } from "../../lib/typeset-html";
 import { CHROME_STORE_URL, EDGE_STORE_URL, FIREFOX_STORE_URL, GITHUB_URL } from "../../lib/site-links";
 
 interface Props {
@@ -356,10 +359,6 @@ const structuredData = [
   }),
 ];
 
-function renderMdInline(markdown: string): string {
-  return marked.parseInline(markdown || "", { async: false });
-}
-
 function renderMdBlock(markdown: string): string {
   return marked.parse(markdown || "", { async: false });
 }
@@ -400,6 +399,7 @@ const STORE_CHIPS = [
 <html lang={uiLocale}>
   <head>
     <meta charset="UTF-8" />
+    <ThemeInit />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <LocaleNormalizer />
     {
@@ -453,20 +453,22 @@ const STORE_CHIPS = [
       :root {
         --text: var(--text-main);
         --muted: var(--ui-500);
-        --border-soft: var(--ui-300);
-        --card: var(--bg);
         --chip-bg: var(--ui-50);
-        --chip-text: var(--ui-600);
-        --published-line: #a3e5c8;
         --published-bg: #ecfdf3;
         --published-text: #027a48;
-        --reviewing-line: #ffd19a;
         --reviewing-bg: #fff8eb;
         --reviewing-text: #b54708;
         /* The shared top bar: a 58px pill, 6px from the top. */
         --release-header-offset: calc(64px + var(--top-nav-safe-shift));
         --safe-area-bottom: 0px;
         --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      :root.dark {
+        --published-bg: #16281f;
+        --published-text: #7fd3ab;
+        --reviewing-bg: #2b2114;
+        --reviewing-text: #f0b970;
       }
 
       * {
@@ -628,6 +630,15 @@ const STORE_CHIPS = [
         gap: 24px;
       }
 
+      /* The same meadow at night, from the extension's settings page. It fades out along its edges, so it needs no frame. */
+      .dark .top-banner {
+        background: url("/assets/release-banner-dark.webp") center / cover no-repeat !important;
+      }
+
+      .dark .top-banner img {
+        display: none;
+      }
+
       .entry-wrap {
         display: flex;
         flex-direction: column;
@@ -644,49 +655,42 @@ const STORE_CHIPS = [
 
       .entry-date {
         display: block;
-        margin: 0 0 12px;
-        color: var(--muted);
-        font-size: 14px;
-        font-weight: 500;
+        margin-top: 2px;
+        color: var(--text-sub);
+        font-size: 13px;
+        line-height: 20px;
       }
 
       .entry-version {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 40px;
-        height: 40px;
-        padding: 0 10px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--card);
         color: var(--text);
-        font-size: 13px;
+        font-size: 18px;
         font-weight: 600;
+        line-height: 36px;
+        font-variant-numeric: tabular-nums;
       }
 
       .entry-main {
         flex: 1;
         position: relative;
-        padding-bottom: 40px;
+        padding-bottom: 72px;
       }
 
       .entry-main::before {
         content: "";
         position: absolute;
         left: 0;
-        top: 9px;
+        top: 18px;
         width: 1px;
-        height: calc(100% - 9px);
-        background: var(--line);
+        height: 100%;
+        background: var(--line-strong);
       }
 
       .entry-dot {
         position: absolute;
-        left: -5px;
-        top: 8px;
-        width: 10px;
-        height: 10px;
+        left: -4px;
+        top: 14px;
+        width: 9px;
+        height: 9px;
         border-radius: 999px;
         --lumno-corner-shape: round;
         background: var(--ui-900);
@@ -698,9 +702,9 @@ const STORE_CHIPS = [
 
       .entry-title {
         margin: 0;
-        font-size: 30px;
-        line-height: 1.2;
-        letter-spacing: -0.02em;
+        font-size: 26px;
+        line-height: 36px;
+        letter-spacing: -0.015em;
         font-weight: 600;
         text-wrap: balance;
       }
@@ -720,9 +724,8 @@ const STORE_CHIPS = [
         padding: 0 10px;
         border-radius: 999px;
         --lumno-corner-shape: round;
-        border: 1px solid var(--line);
         background: var(--chip-bg);
-        color: var(--chip-text);
+        color: var(--text-sub);
         font-size: 12px;
         font-weight: 500;
       }
@@ -751,29 +754,26 @@ const STORE_CHIPS = [
       }
 
       .chip-github {
-        border-color: var(--ui-300);
-        background: var(--ui-50);
+        background: var(--ui-100);
         color: var(--ui-700);
       }
 
       .chip-store.is-published {
-        border-color: var(--published-line);
         background: var(--published-bg);
         color: var(--published-text);
       }
 
       .chip-store.is-reviewing {
-        border-color: var(--reviewing-line);
         background: var(--reviewing-bg);
         color: var(--reviewing-text);
         cursor: default;
       }
 
       .entry-summary {
-        margin-top: 16px;
-        color: var(--ui-700);
+        margin-top: 20px;
+        color: var(--text);
         line-height: 1.7;
-        font-size: 15px;
+        font-size: 16px;
         text-wrap: pretty;
       }
 
@@ -828,25 +828,20 @@ const STORE_CHIPS = [
       }
 
       .accordion-group {
-        margin-top: 14px;
+        margin-top: 32px;
         display: grid;
-        gap: 10px;
+        gap: 28px;
       }
 
-      .accordion {
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: var(--ui-surface);
-        overflow: hidden;
-      }
 
       .accordion > summary {
         cursor: pointer;
-        padding: 10px 12px;
-        font-size: 14px;
+        padding: 0 0 8px;
+        border-bottom: 1px solid var(--line-strong);
+        color: var(--text);
+        font-size: 17px;
         font-weight: 600;
-        color: var(--ui-800);
-        background: var(--ui-50);
+        line-height: 24px;
         list-style: none;
       }
 
@@ -857,7 +852,8 @@ const STORE_CHIPS = [
       .accordion > summary::after {
         content: "+";
         float: right;
-        color: var(--ui-500);
+        color: var(--text-sub);
+        font-weight: 400;
         transition: transform 220ms ease;
       }
 
@@ -875,16 +871,25 @@ const STORE_CHIPS = [
       .accordion-list {
         overflow: hidden;
         margin: 0;
-        padding: 10px 16px 14px 30px;
+        padding: 14px 0 0 18px;
         color: var(--ui-700);
-        font-size: 14px;
-        line-height: 1.65;
+        font-size: 15px;
+        line-height: 1.7;
         text-wrap: pretty;
         list-style: disc;
       }
 
       .accordion-list li + li {
-        margin-top: 8px;
+        margin-top: 10px;
+      }
+
+      .accordion-list li::marker {
+        color: var(--ui-500);
+      }
+
+      :global(.accordion-list strong) {
+        color: var(--text);
+        font-weight: 600;
       }
 
       :global(.accordion-list a) {
@@ -904,58 +909,39 @@ const STORE_CHIPS = [
         padding: 1px 5px;
       }
 
-      .entry-link {
-        margin-top: 12px;
+      :global(html.dark :is(.entry-summary, .accordion-list) :is(code, pre)) {
+        border-color: transparent;
       }
 
+      .entry-link {
+        margin-top: 24px;
+      }
+
+      /* The extension's link button: words and an arrow, no surface. */
       .entry-link-btn {
-        min-height: 36px;
-        padding: 9px 14px;
-        border-radius: 999px;
-        --lumno-corner-shape: round;
-        border: 1px solid var(--ui-300);
-        background: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-100) 100%);
-        box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.02), inset 0 -4px 3px rgba(var(--ui-gloss), 0.59);
-        color: var(--ui-600);
-        text-decoration: none;
-        font-size: 14px;
-        line-height: 1;
-        font-weight: 500;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        gap: 8px;
-        transition:
-          box-shadow 180ms ease,
-          border-color 180ms ease,
-          background 180ms ease;
+        gap: 4px;
+        min-height: 24px;
+        color: var(--text-sub);
+        font-size: 14px;
+        line-height: 1.2;
+        text-decoration: none;
+        transition: color 160ms ease;
       }
 
       .entry-link-btn i {
-        font-size: 14px;
+        font-size: 15px;
       }
 
-      @media (hover: hover) and (pointer: fine) {
+      @media (hover: hover) {
         .entry-link-btn:hover {
-          border-color: var(--ui-300);
-          background: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-200) 100%);
-          box-shadow:
-            0 14px 18px rgba(var(--ui-shade), 0.04),
-            0 2px 3px rgba(var(--ui-shade), 0.04),
-            inset 0 -4px 3px rgba(var(--ui-gloss), 0.65);
+          color: var(--text);
         }
       }
 
-      .entry-link-btn:active {
-        background: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-100) 100%);
-        box-shadow:
-          0 2px 5px rgba(var(--ui-shade), 0.06),
-          inset 0 -4px 3px rgba(var(--ui-gloss), 0.59);
-      }
-
-      .entry-link-btn:focus-visible {
-        outline: 2px solid rgba(var(--ui-tint), 0.35);
-        outline-offset: 2px;
+      .entry:last-child .entry-main::before {
+        height: calc(100% - 18px);
       }
 
       .empty .entry-main::before,
@@ -1002,8 +988,19 @@ const STORE_CHIPS = [
           display: none;
         }
 
+        .entry-side-sticky {
+          display: flex;
+          align-items: baseline;
+          gap: 10px;
+          padding-bottom: 0;
+        }
+
+        .entry-wrap {
+          gap: 4px;
+        }
+
         .entry-main {
-          padding-bottom: 34px;
+          padding-bottom: 56px;
         }
 
         .entry-content {
@@ -1011,7 +1008,8 @@ const STORE_CHIPS = [
         }
 
         .entry-title {
-          font-size: 25px;
+          font-size: 22px;
+          line-height: 1.3;
         }
       }
     </style>
@@ -1065,8 +1063,8 @@ const STORE_CHIPS = [
                   <div class="entry-wrap">
                     <aside class="entry-side">
                       <div class="entry-side-sticky">
-                        <time class="entry-date" datetime={item.date || undefined}>{formatDate(item.date, uiLocale)}</time>
                         <div class="entry-version">{item.tag}</div>
+                        <time class="entry-date" datetime={item.date || undefined}>{formatDate(item.date, uiLocale)}</time>
                       </div>
                     </aside>
 
@@ -1114,7 +1112,7 @@ const STORE_CHIPS = [
                         </div>
 
                         <div class="entry-localized" data-release-locale={releaseContentLocale}>
-                          {localeContent.summary && <div class="entry-summary" set:html={renderMdBlock(localeContent.summary)}></div>}
+                          {localeContent.summary && <div class="entry-summary" set:html={typesetHtml(renderMdBlock(localeContent.summary), releaseContentLocale)}></div>}
 
                           {(localeContent.features.length > 0 || localeContent.bugFixes.length > 0) && (
                             <div class="accordion-group">
@@ -1124,7 +1122,7 @@ const STORE_CHIPS = [
                                   <div class="accordion-panel">
                                     <ul class="accordion-list">
                                       {localeContent.features.map((feature) => (
-                                        <li set:html={renderMdInline(feature)}></li>
+                                        <li set:html={typesetHtml(renderReleaseNote(feature), releaseContentLocale)}></li>
                                       ))}
                                     </ul>
                                   </div>
@@ -1137,7 +1135,7 @@ const STORE_CHIPS = [
                                   <div class="accordion-panel">
                                     <ul class="accordion-list">
                                       {localeContent.bugFixes.map((fix) => (
-                                        <li set:html={renderMdInline(fix)}></li>
+                                        <li set:html={typesetHtml(renderReleaseNote(fix), releaseContentLocale)}></li>
                                       ))}
                                     </ul>
                                   </div>
@@ -1384,6 +1382,8 @@ const STORE_CHIPS = [
               const startHeight = panel.scrollHeight;
               panel.style.height = `${startHeight}px`;
               panel.style.opacity = "1";
+              // Reading the layout settles this height, so there is something to animate from.
+              void panel.offsetHeight;
 
               requestAnimationFrame(() => {
                 panel.style.height = "0px";

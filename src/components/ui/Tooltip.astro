@@ -1,0 +1,14 @@
+---
+import "./tooltip.css";
+
+/** A name over its parent, which is positioned and shows it (tooltip.css). */
+interface Props {
+  text: string;
+  /** Leave out what the parent already says to screen readers. */
+  hidden?: boolean;
+}
+
+const { text, hidden = false } = Astro.props;
+---
+
+<span class="lumno-tooltip" aria-hidden={hidden ? "true" : undefined}>{text}<span class="lumno-tooltip__arrow" aria-hidden="true"></span></span>

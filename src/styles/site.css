@@ -1,6 +1,6 @@
 /*
  * Site shell shared by every page built on the homepage design: the type,
- * colours and page background the homepage sections assume, plus focus and
+ * colours and page background the homepage sections assume, plus
  * reduced-motion defaults. Section primitives live in home.css.
  */
 
@@ -73,6 +73,11 @@
   --green-ink: #4d6653;
 }
 
+:root.dark {
+  --green-soft: #22301f;
+  --green-ink: #a9c6ae;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -112,11 +117,6 @@ a {
 
 a {
   color: inherit;
-}
-
-:focus-visible {
-  outline: 3px solid rgba(75, 167, 221, 0.38);
-  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -77,3 +77,55 @@ test("an entrance restyles the elements that move, not everything inside them", 
   assert.match(styles, /@property --reveal-delay\s*\{[^}]*inherits: false;/);
   assert.doesNotMatch(styles, /\[data-reveal="row"\]\[data-revealed="in"\] > (\*|:)/);
 });
+
+test("pictures behind the cards drift by scroll position alone, and only near the screen", () => {
+  const drift = read("src/scripts/picture-drift.ts");
+  assert.match(drift, /prefers-reduced-motion: reduce/);
+  assert.match(drift, /new IntersectionObserver/);
+  assert.match(drift, /Math\.round\(drift \* dpr\) \/ dpr/);
+  assert.match(read("src/pages/index.astro"), /import "\.\.\/scripts\/picture-drift";/);
+  for (const file of ["Painting.astro", "AiIntentDemo.tsx", "sections/FinalCta.astro"]) {
+    assert.match(read(`src/components/home/${file}`), /data-picture-drift/, file);
+  }
+});
+
+test("the card deck follows the scroll and leaves the row to low windows and reduced motion", () => {
+  const deck = read("src/scripts/card-deck.ts");
+  assert.match(deck, /max-width: 700px\) and \(min-height: 620px\) and \(prefers-reduced-motion: no-preference/);
+  // The scroll is the visitor's: read, never held or redirected.
+  assert.doesNotMatch(deck, /preventDefault|"wheel"|"touchmove"|setTimeout|setInterval/);
+  // Without the script the cards still slide in one row.
+  assert.match(read("src/components/home/UtilityCells.astro"), /@media \(max-width: 700px\) \{\s*\.utilities__grid \{\s*display: flex;/);
+  // One scroll-dealt set of cards on the page.
+  const sections = ["CommandBarSection", "PageToolsSection", "OpenSourceSection", "ArcSection", "FaqSection"];
+  assert.equal(sections.filter((name) => read(`src/components/home/sections/${name}.astro`).includes("data-card-deck")).length, 1);
+});
+
+test("the slogan interlocks the same way in the hero and on the closing panel", () => {
+  assert.match(read("src/styles/home.css"), /--slogan-step: 0\.14;/);
+  assert.match(read("src/pages/index.astro"), /margin-left: calc\(\(var\(--slogan-step\) - 0\.04\) \* 1em\)/);
+  assert.match(read("src/components/home/sections/FinalCta.astro"), /margin-left: calc\(\(var\(--slogan-step\) - 0\.06\) \* 1em\)/);
+});
+
+test("phones fold part of the FAQ again when a wide window narrows", () => {
+  const faq = read("src/components/home/sections/FaqSection.astro");
+  assert.match(faq, /items\.length \* 0\.3/);
+  assert.match(faq, /phone\.addEventListener\("change", fold\)/);
+});
+
+test("phones draw every illustration at one scale", () => {
+  assert.match(read("src/styles/home.css"), /@media \(max-width: 760px\)[\s\S]*?\.home-art \{\s*--art-scale: var\(--home-ui-scale\);/);
+  for (const file of ["UtilityArt.astro", "new-tab-mock.css", "open-source-art.css", "newtab/NewTabFeatureCard.astro", "sections/CommandBarSection.astro"]) {
+    const source = read(`src/components/home/${file}`);
+    const phones = source.slice(source.search(/@media \(max-width: (?:620|700|760)px\)/) >>> 0);
+    assert.doesNotMatch(phones, /--art-(?:min|scale):/, file);
+  }
+  assert.match(read("src/components/home/ai-intent-demo.css"), /zoom: var\(--home-ui-scale\);/);
+});
+
+test("keyboard focus is a fill set in one place, never an outline", () => {
+  assert.match(read("src/styles/globals.css"), /:focus-visible \{\s*outline: none;/);
+  for (const file of ["src/styles/site.css", "src/styles/home.css", "src/styles/guides.css", "src/components/extension-settings/settings-kit.css", "src/components/home/ReleasePopover.astro", "src/pages/index.astro", "src/pages/release/index.astro"]) {
+    assert.doesNotMatch(read(file), /focus-visible[^{}]*\{[^}]*outline: \d/, file);
+  }
+});

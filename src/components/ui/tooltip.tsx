@@ -47,6 +47,9 @@ function TooltipContent({
         {...props}
       >
         {children}
+        <TooltipPrimitive.Arrow asChild>
+          <span className="lumno-tooltip__arrow" />
+        </TooltipPrimitive.Arrow>
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   )

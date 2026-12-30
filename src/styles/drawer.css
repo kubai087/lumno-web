@@ -1,7 +1,9 @@
 /*
  * The site's one drawer, for everything that opens over a page: the community
  * panel, the release notes, the help center's lists and full-size pictures.
- * Phones get it from the bottom edge, wider screens from the right.
+ * Phones get it from the bottom edge, wider screens from the right, standing
+ * a little inside the window. The community panel is a small card and opens in
+ * the middle there (--center).
  *
  * It dresses both kinds of dialog the site uses: Radix's (ui/drawer.tsx) and
  * the native <dialog> (scripts/drawer.ts). Both mark themselves data-state="open"
@@ -10,9 +12,10 @@
  */
 .site-drawer {
   --drawer-pad: 24px;
-  --drawer-from: translateX(100%);
+  --drawer-gap: 12px;
+  --drawer-from: translateX(calc(100% + var(--drawer-gap)));
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: var(--drawer-gap) var(--drawer-gap) var(--drawer-gap) auto;
   z-index: 70;
   display: flex;
   flex-direction: column;
@@ -25,9 +28,9 @@
   padding: 0;
   overflow: visible;
   border: 0;
-  border-radius: 20px 0 0 20px;
+  border-radius: 20px;
   background: var(--ui-surface);
-  box-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.05), 0 16px 48px -12px rgba(var(--ui-shade), 0.22);
+  box-shadow: 0 0 0 1px rgba(var(--ui-tint), min(0.05, var(--line-max))), 0 16px 48px -12px rgba(var(--ui-shade), 0.22);
   color: var(--text-main);
 }
 
@@ -43,6 +46,18 @@ dialog.site-drawer:not([open]) {
 /* Full-size pictures: as wide as the screen allows. */
 .site-drawer--wide {
   width: min(1200px, calc(100vw - 24px));
+}
+
+/* In the middle of the window, as tall as its content. */
+@media (min-width: 761px) {
+  .site-drawer--center {
+    --drawer-from: translateY(12px);
+    --drawer-from-opacity: 0;
+    inset: 0;
+    height: fit-content;
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+  }
 }
 
 .site-drawer__backdrop,
@@ -96,7 +111,7 @@ dialog.site-drawer:not([open]) {
   border-radius: 50%;
   --lumno-corner-shape: round;
   background: var(--ui-surface);
-  box-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.07), 0 1px 2px rgba(var(--ui-shade), 0.05);
+  box-shadow: 0 0 0 1px rgba(var(--ui-tint), min(0.07, var(--ring-max))), 0 1px 2px rgba(var(--ui-shade), 0.05);
   color: var(--ui-800);
   cursor: pointer;
   transition: background-color 160ms ease;
@@ -130,7 +145,7 @@ dialog.site-drawer:not([open]) {
   height: auto;
   max-height: 100%;
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.08);
+  box-shadow: 0 0 0 1px rgba(var(--ui-tint), min(0.08, var(--ring-max)));
 }
 
 .site-drawer[data-state="open"] {
@@ -153,12 +168,14 @@ dialog.site-drawer:not([open]) {
 
 @keyframes site-drawer-in {
   from {
+    opacity: var(--drawer-from-opacity, 1);
     transform: var(--drawer-from);
   }
 }
 
 @keyframes site-drawer-out {
   to {
+    opacity: var(--drawer-from-opacity, 1);
     transform: var(--drawer-from);
   }
 }
@@ -207,6 +224,7 @@ html[data-drawer-open]:root body {
     height: 4px;
     margin-left: -18px;
     border-radius: 999px;
+    --lumno-corner-shape: round;
     background: rgba(var(--ui-tint), 0.16);
     content: "";
   }

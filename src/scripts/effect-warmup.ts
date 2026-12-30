@@ -152,7 +152,6 @@ const SAMPLES: Array<() => HTMLElement | null> = [
   () => copyStyle(".nts-menu"),
   () => copyStyle(".nts-card"),
   blendedIcon,
-  () => copyStyle(".ua-lp__panel"),
   risingButton,
 ];
 

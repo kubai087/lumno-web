@@ -1,11 +1,13 @@
 ---
 import "../styles/globals.css";
+import Analytics from "../components/Analytics.astro";
+import ThemeInit from "../components/ThemeInit.astro";
 import "../styles/kubai-icons.css";
 import logoIconSvg from "../assets/onboarding/logo.svg?raw";
 
 /*
- * A single card over the painting, under the logo, with no header, footer,
- * analytics or SEO tags. The 404 page uses it.
+ * A single card over the painting, under the logo, with no header, footer or
+ * SEO tags. The 404 page uses it.
  */
 interface Props {
   title: string;
@@ -19,20 +21,20 @@ const { title, description } = Astro.props;
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <ThemeInit />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="referrer" content="strict-origin" />
-    <meta name="theme-color" content="#f8faf8" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" as="image" href="/assets/settings-bg-light-monet-newtab.webp" type="image/webp" />
     <link rel="stylesheet" href="/assets/remixicon.css" />
     <link rel="stylesheet" href="/assets/fonts/open-sans/open-sans.css" />
     <link rel="stylesheet" href="/continuous-corners.css" />
+    <Analytics />
   </head>
   <body class="plain-page">
     <main class="plain-layout">
@@ -51,8 +53,6 @@ const { title, description } = Astro.props;
     --plain-muted: var(--muted-foreground);
     --plain-soft: var(--ui-500);
     --plain-line: var(--border);
-    --plain-green: #4f735c;
-    --plain-green-strong: var(--primary);
     font-family: "Open Sans", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
   }
 
@@ -71,6 +71,11 @@ const { title, description } = Astro.props;
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+  }
+
+  html.dark body.plain-page {
+    background-color: #121213;
+    background-image: url("/assets/settings-bg-dark-monet-newtab.webp");
   }
 
   .plain-page a { -webkit-tap-highlight-color: transparent; }
@@ -102,18 +107,19 @@ const { title, description } = Astro.props;
   .plain-brand-mark { width: 50px; height: 55px; display: block; flex: 0 0 auto; }
   .plain-brand-mark svg { width: 100%; height: 100%; display: block; shape-rendering: geometricPrecision; }
   .plain-brand-wordmark { width: 132px; height: auto; }
+  html.dark .plain-brand-wordmark { filter: invert(1) hue-rotate(180deg); }
 
   .plain-content { width: 100%; }
 
   .plain-card {
     width: 100%;
     --card-spacing: clamp(28px, 3.4vw, 38px);
-    border: 1px solid rgba(var(--ui-gloss), 0.86);
+    border: 1px solid rgba(var(--ui-gloss), min(0.86, var(--ring-max)));
     border-radius: 28px;
     background:
       linear-gradient(155deg, rgba(var(--ui-surface-rgb), 0.96), rgba(var(--ui-surface-rgb), 0.73)),
       rgba(var(--ui-surface-rgb), 0.76);
-    box-shadow: 0 32px 80px rgba(43, 62, 50, 0.13), 0 3px 12px rgba(43, 62, 50, 0.07);
+    box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.04), 0 2px 8px -2px rgba(var(--ui-shade), 0.04), 0 14px 32px -16px rgba(var(--ui-shade), 0.14);
     -webkit-backdrop-filter: blur(24px) saturate(1.08);
     backdrop-filter: blur(24px) saturate(1.08);
     animation: plain-card-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -121,31 +127,56 @@ const { title, description } = Astro.props;
 
   .plain-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
 
+  /* The site's two buttons (extension-settings), as plain links. */
   .plain-button {
-    min-height: 50px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 0 18px;
-    border: 1px solid transparent;
-    border-radius: 14px;
+    padding: 0 16px;
+    border-radius: 999px;
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    line-height: 1;
-    transition: opacity 160ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    line-height: 1.4;
+    text-align: center;
   }
 
-  .plain-button:active { opacity: 0.86; }
-  .plain-button:focus-visible {
-    outline: 3px solid rgba(58, 143, 199, 0.24);
-    outline-offset: 2px;
+  .plain-button-primary {
+    background: linear-gradient(180deg, var(--ui-primary-top) 0%, var(--ui-primary-bottom) 100%);
+    color: var(--ui-primary-text);
+    box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.2);
   }
 
-  .plain-button-primary { color: var(--primary-foreground); background: var(--plain-green-strong); box-shadow: 0 10px 24px rgba(63, 98, 77, 0.19); }
-  .plain-button-primary:hover { background: color-mix(in srgb, var(--plain-green-strong) 88%, var(--ui-900)); box-shadow: 0 13px 28px rgba(63, 98, 77, 0.24); }
-  .plain-button-secondary { color: var(--plain-green-strong); background: rgba(79, 115, 92, 0.1); border-color: rgba(79, 115, 92, 0.16); }
+  html.dark .plain-button-primary {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.32),
+      0 3px 6px -2px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 1px 3px rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .plain-button-secondary {
+    background: var(--control-face);
+    color: var(--control-text);
+    box-shadow: var(--control-shadow);
+  }
+
+  @media (hover: hover) {
+    .plain-button-primary:hover {
+      background: linear-gradient(180deg, var(--ui-primary-top-hover) 0%, var(--ui-primary-bottom-hover) 100%);
+    }
+
+    .plain-button-secondary:hover {
+      background: var(--ui-50);
+    }
+
+    html.dark .plain-button-secondary:hover {
+      background: var(--control-face-hover);
+      box-shadow: var(--control-shadow-hover);
+    }
+  }
 
   @keyframes plain-card-enter { from { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
 
@@ -158,7 +189,7 @@ const { title, description } = Astro.props;
     .plain-layout { width: min(100vw - 20px, 500px); padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: max(28px, env(safe-area-inset-bottom)); gap: 20px; }
     .plain-brand-mark { width: 42px; height: 46px; }
     .plain-brand-wordmark { width: 108px; }
-    .plain-card { --card-spacing: 22px; border-radius: 23px; }
+    .plain-card { --card-spacing: 22px; border-radius: 24px; }
     .plain-actions { grid-template-columns: 1fr; }
   }
 

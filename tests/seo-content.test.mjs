@@ -207,7 +207,7 @@ test("homepage intro never hides content without JavaScript", () => {
 test("homepage hero makes its own entrance when the intro doesn't play", () => {
   const source = readSource("src/pages/index.astro");
   assert.match(source, /if \(!playHomeIntro && !isSearchCrawler\) \{\s*document\.documentElement\.setAttribute\("data-home-enter", ""\)/);
-  assert.match(source, /@media \(prefers-reduced-motion: no-preference\) \{\s*html\[data-home-enter\] \.hero-copy > \* \{\s*animation: home-hero-enter/);
+  assert.match(source, /@media \(prefers-reduced-motion: no-preference\) \{\s*html\[data-home-enter\] \.hero-copy > :is\([^)]*\) \{\s*animation: home-hero-enter/);
 });
 
 test("deploy checkout keeps history for accurate sitemap lastmod", () => {

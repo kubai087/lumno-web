@@ -1,0 +1,12 @@
+---
+/* The new tab page's Lumno wordmark: the extension's file for each theme. The page's theme, or a [data-theme] around it, picks one. */
+interface Props {
+  width: number;
+  height: number;
+  class?: string;
+}
+
+const { width, height, class: className } = Astro.props;
+---
+
+<span class:list={["nts-wordmark", className]} style={`width: ${width}px; height: ${height}px`}></span>

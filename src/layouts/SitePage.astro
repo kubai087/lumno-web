@@ -1,5 +1,6 @@
 ---
 import LocaleNormalizer from "../components/LocaleNormalizer.astro";
+import ThemeInit from "../components/ThemeInit.astro";
 import SeoHead from "../components/SeoHead.astro";
 import PageFooter from "../components/site/PageFooter.astro";
 import SiteHeader from "../components/site/SiteHeader.astro";
@@ -64,6 +65,7 @@ import LanguageHint from "../components/LanguageHint.astro";
 <html lang={locale}>
   <head>
     <meta charset="UTF-8" />
+    <ThemeInit />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <LocaleNormalizer />
     {

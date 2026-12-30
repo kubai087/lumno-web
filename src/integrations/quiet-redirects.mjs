@@ -35,7 +35,7 @@ export function quietRedirectPage(target, canonical) {
 <link rel="canonical" href="${canonical}">
 <script>location.replace(${href} + location.search + location.hash);</script>
 <meta http-equiv="refresh" content="0;url=${target}">
-<style>html{background:#fff;color-scheme:light}</style>
+<style>html{color-scheme:light dark}</style>
 </head>
 <body><noscript><a href="${target}">${target}</a></noscript></body>
 </html>

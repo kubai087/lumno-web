@@ -22,24 +22,27 @@
   --nts-menu-quiet: #7a8491;
   --nts-menu-ink: #263140;
   --nts-tile-fill: initial;
+  --nts-wordmark: url("/assets/lumno-title-figma.svg");
   --nts-mono-invert: 0;
   --nts-mono-blend: multiply;
 }
 
+:root.dark,
 [data-theme="dark"] {
   --nts-head-ink: rgba(226, 232, 240, 0.9);
-  --nts-search-edge: rgba(255, 255, 255, 0.16);
+  --nts-search-edge: rgba(255, 255, 255, var(--line-max));
   --nts-search-fill: rgba(32, 33, 36, 0.78);
   --nts-search-quiet: #858b95;
   --nts-tooltip-fill: linear-gradient(180deg, #34363a 0%, #2a2b2e 100%);
   --nts-tooltip-ink: #d6dbe3;
   --nts-folder-edge: rgba(96, 165, 250, 0.34);
   --nts-folder-wash: rgba(83, 147, 255, 0.08);
-  --nts-peek-edge: rgba(255, 255, 255, 0.14);
+  --nts-peek-edge: rgba(255, 255, 255, var(--line-max));
   --nts-peek-fill: #323338;
   --nts-menu-quiet: #94a3b8;
   --nts-menu-ink: #d6dbe3;
   --nts-tile-fill: rgba(255, 255, 255, 0.09);
+  --nts-wordmark: url("/assets/lumno-title-dark.svg");
   --nts-mono-invert: 1;
   --nts-mono-blend: screen;
 }
@@ -296,6 +299,20 @@
   object-fit: cover;
 }
 
+/* Under a dark mark the tile keeps some of the tint, or the mark would sink into it. */
+html.dark .nts-shortcut[data-dark-mark] .nts-shortcut__icon {
+  background: color-mix(in srgb, rgb(var(--tint)) 26%, #26272a);
+}
+
+.nts-wordmark {
+  display: block;
+  background: var(--nts-wordmark) center / contain no-repeat;
+}
+
+.nts-fav[data-mono] svg {
+  filter: invert(var(--nts-mono-invert));
+}
+
 .nts-shortcut[data-mono] img {
   filter: invert(var(--nts-mono-invert));
 }
@@ -316,7 +333,7 @@
 .nts-tooltip {
   position: absolute;
   padding: 8px 12px;
-  border: 1px solid rgba(var(--ui-tint), 0.1);
+  border: 1px solid rgba(var(--ui-tint), min(0.1, var(--line-max)));
   border-radius: 10px;
   background: var(--nts-tooltip-fill);
   box-shadow:
@@ -340,7 +357,7 @@
   min-width: 0;
   height: 51px;
   padding: 13px 15px;
-  border: 1px solid rgba(var(--ui-tint), 0.08);
+  border: 1px solid rgba(var(--ui-tint), min(0.08, var(--line-max)));
   border-radius: 16px;
   background: rgba(var(--ui-surface-rgb), 0.72);
   box-shadow: 0 8px 20px rgba(var(--ui-shade), 0.08);
@@ -462,7 +479,7 @@
   width: max-content;
   min-width: 180px;
   padding: 6px;
-  border: 1px solid rgba(var(--ui-tint), 0.14);
+  border: 1px solid rgba(var(--ui-tint), min(0.14, var(--line-max)));
   border-radius: 12px;
   background: rgba(var(--ui-surface-rgb), 0.96);
   box-shadow:
@@ -547,7 +564,7 @@
   box-sizing: border-box;
   min-height: 30px;
   padding: 2px;
-  border: 1px solid rgba(var(--ui-tint), 0.08);
+  border: 1px solid rgba(var(--ui-tint), min(0.08, var(--line-max)));
   border-radius: 10px;
   background: rgba(var(--ui-tint), 0.04);
 }

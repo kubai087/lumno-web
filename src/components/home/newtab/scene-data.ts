@@ -8,21 +8,19 @@ const WALLPAPER_ROOT = "/assets/feature-newtab/wallpapers";
 export const wallpaper = (name: string) => `${WALLPAPER_ROOT}/${name}.webp`;
 export const wallpaperThumb = (name: string) => `${WALLPAPER_ROOT}/${name}-thumb.webp`;
 
-/** A painting behind a card, and the part of it to keep across (0 left, 1 right). */
-export type CardPainting = { name: string; x: number };
-
-/** Built-in light wallpapers the appearance panel clicks through. */
-export const PANEL_WALLPAPERS: CardPainting[] = [
-  { name: "impressionist-orchard-white", x: 1 },
-  { name: "pointillist-lakeside-white", x: 0 },
-  { name: "seurat-riverside-white", x: 0.12 },
+/** Built-in wallpapers the appearance panel clicks through, each with its night version. */
+export const PANEL_WALLPAPERS = [
+  ["monet-coastal-white", "dark-monet-coastal"],
+  ["pointillist-lakeside-white", "dark-pointillist-lakeside"],
+  ["seurat-riverside-white", "dark-seurat-riverside"],
 ];
 
 /** More built-ins under them in the panel. */
-export const MORE_WALLPAPERS = ["monet-coastal-white", "monet-lily-pond-white", "white-risograph-collage"];
-
-/** A built-in that ships as a day and night pair. */
-export const DAY_NIGHT = { light: "monet-lily-pond-white", dark: "dark-monet-lily-nocturne" };
+export const MORE_WALLPAPERS = [
+  ["monet-lily-pond-white", "dark-monet-lily-nocturne"],
+  ["white-risograph-collage", "dark-risograph-collage"],
+  ["impressionist-orchard-white", "dark-impressionist-orchard"],
+];
 
 export type Shortcut = {
   name: string;
@@ -31,6 +29,8 @@ export type Shortcut = {
   tint: string;
   /** Monochrome built-in icons the extension inverts in dark mode. */
   mono?: boolean;
+  /** A dark mark, whose tile keeps some of its tint in the dark theme. */
+  dark?: boolean;
   /** Bare glyph on the tile, without the favicon's own white rounded backing. */
   bare?: boolean;
 };
@@ -41,8 +41,8 @@ const SHORTCUT_ROOT = "/assets/feature-newtab/shortcuts";
 // ChatGPT stays fifth: it's the tile the pointer rests on (DockScene).
 export const SHORTCUTS: Shortcut[] = [
   { name: "YouTube", src: `${SHORTCUT_ROOT}/youtube.svg`, tint: "255, 216, 216", bare: true },
-  { name: "Dribbble", src: `${SHORTCUT_ROOT}/dribbble.svg`, tint: "251, 225, 235", bare: true },
-  { name: "Hugeicons", src: `${SHORTCUT_ROOT}/hugeicons.svg`, tint: "233, 246, 218", bare: true },
+  { name: "Dribbble", src: `${SHORTCUT_ROOT}/dribbble.svg`, tint: "254, 232, 248", bare: true },
+  { name: "Hugeicons", src: `${SHORTCUT_ROOT}/hugeicons.svg`, tint: "233, 246, 218", dark: true, bare: true },
   { name: "Twitch", src: `${SHORTCUT_ROOT}/twitch.svg`, tint: "236, 225, 255", bare: true },
   { name: "ChatGPT", src: `${SHORTCUT_ROOT}/chatgpt.svg`, tint: "212, 238, 232", mono: true, bare: true },
   { name: "Claude", src: `${SHORTCUT_ROOT}/claude.png`, tint: "249, 234, 229" },

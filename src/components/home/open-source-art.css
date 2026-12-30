@@ -102,6 +102,7 @@
   right: 0;
   height: 1.5px;
   border-radius: 1px;
+  --lumno-corner-shape: round;
   background: var(--ui-600);
   transform: scaleX(0);
   transform-origin: left center;
@@ -247,7 +248,7 @@
   align-items: center;
   height: 34px;
   padding: 0 12px;
-  border-bottom: 1px solid rgba(var(--home-edge), 0.08);
+  border-bottom: 1px solid rgba(var(--home-edge), min(0.08, var(--ring-max)));
   background: var(--ui-100);
 }
 

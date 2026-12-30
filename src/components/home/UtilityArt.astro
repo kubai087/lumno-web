@@ -1,13 +1,23 @@
 ---
-import type { HomeUtilityId } from "../../lib/home-content";
+import { HOME_CONTENT, type HomeUtilityId } from "../../lib/home-content";
+import type { SupportedLocale } from "../../lib/locales";
+import { SEARCH_PLACEHOLDERS } from "../../lib/search-placeholders";
 import SceneFavicon from "./newtab/SceneFavicon.astro";
-import { wallpaper, wallpaperThumb } from "./newtab/scene-data";
+import SceneFolderIcon from "./newtab/SceneFolderIcon.astro";
+import SceneSearch from "./newtab/SceneSearch.astro";
+import SceneWordmark from "./newtab/SceneWordmark.astro";
+import SceneShortcuts from "./newtab/SceneShortcuts.astro";
+import "./newtab/newtab-scene.css";
+import "./site-pages.css";
+import PageThumb from "./PageThumb.astro";
+import type { ToolArtId } from "./ToolArt.astro";
+import { VIDEO_TINTS } from "./page-tints";
 
 /*
- * Art for a utilities cell: the feature at work in one browser window or page
- * that stands on the card's foot. What the feature adds happens inside it or
- * against its edge. A scene is laid out 400px wide and scaled as one drawing
- * (.home-art).
+ * Art for a tab feature's cell: the feature at work in one browser window that
+ * stands on the card's foot. The window is about 675px wide, and tabs, command
+ * bar, switcher and pages keep their real sizes in it, so the four cards beside
+ * each other stand at one scale (.home-art).
  *
  * Each scene leads with what the reader does (a key, a click) and then shows
  * what comes of it. Every element's resting style is the last frame, so
@@ -15,8 +25,9 @@ import { wallpaper, wallpaperThumb } from "./newtab/scene-data";
  * holds a scene on its first frame ([data-armed]), then plays it ([data-played]).
  */
 interface Props {
-  id: HomeUtilityId;
+  id: Exclude<HomeUtilityId, ToolArtId>;
   words?: UtilityWords;
+  locale: SupportedLocale;
 }
 
 /** What the extension calls these, in the page's language. */
@@ -26,24 +37,33 @@ export interface UtilityWords {
   switchTo: string;
 }
 
-const { id, words } = Astro.props;
+const { id, words, locale } = Astro.props;
+const scene = HOME_CONTENT[locale].newTab.scene;
+const placeholders = SEARCH_PLACEHOLDERS[locale];
 
+/** Recent tabs; the accent is the site's, as the extension colours its picked card. */
 const SWITCHER_TABS = [
-  { icon: "github", name: "GitHub", host: "github.com", page: "repo" },
-  { icon: "youtube", name: "YouTube", host: "youtube.com", page: "video" },
-  { icon: "figma", name: "Figma", host: "figma.com", page: "canvas" },
-];
+  { icon: "github", name: "GitHub", host: "github.com", accent: "36, 41, 46" },
+  { icon: "youtube", name: "YouTube", host: "youtube.com", accent: "255, 0, 0" },
+  { icon: "figma", name: "Figma", host: "figma.com", accent: "162, 89, 255" },
+] as const;
+
+/** A picked row's ground and its tag's in each theme, as the extension's favicon theme makes them from the site's colour. */
+const NEUTRAL_ROW = "--row-day: rgb(236, 236, 237); --tag-day: rgb(229, 230, 231); --row-night: rgb(67, 68, 68); --tag-night: rgb(74, 75, 75)";
+const FIGMA_ROW = "--row-day: rgb(241, 233, 251); --tag-day: rgb(232, 219, 248); --row-night: rgb(69, 61, 79); --tag-night: rgb(76, 66, 90)";
+const YOUTUBE_ROW = "--row-day: rgb(249, 225, 225); --tag-day: rgb(244, 199, 199); --row-night: rgb(86, 49, 49); --tag-night: rgb(98, 52, 52)";
+
 /** Open tabs as the command bar lists them. */
 const OPEN_TABS = [
-  { icon: "github", title: "kubai087/lumno" },
-  { icon: "figma", title: "Homepage v3" },
-  { icon: "medium", title: "The shape of quiet interfaces" },
+  { icon: "github", title: "kubai087/lumno", look: NEUTRAL_ROW },
+  { icon: "figma", title: "Homepage v3", look: FIGMA_ROW },
+  { icon: "medium", title: "The shape of quiet interfaces", look: NEUTRAL_ROW },
 ];
-const PINNED = ["github", "figma", "youtube", "dribbble"];
 
-const picture = (name: string) => `--picture: url("${wallpaperThumb(name)}")`;
-/** The clipped chart: its last stretch is the part that keeps moving. */
-const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
+/** The files on the GitHub page: the width of each name. */
+const FILES = [52, 78, 40, 64, 48, 70];
+
+const PINNED = ["github", "figma", "youtube", "dribbble"];
 ---
 
 <div class:list={["util-art home-art", `util-art--${id}`]} aria-hidden="true">
@@ -57,16 +77,13 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
           ))}
         </div>
         <div class="ua-sw">
-          <span class="ua-sw__mark" />
-          {SWITCHER_TABS.map(({ icon, name, host, page }) => (
-            <span class="ua-sw__card">
-              <span class={`ua-sw__thumb ua-sw__thumb--${page}`}>
-                {page === "repo" && [44, 78, 60, 70].map((w) => <i style={`--w: ${w}%`} />)}
-                {page === "video" && ["monet-coastal-white", "monet-field-white", "seurat-riverside-white", "impressionist-orchard-white"].map((name) => <i style={picture(name)} />)}
-                {page === "canvas" && ["seurat-park-white", "monet-lily-pond-white"].map((name) => <i style={picture(name)} />)}
+          {SWITCHER_TABS.map(({ icon, name, host, accent }) => (
+            <span class="ua-sw__card" style={`--accent: ${accent}`}>
+              <span class="ua-sw__thumb"><PageThumb page={icon} /></span>
+              <span class="ua-sw__meta">
+                <span class="ua-sw__name"><SceneFavicon icon={icon} />{name}</span>
+                <span class="ua-sw__host">{host}</span>
               </span>
-              <span class="ua-sw__name"><SceneFavicon icon={icon} />{name}</span>
-              <span class="ua-sw__host">{host}</span>
             </span>
           ))}
         </div>
@@ -75,7 +92,7 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
 
     {id === "pinned" && (
       <div class="ua-window">
-        <div class="ua-tabs ua-tabs--tall">
+        <div class="ua-tabs">
           <span class="ua-lights"><i /><i /><i /></span>
           <span class="ua-pins">
             {PINNED.map((icon, i) => (
@@ -84,9 +101,16 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
           </span>
           <span class="ua-tab ua-tab--active ua-pins__new"><i class="ua-pins__mark" />Lumno</span>
         </div>
-        <div class="ua-newtab ua-newtab--wallpaper" style={`--picture: url("${wallpaper("monet-coastal-white")}")`}>
-          <span class="ua-newtab__clock">09:41</span>
-          <span class="ua-newtab__search"><i class="ri-search-line" /><i class="ri-settings-line" /></span>
+        {/* A plain new tab page: the bookmark bar docked to its top, the wordmark, the search box and the shortcuts. */}
+        <div class="ua-page">
+          <div class="ua-page__bar">
+            <div class="ua-page__folders">
+              {scene.folders.map((name) => <span class="ua-page__folder"><SceneFolderIcon />{name}</span>)}
+            </div>
+          </div>
+          <SceneWordmark class="ua-page__wordmark" width={112} height={27} />
+          <SceneSearch placeholder={scene.searchPlaceholder} />
+          <SceneShortcuts />
         </div>
       </div>
     )}
@@ -101,14 +125,20 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
         <div class="ua-bar">
           <span class="ua-bar__input">
             <i class="ri-search-line" />
-            <span class="ua-bar__scope">{words?.openTabs}</span>
-            <span class="ua-bar__caret" />
-          </span>
-          {OPEN_TABS.map(({ icon, title }, i) => (
-            <span class:list={["ua-bar__row", { "ua-bar__row--active": i === 1 }]} data-row={i}>
-              <SceneFavicon icon={icon} /><span class="ua-bar__title">{title}</span><span class="ua-bar__action">{words?.switchTo}</span>
+            {/* Before Tab, the empty field; after it, the scope's tag and its own hint. */}
+            <span class="ua-bar__field ua-bar__field--idle"><span class="ua-bar__caret" /><span class="ua-bar__hint">{placeholders.bar}</span></span>
+            <span class="ua-bar__field ua-bar__field--scoped">
+              <span class="ua-bar__scope"><i class="ri-window-line" /><b>{words?.openTabs}</b><i class="ri-arrow-down-s-line" /></span>
+              <span class="ua-bar__caret" /><span class="ua-bar__hint">{placeholders.scoped}</span>
             </span>
-          ))}
+          </span>
+          <span class="ua-bar__rows">
+            {OPEN_TABS.map(({ icon, title, look }, i) => (
+              <span class:list={["ua-bar__row", { "ua-bar__row--active": i === 1 }]} data-row={i} style={look}>
+                <SceneFavicon icon={icon} /><span class="ua-bar__title">{title}</span><span class="ua-bar__action">{words?.switchTo}</span>
+              </span>
+            ))}
+          </span>
         </div>
       </div>
     )}
@@ -121,117 +151,29 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
           <span class="ua-tab ua-tab--active ua-split__tab"><SceneFavicon icon="youtube" />YouTube</span>
         </div>
         <div class="ua-split__views">
-          <span class="ua-split__view ua-split__view--here"></span>
-          <span class="ua-split__view ua-split__view--beside">
-            {["monet-coastal-white", "impressionist-orchard-white", "seurat-riverside-white", "monet-lily-pond-white"].map((name) => <i style={picture(name)} />)}
+          <span class="ua-split__view ua-split__view--here" data-site="github">
+            <span class="ua-repo__head"><i /><b /></span>
+            <span class="ua-repo__button" />
+            <span class="ua-repo__files">
+              {FILES.map((w) => <span><svg viewBox="0 0 17 11" focusable="false"><path d="M0 0h6l2.5 2.5H17V11H0Z" /></svg><b style={`--w: ${w}px`} /></span>)}
+            </span>
+          </span>
+          <span class="ua-split__view ua-split__view--beside" data-site="youtube">
+            <span class="ua-videos__head"><SceneFavicon icon="youtube" /><b /></span>
+            <span class="ua-videos__grid">
+              {VIDEO_TINTS.map((tint) => <span><i style={`--tint: ${tint}`} /><b /></span>)}
+            </span>
           </span>
         </div>
         <div class="ua-bar ua-split__bar">
           <span class="ua-bar__input"><i class="ri-search-line" />youtube</span>
-          <span class="ua-bar__row ua-bar__row--active">
-            <SceneFavicon icon="youtube" /><span class="ua-bar__title">YouTube</span><span class="ua-bar__action">{words?.splitView}</span>
+          <span class="ua-bar__rows">
+            <span class="ua-bar__row ua-bar__row--active" style={YOUTUBE_ROW}>
+              <SceneFavicon icon="youtube" /><span class="ua-bar__title">YouTube</span><span class="ua-bar__action">{words?.splitView}</span>
+            </span>
           </span>
         </div>
       </div>
-    )}
-
-    {id === "clip" && (
-      <>
-        <div class="ua-window ua-clip__page">
-          <span class="ua-clip__site"><SceneFavicon icon="github" />GitHub</span>
-          <div class="ua-chart ua-clip__source">
-            <span class="ua-chart__value"><span class="ua-chart__reel"><b>1284</b><b>1302</b></span></span>
-            <svg viewBox="0 0 156 56">
-              <path class="ua-chart__line" d={CHART} />
-              <path class="ua-chart__line ua-chart__line--live" d="M132 23 L156 8" pathLength="1" />
-            </svg>
-            <span class="ua-clip__mark" />
-          </div>
-        </div>
-        <div class="ua-clip__window">
-          <span class="ua-clip__bar"><SceneFavicon icon="github" />github.com<i class="ri-close-line" /></span>
-          <div class="ua-chart">
-            <span class="ua-chart__value"><span class="ua-chart__reel"><b>1284</b><b>1302</b></span></span>
-            <svg viewBox="0 0 156 56">
-              <path class="ua-chart__line" d={CHART} />
-              <path class="ua-chart__line ua-chart__line--live" d="M132 23 L156 8" pathLength="1" />
-            </svg>
-          </div>
-        </div>
-      </>
-    )}
-
-    {id === "linkPreview" && (
-      <>
-        <div class="ua-window ua-lp__page">
-          <span class="ua-text">{[96, 62].map((w) => <i style={`--w: ${w}%`} />)}</span>
-          <span class="ua-lp__link"><SceneFavicon icon="medium" /><u>medium.com</u></span>
-          <span class="ua-text">{[90, 48].map((w) => <i style={`--w: ${w}%`} />)}</span>
-        </div>
-        <span class="ua-keys ua-lp__key"><kbd><span data-key-mac data-key-shift>⇧</span><span data-key-other>Shift</span></kbd></span>
-        <span class="ua-lp__scrim" />
-        <div class="ua-lp__panel">
-          <span class="ua-lp__site"><SceneFavicon icon="medium" />Medium</span>
-          <img class="ua-lp__picture" src={wallpaper("white-linocut-topographic")} width="1280" height="720" alt="" loading="lazy" decoding="async" />
-        </div>
-        <span class="ua-lp__controls">
-          <i class="ri-close-line" />
-          <i class="ri-external-link-line" />
-          <i class="ri-link" />
-        </span>
-      </>
-    )}
-
-    {id === "autoPip" && (
-      <>
-        <div class="ua-win">
-          <div class="ua-tabs">
-            <span class="ua-lights"><i /><i /><i /></span>
-            <span class="ua-tab ua-pip__from"><SceneFavicon icon="youtube" />YouTube</span>
-            <span class="ua-tab ua-pip__to"><i class="ua-pins__mark" />Lumno</span>
-          </div>
-          <div class="ua-newtab"><span class="ua-newtab__search"><i class="ri-search-line" /><i class="ri-settings-line" /></span></div>
-        </div>
-        <div class="ua-pip" style={`--picture: url("${wallpaper("white-3d-observatory")}")`}>
-          <span class="ua-pip__pause" />
-          <span class="ua-pip__track"><span class="ua-pip__played" /></span>
-        </div>
-      </>
-    )}
-
-    {id === "progress" && (
-      <div class="ua-newtab ua-newtab--cards">
-        <span class="ua-newtab__search"><i class="ri-search-line" /><i class="ri-settings-line" /></span>
-        <div class="ua-recent">
-          <div class="ua-card ua-card--watching">
-            <div class="ua-card__inner">
-              <span class="ua-card__name"><SceneFavicon icon="youtube" />YouTube</span>
-              <span class="ua-card__title">S2 E<span class="ua-card__window"><span class="ua-card__reel"><span>12</span><span>13</span></span></span></span>
-            </div>
-            <span class="ua-card__foot">
-              youtube.com
-              <i class="ri-radar-line" />
-              <i class="ri-pushpin-fill" />
-            </span>
-          </div>
-          <div class="ua-card">
-            <div class="ua-card__inner">
-              <span class="ua-card__name"><SceneFavicon icon="figma" />Figma</span>
-              <span class="ua-card__title">Design file</span>
-            </div>
-            <span class="ua-card__foot">figma.com</span>
-          </div>
-        </div>
-      </div>
-    )}
-
-    {(id === "clip" || id === "linkPreview" || id === "autoPip") && (
-      <svg class="ua-cursor" viewBox="0 0 48 58" focusable="false">
-        <g transform="rotate(-6 8.5 6.5)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8.5 6.5 L43.5 28.7 L29.3 33 L20.8 50 Z" fill="none" stroke="#fff" stroke-width="10" />
-          <path d="M8.5 6.5 L43.5 28.7 L29.3 33 L20.8 50 Z" fill="#303030" stroke="#303030" stroke-width="2" />
-        </g>
-      </svg>
     )}
   </div>
 </div>
@@ -241,26 +183,24 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
 
   .util-art {
     --ua-accent: var(--ui-accent);
+    /* The extension's own text colour on its tags. */
+    --ua-ink: #111827;
     --ua-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ua-float:
-      0 0 0 0.5px rgba(var(--ui-tint), 0.14),
+      0 0 0 0.5px rgba(var(--ui-tint), min(0.14, var(--line-max))),
       0 1px 2px rgba(var(--ui-shade), 0.08),
       0 8px 20px -6px rgba(var(--ui-shade), 0.2);
-    --ua-h: 224px;
-    --art-min: 400px;
-    --art-max: 1.2;
+    --ua-h: 326px;
+    --art-min: 560px;
+    --art-max: 0.9;
     position: relative;
     flex: none;
     height: calc(var(--ua-h) * var(--art-scale));
     pointer-events: none;
   }
 
-  /* Scenes that are one page from edge to edge: the frame is the window. */
-  .util-art:is(.util-art--clip, .util-art--linkPreview, .util-art--autoPip, .util-art--progress) {
-    overflow: hidden;
-    border-radius: calc(16px * var(--art-scale)) calc(16px * var(--art-scale)) 0 0;
-    background: var(--ui-surface);
-    box-shadow: var(--ua-float);
+  :global(html.dark) .util-art {
+    --ua-ink: #f3f4f6;
   }
 
   .util-art__stage {
@@ -280,11 +220,6 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
   /* ---------- Shared: the window ---------- */
 
   /* The whole frame is the window's inside. */
-  .ua-win {
-    position: absolute;
-    inset: 0;
-  }
-
   /* The window, as wide as the card's copy and running off its foot. */
   .ua-window {
     position: absolute;
@@ -295,44 +230,35 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     box-shadow: var(--ua-float);
   }
 
-  .ua-win > .ua-tabs,
+  /* On the dark card the window's fill is edge enough. */
+  :global(html.dark) .ua-window {
+    box-shadow: none;
+  }
+
   .ua-window > .ua-tabs {
     background: var(--ui-100);
   }
 
-  /* Copy on a page, as lines. */
-  .ua-text {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .ua-text i {
-    width: var(--w);
-    height: 5px;
-    border-radius: 3px;
-    background: var(--ui-200);
-  }
-
+  /* Chrome's tab strip on a Mac. */
   .ua-tabs {
     display: flex;
     align-items: center;
     gap: 4px;
     box-sizing: border-box;
-    height: 40px;
-    padding: 0 8px 0 14px;
+    height: 42px;
+    padding: 0 8px 0 16px;
     background: rgba(var(--ui-surface-rgb), 0.56);
   }
 
   .ua-lights {
     display: flex;
-    gap: 6px;
-    margin-right: 10px;
+    gap: 8px;
+    margin-right: 12px;
   }
 
   .ua-lights i {
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     --lumno-corner-shape: round;
     background: rgba(var(--ui-tint), 0.16);
@@ -341,11 +267,11 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
   .ua-tab {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     box-sizing: border-box;
-    height: 28px;
-    padding: 0 11px;
-    border-radius: 9px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 10px;
     color: var(--ui-500);
     font-size: 12px;
     white-space: nowrap;
@@ -360,8 +286,8 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
   .util-art :global(.nts-fav) {
     display: block;
     flex: none;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     padding: 0;
     border-radius: 0;
     background: none;
@@ -373,243 +299,193 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     height: 100%;
   }
 
-  .ua-keys {
-    display: inline-flex;
-    gap: 4px;
-  }
-
-  .ua-keys kbd {
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    min-width: 26px;
-    height: 26px;
-    padding: 0 7px;
-    border-radius: 8px;
-    background: var(--ui-surface);
-    box-shadow:
-      0 0 0 1px rgba(var(--ui-tint), 0.09),
-      0 1.5px 0 rgba(var(--ui-shade), 0.09);
-    color: var(--ui-600);
-    font-family: var(--home-key-face);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
-  }
-
-  .ua-cursor {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 5;
-    width: 22px;
-    height: 26px;
-    margin: -3px 0 0 -4px;
-    overflow: visible;
-    filter: drop-shadow(0 2px 3px rgba(var(--ui-shade), 0.2));
-  }
-
   /* ---------- Shared: the new tab ---------- */
 
-  .ua-newtab {
+  /* A plain new tab page at the extension's own sizes. */
+  .ua-page {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
-
-  /* The page under the strip, down to the card's foot. */
-  .ua-newtab--wallpaper {
-    height: 100%;
-    background: var(--picture) 100% 100% / cover no-repeat;
-  }
-
-  .ua-newtab__clock {
-    margin-top: 34px;
-    color: var(--clock-ink);
-    font-family: "Open Sans Clock", "Open Sans", sans-serif;
-    font-size: 46px;
-    font-weight: 320;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.055em;
-    line-height: 0.86;
-  }
-
-  .ua-newtab__search {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     box-sizing: border-box;
-    width: 70%;
-    height: 34px;
-    margin-top: 24px;
-    padding: 0 13px;
-    border: 1px solid rgba(var(--ui-tint), 0.12);
-    border-radius: 17px;
-    background: rgba(var(--ui-surface-rgb), 0.92);
-    color: var(--ui-400);
-    font-size: 14px;
+    padding: 74px 48px 0;
+    background: var(--ui-surface);
+  }
+
+  /* bookmarks-topbar.css, docked layout: 36px, 28px items. */
+  .ua-page__bar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 4px;
+    border-bottom: 1px solid rgba(var(--ui-tint), 0.065);
+    background: linear-gradient(180deg, rgba(var(--ui-surface-rgb), 0.72), rgba(var(--ua-bar-foot, 248, 250, 252), 0.62));
+    box-shadow: 0 10px 24px -20px rgba(var(--ui-shade), 0.42);
+  }
+
+  :global(html.dark) .ua-page__bar {
+    --ua-bar-foot: 36, 36, 37;
+  }
+
+  /* More folders than fit fade out at the bar's end. */
+  .ua-page__folders {
+    display: flex;
+    gap: 2px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+  }
+
+  .ua-page__folder {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    box-sizing: border-box;
+    height: 28px;
+    padding: 4px 8px;
+    color: var(--ui-900);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .ua-page__folder :global(.nts-folder) {
+    width: 21px;
+    height: 21px;
+    transform: translateY(1px);
+  }
+
+  .ua-page :global(.ua-page__wordmark) {
+    margin-bottom: 26px;
+  }
+
+  .ua-page :global(.nts-search) {
+    width: 100%;
+    margin-bottom: 12px;
   }
 
   /* ---------- Tab switcher: ⌥ Q brings up the recent tabs, Q steps through them ---------- */
 
-  /* The extension's panel at its own proportions: concentric corners, 16:9 thumbnails. */
+  /*
+   * The extension's panel at its own sizes: 6px round the cards and between them, concentric corners, 16:9 thumbnails.
+   */
   .ua-sw {
     position: absolute;
-    top: 66px;
+    top: 108px;
     left: 50%;
     display: flex;
-    gap: 5px;
-    padding: 5px;
-    border-radius: 20px;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 22px;
     background: linear-gradient(180deg, var(--ui-surface), var(--ui-50));
     box-shadow:
-      0 0 0 0.5px rgba(var(--ui-tint), 0.14),
+      0 0 0 0.5px rgba(var(--ui-tint), min(0.14, var(--line-max))),
       0 1px 2px rgba(var(--ui-shade), 0.08),
-      0 6px 16px -4px rgba(var(--ui-shade), 0.18);
+      0 10px 24px -6px rgba(var(--ui-shade), 0.18);
     translate: -50% 0;
-  }
-
-  .ua-sw__mark {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    box-sizing: border-box;
-    width: 114px;
-    height: calc(100% - 10px);
-    border: 1px solid color-mix(in srgb, var(--ui-accent) 32%, rgba(var(--ui-tint), 0.08));
-    border-radius: 15px;
-    background: var(--ui-accent-soft);
-    transform: translateX(238px);
   }
 
   .ua-sw__card {
     position: relative;
     display: flex;
     flex-direction: column;
+    gap: 6px;
     box-sizing: border-box;
-    width: 114px;
-    padding: 5px 5px 8px;
+    width: 164px;
+    padding: 5px;
+  }
+
+  /* The picked card; the one before it has been passed. */
+  .ua-sw__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, rgb(var(--accent)) 32%, rgba(var(--ui-tint), 0.08));
+    border-radius: 16px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, rgb(var(--accent)) 16%, rgba(var(--ui-surface-rgb), 0.88)),
+      color-mix(in srgb, rgb(var(--accent)) 8%, rgba(var(--ui-surface-rgb), 0.78))
+    );
+    opacity: 0;
+  }
+
+  .ua-sw__card:last-child::before {
+    opacity: 1;
   }
 
   .ua-sw__thumb {
     position: relative;
     display: block;
-    height: 58px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 10px;
-    background: var(--ui-surface);
-    box-shadow: inset 0 0 0 0.5px rgba(var(--ui-tint), 0.16);
+    border-radius: 11px;
   }
 
-  .ua-sw__thumb i {
-    display: block;
-    background: var(--ui-200);
-  }
-
-  .ua-sw__thumb--repo {
-    box-sizing: border-box;
-    padding: 17px 9px 0;
-  }
-
-  .ua-sw__thumb--repo::before {
+  .ua-sw__thumb::after {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
-    height: 9px;
-    background: #24292f;
+    inset: 0;
+    border: 0.5px solid rgba(var(--ui-tint), min(0.16, var(--ring-max)));
+    border-radius: inherit;
   }
 
-  .ua-sw__thumb--repo i {
-    width: var(--w);
-    height: 4px;
-    margin-bottom: 5px;
-    border-radius: 2px;
-  }
-
-  .ua-sw__thumb--repo i:first-of-type {
-    background: var(--ui-300);
-  }
-
-  .ua-sw__thumb--video {
+  .ua-sw__meta {
+    position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-    box-sizing: border-box;
-    padding: 8px 8px 0;
-  }
-
-  .ua-sw__thumb--video i,
-  .ua-sw__thumb--canvas i {
-    height: 24px;
-    border-radius: 4px;
-    background: var(--ui-200) var(--picture) 100% 100% / 170% no-repeat;
-  }
-
-  .ua-sw__thumb--video i:nth-of-type(1),
-  .ua-sw__thumb--video i:nth-of-type(4) {
-    background-position: 0 100%;
-  }
-
-  .ua-sw__thumb--canvas {
-    background: var(--ui-100);
-  }
-
-  .ua-sw__thumb--canvas i {
-    position: absolute;
-    top: 10px;
-    left: 11px;
-    width: 34px;
-    height: 38px;
-    border-radius: 3px;
-    background-size: 340%;
-  }
-
-  .ua-sw__thumb--canvas i:last-of-type {
-    left: 52px;
-    width: 40px;
-    height: 26px;
-    background-size: 220%;
-    box-shadow: 0 0 0 1px #0d99ff;
+    gap: 1px;
+    padding: 0 4px 2px;
+    line-height: 1.32;
   }
 
   .ua-sw__name {
     display: flex;
     align-items: center;
     gap: 5px;
-    margin-top: 7px;
-    padding-inline: 3px;
     color: var(--ui-800);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
   }
 
   .ua-sw :global(.nts-fav) {
-    width: 13px;
-    height: 13px;
+    width: 16px;
+    height: 16px;
   }
 
   .ua-sw__host {
-    margin-top: 5px;
-    padding-inline: 3px;
     color: rgba(var(--ui-tint), 0.58);
-    font-size: 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Phones: the same window drawn narrower (--home-ui-scale). */
+  @media (max-width: 760px) {
+    .ua-sw__card {
+      width: 124px;
+    }
+
+    .ua-page {
+      padding-inline: 24px;
+    }
+
+    /* As many shortcuts as the page has room for. */
+    .ua-page :global(.nts-shortcut:nth-child(n + 6)) {
+      display: none;
+    }
   }
 
   /* ---------- Pinned tabs: the browser opens again, and they are back in their places ---------- */
-
-  .ua-tabs--tall {
-    height: 46px;
-  }
-
-  .ua-tabs--tall .ua-tab {
-    height: 32px;
-  }
 
   .ua-pins {
     display: flex;
     margin-right: 4px;
     padding-right: 5px;
-    border-right: 1px solid rgba(var(--ui-tint), 0.12);
+    border-right: 1px solid rgba(var(--ui-tint), min(0.12, var(--line-max)));
   }
 
   .ua-pins__tab {
@@ -619,14 +495,9 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     height: 32px;
   }
 
-  .ua-pins__tab :global(.nts-fav) {
-    width: 18px;
-    height: 18px;
-  }
-
   .ua-pins__mark {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border-radius: 4px;
     background: url("/assets/app-icon-64.png") center / contain no-repeat;
   }
@@ -635,69 +506,132 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
 
   .ua-bar {
     position: absolute;
-    top: 56px;
-    right: 26px;
-    left: 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    box-sizing: border-box;
-    padding: 0 8px 8px;
-    border-radius: 18px;
+    top: 62px;
+    right: 24px;
+    left: 24px;
+    border-radius: 28px;
     background: var(--ui-surface);
     box-shadow: var(--ua-float);
   }
 
   .ua-bar__input {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 9px;
-    height: 44px;
-    margin-bottom: 4px;
-    padding: 0 8px;
-    border-bottom: 1px solid var(--ui-200);
+    height: 56px;
+    padding: 0 20px 0 50px;
     color: var(--ui-800);
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 500;
     white-space: nowrap;
   }
 
-  .ua-bar__input > i {
-    color: var(--ui-400);
-    font-size: 14px;
+  .ua-bar__input::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    left: 20px;
+    height: 1px;
+    background: var(--ui-200);
+    opacity: 0.5;
   }
 
+  .ua-bar__input > i {
+    position: absolute;
+    left: 20px;
+    color: var(--ui-500);
+    font-size: 16px;
+  }
+
+  .ua-bar__field {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .ua-bar__field--idle {
+    position: absolute;
+    inset: 0 20px 0 50px;
+    opacity: 0;
+  }
+
+  /* A built-in scope's tag: the text's colour, and 9% of it behind. */
   .ua-bar__scope {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    max-width: 80%;
+    height: 32px;
+    margin-right: 8px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--ua-ink) 9%, transparent);
+    color: var(--ua-ink);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .ua-bar__scope i {
+    flex: none;
+    font-size: 16px;
+  }
+
+  .ua-bar__scope b {
     min-width: 0;
     overflow: hidden;
-    padding: 6px 8px;
-    border-radius: 8px;
-    background: var(--ui-accent-soft);
-    color: var(--ui-accent);
-    font-size: 12px;
-    line-height: 1.2;
+    font-weight: 600;
     text-overflow: ellipsis;
   }
 
   .ua-bar__caret {
+    flex: none;
     width: 1px;
-    height: 16px;
-    margin-left: -3px;
-    background: var(--ui-accent);
+    height: 18px;
+    background: var(--ua-ink);
+  }
+
+  .ua-bar__hint {
+    min-width: 0;
+    overflow: hidden;
+    margin-left: 1px;
+    color: #9ca3af;
+    font-weight: 400;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    opacity: 0.68;
+  }
+
+  .ua-bar__rows {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
   }
 
   .ua-bar__row {
+    --row: var(--row-day);
+    --tag: var(--tag-day);
     display: flex;
     align-items: center;
-    gap: 10px;
-    height: 40px;
-    padding: 0 10px;
-    border-radius: 11px;
-    font-size: 12.5px;
+    gap: 12px;
+    min-width: 0;
+    height: 52px;
+    box-sizing: border-box;
+    padding: 0 16px 0 20px;
+    border-radius: 13px;
+    font-size: 14px;
+  }
+
+  :global(html.dark) .ua-bar__row {
+    --row: var(--row-night);
+    --tag: var(--tag-night);
   }
 
   .ua-bar__row--active {
-    background: var(--ui-accent-soft);
+    background: var(--row);
     font-weight: 600;
   }
 
@@ -705,465 +639,173 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    line-height: 1.4;
+    line-height: 1.5;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
+  /* The extension's action tag: words alone on a resting row, a filled tag on the picked one. */
   .ua-bar__action {
     flex: none;
+    padding: 4px 8px;
+    border-radius: 8px;
     color: var(--ui-500);
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 500;
+    line-height: 1.35;
   }
 
   .ua-bar__row--active .ua-bar__action {
-    color: var(--ui-accent);
+    background: var(--tag);
+    color: var(--ua-ink);
   }
 
   /* ---------- Split view: the result opens beside the page ---------- */
 
   .ua-split__views {
     position: absolute;
-    inset: 40px 0 0;
+    inset: 42px 0 0;
     background: var(--ui-100);
   }
 
   .ua-split__view {
     position: absolute;
-    top: 4px;
+    top: 0;
     bottom: 0;
     overflow: hidden;
-    border-radius: 11px 11px 0 0;
-    background: var(--ui-surface);
+    border-radius: 12px 12px 0 0;
+    background: var(--site-page);
     box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.1);
   }
 
+  .ua-split__view :is(b, i) {
+    display: block;
+    flex: none;
+  }
+
+  .ua-split__view b {
+    height: 8px;
+    border-radius: 4px;
+  }
+
   .ua-split__view--here {
-    right: calc(50% + 3px);
-    left: 6px;
-    box-sizing: border-box;
-    padding: 20px 18px 0;
+    right: calc(50% + 4px);
+    left: 8px;
   }
 
   .ua-split__view--beside {
-    right: 6px;
-    left: calc(50% + 3px);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-content: start;
-    gap: 10px;
-    box-sizing: border-box;
-    padding: 16px 14px 0;
+    right: 8px;
+    left: calc(50% + 4px);
   }
 
-  .ua-split__view--beside i {
-    aspect-ratio: 16 / 10;
-    border-radius: 7px;
-    background: var(--ui-200) var(--picture) 50% 60% / cover no-repeat;
+  /* The same two pages as in the switcher's thumbnails (PageThumb), as wide as their half. */
+  .ua-repo__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--site-line);
+    background: var(--site-head);
+  }
+
+  .ua-repo__head i {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    --lumno-corner-shape: round;
+    background: var(--site-mark);
+  }
+
+  .ua-repo__head b {
+    width: 84px;
+    background: var(--site-name);
+  }
+
+  .ua-repo__button {
+    display: block;
+    width: 60px;
+    height: 24px;
+    margin: 16px 20px 12px auto;
+    border-radius: 6px;
+    background: var(--site-action);
+  }
+
+  .ua-repo__files {
+    display: block;
+    margin: 0 20px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+  }
+
+  .ua-repo__files > span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 38px;
+    padding: 0 16px;
+  }
+
+  .ua-repo__files > span + span {
+    border-top: 1px solid var(--site-row-line);
+  }
+
+  .ua-repo__files svg {
+    flex: none;
+    width: 17px;
+    height: 11px;
+    fill: var(--site-folder);
+  }
+
+  .ua-repo__files b {
+    width: calc(var(--w) * 1.3);
+    background: var(--site-text);
+  }
+
+  .ua-videos__head {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px;
+  }
+
+  .ua-videos__head :global(.nts-fav) {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ua-videos__head b {
+    width: 44%;
+    height: 22px;
+    margin: 0 auto;
+    border-radius: 11px;
+    background: var(--site-field);
+    translate: -13px 0;
+  }
+
+  .ua-videos__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 14px;
+    padding: 8px 20px 0;
+  }
+
+  .ua-videos__grid i {
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--tint) var(--site-video-strength), var(--site-page));
+  }
+
+  .ua-videos__grid b {
+    width: 72%;
+    margin-top: 10px;
+    background: var(--site-text);
   }
 
   /* Only on the way there: the result picked in the command bar. */
   .ua-split__bar {
+    top: 104px; /* Clear of the page's own header. */
     opacity: 0;
-  }
-
-  /* ---------- Web clip: pick a block on the page, and it stays in a window of its own, still live ---------- */
-
-  .ua-chart {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    box-sizing: border-box;
-    width: 158px;
-    padding: 12px 10px 10px;
-  }
-
-  .ua-chart svg {
-    display: block;
-    width: 138px;
-    height: 50px;
-    overflow: visible;
-  }
-
-  .ua-chart__value {
-    display: block;
-    height: 20px;
-    overflow: hidden;
-    font-size: 17px;
-    line-height: 20px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .ua-chart__reel {
-    display: block;
-    transform: translateY(-20px);
-  }
-
-  .ua-chart__reel b {
-    display: block;
-    height: 20px;
-    font-weight: 600;
-  }
-
-  .ua-chart__line {
-    fill: none;
-    stroke: var(--ua-accent);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2.5;
-  }
-
-  .ua-chart__line--live {
-    stroke-dasharray: 1;
-  }
-
-  .ua-clip__page {
-    box-sizing: border-box;
-    padding: 20px;
-  }
-
-  .ua-clip__site {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    height: 16px;
-    margin-bottom: 12px;
-    font-size: 12.5px;
-    font-weight: 500;
-  }
-
-  .ua-clip__mark {
-    position: absolute;
-    inset: 0;
-    border: 2px dashed rgba(37, 99, 235, 0.72);
-    border-radius: 10px;
-    background: rgba(37, 99, 235, 0.07);
-  }
-
-  .ua-clip__window {
-    position: absolute;
-    right: 20px;
-    top: 92px;
-    overflow: hidden;
-    border-radius: 13px;
-    background: var(--ui-surface);
-    box-shadow:
-      0 0 0 0.5px rgba(var(--ui-tint), 0.16),
-      0 2px 4px rgba(var(--ui-shade), 0.08),
-      0 8px 20px -6px rgba(var(--ui-shade), 0.24);
-  }
-
-  .ua-clip__bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    height: 26px;
-    padding: 0 10px;
-    background: var(--ui-100);
-    color: var(--ui-500);
-    font-size: 10.5px;
-  }
-
-  .ua-clip__bar i {
-    margin-left: auto;
-    font-size: 12px;
-    line-height: 1;
-  }
-
-  .ua-clip__bar :global(.nts-fav) {
-    width: 12px;
-    height: 12px;
-  }
-
-  .util-art--clip .ua-cursor {
-    transform: translate(176px, 142px);
-    opacity: 0;
-  }
-
-  /* ---------- Link preview: ⇧ and a click on a link, and it opens over the page ---------- */
-
-  .ua-lp__page {
-    padding: 20px 24px 0;
-  }
-
-  .ua-lp__link {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-block: 18px;
-    color: var(--ua-accent);
-    font-size: 14px;
-  }
-
-  .ua-lp__link u {
-    text-underline-offset: 3px;
-  }
-
-  .ua-lp__scrim {
-    position: absolute;
-    inset: 0;
-    background: rgba(24, 25, 27, 0.36);
-  }
-
-  /* The extension's window: 1180 by 820 on a laptop screen, its buttons outside the top right corner. */
-  .ua-lp__panel {
-    position: absolute;
-    top: 28px;
-    left: 36px;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-    width: 294px;
-    height: 204px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: var(--ui-surface);
-    box-shadow: 0 6px 20px -4px rgba(var(--ui-shade), 0.28);
-    transform-origin: 90px 90px;
-  }
-
-  .ua-lp__picture {
-    display: block;
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    background: var(--ui-100);
-    object-fit: cover;
-    object-position: 0 100%;
-  }
-
-  .ua-lp__site {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    height: 36px;
-    padding-left: 14px;
-    font-size: 12.5px;
-    font-weight: 600;
-  }
-
-  .ua-lp__controls {
-    position: absolute;
-    top: 28px;
-    left: 338px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .ua-lp__controls i {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    --lumno-corner-shape: round;
-    background: rgba(var(--ui-surface-rgb), 0.24);
-    box-shadow: inset 0 0 0 0.5px rgba(var(--ui-gloss), 0.4);
-    color: #fff;
-    font-size: 14px;
-    line-height: 1;
-  }
-
-  .ua-lp__key {
-    position: absolute;
-    top: 80px;
-    left: 178px;
-    opacity: 0;
-  }
-
-  .util-art--linkPreview .ua-cursor {
-    transform: translate(104px, 100px);
-    opacity: 0;
-  }
-
-  /* ---------- Automatic picture-in-picture: change tabs, and the video comes along ---------- */
-
-  .ua-pip__to {
-    background: var(--ui-surface);
-    box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07);
-    color: var(--ui-800);
-  }
-
-  .ua-pip {
-    position: absolute;
-    right: 24px;
-    bottom: 24px;
-    width: 176px;
-    height: 99px;
-    overflow: hidden;
-    border-radius: 13px;
-    background: #dfe7ee var(--picture) 100% 100% / 124% no-repeat;
-    box-shadow:
-      0 0 0 0.5px rgba(var(--ui-tint), 0.16),
-      0 2px 4px rgba(var(--ui-shade), 0.08),
-      0 8px 20px -6px rgba(var(--ui-shade), 0.28);
-    transform-origin: 100% 100%;
-  }
-
-  .ua-pip::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 40px;
-    background: linear-gradient(180deg, rgba(var(--ui-tint), 0), rgba(var(--ui-tint), 0.5));
-  }
-
-  .ua-pip__pause {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    width: 32px;
-    height: 32px;
-    margin: -16px 0 0 -16px;
-    border-radius: 50%;
-    --lumno-corner-shape: round;
-    background: rgba(var(--ui-tint), 0.56);
-  }
-
-  .ua-pip__pause::before,
-  .ua-pip__pause::after {
-    content: "";
-    width: 3.5px;
-    height: 12px;
-    border-radius: 1.5px;
-    background: var(--ui-surface);
-  }
-
-  .ua-pip__track {
-    position: absolute;
-    right: 12px;
-    bottom: 11px;
-    left: 12px;
-    z-index: 1;
-    height: 3px;
-    overflow: hidden;
-    border-radius: 2px;
-    background: rgba(var(--ui-surface-rgb), 0.4);
-  }
-
-  .ua-pip__played {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: #ff3b30;
-    transform: scaleX(0.62);
-    transform-origin: 0 50%;
-  }
-
-  .util-art--autoPip .ua-cursor {
-    transform: translate(224px, 24px);
-  }
-
-  /* ---------- Progress cards: the next episode replaces the one on the card ---------- */
-
-  .ua-newtab--cards .ua-newtab__search {
-    width: calc(100% - 40px);
-    margin-top: 20px;
-  }
-
-  .ua-recent {
-    --u: 0.7px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    width: calc(100% - 40px);
-    margin-top: 14px;
-  }
-
-  /*
-   * newtab recent-cards.css: a tinted card holding a white one, 28px and 20px corners, 7px apart.
-   * The extension's four columns are about 250px wide, so its numbers are drawn at that scale (--u).
-   */
-  .ua-card {
-    --card: 235, 228, 252;
-    --card-ink: 118, 74, 200;
-    box-sizing: border-box;
-    padding: calc(7 * var(--u)) calc(7 * var(--u)) calc(12 * var(--u));
-    border: 1px solid rgba(var(--card-ink), 0.22);
-    border-radius: calc(28 * var(--u));
-    background: rgb(var(--card));
-  }
-
-  .ua-card--watching {
-    --card: 252, 219, 219;
-    --card-ink: 205, 50, 50;
-  }
-
-  .ua-card__inner {
-    box-sizing: border-box;
-    height: calc(104 * var(--u));
-    padding: calc(13 * var(--u)) calc(13 * var(--u)) calc(14 * var(--u)) calc(15 * var(--u));
-    border-radius: calc(20 * var(--u));
-    background: var(--ui-surface);
-    box-shadow: 0 0 0 1px rgba(var(--card-ink), 0.14);
-  }
-
-  .ua-card__name {
-    display: flex;
-    align-items: center;
-    gap: calc(7 * var(--u));
-    font-size: calc(14 * var(--u));
-    font-weight: 500;
-    line-height: 1.25;
-  }
-
-  .ua-card__name :global(.nts-fav) {
-    width: calc(25 * var(--u));
-    height: calc(25 * var(--u));
-  }
-
-  .ua-card__title {
-    display: flex;
-    margin: calc(7 * var(--u)) 0 0 calc(32 * var(--u));
-    font-size: calc(12 * var(--u));
-    font-variant-numeric: tabular-nums;
-    line-height: calc(16 * var(--u));
-  }
-
-  .ua-card__window {
-    display: block;
-    height: calc(16 * var(--u));
-    overflow: hidden;
-  }
-
-  .ua-card__reel {
-    display: flex;
-    flex-direction: column;
-    transform: translateY(calc(-16 * var(--u)));
-  }
-
-  .ua-card__foot {
-    display: flex;
-    align-items: center;
-    gap: calc(4 * var(--u));
-    height: calc(20 * var(--u));
-    margin: calc(9 * var(--u)) calc(5 * var(--u)) 0 calc(10 * var(--u));
-    color: rgba(var(--ui-tint), 0.72);
-    font-size: calc(14 * var(--u));
-  }
-
-  .ua-card__foot i {
-    display: grid;
-    place-items: center;
-    width: calc(24 * var(--u));
-    height: calc(20 * var(--u));
-    border-radius: calc(16 * var(--u));
-    background: rgba(var(--card-ink), 0.12);
-    color: rgb(var(--card-ink));
-    font-size: calc(13 * var(--u));
-    line-height: 1;
-  }
-
-  .ua-card__foot i:first-of-type {
-    margin-left: auto;
   }
 
   /*
@@ -1187,8 +829,12 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
       animation: ua-rise 320ms var(--ua-ease) 440ms both var(--ua-state);
     }
 
-    .util-art[data-armed] .ua-sw__mark {
-      animation: ua-sw-step 280ms var(--ua-ease) 1320ms both var(--ua-state);
+    .util-art[data-armed] .ua-sw__card:nth-child(2)::before {
+      animation: ua-sw-pick 1ms linear 1320ms both reverse var(--ua-state);
+    }
+
+    .util-art[data-armed] .ua-sw__card:last-child::before {
+      animation: ua-sw-pick 1ms linear 1320ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-pins {
@@ -1203,7 +849,11 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
       animation: ua-pin-back 360ms var(--ua-ease) calc(620ms + var(--i) * 150ms) both var(--ua-state);
     }
 
-    .util-art[data-armed] .ua-bar__scope {
+    .util-art[data-armed] .ua-bar__field--idle {
+      animation: ua-bar-idle 120ms ease 400ms both var(--ua-state);
+    }
+
+    .util-art[data-armed] .ua-bar__field--scoped {
       animation: ua-slide-in 280ms var(--ua-ease) 460ms both var(--ua-state);
     }
 
@@ -1213,6 +863,14 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
 
     .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="1"] {
       animation: ua-row-active 160ms ease 1180ms both var(--ua-state);
+    }
+
+    .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="0"] .ua-bar__action {
+      animation: ua-row-action 160ms ease 1180ms both reverse var(--ua-state);
+    }
+
+    .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="1"] .ua-bar__action {
+      animation: ua-row-action 160ms ease 1180ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-split__bar {
@@ -1230,73 +888,11 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     .util-art[data-armed] .ua-split__tab {
       animation: ua-slide-in 280ms var(--ua-ease) 760ms both var(--ua-state);
     }
+  }
 
-    .util-art[data-armed] .ua-clip__mark {
-      animation: ua-fade-in 200ms ease 420ms both var(--ua-state);
-    }
-
-    .util-art[data-armed].util-art--clip .ua-cursor {
-      animation: ua-cue-clip-cursor 1000ms var(--ua-ease) both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-clip__window {
-      animation: ua-clip-out 480ms var(--ua-ease) 780ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-chart__line--live {
-      animation: ua-draw 420ms var(--ua-ease) 1500ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-chart__reel {
-      animation: ua-roll 420ms var(--ua-ease) 1500ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-lp__key {
-      animation: ua-cue-lp-key 960ms ease both var(--ua-state);
-    }
-
-    .util-art[data-armed].util-art--linkPreview .ua-cursor {
-      animation: ua-cue-lp-cursor 960ms var(--ua-ease) both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-lp__scrim {
-      animation: ua-fade-in 280ms ease 820ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-lp__panel {
-      animation: ua-lp-open 480ms var(--ua-ease) 820ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-lp__controls {
-      animation: ua-slide-in 320ms var(--ua-ease) 1180ms both var(--ua-state);
-    }
-
-    .util-art[data-armed].util-art--autoPip .ua-cursor {
-      animation: ua-pip-cursor 700ms var(--ua-ease) 120ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-pip__from {
-      animation: ua-tab-active 1ms linear 720ms both reverse var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-pip__to {
-      animation: ua-tab-active 1ms linear 720ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-pip {
-      animation: ua-pip-shrink 620ms var(--ua-ease) 760ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-pip__played {
-      animation: ua-pip-played 2000ms linear both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-card__reel {
-      animation: ua-card-roll 460ms var(--ua-ease) 860ms both var(--ua-state);
-    }
-
-    .util-art[data-armed] .ua-card__foot i:first-of-type {
-      animation: ua-cue-press 420ms var(--ua-ease) 420ms both var(--ua-state);
+  @keyframes ua-bar-idle {
+    from {
+      opacity: 1;
     }
   }
 
@@ -1326,9 +922,13 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     }
   }
 
-  @keyframes ua-sw-step {
+  @keyframes ua-sw-pick {
     from {
-      transform: translateX(119px);
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
     }
   }
 
@@ -1349,9 +949,22 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
   @keyframes ua-row-active {
     from {
       background: transparent;
+      font-weight: 400;
     }
     to {
-      background: var(--ui-accent-soft);
+      background: var(--row);
+      font-weight: 600;
+    }
+  }
+
+  @keyframes ua-row-action {
+    from {
+      background: transparent;
+      color: var(--ui-500);
+    }
+    to {
+      background: var(--tag);
+      color: var(--ua-ink);
     }
   }
 
@@ -1363,7 +976,7 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
 
   @keyframes ua-split-here {
     from {
-      right: 6px;
+      right: 8px;
     }
   }
 
@@ -1371,151 +984,6 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     from {
       opacity: 0;
       transform: translateX(40px);
-    }
-  }
-
-  @keyframes ua-cue-clip-cursor {
-    0% {
-      opacity: 0;
-      transform: translate(250px, 214px);
-    }
-    20% {
-      opacity: 1;
-    }
-    55%,
-    66% {
-      opacity: 1;
-      transform: translate(176px, 142px);
-    }
-    72% {
-      opacity: 1;
-      transform: translate(176px, 142px) scale(0.86);
-    }
-    80% {
-      opacity: 1;
-      transform: translate(176px, 142px);
-    }
-    100% {
-      opacity: 0;
-      transform: translate(176px, 142px);
-    }
-  }
-
-  @keyframes ua-clip-out {
-    from {
-      opacity: 0;
-      transform: translate(-150px, -40px) scale(0.92);
-    }
-    30% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes ua-draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-  }
-
-  @keyframes ua-roll {
-    from {
-      transform: none;
-    }
-  }
-
-  /* ⇧ is held by the link, goes down with the click, and gives way to the window. */
-  @keyframes ua-cue-lp-key {
-    0% {
-      opacity: 0;
-    }
-    30%,
-    66% {
-      opacity: 1;
-      transform: none;
-    }
-    78% {
-      opacity: 1;
-      transform: none;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-
-  @keyframes ua-cue-lp-cursor {
-    0% {
-      opacity: 0;
-      transform: translate(230px, 214px);
-    }
-    20% {
-      opacity: 1;
-    }
-    60%,
-    70% {
-      opacity: 1;
-      transform: translate(104px, 100px);
-    }
-    78% {
-      opacity: 1;
-      transform: translate(104px, 100px) scale(0.86);
-    }
-    100% {
-      opacity: 0;
-      transform: translate(104px, 100px);
-    }
-  }
-
-  @keyframes ua-lp-open {
-    from {
-      opacity: 0;
-      transform: scale(0.4);
-    }
-    35% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes ua-pip-cursor {
-    from {
-      transform: translate(300px, 150px);
-    }
-    72%,
-    84% {
-      transform: translate(224px, 24px);
-    }
-    90% {
-      transform: translate(224px, 24px) scale(0.86);
-    }
-  }
-
-  @keyframes ua-tab-active {
-    from {
-      background: transparent;
-      box-shadow: none;
-      color: var(--ui-500);
-    }
-    to {
-      background: var(--ui-surface);
-      box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07);
-      color: var(--ui-800);
-    }
-  }
-
-  @keyframes ua-pip-shrink {
-    from {
-      transform: translate(0, 24px) scale(2);
-    }
-  }
-
-  @keyframes ua-pip-played {
-    from {
-      transform: scaleX(0.48);
-    }
-  }
-
-  @keyframes ua-card-roll {
-    from {
-      transform: none;
     }
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-/* Where a rating or a write-up comes from: its icon and name, linking there. Without an icon the rating leads. */
+/* Where a rating or a write-up comes from: the rating, then its icon and name, linking there. */
 interface Props {
   href: string;
   icon?: string;
@@ -24,16 +24,14 @@ const { href, icon, label, rating, title, analyticsEvent, analyticsLabel } = Ast
   data-analytics-category="navigation"
   data-analytics-label={analyticsLabel}
 >
-  {icon && <img src={icon} width="18" height="18" alt="" loading="lazy" decoding="async" />}
-  {icon && label}
   {rating && (
     <span class="source-link__rating">
       <i class="ri-star-fill" aria-hidden="true"></i>
       {rating}
     </span>
   )}
-  {!icon && label}
-  <i class="ri-external-link-line source-link__arrow" aria-hidden="true"></i>
+  {icon && <img src={icon} width="18" height="18" alt="" loading="lazy" decoding="async" />}
+  {label}
 </a>
 
 <style>
@@ -60,7 +58,7 @@ const { href, icon, label, rating, title, analyticsEvent, analyticsLabel } = Ast
     height: 22px;
     padding: 0 7px 0 6px;
     border-radius: var(--home-radius-xs);
-    background: var(--ui-surface);
+    background: var(--control-face);
     box-shadow: var(--home-shadow-control);
     color: var(--home-ink);
     font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -73,11 +71,6 @@ const { href, icon, label, rating, title, analyticsEvent, analyticsLabel } = Ast
   .source-link__rating i {
     color: var(--home-star);
     font-size: 13px;
-  }
-
-  .source-link__arrow {
-    margin-left: -2px;
-    font-size: 14px;
   }
 
   @media (hover: hover) {

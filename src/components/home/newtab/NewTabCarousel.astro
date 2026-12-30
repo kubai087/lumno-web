@@ -20,31 +20,27 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
   What the new tab holds, in the Raycast store's manner: a heading with arrows
   that step one card, over a track that runs past the content column to the
   edge of the window. The arrows hide when every card already fits.
-  Where the window has room for it, the part holds still while the page scrolls
-  and the cards pass sideways instead (data-pinned, set by the script).
 */}
 <section class="ntc" data-ntc aria-label={toolsPart.title}>
-  <div class="ntc-stage" data-ntc-stage>
-    <NewTabPartHead title={toolsPart.title} lead={toolsPart.lead}>
-      <div class="ntc-nav" data-ntc-nav>
-        <button type="button" class="ntc-arrow" data-ntc-step="-1" aria-label={toolsPart.previous} disabled>
-          <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="ntc-arrow" data-ntc-step="1" aria-label={toolsPart.next}>
-          <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
-        </button>
-      </div>
-    </NewTabPartHead>
-
-    <div class="ntc-viewport" data-ntc-viewport tabindex="0" aria-label={toolsPart.title}>
-      <ul class="ntc-track" data-reveal="row">
-        {CARDS.map((id) => (
-          <li class="ntc-item" data-ntc-card>
-            <NewTabFeatureCard id={id} content={content} locale={locale} />
-          </li>
-        ))}
-      </ul>
+  <NewTabPartHead title={toolsPart.title} lead={toolsPart.lead}>
+    <div class="ntc-nav" data-ntc-nav>
+      <button type="button" class="ntc-arrow" data-ntc-step="-1" aria-label={toolsPart.previous} disabled>
+        <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ntc-arrow" data-ntc-step="1" aria-label={toolsPart.next}>
+        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+      </button>
     </div>
+  </NewTabPartHead>
+
+  <div class="ntc-viewport" data-ntc-viewport tabindex="0" aria-label={toolsPart.title}>
+    <ul class="ntc-track" data-reveal="row">
+      {CARDS.map((id) => (
+        <li class="ntc-item" data-ntc-card>
+          <NewTabFeatureCard id={id} content={content} locale={locale} />
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -79,7 +75,7 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
     border: 0;
     border-radius: 50%;
     --lumno-corner-shape: round;
-    background: var(--ui-surface);
+    background: var(--control-face);
     box-shadow: var(--home-shadow-control);
     color: var(--home-ink);
     font-size: 20px;
@@ -90,22 +86,20 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
   }
 
   .ntc-arrow:hover:not(:disabled) {
-    background: var(--home-paper);
+    background: var(--control-face-hover);
   }
 
   .ntc-arrow:active:not(:disabled) {
     background: var(--home-paper-deep);
   }
 
+  :global(html.dark) .ntc-arrow:active:not(:disabled) {
+    background: var(--control-face-press);
+  }
+
   .ntc-arrow:disabled {
     opacity: 0.4;
     cursor: default;
-  }
-
-  .ntc-arrow:focus-visible,
-  .ntc-viewport:focus-visible {
-    outline: 2px solid var(--home-select-ink);
-    outline-offset: 2px;
   }
 
   /*
@@ -147,21 +141,6 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
     scroll-snap-align: start;
   }
 
-  /* The part is as much taller as the cards have to travel; the script sets both numbers. */
-  .ntc[data-pinned] {
-    height: calc(var(--stage-h) + var(--travel));
-  }
-
-  .ntc[data-pinned] .ntc-stage {
-    position: sticky;
-    top: var(--stage-top);
-  }
-
-  .ntc[data-pinned] .ntc-viewport {
-    overflow-x: hidden; /* The page's scroll moves it. */
-    scroll-snap-type: none;
-  }
-
   @media (max-width: 760px) {
     .ntc {
       --card-width: min(340px, calc(100vw - 48px));
@@ -169,6 +148,12 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
 
     .ntc-nav {
       display: none;
+    }
+
+    /* One card a swipe, at rest in the middle. */
+    .ntc-item {
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
     }
   }
 
@@ -183,18 +168,10 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
   /*
    * The arrows step one card. Snap points start on the content column, so the
    * viewport's scroll padding is set to its side padding once it is known.
-   *
-   * Pinned, the page's scroll position is the only state: the row follows it,
-   * and the arrows and the keyboard move the page.
    */
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canPin = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 1000px) and (hover: hover)");
-  /** What the floating header covers, and the least room to leave under the cards. */
-  const HEADER = 76;
-  const FOOT = 20;
 
   document.querySelectorAll<HTMLElement>("[data-ntc]").forEach((root) => {
-    const stage = root.querySelector<HTMLElement>("[data-ntc-stage]")!;
     const viewport = root.querySelector<HTMLElement>("[data-ntc-viewport]")!;
     const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-ntc-card]"));
     const [previous, next] = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ntc-step]"));
@@ -208,29 +185,7 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
     let settle = 0;
     const scrollToCard = (index: number) => {
       target = Math.max(0, Math.min(cards.length - 1, index));
-      const left = cards[target].offsetLeft - inset();
-      if (pinned) window.scrollBy({ top: Math.min(left, travel) - passed(), behavior });
-      else viewport.scrollTo({ left, behavior });
-    };
-
-    let pinned = false;
-    let travel = 0;
-    let stageTop = 0;
-    /** How far the page has scrolled past the point where the part comes to rest. */
-    const passed = () => stageTop - root.getBoundingClientRect().top;
-    const follow = () => {
-      if (pinned) viewport.scrollLeft = Math.max(0, Math.min(travel, passed()));
-    };
-    const fitPin = () => {
-      const height = stage.offsetHeight;
-      travel = viewport.scrollWidth - viewport.clientWidth;
-      pinned = canPin.matches && travel > 2 && window.innerHeight >= height + HEADER + FOOT;
-      stageTop = Math.max(HEADER, Math.round((window.innerHeight - height) / 2));
-      root.toggleAttribute("data-pinned", pinned);
-      root.style.setProperty("--stage-h", `${height}px`);
-      root.style.setProperty("--stage-top", `${stageTop}px`);
-      root.style.setProperty("--travel", `${travel}px`);
-      follow();
+      viewport.scrollTo({ left: cards[target].offsetLeft - inset(), behavior });
     };
 
     const sync = () => {
@@ -243,25 +198,8 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
     const fitPadding = () => {
       viewport.style.scrollPaddingInline = `${inset()}px`;
       viewport.style.setProperty("--inset", `${inset()}px`);
-      fitPin();
       sync();
     };
-
-    window.addEventListener("scroll", follow, { passive: true });
-    window.addEventListener("resize", fitPin);
-    canPin.addEventListener("change", fitPin);
-    // Reached with the keyboard, a card comes in by scrolling the page.
-    viewport.addEventListener("focusin", (event) => {
-      if (!pinned || !(event.target as Element).matches(":focus-visible")) return;
-      const index = cards.findIndex((card) => card.contains(event.target as Node));
-      if (index >= 0) scrollToCard(index);
-    });
-    viewport.addEventListener("keydown", (event) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (!pinned || !step || event.target !== viewport) return;
-      event.preventDefault();
-      scrollToCard((target >= 0 ? target : currentIndex()) + step);
-    });
 
     [previous, next].forEach((button) => {
       button.addEventListener("click", () => {
@@ -280,8 +218,7 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
       },
       { passive: true },
     );
+    // Also reports once at the start.
     new ResizeObserver(fitPadding).observe(viewport);
-    new ResizeObserver(fitPin).observe(stage);
-    fitPadding();
   });
 </script>

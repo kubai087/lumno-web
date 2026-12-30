@@ -53,6 +53,11 @@
   --guide-row-current: rgba(var(--ui-tint), 0.06);
 }
 
+html.dark :is(.guide, .guide-dock, .guide-sheet) {
+  --guide-accent: #6fbdf3;
+  --guide-accent-bright: #3aaefc;
+}
+
 .guide {
   display: grid;
   grid-template-columns: 220px minmax(0, 720px) 180px;
@@ -481,6 +486,19 @@
   margin-top: 2px;
 }
 
+/* Links in the lists beside the article break evenly, and Japanese ones between phrases. */
+.guide-nav a,
+.guide__toc a {
+  text-wrap: balance;
+  line-break: strict;
+}
+
+@supports (word-break: auto-phrase) {
+  :lang(ja) :is(.guide-nav a, .guide__toc a, .guide__head h1, .guide__body h2) {
+    word-break: auto-phrase;
+  }
+}
+
 .guide-nav a {
   display: block;
   padding: 6px 10px;
@@ -512,6 +530,17 @@
   overflow: hidden;
   aspect-ratio: 5 / 1;
   border-radius: 12px;
+  background-color: var(--day);
+}
+
+html.dark .guide__banner {
+  background-color: var(--night);
+}
+
+/* The day picture, then the same band at night. */
+html:not(.dark) .guide__banner img + img,
+html.dark .guide__banner img:has(+ img) {
+  display: none;
 }
 
 .guide__banner img {
@@ -712,6 +741,11 @@
   margin: 0 4px 0 2px;
   border-radius: 4px;
   vertical-align: -3px;
+}
+
+/* The butterfly for this site's own pages is drawn in black. */
+html.dark .guide-link__icon[src$="/lumno.svg"] {
+  filter: invert(1);
 }
 
 /* Addresses and things to type: quiet inline code. */
@@ -924,20 +958,35 @@
 }
 
 .guide__toc ol {
+  position: relative;
   margin: 0;
   padding: 0;
   border-left: 1px solid var(--guide-line);
   list-style: none;
 }
 
+/* The mark of the section being read slides along the line (GuideShell.astro). */
+.guide__toc ol::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 1px;
+  height: var(--toc-mark-height, 0);
+  background: var(--guide-accent-bright);
+  translate: 0 var(--toc-mark-top, 0);
+}
+
+.guide__toc ol[data-mark-moves]::before {
+  transition: translate 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .guide__toc a {
   display: block;
-  margin-left: -1px;
   padding: 4px 0 4px 12px;
-  border-left: 1px solid transparent;
   color: var(--guide-muted);
   text-decoration: none;
-  transition: color 160ms ease, border-color 160ms ease;
+  transition: color 160ms ease;
 }
 
 .guide__toc a:hover {
@@ -945,7 +994,6 @@
 }
 
 .guide__toc a[aria-current] {
-  border-left-color: var(--guide-accent-bright);
   color: var(--guide-accent);
 }
 
@@ -1216,5 +1264,36 @@
 
   .guide__pager-link--next {
     grid-column: 1;
+  }
+}
+
+/*
+ * Dark paper: whatever has a fill of its own goes without an outline, and the two
+ * quiet boxes under an article get one. Lines stay between sections and in tables.
+ */
+html.dark :is(.guide-search__hint, .guide-nav-step, .guide__stuck, .guide__stuck-button, .guide-code, .guide-code__copy, .guide-shot img, .guide__pager-link) {
+  border-color: transparent;
+}
+
+html.dark :is(.guide__stuck, .guide__pager-link) {
+  background: var(--home-paper);
+}
+
+/* The screenshots are of the light theme, so the page dims them a little; enlarged, they show as they are. */
+html.dark .guide-shot img {
+  filter: brightness(0.9);
+}
+
+/* The buttons are the site's own (theme.css). */
+html.dark :is(.guide__stuck-button, .guide-code__copy, .guide-nav-step) {
+  background: var(--control-face);
+  color: var(--control-text);
+  box-shadow: var(--control-shadow);
+}
+
+@media (hover: hover) {
+  html.dark :is(.guide__stuck-button, .guide-code__copy, .guide-nav-step):hover {
+    background: var(--control-face-hover);
+    box-shadow: var(--control-shadow-hover);
   }
 }

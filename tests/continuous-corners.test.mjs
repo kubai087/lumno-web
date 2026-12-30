@@ -15,6 +15,9 @@ test("all website surfaces load the continuous corner enhancement", async () => 
 
   assert.match(stylesheet, /@supports \(corner-shape:\s*superellipse\(1\.25\)\)/);
   assert.match(stylesheet, /corner-shape:\s*var\(--lumno-corner-shape\)\s*!important/);
+  // An outline drawn with a pseudo-element follows the corners of its box. :where() takes no pseudo-elements.
+  assert.match(stylesheet, /\n {2}\*::before,\n {2}\*::after \{\s*corner-shape:/);
+  assert.doesNotMatch(stylesheet, /:where\([^)]*::/);
   assert.match(
     stylesheet,
     /\.top-nav[\s\S]*?\.lumno-settings-button:not\(\.lumno-settings-icon-button\)[\s\S]*?\.pill-btn[\s\S]*?corner-shape:\s*round\s*!important/,

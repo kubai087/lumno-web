@@ -1,18 +1,26 @@
 /*
- * The site's colours, by role. The site is light; [data-theme="dark"] turns one
- * part of a page, for an illustration of the extension's dark mode.
+ * The site's colours, by role. html.dark (ThemeInit.astro) turns the whole
+ * page; [data-theme] sets one part of it, for an illustration of one of the
+ * extension's two themes.
  *
  *   --ui-50 … --ui-900   greys by role, light to dark: 50–200 fills, 300 marks,
  *                        400 placeholders and quiet icons, 500–600 secondary
- *                        text, 700–900 text. They turn over in the dark part. The
- *                        fills are neutral, so they sit on the page's paper.
+ *                        text, 700–900 text. They turn over in the dark theme.
+ *                        The fills are neutral, so they sit on the page's paper.
  *   --ui-surface         panels, windows, menus and controls
  *   --ui-raised          a surface on a surface: the active tab
  *   --ui-tint            RGB for hairlines, rings and faint fills
  *   --ui-shade           RGB for cast shadows
  *   --ui-gloss           RGB for the light along a surface's top edge
+ *   --line-max           the most a hairline may show, where a rule or an edge is needed
+ *   --ring-max           the same for the outline of something with a fill of its own.
+ *                        On dark paper a light line speaks louder than a dark one on
+ *                        white, so one faint strength does for the first and fills
+ *                        alone set the second apart
  *   --ui-accent          blue text and marks; -soft and -line are its fill and edge
  *   --ui-primary-*       the main button
+ *   --control-*          the other buttons: face, hover, press, words and edge; and the
+ *                        page's own tab bars. In the dark they are the extension's
  *   --art-ground         under a painting until it has loaded
  *   --clock-ink          the new tab page's clock, on its wallpaper
  */
@@ -35,6 +43,8 @@
   --ui-tint: 20, 23, 28;
   --ui-shade: 15, 23, 42;
   --ui-gloss: 255, 255, 255;
+  --line-max: 1;
+  --ring-max: 1;
   --ui-accent: #2563eb;
   --ui-accent-soft: #eaf1fe;
   --ui-accent-line: rgba(37, 99, 235, 0.18);
@@ -66,6 +76,7 @@
   --clock-ink: rgb(42 50 68);
 }
 
+:root.dark,
 [data-theme="dark"] {
   color-scheme: dark;
   --ui-50: #29292a;
@@ -83,26 +94,30 @@
   --ui-raised: #424244;
   --ui-tint: 255, 255, 255;
   --ui-shade: 0, 0, 0;
-  --ui-gloss: 72, 72, 74;
+  --ui-gloss: 50, 50, 52;
+  --line-max: 0.07;
+  --ring-max: 0;
   --ui-accent: #7fb0ff;
   --ui-accent-soft: #1f2b40;
   --ui-accent-line: rgba(127, 176, 255, 0.28);
-  --ui-primary-top: #fbfbfb;
-  --ui-primary-bottom: #dededf;
-  --ui-primary-top-hover: #ffffff;
-  --ui-primary-bottom-hover: #ececed;
-  --ui-primary-text: #15171a;
+  --ui-primary-top: #4a566c;
+  --ui-primary-bottom: #334157;
+  --ui-primary-top-hover: #56647c;
+  --ui-primary-bottom-hover: #3a4b66;
+  --ui-primary-text: #f8fafc;
 
   --text-main: #f0f0ef;
   --text-sub: #b3b4b6;
   --text-soft: #909194;
+  --home-title-ink: linear-gradient(180deg, #f5f4f2 20%, #b5b2ad 100%);
+  --home-title-ink-soft: linear-gradient(180deg, #cfccc8 20%, #918e89 100%);
   --home-paper: #1b1b1c;
   --home-paper-deep: #313132;
   --home-edge: 255, 255, 255;
   --home-select-ink: #7fb0ff;
   --surface-blue: #1a2731;
-  --line: #2c2c2e;
-  --line-strong: #434345;
+  --line: #232325;
+  --line-strong: #333335;
   --blue: #5fb4e8;
   --blue-dark: #8ccbf0;
   --art-ground: #10161f;
@@ -112,6 +127,11 @@
 :root {
   --bg: #ffffff;
   --bg-rgb: 255, 255, 255;
+}
+
+:root.dark {
+  --bg: #121213;
+  --bg-rgb: 18, 18, 19;
 }
 
 /* What is built from the values above, worked out again wherever the theme changes. */
@@ -125,4 +145,48 @@
 
 [data-theme] {
   color: var(--text-main);
+}
+
+/* Buttons other than the main one, and tab bars. */
+:root,
+[data-theme="light"] {
+  --control-face: var(--ui-surface);
+  --control-face-hover: var(--home-paper);
+  --control-face-press: var(--home-paper);
+  --control-text: var(--ui-800);
+  --control-shadow: 0 0 0 1px rgba(var(--home-edge), 0.1), 0 1px 2px rgba(var(--ui-shade), 0.07);
+  --control-shadow-hover: var(--control-shadow);
+  --tab-track: var(--ui-surface);
+  --tab-face: var(--home-paper-deep);
+}
+
+/* The edge lies outside the face, over the page: it softens the button's rim and never outshines it. */
+:root.dark,
+[data-theme="dark"] {
+  --control-face: #313335;
+  --control-face-hover: #3b3d41;
+  --control-face-press: #2f3032;
+  --control-text: #e5e7eb;
+  --control-shadow: 0 0 0 1px rgba(148, 163, 184, 0.18), 0 1px 1px rgba(0, 0, 0, 0.18);
+  --control-shadow-hover: 0 0 0 1px rgba(164, 180, 207, 0.32), 0 1px 2px rgba(0, 0, 0, 0.22);
+  --tab-track: #2f2f2f;
+  --tab-face: #3f3f46;
+}
+
+/* A new theme lands everywhere at once. */
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* Korean breaks at its spaces, never inside a word. */
+html:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* The last words of a paragraph (lib/typeset-html.ts). */
+.keep-together {
+  white-space: nowrap;
 }

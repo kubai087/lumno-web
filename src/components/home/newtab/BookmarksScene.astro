@@ -4,7 +4,6 @@ import SceneBookmark from "./SceneBookmark.astro";
 import SceneCursor from "./SceneCursor.astro";
 import SceneFolderIcon from "./SceneFolderIcon.astro";
 import SceneSearch from "./SceneSearch.astro";
-import SceneShortcuts from "./SceneShortcuts.astro";
 import { ICON_LINKS, REFERENCE_LINKS, ROOT_LINKS } from "./scene-data";
 
 interface Props {
@@ -26,8 +25,9 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
 
 {/*
   One new tab page with its bookmarks in each of the three layouts, at the
-  extension's real sizes. The clock and the search box stay where they are; the
-  card's layout tabs (NewTabFeatureCard) change the bookmarks around them. The
+  extension's real sizes. The clock and the search box stay where they are, but
+  for the top bar, which takes the clock's place and moves the search box down,
+  clear of its dropdown. The card's layout tabs (NewTabFeatureCard) switch them. The
   first pass walks through all three and plays each one's move; once a visitor
   picks a tab, only that layout plays. It rests on the top bar with its
   dropdown open, the server markup.
@@ -64,8 +64,9 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
       <span class="nts-head__tools">{TOOLS.map((icon) => <i class={icon}></i>)}</span>
     </div>
     <div class="bm-grids">
+      {/* One row: the menus open over the page, not over more bookmarks. */}
       <div class="bm-grid">
-        {rootItems.map((item, index) => (
+        {rootItems.slice(0, 2).map((item, index) => (
           <SceneBookmark name={item.name} link={item.link} peek={index === 0 ? PEEK : []} data-card={String(index)} data-hover={String(index === 0)} />
         ))}
       </div>
@@ -89,11 +90,10 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
 
   {/* Top bar, with the first folder dropped down from it. */}
   <div class="bm-view" data-view="top" data-active="true" aria-hidden="true">
-    <div class="nts-line nts-line--row bm-shortcuts"><SceneShortcuts /></div>
     {/* bookmarks-topbar.css, floating layout: 40px frosted bar, 28px items. */}
     <div class="bm-bar">
       <div class="bm-bar__items">
-        {scene.folders.slice(0, 6).map((name, index) => (
+        {scene.folders.slice(0, 4).map((name, index) => (
           <span class="bm-bar__item" data-bar-item={index === 0 ? "" : undefined} data-hover={String(index === 0)}>
             <SceneFolderIcon />
             {name}
@@ -103,7 +103,7 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
       <span class="bm-bar__tools"><i class="ri-bookmark-line"></i><i class="ri-more-line"></i></span>
     </div>
     <div class="nts-menu bm-drop" data-menu data-open="true">
-      {REFERENCE_LINKS.slice(0, 4).map((link, index) => (
+      {REFERENCE_LINKS.slice(0, 3).map((link, index) => (
         <SceneBookmark row name={link.name} link={link} data-item data-active={String(index === 2)} />
       ))}
     </div>
@@ -135,6 +135,14 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
   .bm[data-layout="top"] .nts-line--clock {
     opacity: 0;
     transition: opacity 120ms ease;
+  }
+
+  .bm .nts-line--search {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bm[data-layout="top"] .nts-line--search {
+    transform: translateY(116px);
   }
 
   /* The bookmarks section, under the search box. */
@@ -249,7 +257,7 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
     border-radius: 14px;
     background: linear-gradient(180deg, rgba(var(--ui-surface-rgb), 0.72), rgba(var(--ui-surface-rgb), 0.62));
     box-shadow:
-      0 0 0 1px rgba(var(--ui-tint), 0.065),
+      0 0 0 1px rgba(var(--ui-tint), min(0.065, var(--ring-max))),
       0 1px 2px rgba(var(--ui-shade), 0.04),
       0 4px 12px -2px rgba(var(--ui-shade), 0.04),
       0 18px 44px -10px rgba(var(--ui-shade), 0.09);
@@ -257,15 +265,15 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
     backdrop-filter: blur(22px) saturate(160%);
   }
 
-  /* More folders than fit: the last ones fade out before the bar's buttons. */
+  /* One row, whole folders only: a name that doesn't fit wraps out of sight. */
   .bm-bar__items {
     display: flex;
     flex: 1;
+    flex-wrap: wrap;
     gap: 2px;
     min-width: 0;
+    height: 28px;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
   }
 
   .bm-bar__item {
@@ -315,7 +323,8 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bm-view {
+    .bm-view,
+    .bm .nts-line--search {
       transition: none;
     }
   }

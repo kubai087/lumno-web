@@ -1,0 +1,290 @@
+---
+/*
+ * A small wireframe for a page tool: the page it works on and the one thing it
+ * gives you, in plain white cards. Words are bars in three strengths of one
+ * grey, and a single quiet accent marks what the tool is about. The four share
+ * one canvas, one corner and one shadow, and stand straight on the card.
+ *
+ * Every element's resting style is the last frame, so without scripts or
+ * motion the sketch shows the result. UtilityCells holds it on its first frame
+ * ([data-armed]), then plays it ([data-played]).
+ */
+export type ToolArtId = "clip" | "linkPreview" | "autoPip" | "progress";
+
+interface Props {
+  id: ToolArtId;
+}
+
+const { id } = Astro.props;
+
+/** The clipped chart: the height of each column, and the one that stands out. */
+const COLUMNS = [16, 26, 20, 36, 29];
+const PEAK = 3;
+
+const EPISODES = [11, 12, 13, 14];
+/** The episode on record; the one before it is where the scene starts. */
+const NOW = 13;
+---
+
+<svg class:list={["util-art tool-art", `tool-art--${id}`]} viewBox="0 0 200 132" aria-hidden="true" focusable="false">
+  {/* A piece of a page, in a window of its own. */}
+  {id === "clip" && (
+    <>
+      <rect class="ta-card" x="12.5" y="10.5" width="128" height="98" rx="12" />
+      <rect class="ta-title" x="26" y="25" width="44" height="6" rx="3" />
+      <rect class="ta-bar" x="26" y="39" width="88" height="5" rx="2.5" />
+      <rect class="ta-bar" x="26" y="50" width="62" height="5" rx="2.5" />
+      <rect class="ta-cut" x="26.5" y="64.5" width="62" height="30" rx="6" />
+      <g class="ta-front">
+        <rect class="ta-card ta-card--front" x="96.5" y="51.5" width="91" height="70" rx="12" />
+        {COLUMNS.map((height, i) => (
+          <rect class:list={[i === PEAK ? "ta-accent" : "ta-slot"]} x={108 + i * 14.75} y={109 - height} width="9" height={height} rx="3" />
+        ))}
+        <rect class="ta-title" x="108" y="62" width="26" height="5" rx="2.5" />
+      </g>
+    </>
+  )}
+
+  {/* A link on a page, and what it leads to, opened over the page. */}
+  {id === "linkPreview" && (
+    <>
+      <rect class="ta-card" x="12.5" y="10.5" width="128" height="98" rx="12" />
+      <rect class="ta-title" x="26" y="25" width="44" height="6" rx="3" />
+      <rect class="ta-accent ta-link" x="26" y="39" width="40" height="5" rx="2.5" />
+      <rect class="ta-bar" x="71" y="39" width="43" height="5" rx="2.5" />
+      <rect class="ta-bar" x="26" y="50" width="36" height="5" rx="2.5" />
+      <rect class="ta-bar" x="26" y="61" width="42" height="5" rx="2.5" />
+      <g class="ta-front">
+        <rect class="ta-card ta-card--front" x="80.5" y="51.5" width="107" height="70" rx="12" />
+        <circle class="ta-bar" cx="97" cy="66" r="5" />
+        <rect class="ta-title" x="107" y="63.5" width="38" height="5" rx="2.5" />
+        <rect class="ta-slot" x="92" y="78" width="84" height="32" rx="6" />
+      </g>
+      <g class="ta-key">
+        <rect class="ta-card ta-card--front" x="24.5" y="92.5" width="28" height="28" rx="9" />
+        <path class="ta-glyph" d="M38.5 100.6 45 107.4H41.6V112.4H35.4V107.4H32Z" />
+      </g>
+    </>
+  )}
+
+  {/* Another tab in front, and the video still playing in the corner. */}
+  {id === "autoPip" && (
+    <>
+      <rect class="ta-card" x="12.5" y="10.5" width="128" height="98" rx="12" />
+      <path class="ta-slot" d="M13 31V22.5A11.5 11.5 0 0 1 24.5 11H128.5A11.5 11.5 0 0 1 140 22.5V31Z" />
+      <rect class="ta-bar" x="28" y="19.5" width="24" height="4" rx="2" />
+      <g class="ta-tab">
+        <path class="ta-face" d="M62 31V21A5 5 0 0 1 67 16H101A5 5 0 0 1 106 21V31Z" />
+        <rect class="ta-title" x="71" y="21.5" width="26" height="4" rx="2" />
+      </g>
+      <g class="ta-page">
+        <rect class="ta-title" x="26" y="45" width="44" height="6" rx="3" />
+        <rect class="ta-bar" x="26" y="59" width="88" height="5" rx="2.5" />
+        <rect class="ta-bar" x="26" y="70" width="62" height="5" rx="2.5" />
+      </g>
+      <g class="ta-front">
+        <rect class="ta-video" x="100" y="70" width="88" height="52" rx="11" />
+        <path class="ta-play" d="M140.5 87.5 151 94 140.5 100.5Z" />
+        <rect class="ta-rail" x="110" y="111" width="68" height="3" rx="1.5" />
+        <rect class="ta-seen" x="110" y="111" width="40" height="3" rx="1.5" />
+      </g>
+    </>
+  )}
+
+  {/* A series, the episode it stands at, and how far in. */}
+  {id === "progress" && (
+    <>
+      <rect class="ta-card ta-card--front" x="8.5" y="20.5" width="183" height="91" rx="13" />
+      <rect class="ta-slot" x="20" y="32" width="50" height="68" rx="7" />
+      <path class="ta-glyph" d="M41 60 50.5 66 41 72Z" />
+      <rect class="ta-title" x="84" y="37" width="56" height="6" rx="3" />
+      <rect class="ta-bar" x="84" y="49" width="34" height="5" rx="2.5" />
+      {EPISODES.map((_, i) => <rect class="ta-slot" x={84 + i * 25} y="64" width="21" height="21" rx="6.5" />)}
+      <rect class="ta-accent ta-now" x={84 + EPISODES.indexOf(NOW) * 25} y="64" width="21" height="21" rx="6.5" />
+      {EPISODES.map((episode, i) => (
+        <text class:list={["ta-number", { "ta-number--now": episode === NOW, "ta-number--before": episode === NOW - 1 }]} x={94.5 + i * 25} y="78.2" text-anchor="middle">{episode}</text>
+      ))}
+      <rect class="ta-slot" x="84" y="95" width="96" height="4" rx="2" />
+      <rect class="ta-accent ta-seen" x="84" y="95" width="60" height="4" rx="2" />
+    </>
+  )}
+</svg>
+
+<style>
+  .tool-art {
+    --ta-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* One grey in three strengths, and Lumno's blue taken most of the way to it. */
+    --ta-grey: #7a869d;
+    --ta-accent: #6f8bb8;
+    display: block;
+    flex: none;
+    width: 200px;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .ta-card {
+    fill: var(--ui-surface);
+    stroke: rgba(var(--ui-tint), 0.09);
+    filter: drop-shadow(0 2px 3px rgba(var(--ui-shade), 0.05));
+  }
+
+  .ta-card--front {
+    filter: drop-shadow(0 5px 9px rgba(var(--ui-shade), 0.1));
+  }
+
+  .ta-face {
+    fill: var(--ui-surface);
+  }
+
+  .ta-slot {
+    fill: color-mix(in srgb, var(--ta-grey) 14%, var(--ui-surface));
+  }
+
+  .ta-bar {
+    fill: color-mix(in srgb, var(--ta-grey) 28%, var(--ui-surface));
+  }
+
+  .ta-title {
+    fill: color-mix(in srgb, var(--ta-grey) 52%, var(--ui-surface));
+  }
+
+  .ta-glyph {
+    fill: color-mix(in srgb, var(--ta-grey) 70%, var(--ui-surface));
+    stroke: color-mix(in srgb, var(--ta-grey) 70%, var(--ui-surface));
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .ta-accent,
+  .ta-video {
+    fill: var(--ta-accent);
+  }
+
+  .ta-video {
+    filter: drop-shadow(0 5px 9px rgba(var(--ui-shade), 0.14));
+  }
+
+  .ta-cut {
+    fill: none;
+    stroke: color-mix(in srgb, var(--ta-grey) 52%, var(--ui-surface));
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+  }
+
+  .ta-play,
+  .ta-rail,
+  .ta-seen:not(.ta-accent) {
+    fill: #fff;
+  }
+
+  .ta-play {
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .ta-rail {
+    opacity: 0.35;
+  }
+
+  .ta-number {
+    fill: var(--ta-grey);
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ta-number--now {
+    fill: #fff;
+  }
+
+  /* ---------- Motion: what the reader does, then what comes of it ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tool-art[data-armed] {
+      --ta-state: paused;
+    }
+
+    .tool-art[data-armed][data-played] {
+      --ta-state: running;
+    }
+
+    .tool-art[data-armed] .ta-cut {
+      animation: ta-fade 280ms ease 260ms both var(--ta-state);
+    }
+
+    .tool-art--clip[data-armed] .ta-front {
+      --from: translate(-39px, -7px);
+      animation:
+        ta-fade 200ms ease 620ms both var(--ta-state),
+        ta-from 720ms var(--ta-ease) 620ms both var(--ta-state);
+    }
+
+    .tool-art[data-armed] .ta-key {
+      animation: ua-cue-press 300ms ease 260ms both var(--ta-state);
+    }
+
+    .tool-art--linkPreview[data-armed] .ta-front {
+      --from: scale(0.86);
+      transform-origin: 66px 44px;
+      animation:
+        ta-fade 200ms ease 620ms both var(--ta-state),
+        ta-from 640ms var(--ta-ease) 620ms both var(--ta-state);
+    }
+
+    .tool-art[data-armed] :is(.ta-tab, .ta-page) {
+      animation: ta-fade 260ms ease 300ms both var(--ta-state);
+    }
+
+    .tool-art--autoPip[data-armed] .ta-front {
+      --from: translate(-67.5px, -26px);
+      animation: ta-from 760ms var(--ta-ease) 520ms both var(--ta-state);
+    }
+
+    .tool-art[data-armed] .ta-now {
+      --from: translate(-25px, 0);
+      animation: ta-from 520ms var(--ta-ease) 420ms both var(--ta-state);
+    }
+
+    .tool-art[data-armed] .ta-number--now {
+      animation: ta-unread 240ms ease 480ms both var(--ta-state);
+    }
+
+    .tool-art[data-armed] .ta-number--before {
+      animation: ta-read 240ms ease 480ms both var(--ta-state);
+    }
+
+    .tool-art[data-armed] .ta-accent.ta-seen {
+      transform-origin: 84px 0;
+      --from: scaleX(0.04);
+      animation: ta-from 820ms var(--ta-ease) 820ms both var(--ta-state);
+    }
+  }
+
+  @keyframes ta-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ta-from {
+    from {
+      transform: var(--from);
+    }
+  }
+
+  @keyframes ta-read {
+    from {
+      fill: #fff;
+    }
+  }
+
+  @keyframes ta-unread {
+    from {
+      fill: var(--ta-grey);
+    }
+  }
+</style>

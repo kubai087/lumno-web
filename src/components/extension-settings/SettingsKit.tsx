@@ -277,12 +277,15 @@ export function SettingsButton({
 export function SettingsIconButton({
   label,
   iconClass,
+  icon,
   variant = "secondary",
   className,
   ...buttonProps
 }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "aria-label" | "children"> & {
   label: string;
-  iconClass: string;
+  iconClass?: string;
+  /** Drawn in place of `iconClass`. */
+  icon?: ReactNode;
   variant?: SettingsButtonVariant;
 }) {
   return (
@@ -293,7 +296,7 @@ export function SettingsIconButton({
       variant={variant}
       className={joinClassNames("lumno-settings-icon-button", className)}
     >
-      <i className={iconClass} aria-hidden="true" />
+      {icon ?? <i className={iconClass} aria-hidden="true" />}
     </SettingsButton>
   );
 }
@@ -443,6 +446,7 @@ export function SettingsSelect<T extends string>({
   triggerMode = "default",
   triggerVariant,
   triggerIconClass,
+  triggerIcon,
   triggerLabel,
   triggerClassName,
   triggerPrefixClassName,
@@ -471,6 +475,8 @@ export function SettingsSelect<T extends string>({
   triggerMode?: "default" | "icon";
   triggerVariant?: SettingsButtonVariant;
   triggerIconClass?: string;
+  /** The icon trigger's own drawing, in place of `triggerIconClass`. */
+  triggerIcon?: ReactNode;
   triggerLabel?: ReactNode;
   triggerClassName?: string;
   triggerPrefixClassName?: string;
@@ -625,6 +631,7 @@ export function SettingsSelect<T extends string>({
         className={triggerClassName}
         label={label}
         iconClass={triggerIconClass || "ri-arrow-down-s-line"}
+        icon={triggerIcon}
         aria-haspopup={menuRole}
         aria-expanded={open}
         aria-controls={menuId}

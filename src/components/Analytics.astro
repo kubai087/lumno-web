@@ -1,0 +1,46 @@
+---
+/*
+ * Visits, events and page speed for trace.0http.com. It goes in every page's
+ * <head>: SeoHead.astro and PlainLayout.astro bring it, and
+ * tests/analytics.test.mjs fails for a page without it.
+ */
+---
+
+{/* async, not defer: deferred scripts run in order, so a slow analytics host would hold back the page's own modules. */}
+<script
+  is:inline
+  async
+  src="https://trace.0http.com/script.js"
+  data-website-id="79a3c9ad-21c1-4e91-8f69-74a3ab07c60a"
+  data-domains="lumno.kubai.design"
+  data-performance="true"
+  data-analytics-tracker
+></script>
+<script is:inline>
+  // Session replay and heatmaps. recorder.js has no data-domains option, so load it
+  // only on the live site to keep local and preview sessions out of the recordings.
+  // It starts by copying the whole page, so it waits for the homepage intro to finish.
+  if (location.hostname === "lumno.kubai.design") {
+    const RECORDER_IDLE_TIMEOUT_MS = 4000;
+    const loadRecorder = () => {
+      const recorder = document.createElement("script");
+      recorder.src = "https://trace.0http.com/recorder.js";
+      recorder.dataset.websiteId = "79a3c9ad-21c1-4e91-8f69-74a3ab07c60a";
+      document.head.appendChild(recorder);
+    };
+    const loadRecorderWhenIdle = () => {
+      if ("requestIdleCallback" in window) requestIdleCallback(loadRecorder, { timeout: RECORDER_IDLE_TIMEOUT_MS });
+      else setTimeout(loadRecorder, 1000);
+    };
+    addEventListener("load", () => {
+      const introPlaying = document.documentElement.hasAttribute("data-home-intro-js")
+        && document.body.dataset.homeIntro !== "complete";
+      if (introPlaying) document.addEventListener("lumno:home-intro-complete", () => setTimeout(loadRecorderWhenIdle, 1500), { once: true });
+      else loadRecorderWhenIdle();
+    }, { once: true });
+  }
+</script>
+
+<script>
+  import "../scripts/analytics";
+</script>

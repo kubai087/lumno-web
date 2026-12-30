@@ -11,6 +11,9 @@ interface Props {
 
 const icons = import.meta.glob<string>("../../../assets/home-favicons/*.svg", { query: "?raw", import: "default", eager: true });
 
+/** Black marks, turned white in the dark theme as the extension does with its built-in ones. */
+const MONO = ["apple", "github", "medium", "nextjs", "openai", "vercel"];
+
 const { icon } = Astro.props;
 const raw = icons[`../../../assets/home-favicons/${icon}.svg`];
 if (!raw) throw new Error(`Unknown favicon: ${icon}`);
@@ -27,4 +30,4 @@ const svg = ids.reduce(
 );
 ---
 
-<span class="nts-fav" set:html={svg} />
+<span class="nts-fav" data-mono={MONO.includes(icon) ? "" : undefined} set:html={svg} />

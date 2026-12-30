@@ -17,6 +17,23 @@
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+html.dark .ai-intent-demo {
+  --demo-ink: var(--text-main);
+  --demo-muted: rgba(240, 240, 239, 0.66);
+  --demo-group: #8ab4f8;
+  --demo-group-text: #202124;
+  --demo-page: #1c1c1d;
+  --demo-kicker: #9fb193;
+  --demo-selection: rgba(96, 158, 206, 0.44);
+  --demo-selection-text: #f4f7f9;
+}
+
+/* The day picture, then the same one at night. */
+html:not(.dark) .ai-intent-demo__wallpaper + .ai-intent-demo__wallpaper,
+html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
+  display: none;
+}
+
 /* ---------- Stage: a frosted browser resting on the wallpaper ---------- */
 
 .ai-intent-demo__stage {
@@ -29,15 +46,17 @@
   background: var(--art-ground);
 }
 
+.ai-intent-demo__ground {
+  z-index: -1;
+  pointer-events: none;
+}
+
 .ai-intent-demo__wallpaper {
   position: absolute;
   inset: 0;
-  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.04);
-  pointer-events: none;
 }
 
 /* Chrome and page read as one object: a translucent shell holding an inset paper card. */
@@ -53,7 +72,7 @@
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   backdrop-filter: blur(22px) saturate(140%);
   box-shadow:
-    inset 0 0 0 1px rgba(var(--ui-gloss), 0.72),
+    inset 0 0 0 1px rgba(var(--ui-gloss), min(0.72, var(--ring-max))),
     0 1px 2px rgba(var(--home-edge, 32, 38, 46), 0.06),
     0 3px 8px -2px rgba(var(--home-edge, 32, 38, 46), 0.12);
 }
@@ -106,7 +125,7 @@
 .ai-intent-demo__tab--page {
   max-width: 190px;
   background: rgba(var(--ui-surface-rgb), 0.94);
-  box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07), 0 0 0 0.5px rgba(var(--ui-tint), 0.05);
+  box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07), 0 0 0 0.5px rgba(var(--ui-tint), min(0.05, var(--ring-max)));
   color: var(--demo-ink);
 }
 
@@ -139,6 +158,7 @@
   left: 2px;
   height: 2.5px;
   border-radius: 2px;
+  --lumno-corner-shape: round;
   background: var(--demo-group);
   content: "";
 }
@@ -152,7 +172,7 @@
   padding: 0 7px;
   border-radius: 6px;
   background: var(--demo-group);
-  color: #fff;
+  color: var(--demo-group-text, #fff);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -257,13 +277,13 @@
   overflow: hidden;
   padding: clamp(22px, 3vw, 38px) clamp(24px, 3.8vw, 50px);
   border-radius: 12px;
-  background: #fffffd;
-  box-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.05), 0 1px 3px rgba(var(--ui-shade), 0.05);
+  background: var(--demo-page, #fffffd);
+  box-shadow: 0 0 0 1px rgba(var(--ui-tint), min(0.05, var(--ring-max))), 0 1px 3px rgba(var(--ui-shade), 0.05);
 }
 
 .ai-intent-demo__kicker {
   margin: 0;
-  color: #6d7f63;
+  color: var(--demo-kicker, #6d7f63);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -277,6 +297,7 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 [data-script="alphabetic"] .ai-intent-demo__title {
@@ -300,10 +321,16 @@
   letter-spacing: 0.01em;
 }
 
+@supports (word-break: auto-phrase) {
+  .ai-intent-demo__body [lang="ja"] {
+    word-break: auto-phrase;
+  }
+}
+
 .ai-intent-demo__selection {
   border-radius: 2px;
-  color: #1c2a26;
-  background: rgba(146, 202, 242, 0.62);
+  color: var(--demo-selection-text, #1c2a26);
+  background: var(--demo-selection, rgba(146, 202, 242, 0.62));
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   transition: background-color 360ms ease, color 360ms ease;
@@ -381,13 +408,13 @@
   z-index: 0;
   width: 30px;
   box-sizing: border-box;
-  border: 1px solid rgba(var(--ui-tint), 0.12);
+  border: 1px solid rgba(var(--ui-tint), min(0.12, var(--line-max)));
   border-radius: 9px;
   background: rgba(var(--ui-surface-rgb), 0.94);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   box-shadow:
-    inset 0 0 0 1px rgba(var(--ui-gloss), 0.3),
+    inset 0 0 0 1px rgba(var(--ui-gloss), min(0.3, var(--ring-max))),
     0 8px 24px rgba(var(--ui-shade), 0.14),
     0 2px 6px rgba(var(--ui-shade), 0.08);
   pointer-events: none;
@@ -475,10 +502,6 @@
 
 .ai-intent-demo[data-phase="press"] .ai-intent-demo__toolbar button[data-primary="true"] {
   background: rgba(var(--ui-tint), 0.13);
-}
-
-.ai-intent-demo__surface button:focus-visible {
-  box-shadow: inset 0 0 0 1px rgba(var(--ui-tint), 0.2);
 }
 
 .ai-intent-demo__main {
@@ -701,7 +724,7 @@
 .lumno-settings-tabs.ai-intent-demo__scenarios {
   display: grid;
   /* Content-sized, so a short label ("Term") is not padded out to the longest one. */
-  grid-auto-columns: auto;
+  grid-auto-columns: max-content;
   grid-auto-flow: column;
   position: absolute;
   bottom: 22px;
@@ -772,6 +795,8 @@
  * left a tall blank page under the article; here the window sits in normal
  * flow 16px in from the wallpaper's edges (the hero's panel inset) and the
  * page keeps just enough room under the last line for the selection toolbar.
+ * The window is drawn at its sizes on a wide screen and zoomed as a whole to
+ * the page's one scale; zoom, unlike a transform, takes its height along.
  */
 @media (max-width: 760px) {
   .ai-intent-demo__stage {
@@ -782,41 +807,35 @@
   .ai-intent-demo__window {
     position: relative;
     inset: auto;
-    padding: 0 4px 4px;
-  }
-
-  .ai-intent-demo__lights {
-    display: none;
-  }
-
-  .ai-intent-demo__tab--page {
-    max-width: 120px;
-  }
-
-  .ai-intent-demo__group-label {
-    padding: 0 5px;
-  }
-
-  .ai-intent-demo__tab--ai {
-    --tab-pad: 6px;
-  }
-
-  .ai-intent-demo__tab--ai > span:last-child {
-    display: none;
+    zoom: var(--home-ui-scale);
   }
 
   .ai-intent-demo__page {
     flex: none;
-    padding: 20px 18px 52px;
+    padding: 28px 26px 64px;
+  }
+
+  .ai-intent-demo__title,
+  [data-script="alphabetic"] .ai-intent-demo__title {
+    margin-bottom: 16px;
+    font-size: 26px;
   }
 
   .ai-intent-demo__body {
-    font-size: 14.5px;
-    line-height: 1.85;
+    font-size: 17.5px;
+    line-height: 1.8;
   }
 
-  .ai-intent-demo__surface button {
-    gap: 4px;
+  .ai-intent-demo__scenarios .ai-intent-demo__scenario {
+    min-width: 0;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 359px) {
+  .ai-intent-demo__scenarios .ai-intent-demo__scenario {
+    padding: 0 6px;
+    font-size: 11.5px;
   }
 }
 

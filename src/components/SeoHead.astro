@@ -6,6 +6,8 @@ import {
   SITE_URL,
   getOpenGraphLocale,
 } from "../lib/seo";
+import { withPlainSpaces } from "../lib/line-breaks";
+import Analytics from "./Analytics.astro";
 
 type StructuredData = Record<string, unknown>;
 
@@ -29,8 +31,6 @@ interface Props {
 }
 
 const {
-  title,
-  description,
   path,
   keywords = [],
   alternates = [],
@@ -43,6 +43,8 @@ const {
   squareImage = "",
   structuredData = [],
 } = Astro.props;
+const title = withPlainSpaces(Astro.props.title);
+const description = withPlainSpaces(Astro.props.description);
 
 const canonicalUrl = new URL(path, SITE_URL).toString();
 const imageUrl = new URL(image, SITE_URL).toString();
@@ -74,7 +76,6 @@ const normalizedCurrentHreflang = locale === "en_US" ? "en" : locale.replace("_"
 <meta http-equiv="content-language" content={normalizedCurrentLocale} />
 <meta name="application-name" content={SITE_NAME} />
 <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
-<meta name="theme-color" content="#ffffff" />
 {googleSiteVerification ? <meta name="google-site-verification" content={googleSiteVerification} /> : null}
 {bingSiteVerification ? <meta name="msvalidate.01" content={bingSiteVerification} /> : null}
 {baiduSiteVerification ? <meta name="baidu-site-verification" content={baiduSiteVerification} /> : null}
@@ -135,40 +136,10 @@ const normalizedCurrentHreflang = locale === "en_US" ? "en" : locale.replace("_"
   data-vl-auth-key="vl_web.F7PpXm95_ASgDflv47lpGy6Zy3uFKqLOADrwMHIbJPw"
 ></script>
 
-<script
-  is:inline
-  async
-  src="https://trace.0http.com/script.js"
-  data-website-id="79a3c9ad-21c1-4e91-8f69-74a3ab07c60a"
-  data-domains="lumno.kubai.design"
-></script>
-<script is:inline>
-  // Session replay and heatmaps. recorder.js has no data-domains option, so load it
-  // only on the live site to keep local and preview sessions out of the recordings.
-  // It starts by copying the whole page, so it waits for the homepage intro to finish.
-  if (location.hostname === "lumno.kubai.design") {
-    const RECORDER_IDLE_TIMEOUT_MS = 4000;
-    const loadRecorder = () => {
-      const recorder = document.createElement("script");
-      recorder.src = "https://trace.0http.com/recorder.js";
-      recorder.dataset.websiteId = "79a3c9ad-21c1-4e91-8f69-74a3ab07c60a";
-      document.head.appendChild(recorder);
-    };
-    const loadRecorderWhenIdle = () => {
-      if ("requestIdleCallback" in window) requestIdleCallback(loadRecorder, { timeout: RECORDER_IDLE_TIMEOUT_MS });
-      else setTimeout(loadRecorder, 1000);
-    };
-    addEventListener("load", () => {
-      const introPlaying = document.documentElement.hasAttribute("data-home-intro-js")
-        && document.body.dataset.homeIntro !== "complete";
-      if (introPlaying) document.addEventListener("lumno:home-intro-complete", () => setTimeout(loadRecorderWhenIdle, 1500), { once: true });
-      else loadRecorderWhenIdle();
-    }, { once: true });
-  }
-</script>
+<Analytics />
 
 {schemaItems.map((item) => (
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
+  <script is:inline type="application/ld+json" set:html={withPlainSpaces(JSON.stringify(item))} />
 ))}
 
 {gaId ? <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script> : null}

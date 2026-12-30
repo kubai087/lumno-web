@@ -49,11 +49,11 @@ export function attachTabsIndicator(track: HTMLElement): () => void {
 
   const mutations = new MutationObserver(place);
   mutations.observe(track, { subtree: true, attributes: true, attributeFilter: ["data-active"] });
+  // Also reports once at the start, after the page's own layout, which makes the first placement.
   const resize = new ResizeObserver(place);
   resize.observe(track);
   items().forEach((item) => resize.observe(item));
   document.fonts?.ready.then(place);
-  place();
 
   const detach = () => {
     mutations.disconnect();

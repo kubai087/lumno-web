@@ -1,9 +1,12 @@
 ---
+import BreakableText from "./BreakableText.astro";
 import SourceLink from "./SourceLink.astro";
 import TitlePair from "./TitlePair.astro";
 import type { ChromeStoreReview } from "../../lib/chrome-store-reviews";
+import type { SupportedLocale } from "../../lib/locales";
 
 interface Props {
+  locale: SupportedLocale;
   eyebrow: string;
   /** Average store rating, already formatted (e.g. "4.8"). */
   rating: string;
@@ -17,6 +20,7 @@ interface Props {
 }
 
 const {
+  locale,
   eyebrow,
   rating,
   title,
@@ -65,7 +69,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
               >
                 {row.map((review) => (
                   <article class="chrome-review-card home-card" role={duplicate ? undefined : "listitem"}>
-                    <p class="chrome-review-card__quote">{quoteOpen}{review.review}{quoteClose}</p>
+                    <p class="chrome-review-card__quote"><BreakableText text={`${quoteOpen}${review.review}${quoteClose}`} locale={locale} /></p>
                     <div class="chrome-review-card__meta">
                       <span class="chrome-review-card__avatar" data-initial={Array.from(review.reviewerId)[0]?.toUpperCase()}>
                         {/* Google avatars are unreachable in some regions; fall back to the initial. */}
@@ -142,8 +146,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
       marquee.dataset.marqueeReady = "true";
     };
 
-    fillTracks();
-
+    // It also reports once at the start, when the page has been laid out anyway.
     const resizeObserver = new ResizeObserver(fillTracks);
     marquee.querySelectorAll<HTMLElement>(".chrome-review-marquee__lane").forEach((lane) => {
       resizeObserver.observe(lane);
@@ -282,6 +285,12 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     box-shadow: inset 0 0 0 1px var(--home-hairline);
   }
 
+  /* A fill in place of the outlines, which add up on dark paper. */
+  :global(html.dark) .chrome-review-card {
+    background: var(--home-paper);
+    box-shadow: none;
+  }
+
   .chrome-review-card__quote {
     margin: 0;
     display: -webkit-box;
@@ -290,8 +299,15 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     font-size: 16px;
     font-weight: 400;
     line-height: 1.55;
+    text-wrap: pretty;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
+  }
+
+  :global([data-script="cjk"]) .chrome-review-card__quote {
+    word-break: var(--cjk-word-break);
+    overflow-wrap: anywhere;
+    line-break: strict;
   }
 
   .chrome-review-card__meta {
@@ -356,29 +372,14 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
 
   /*
    * Phones: two moving lanes read as noise at this width, with every card cut
-   * by the edge. Instead the reviews sit in one row of cards on the page, swiped by hand, the next card
-   * peeking in from the edge. The lanes, tracks and groups step aside
-   * (display: contents) so the cards line up in the row; the marquee's
-   * duplicate groups are dropped.
+   * by the edge. Instead the first reviews are a list on the page, read by
+   * scrolling on: avatar, name, and the whole quote under it. The lanes, tracks
+   * and groups step aside (display: contents) and the duplicate groups are
+   * dropped; the store link above leads to the rest.
    */
   @media (max-width: 760px) {
-    .chrome-review-marquee__frame {
-      width: 100%;
-    }
-
     .chrome-review-marquee__rows {
-      display: flex;
-      gap: 12px;
-      padding: 4px var(--home-gutter) 24px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-padding-inline: var(--home-gutter);
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-
-    .chrome-review-marquee__rows::-webkit-scrollbar {
-      display: none;
+      display: block;
     }
 
     .chrome-review-marquee__lane,
@@ -387,22 +388,53 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
       display: contents;
     }
 
-    .chrome-review-marquee__group[aria-hidden="true"] {
+    .chrome-review-marquee__group[aria-hidden="true"],
+    .chrome-review-marquee__lane + .chrome-review-marquee__lane .chrome-review-card:nth-child(n + 2) {
       display: none;
     }
 
-    .chrome-review-card {
-      flex: none;
-      width: min(80vw, 320px);
+    .chrome-review-card,
+    :global(html.dark) .chrome-review-card {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 2px var(--home-space-3);
+      width: auto;
       min-height: 0;
-      padding: var(--home-space-5);
-      gap: var(--home-space-4);
-      scroll-snap-align: start;
+      padding: var(--home-space-4) 0;
+      border-top: 1px solid var(--home-hairline);
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    .chrome-review-marquee__lane:first-child .chrome-review-card:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .chrome-review-card__meta {
+      display: contents;
+    }
+
+    .chrome-review-card__avatar {
+      grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .chrome-review-card__identity {
+      grid-area: 1 / 2;
+    }
+
+    .chrome-review-card__identity strong {
+      color: var(--text-sub);
+      font-size: 13px;
     }
 
     .chrome-review-card__quote {
+      grid-area: 2 / 2;
+      display: block;
+      overflow: visible;
       font-size: 15px;
-      -webkit-line-clamp: 4;
+      line-height: 1.6;
     }
   }
 

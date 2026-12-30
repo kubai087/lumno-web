@@ -5,6 +5,7 @@ import { SettingsButton, SettingsIconButton } from "../extension-settings/Settin
 import { getHomeContent } from "../../lib/home-content";
 import { buildLocalizedPath, type SupportedLocale } from "../../lib/locales";
 import { fetchReleases, formatDate, isReleaseNoteLocale, parseReleaseBody } from "../../lib/releases";
+import { renderReleaseNote } from "../../lib/release-note-html";
 import { CHROME_STORE_URL } from "../../lib/site-links";
 
 interface Props {
@@ -168,7 +169,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
           <section class="release-popover-section">
             <h3>{section.label}</h3>
             <ul>
-              {section.items.map((item) => <li set:html={renderInline(item)} />)}
+              {section.items.map((item) => <li set:html={renderReleaseNote(item)} />)}
             </ul>
           </section>
         ))}
@@ -215,7 +216,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     --release-popover-bg: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-50) 100%);
     --release-popover-shadow: 0 16px 36px rgba(var(--ui-shade), 0.08), 0 3px 10px rgba(var(--ui-shade), 0.05);
     /* The pill has no border of its own: a faint ring in the shadow keeps its edge on white. */
-    --release-popover-pill-shadow: 0 0 0 1px rgba(var(--ui-tint), 0.05), var(--release-popover-shadow);
+    --release-popover-pill-shadow: 0 0 0 1px rgba(var(--ui-tint), min(0.05, var(--ring-max))), var(--release-popover-shadow);
     --release-popover-text: var(--ui-600);
     --release-popover-strong: var(--ui-700);
     --release-popover-chip: rgba(var(--ui-tint), 0.045);
@@ -258,10 +259,8 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     }
   }
 
-  .release-popover-trigger:focus-visible,
-  .release-popover-link:focus-visible {
-    outline: 2px solid rgba(var(--ui-tint), 0.22);
-    outline-offset: 2px;
+  .release-popover-trigger:focus-visible {
+    background-color: var(--ui-surface);
   }
 
   /* 🦋 and the version, in the notice's stronger ink; no chip, so the pill stays one surface. */
@@ -335,7 +334,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
   }
 
   .release-popover-body {
-    color: var(--release-popover-text);
+    color: var(--ui-700);
   }
 
   .release-popover-summary {
@@ -346,10 +345,15 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
 
   .release-popover-section h3 {
     margin: 20px 0 8px;
-    color: var(--release-popover-strong);
+    color: var(--text-main);
     font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
+  }
+
+  .release-popover-section strong {
+    color: var(--text-main);
+    font-weight: 600;
   }
 
   .release-popover-section ul {
@@ -375,6 +379,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     width: 4px;
     height: 4px;
     border-radius: 50%;
+    --lumno-corner-shape: round;
     background: currentColor;
     content: "";
     opacity: 0.55;

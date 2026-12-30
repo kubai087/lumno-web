@@ -1,20 +1,19 @@
+/*
+ * Tooltips, in the extension's look (lumno-extension src/shared/ui/tooltip.css)
+ * with an arrow to what they name. Tooltip.astro places one over its parent with
+ * CSS alone, and the parent's own styles say when it shows; tooltip.tsx is the
+ * Radix one, for content.
+ */
+.lumno-tooltip,
 .lumno-tooltip-content {
-  --lumno-tooltip-bg-top: var(--ui-surface);
-  --lumno-tooltip-bg-bottom: var(--ui-50);
-  --lumno-tooltip-text: var(--ui-600);
-  --lumno-tooltip-border: rgba(var(--ui-tint), 0.1);
-  --lumno-tooltip-shadow:
-    0 16px 36px rgba(var(--ui-shade), 0.08),
-    0 3px 10px rgba(var(--ui-shade), 0.05);
-  position: relative;
-  z-index: 10000;
-  display: inline-flex;
+  --lumno-tooltip-bg-top: #ffffff;
+  --lumno-tooltip-bg-bottom: #f7f9fc;
+  --lumno-tooltip-text: #556070;
+  --lumno-tooltip-border: rgba(214, 219, 227, 0.95);
   box-sizing: border-box;
   width: max-content;
   max-width: min(420px, calc(100vw - 16px));
   padding: 8px 12px;
-  align-items: center;
-  gap: 6px;
   border: 1px solid var(--lumno-tooltip-border);
   border-radius: 10px;
   background: linear-gradient(
@@ -22,18 +21,85 @@
     var(--lumno-tooltip-bg-top) 0%,
     var(--lumno-tooltip-bg-bottom) 100%
   );
-  box-shadow: var(--lumno-tooltip-shadow);
+  box-shadow:
+    0 16px 36px rgba(17, 24, 39, 0.08),
+    0 3px 10px rgba(17, 24, 39, 0.05);
   color: var(--lumno-tooltip-text);
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
-  overflow-wrap: anywhere;
-  pointer-events: none;
+  letter-spacing: 0;
   text-align: left;
+  pointer-events: none;
+}
+
+.dark :is(.lumno-tooltip, .lumno-tooltip-content) {
+  --lumno-tooltip-bg-top: #34363a;
+  --lumno-tooltip-bg-bottom: #2a2b2e;
+  --lumno-tooltip-text: #d6dbe3;
+  --lumno-tooltip-border: transparent;
+}
+
+/* The arrow points down from the tooltip's foot; its box hides the half of the square that is inside. */
+.lumno-tooltip__arrow {
+  display: block;
+  width: 14px;
+  height: 7px;
+  overflow: hidden;
+}
+
+.lumno-tooltip__arrow::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  margin: -5px auto 0;
+  border: 1px solid var(--lumno-tooltip-border);
+  border-bottom-right-radius: 2px;
+  background: var(--lumno-tooltip-arrow, var(--lumno-tooltip-bg-bottom));
+  rotate: 45deg;
+}
+
+/* ---------- Over its parent ---------- */
+
+.lumno-tooltip {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  z-index: 2;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 4px;
+  transition:
+    opacity 120ms ease,
+    translate 120ms ease;
+}
+
+.lumno-tooltip > .lumno-tooltip__arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* ---------- Radix ---------- */
+
+.lumno-tooltip-content {
+  position: relative;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
   white-space: normal;
   transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+
+.lumno-tooltip-content[data-side="bottom"] {
+  --lumno-tooltip-arrow: var(--lumno-tooltip-bg-top);
 }
 
 .lumno-tooltip-content[data-state="delayed-open"],
@@ -70,6 +136,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lumno-tooltip {
+    transition: none;
+  }
+
   .lumno-tooltip-content {
     animation: none !important;
   }

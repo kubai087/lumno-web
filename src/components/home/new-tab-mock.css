@@ -2,13 +2,14 @@
  * --u is one extension pixel. The parent must be an inline-size container (the
  * filter stage is). The largest scale matches the wallpaper's 1440px render; on
  * narrower screens the page keeps its size, then shrinks as one from 860px.
+ * Phones draw it at the page's one scale (--home-ui-scale).
  */
 .nt-mock {
   --art-w: 100cqw;
   --art-min: 860px;
   --art-max: 0.944;
   --u: calc(1px * var(--art-scale));
-  --top: 24.7%;
+  --top: 22%;
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -37,16 +38,18 @@
   letter-spacing: -0.055em;
 }
 
-/* Search entry: 640 × 56, 26px radius, frosted white. */
+/* Search entry: 640 × 56 with 24px kept clear at the page's sides, 26px radius, frosted white. */
 .nt-mock__search {
   position: absolute;
   top: calc(var(--top) + 98 * var(--u));
-  left: calc(50% - 320 * var(--u));
+  right: 0;
+  left: 0;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  width: calc(640 * var(--u));
+  width: min(640 * var(--u), 100% - 48 * var(--u));
   height: calc(56 * var(--u));
+  margin-inline: auto;
   padding: 0 calc(20 * var(--u));
   border: 1px solid rgba(var(--ui-tint), 0.14);
   border-radius: calc(26 * var(--u));

@@ -1,4 +1,6 @@
 ---
+import FooterThemeMenu from "../../site/FooterThemeMenu";
+import type { SupportedLocale } from "../../../lib/locales";
 import logoIcon from "../../../assets/onboarding/logo-raster.webp";
 import { CommunityTrigger } from "../CommunityTrigger";
 import FooterLanguageMenu from "../../site/FooterLanguageMenu";
@@ -27,18 +29,25 @@ interface Props {
   /** The extension's license, then the website's own repository and its license. */
   extensionLicense: Link;
   websiteSource: Link;
+  locale: SupportedLocale;
   languageLabel: string;
   languages: Array<{ code: string; label: string; href: string; current: boolean }>;
 }
 
-const { homeHref, tagline, storesLabel, stores, socialAria, socials, columns, related, community, copyright, extensionLicense, websiteSource, languageLabel, languages } = Astro.props;
+const { homeHref, tagline, storesLabel, stores, socialAria, socials, columns, related, community, copyright, extensionLicense, websiteSource, locale, languageLabel, languages } = Astro.props;
 // A narrow tagline may only wrap between Chinese phrases, never inside a word.
 const taglinePhrases = tagline.split(/(?<=、)/);
+/** "Name: license" in its two parts, set apart by tone instead of the colon. */
+const licenses = [extensionLicense, websiteSource].map((link) => {
+  const [name, license] = link.label.split(/\s*[:：]\s*/);
+  return { ...link, name, license };
+});
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" data-analytics-place="footer">
   <div class="site-footer__art" aria-hidden="true">
-    <img src="/assets/footer-seurat-coast.webp" width="2048" height="569" alt="" loading="lazy" decoding="async" />
+    <img class="site-footer__day" src="/assets/footer-seurat-coast.webp" width="2048" height="569" alt="" loading="lazy" decoding="async" />
+    <img class="site-footer__night" src="/assets/footer-seurat-coast-dark.webp" width="2048" height="569" alt="" loading="lazy" decoding="async" />
   </div>
   <div class="site-footer__main">
     <div class="site-footer__brand">
@@ -117,8 +126,11 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   <div class="site-footer__meta">
     <p>
       <span>© {new Date().getFullYear()} {copyright}</span>
-      <a href={extensionLicense.href} target="_blank" rel="noreferrer noopener">{extensionLicense.label}</a>
-      <a href={websiteSource.href} target="_blank" rel="noreferrer noopener">{websiteSource.label}</a>
+      <span class="site-footer__licenses">
+        {licenses.map(({ href, label, name, license }) => (
+          <a href={href} target="_blank" rel="noreferrer noopener" aria-label={label}>{name} <b>{license}</b></a>
+        ))}
+      </span>
     </p>
     <div class="site-footer__tools">
       <ul class="site-footer__socials" aria-label={socialAria}>
@@ -144,11 +156,16 @@ const taglinePhrases = tagline.split(/(?<=、)/);
         ))}
       </ul>
       <div class="site-footer__menus">
+        <FooterThemeMenu locale={locale} />
         <FooterLanguageMenu label={languageLabel} languages={languages} />
       </div>
     </div>
   </div>
 </footer>
+
+<script>
+  import "../../../scripts/theme-menu";
+</script>
 
 <style>
   /*
@@ -162,10 +179,14 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     --site-footer-sea-height: calc(var(--site-footer-art-height) * 0.45);
     position: relative;
     isolation: isolate;
-    /* The language menu may open past the top edge, so nothing here clips. */
+    /* The menus may open past the top edge, so nothing here clips. */
     container-type: inline-size;
     border-top: 1px solid var(--home-card-border);
     background: var(--bg);
+  }
+
+  :global(html.dark) .site-footer {
+    border-top-color: transparent;
   }
 
   /* A child, so its 100cqw is the footer's own width. */
@@ -177,8 +198,8 @@ const taglinePhrases = tagline.split(/(?<=、)/);
 
   /*
    * A 3.6:1 band (sea and shore) of the extension's built-in "seurat-coast-white"
-   * wallpaper, pinned to the footer's bottom: its pale sky lies behind the links
-   * under a near-solid white veil, and the veil thins over the sea below them.
+   * wallpaper, pinned to the footer's bottom, or its night version: the sky lies behind the links
+   * under a near-solid veil, and the veil thins over the sea below them.
    */
   .site-footer__art {
     position: absolute;
@@ -196,9 +217,9 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     object-position: center bottom;
     /*
      * The page reserves a scrollbar gutter (site.css) that always shows the
-     * white page background, so the painting fades out at both sides rather
+     * page background, so the painting fades out at both sides rather
      * than stopping in a hard edge beside the scrollbar. It fades out at the
-     * bottom too: macOS bounces the page past its end, and the white that
+     * bottom too: macOS bounces the page past its end, and the page that
      * shows below should meet the sea without a seam.
      */
     -webkit-mask-image:
@@ -209,6 +230,11 @@ const taglinePhrases = tagline.split(/(?<=、)/);
       linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent),
       linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
     mask-composite: intersect;
+  }
+
+  :global(html:not(.dark)) .site-footer__art .site-footer__night,
+  :global(html.dark) .site-footer__art .site-footer__day {
+    display: none;
   }
 
   .site-footer__art::after {
@@ -235,6 +261,11 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--home-space-16);
     padding: var(--home-space-16) 0;
+  }
+
+  /* The script turns light; its blue tail stays blue. */
+  :global(html.dark) .site-footer__logo > img {
+    filter: invert(1) hue-rotate(180deg);
   }
 
   .site-footer__logo {
@@ -293,7 +324,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     padding: 0 16px 0 12px;
     border-radius: var(--home-radius-pill);
     --lumno-corner-shape: round;
-    background: var(--ui-surface);
+    background: var(--control-face);
     box-shadow: var(--home-shadow-control);
     color: var(--home-ink);
     font-size: 13.5px;
@@ -304,7 +335,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
 
   @media (hover: hover) {
     .site-footer .site-footer__stores a:hover {
-      background: var(--home-paper);
+      background: var(--control-face-hover);
       color: var(--home-ink);
     }
   }
@@ -315,7 +346,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     height: 18px;
   }
 
-  /* The bottom row's right end: round icon buttons, then the language menu, all on the same faint fill. */
+  /* The bottom row's right end: round icon buttons, then the theme and language menus, all on the same faint fill. */
   .site-footer__tools,
   .site-footer__socials,
   .site-footer__menus {
@@ -404,19 +435,36 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     font-size: 13px;
   }
 
-  .site-footer__meta p {
+  /* The two licenses wrap under the copyright together. */
+  .site-footer__meta p,
+  .site-footer__licenses {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 20px;
+    gap: 6px 20px;
     margin: 0;
   }
 
-  .site-footer__meta p a {
+  .site-footer__licenses a {
+    color: var(--text-soft);
     font-size: 13px;
   }
 
-  /* The current language on a pill; the choices open above it in two columns. */
-  .site-footer :global(.site-footer__languages > .lumno-settings-button) {
+  .site-footer__licenses b {
+    margin-inline-start: 2px;
+    color: var(--text-sub);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 160ms ease;
+  }
+
+  @media (hover: hover) {
+    .site-footer__licenses a:hover b {
+      color: var(--home-ink);
+    }
+  }
+
+  /* The current theme and language on pills; the choices open above them, the languages in two columns. */
+  .site-footer :global(:is(.site-footer__theme, .site-footer__languages) > .lumno-settings-button) {
     min-height: 36px;
     padding: 0 10px 0 12px;
     background: rgba(var(--ui-tint), 0.04);
@@ -429,12 +477,20 @@ const taglinePhrases = tagline.split(/(?<=、)/);
     font-size: 16px;
   }
 
-  .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
+  .site-footer :global(:is(.site-footer__theme, .site-footer__languages) .lumno-settings-select-menu) {
     --lumno-selected-bg: rgba(var(--ui-tint), 0.06);
     --lumno-selected-text: var(--home-ink);
   }
 
-  .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
+  .site-footer :global(.site-footer__theme .lumno-settings-select-option) {
+    white-space: nowrap;
+  }
+
+  .site-footer :global(.site-footer__theme .lumno-settings-select-option:not([data-selected="true"]) .ri-check-line) {
+    visibility: hidden;
+  }
+
+  .site-footer :global(:is(.site-footer__theme, .site-footer__languages) .lumno-settings-select-menu) {
     display: grid;
     grid-template-rows: repeat(5, auto);
     grid-auto-flow: column;
@@ -442,7 +498,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
   }
 
   @media (hover: hover) {
-    .site-footer :global(.site-footer__languages > .lumno-settings-button:hover) {
+    .site-footer :global(:is(.site-footer__theme, .site-footer__languages) > .lumno-settings-button:hover) {
       background: rgba(var(--ui-tint), 0.08);
       color: var(--home-ink);
     }
@@ -495,18 +551,19 @@ const taglinePhrases = tagline.split(/(?<=、)/);
       justify-content: space-between;
     }
 
-    .site-footer :global(.site-footer__languages > .lumno-settings-button) {
+    .site-footer :global(:is(.site-footer__theme, .site-footer__languages) > .lumno-settings-button) {
       min-height: 40px;
       font-size: 14px;
     }
 
-    .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
+    .site-footer :global(:is(.site-footer__theme, .site-footer__languages) .lumno-settings-select-menu) {
       right: auto;
       left: 0;
     }
 
-    .site-footer__meta p {
-      gap: 4px 16px;
+    .site-footer__meta p,
+    .site-footer__licenses {
+      gap: 6px 16px;
     }
   }
 
@@ -528,7 +585,7 @@ const taglinePhrases = tagline.split(/(?<=、)/);
       position: static;
     }
 
-    .site-footer :global(.site-footer__languages .lumno-settings-select-menu) {
+    .site-footer :global(:is(.site-footer__theme, .site-footer__languages) .lumno-settings-select-menu) {
       min-width: 0;
       max-width: calc(100vw - var(--home-gutter) * 2);
     }
@@ -541,6 +598,12 @@ const taglinePhrases = tagline.split(/(?<=、)/);
       overflow-wrap: anywhere;
       hyphens: auto;
       white-space: normal;
+    }
+
+    /* "プライバシーポリシー" fits its column whole. */
+    .site-footer__columns a:lang(ja) {
+      font-size: 13px;
+      letter-spacing: -0.03em;
     }
 
     .site-footer__stores {

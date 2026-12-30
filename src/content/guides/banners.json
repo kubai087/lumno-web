@@ -2,126 +2,151 @@
   "what-is-lumno": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#283848"
   },
   "limitations": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#283848"
   },
   "use-cases": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#283848"
   },
   "faq": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#283848"
   },
   "install": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#283838"
   },
   "keyboard-shortcuts": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#181818"
   },
   "sync": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8f8"
+    "color": "#f8f8f8",
+    "colorDark": "#283848"
   },
   "search-tabs-bookmarks-history": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#283848"
   },
   "site-search": {
     "width": 2000,
     "height": 400,
-    "color": "#e8d8d8"
+    "color": "#e8d8d8",
+    "colorDark": "#181828"
   },
   "tab-switcher": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8f8"
+    "color": "#f8f8f8",
+    "colorDark": "#384858"
   },
   "newtab-wallpaper": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#181818"
   },
   "newtab-bookmarks-shortcuts": {
     "width": 2000,
     "height": 400,
-    "color": "#e8e8c8"
+    "color": "#e8e8c8",
+    "colorDark": "#383838"
   },
   "newtab-frequent-sites": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8f8"
+    "color": "#f8f8f8",
+    "colorDark": "#283838"
   },
   "newtab-clock-zen": {
     "width": 2000,
     "height": 400,
-    "color": "#d8e8e8"
+    "color": "#d8e8e8",
+    "colorDark": "#283848"
   },
   "newtab-other-extensions": {
     "width": 2000,
     "height": 400,
-    "color": "#e8e8d8"
+    "color": "#e8e8d8",
+    "colorDark": "#182838"
   },
   "read-later": {
     "width": 2000,
     "height": 400,
-    "color": "#f8e8e8"
+    "color": "#f8e8e8",
+    "colorDark": "#181828"
   },
   "selection-actions": {
     "width": 2000,
     "height": 400,
-    "color": "#e8f8f8"
+    "color": "#e8f8f8",
+    "colorDark": "#283848"
   },
   "link-preview": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8d8"
+    "color": "#f8f8d8",
+    "colorDark": "#283848"
   },
   "web-clip": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#283848"
   },
   "auto-pip": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#181818"
   },
   "arc-command-bar": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8d8"
+    "color": "#f8f8d8",
+    "colorDark": "#384858"
   },
   "browser-compatibility": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#181818"
   },
   "privacy": {
     "width": 2000,
     "height": 400,
-    "color": "#f8f8e8"
+    "color": "#f8f8e8",
+    "colorDark": "#283848"
   },
   "security-open-source": {
     "width": 2000,
     "height": 400,
-    "color": "#e8e8c8"
+    "color": "#e8e8c8",
+    "colorDark": "#484848"
   },
   "ratings-reviews": {
     "width": 2000,
     "height": 400,
-    "color": "#e8f8f8"
+    "color": "#e8f8f8",
+    "colorDark": "#384858"
   }
 }

@@ -58,6 +58,27 @@
   --radius: 0.875rem;
 }
 
+.dark {
+  --background: #121213;
+  --foreground: #f0f0ef;
+  --card: rgba(29, 29, 30, 0.9);
+  --card-foreground: #f0f0ef;
+  --popover: #1d1d1e;
+  --popover-foreground: #f0f0ef;
+  --primary: #a9c6ae;
+  --primary-foreground: #15171a;
+  --secondary: #2a2a2b;
+  --secondary-foreground: #e3e4e6;
+  --muted: #2a2a2b;
+  --muted-foreground: #9da0a6;
+  --accent: #2f2f31;
+  --accent-foreground: #f0f0ef;
+  --destructive: #e08080;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: #5fb4e8;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -75,4 +96,25 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/*
+ * Keyboard focus is a faint fill over whatever the control already has, never an
+ * outline: focus also returns to a button when the dialog it opened closes. The
+ * main button is a gradient of its own and lights up instead.
+ */
+:focus-visible {
+  outline: none;
+}
+
+:where(a:focus-visible) {
+  border-radius: 4px;
+}
+
+:is(a, button, summary, [role="option"], [role="tab"]):focus-visible:not(.lumno-settings-button-primary, .plain-button-primary) {
+  background-image: linear-gradient(rgba(var(--ui-tint), 0.09), rgba(var(--ui-tint), 0.09)) !important;
+}
+
+:is(.lumno-settings-button-primary, .plain-button-primary):focus-visible {
+  filter: brightness(1.25);
 }

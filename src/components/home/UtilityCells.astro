@@ -4,6 +4,7 @@ import { getGuidePath, type GuideSlug } from "../../lib/guides";
 import type { SupportedLocale } from "../../lib/locales";
 import { TAB_SWITCHER_KEYS, type PlatformKey } from "../../lib/shortcut-keys";
 import GuideMark from "./GuideMark.astro";
+import ToolArt, { type ToolArtId } from "./ToolArt.astro";
 import UtilityArt, { type UtilityWords } from "./UtilityArt.astro";
 
 interface Props {
@@ -18,6 +19,10 @@ interface Props {
 }
 
 const { ids, content, words, locale, heading: Heading = "h3" } = Astro.props;
+
+/** Page tools are sketches beside their text; the tab features stand in a browser window under it. */
+const SKETCHES: HomeUtilityId[] = ["clip", "linkPreview", "autoPip", "progress"];
+const isSketch = (id: HomeUtilityId): id is ToolArtId => SKETCHES.includes(id);
 
 // The help center section that explains each one; the card links there.
 const GUIDES: Record<HomeUtilityId, { slug: GuideSlug; anchor?: string }> = {
@@ -46,29 +51,29 @@ const guideHref = (id: HomeUtilityId) => {
 {/* Small features that close a section: title, one line, and the feature at work. */}
 <ul class="home-cells utilities__grid">
   {ids.map((id) => (
-    <li data-reveal class="home-card">
+    <li data-reveal class="home-card" data-sketch={isSketch(id) ? "" : undefined}>
       <div class="utilities__cell">
         <div class="utilities__copy">
           <div class="utilities__head">
             <Heading class="home-cell__title">
-              <a class="utilities__link" href={guideHref(id)} target="_blank" rel="noopener">{content[id].title}<GuideMark locale={locale} /></a>
+              <a class="utilities__link" href={guideHref(id)} target="_blank" rel="noopener"><GuideMark locale={locale}>{content[id].title}</GuideMark></a>
             </Heading>
             {KEYS[id] && (
-              <span class="utilities__keys" data-keys={id} aria-hidden="true">
+              <span class="home-keys utilities__keys" data-keys={id} aria-hidden="true">
                 {KEYS[id].map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>)}
               </span>
             )}
           </div>
           <p class="home-cell__text">{content[id].description}</p>
         </div>
-        <UtilityArt id={id} words={words} />
+        {isSketch(id) ? <ToolArt id={id} /> : <UtilityArt id={id} words={words} locale={locale} />}
       </div>
     </li>
   ))}
 </ul>
 
 <script>
-  import { whenArrived } from "../../scripts/reveal-arrival";
+  import { DECK_FRONT_EVENT, whenArrived } from "../../scripts/reveal-arrival";
   import { HOVER_INTENT } from "./newtab/scene-runtime";
 
   /*
@@ -171,6 +176,14 @@ const guideHref = (id: HomeUtilityId) => {
       });
     };
 
+    // In a deck a cell under another waits until it lies on top.
+    const queue = (cell: HTMLElement) => whenArrived(cell, () => {
+      if (!cell.hasAttribute("data-on-screen") || playedAt.has(cell)) return;
+      if (cell.dataset.deck && cell.dataset.deck !== "front") return;
+      waiting.add(cell);
+      playNext();
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(({ isIntersecting, target }) => {
@@ -180,11 +193,7 @@ const guideHref = (id: HomeUtilityId) => {
             waiting.delete(cell);
             return;
           }
-          whenArrived(cell, () => {
-            if (!cell.hasAttribute("data-on-screen") || playedAt.has(cell)) return;
-            waiting.add(cell);
-            playNext();
-          });
+          queue(cell);
         });
         playNext();
       },
@@ -194,6 +203,7 @@ const guideHref = (id: HomeUtilityId) => {
     cells.forEach((cell) => {
       artOf(cell)?.setAttribute("data-armed", "");
       observer.observe(cell);
+      cell.addEventListener(DECK_FRONT_EVENT, () => queue(cell));
       let intent: number | undefined;
       cell.addEventListener("pointerenter", (event) => {
         if (event.pointerType === "mouse") intent = window.setTimeout(() => replay(cell), HOVER_INTENT);
@@ -220,7 +230,7 @@ const guideHref = (id: HomeUtilityId) => {
     height: 100%;
   }
 
-  .utilities__cell > :global(.util-art) {
+  .utilities__cell > :global(.home-art) {
     --art-w: 100cqw;
   }
 
@@ -229,13 +239,40 @@ const guideHref = (id: HomeUtilityId) => {
   }
 
   .utilities__grid > li {
-    overflow: hidden; /* The window runs off the foot, and its shadow with it. */
+    /* The window runs off the foot, and its shadow with it; the title's tooltip may rise over the top. */
+    clip-path: inset(-80px 0 0 round 0 0 var(--home-radius-xl) var(--home-radius-xl));
     padding-bottom: 0;
   }
 
   .utilities__cell {
     justify-content: space-between;
     gap: var(--home-space-6);
+  }
+
+  /* A sketch stands free inside the card: beside the text, or under it where the card is narrow. */
+  .utilities__grid > li[data-sketch] {
+    clip-path: none;
+    padding-bottom: var(--home-card-pad);
+  }
+
+  [data-sketch] .utilities__cell > :global(.tool-art) {
+    align-self: center;
+  }
+
+  @container utility (min-width: 400px) {
+    [data-sketch] .utilities__cell {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    [data-sketch] .utilities__copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    [data-sketch] .utilities__cell > :global(.tool-art) {
+      width: clamp(160px, 34cqw, 212px);
+    }
   }
 
   .utilities__head {
@@ -248,27 +285,14 @@ const guideHref = (id: HomeUtilityId) => {
 
   /* The keys that start the feature; they go down as the scene uses them. */
   .utilities__keys {
-    display: inline-flex;
-    gap: 4px;
     /* As tall as the title's line, so the text under every title stays level. */
-    margin-block: -2px;
+    margin-block: -2.5px;
   }
 
-  .utilities__keys kbd {
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    min-width: 28px;
-    height: 28px;
-    padding: 0 8px;
-    border-radius: 9px;
-    background: var(--ui-surface);
-    box-shadow: var(--home-shadow-chip);
-    color: var(--ui-600);
-    font-family: var(--home-key-face);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
+  @media (max-width: 760px) {
+    .utilities__keys {
+      margin-block: 0;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -296,19 +320,37 @@ const guideHref = (id: HomeUtilityId) => {
     z-index: 1;
   }
 
-  .utilities__link:focus-visible {
-    outline: none;
-  }
-
   .utilities__link:focus-visible::after {
-    outline: 2px solid var(--home-select-ink);
-    outline-offset: -4px;
-    border-radius: var(--home-radius-inner);
+    border-radius: var(--home-radius-xl);
+    background: rgba(var(--ui-tint), 0.03);
   }
 
+  /*
+   * Phones: one row that slides, out to the edges of the window. A swipe moves
+   * one card, which comes to rest in the middle with as much of its neighbours
+   * on both sides. The vertical padding is room for the cards' entrance.
+   */
   @media (max-width: 700px) {
     .utilities__grid {
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      margin: -24px calc(var(--home-gutter) * -1) -40px;
+      padding: 24px var(--home-gutter) 40px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: var(--home-gutter);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .utilities__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .utilities__grid > li {
+      flex: none;
+      width: min(340px, calc(100vw - 48px));
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
     }
   }
 </style>

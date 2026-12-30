@@ -10,6 +10,7 @@ import {
   getPrivacyContent,
 } from "../../lib/privacy-content";
 import { SITE_NAME, buildBreadcrumbListSchema, buildPageKeywords, buildWebPageSchema } from "../../lib/seo";
+import { typesetHtml } from "../../lib/typeset-html";
 
 interface Props {
   forcedLocale?: SupportedLocale | null;
@@ -118,6 +119,6 @@ const policyHtml = (
         <a href={buildLocalizedPath("zh-CN", "/privacy/")} hreflang="zh-CN">{content.translationNote.linkLabel}</a>
       </p>
     )}
-    <Fragment set:html={policyHtml} />
+    <Fragment set:html={typesetHtml(policyHtml, uiLocale)} />
   </GuideShell>
 </SitePage>

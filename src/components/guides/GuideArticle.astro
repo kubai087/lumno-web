@@ -28,6 +28,7 @@ import {
   buildPageKeywords,
   buildTechArticleSchema,
 } from "../../lib/seo";
+import { typesetHtml } from "../../lib/typeset-html";
 
 interface Props {
   locale: GuideLocale;
@@ -220,7 +221,7 @@ const structuredData = [
   navHandoff=".guide__banner"
 >
   <GuideShell locale={locale} current={slug} title={page.title} sections={sections}>
-    <Fragment set:html={bodyHtml} />
+    <Fragment set:html={typesetHtml(bodyHtml, locale)} />
 
     {faq.length > 0 && (
       <>
@@ -234,7 +235,7 @@ const structuredData = [
       </>
     )}
 
-    <nav slot="footer" class="guide__pager" aria-label={`${ui.previousLabel} / ${ui.nextLabel}`}>
+    <nav slot="footer" class="guide__pager" data-analytics-place="help_pager" aria-label={`${ui.previousLabel} / ${ui.nextLabel}`}>
       {neighbours.map((item) => (
         <a class={`guide__pager-link guide__pager-link--${item.kind}`} href={item.href} data-guide-home={"home" in item ? "" : undefined}>
           <span class="guide__pager-label">{item.label}</span>

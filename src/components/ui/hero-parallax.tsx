@@ -288,7 +288,7 @@ interface RowPlan {
 const ROWS: readonly RowPlan[] = [
   { pick: (shots) => shots.slice(0, 5), driftsRight: true },
   { pick: (shots) => shots.slice(5, 10), driftsRight: false },
-  { pick: (shots) => shots.slice(10, 15), driftsRight: true, className: "md:mb-0" },
+  { pick: (shots) => shots.slice(10, 15), driftsRight: true, className: "md:mb-0 lg:mb-0" },
   // Phones show smaller cards, so a fourth row (a reshuffle of the same renders) fills the stage.
   { pick: (shots) => shots.filter((_, index) => index % 3 === 0), driftsRight: false, className: "mb-0 md:hidden" },
 ];
@@ -430,7 +430,7 @@ function ShotRow({ shots, driftsRight, className, onOpen, openLabel }: ShotRowPr
   return (
     <div
       className={cn(
-        "hero-parallax__row mb-6 flex w-max gap-6 md:mb-20 md:gap-20 will-change-transform motion-reduce:[transform:none] motion-reduce:will-change-auto",
+        "hero-parallax__row mb-6 flex w-max gap-6 md:mb-12 md:gap-12 lg:mb-20 lg:gap-20 will-change-transform motion-reduce:[transform:none] motion-reduce:will-change-auto",
         driftsRight
           ? "hero-parallax__row--reverse flex-row-reverse [transform:translateX(var(--hp-drift))]"
           : "flex-row [transform:translateX(calc(var(--hp-drift)*-1))]",
@@ -469,9 +469,9 @@ function ShotCard({ shot, hidden, onOpen, openLabel }: ShotCardProps) {
       // The screenshots are 1280x800, so 8/5 fills the card edge to edge. Phones get a
       // tighter radius: 12px on a 224px card cut into the bookmark bar along the top.
       className={cn(
-        "relative aspect-[8/5] w-[14rem] shrink-0 overflow-hidden rounded-[8px] bg-card bg-cover bg-center md:w-[30rem] md:rounded-[var(--home-radius-md,12px)]",
+        "relative aspect-[8/5] w-[14rem] shrink-0 overflow-hidden rounded-[8px] bg-card bg-cover bg-center md:w-[22rem] lg:w-[30rem] md:rounded-[var(--home-radius-md,12px)]",
         // The palest wallpapers are as light as the page: a faint edge closes them, as on the paintings.
-        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_rgba(var(--ui-tint),0.08)]",
+        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_rgba(var(--ui-tint),min(0.08,var(--ring-max)))]",
         onOpen && "cursor-zoom-in",
       )}
       style={shot.preview ? { backgroundImage: `url("${shot.preview}")` } : undefined}
@@ -496,7 +496,7 @@ function ShotCard({ shot, hidden, onOpen, openLabel }: ShotCardProps) {
         alt={shot.title}
         loading="lazy"
         decoding="async"
-        sizes="(min-width: 768px) 480px, 224px"
+        sizes="(min-width: 1024px) 480px, (min-width: 768px) 352px, 224px"
       />
     </article>
   );

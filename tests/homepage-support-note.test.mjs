@@ -74,7 +74,7 @@ test("store versions fall back to the live Chrome and Edge stores", () => {
 test("homepage is a product narrative that leaves shortcut setup to the extension", () => {
   const source = readSource("src/pages/index.astro");
 
-  // Landing-page story: facts → command bar → new tab → on the page → proof → trust → FAQ → CTA.
+  // Landing-page story: facts → command bar → new tab → on the page → proof → trust → Arc → FAQ → CTA.
   const order = [
     "<HomeFacts",
     "<CommandBarSection",
@@ -82,6 +82,7 @@ test("homepage is a product narrative that leaves shortcut setup to the extensio
     "<PageToolsSection",
     "<ChromeReviewMarquee",
     "<OpenSourceSection",
+    "<ArcSection",
     "<FaqSection",
     "<FinalCta",
     "<PageFooter",

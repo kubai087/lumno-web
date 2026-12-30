@@ -8,16 +8,8 @@ const WALLPAPER_ROOT = "/assets/feature-newtab/wallpapers";
 export const wallpaper = (name: string) => `${WALLPAPER_ROOT}/${name}.webp`;
 export const wallpaperThumb = (name: string) => `${WALLPAPER_ROOT}/${name}-thumb.webp`;
 
-/** The painting behind each card, and the part of it to keep across (0 left, 1 right). */
+/** A painting behind a card, and the part of it to keep across (0 left, 1 right). */
 export type CardPainting = { name: string; x: number };
-
-
-export const CARD_PAINTINGS = {
-  bookmarks: { name: "seurat-park-white", x: 0 },
-  dock: { name: "monet-coastal-white", x: 1 },
-  clock: { name: "white-shanshui", x: 0 },
-  zen: { name: "white-3d-architecture", x: 1 },
-} satisfies Record<string, CardPainting>;
 
 /** Built-in light wallpapers the appearance panel clicks through. */
 export const PANEL_WALLPAPERS: CardPainting[] = [

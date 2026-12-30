@@ -1,7 +1,8 @@
 ---
 interface Props {
   title: string;
-  lead: string;
+  /** Or the "lead" slot, for a line that changes. */
+  lead?: string;
 }
 
 const { title, lead } = Astro.props;
@@ -15,7 +16,7 @@ const { title, lead } = Astro.props;
 <header class="home-part-head">
   <div class="home-part-head__copy">
     <h3 class="home-part-head__title" data-reveal="text">{title}</h3>
-    <p class="home-part-head__lead" data-reveal="text">{lead}</p>
+    <slot name="lead"><p class="home-part-head__lead" data-reveal="text">{lead}</p></slot>
   </div>
   <slot />
 </header>

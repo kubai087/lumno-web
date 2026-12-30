@@ -129,10 +129,12 @@ function parseAnswer(answer: string): AnswerPart[] {
                       {" "}<a
                         class="faq__guide"
                         href={item.guideHref}
+                        target="_blank"
+                        rel="noopener"
                         data-analytics-event="open_help_center"
                         data-analytics-category="cta"
                         data-analytics-label={`home_faq_${item.guide.slug}`}
-                      >{item.guide.label}</a>
+                      >{item.guide.label}<i class="ri-external-link-line faq__mark" aria-hidden="true"></i></a>
                     </>
                   )}
                 </p>
@@ -166,10 +168,12 @@ function parseAnswer(answer: string): AnswerPart[] {
         <p class="faq__more">
           <span>{more.lead}</span><a
             href={more.href}
+            target="_blank"
+            rel="noopener"
             data-analytics-event="open_help_center"
             data-analytics-category="cta"
             data-analytics-label="home_faq_more"
-          >{more.link}</a>
+          >{more.link}<i class="ri-external-link-line faq__mark" aria-hidden="true"></i></a>
         </p>
       </div>
     </div>
@@ -439,6 +443,14 @@ function parseAnswer(answer: string): AnswerPart[] {
     text-decoration-color: var(--home-hairline);
     text-underline-offset: 3px;
     transition: text-decoration-color 160ms ease;
+  }
+
+  .faq__mark {
+    display: inline-block;
+    margin-left: 4px;
+    color: var(--text-soft);
+    font-size: 0.92em;
+    vertical-align: -0.1em;
   }
 
   .faq__more a:hover,

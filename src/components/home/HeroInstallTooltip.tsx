@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BROWSER_LOGOS } from "../../lib/browser-logos";
 import type { InstallStore } from "../../lib/site-links";
 import { SettingsButton } from "../extension-settings/SettingsKit";
 import {
@@ -9,19 +10,6 @@ import {
 } from "../ui/tooltip";
 import "./hero-install-tooltip.css";
 import { WING_OPEN, WING_REST } from "../../lib/butterfly";
-
-const BROWSER_LOGOS: ReadonlyArray<{
-  name: string;
-  src: string;
-}> = [
-  { name: "Chrome", src: "/assets/browser-logos/chrome.webp" },
-  { name: "Edge", src: "/assets/browser-logos/edge.webp" },
-  { name: "Perplexity Comet", src: "/assets/browser-logos/comet.webp" },
-  { name: "Dia", src: "/assets/browser-logos/dia.webp" },
-  { name: "Brave", src: "/assets/browser-logos/brave.webp" },
-  { name: "Opera", src: "/assets/browser-logos/opera.webp" },
-];
-const FIREFOX_LOGO = { name: "Firefox", src: "/assets/browser-logos/firefox.webp" };
 
 const STORE_ICON_CLASSES: Record<InstallStore, string> = {
   chrome: "ri-chrome-fill",
@@ -86,11 +74,13 @@ interface Props {
   label: string;
   ariaLabels: Record<InstallStore, string>;
   hrefs: Record<InstallStore, string>;
-  tooltipLabel: string;
+  /** The facts line's caption and browsers, so both say the same. */
+  browsersLabel: string;
+  browserNames: string[];
   /** The hero's button keeps the default id: the nav install pill watches it scroll away. */
   id?: string;
   analyticsLabel?: string;
-  /** Adds Firefox after Edge once Firefox Add-ons lists Lumno. */
+  /** Links Firefox visitors to Firefox Add-ons, once it lists Lumno. */
   showFirefox?: boolean;
 }
 
@@ -98,14 +88,13 @@ export function HeroInstallTooltip({
   label,
   ariaLabels,
   hrefs,
-  tooltipLabel,
+  browsersLabel,
+  browserNames,
   id = "hero-install-primary",
   analyticsLabel = "home_hero_install",
   showFirefox = false,
 }: Props) {
-  const browserLogos = showFirefox
-    ? BROWSER_LOGOS.flatMap((logo) => (logo.name === "Edge" ? [logo, FIREFOX_LOGO] : [logo]))
-    : BROWSER_LOGOS;
+  const browsersWithLogo = browserNames.filter((name) => BROWSER_LOGOS[name]);
   // The server HTML links the Chrome Web Store; the homepage's head script names the visitor's
   // store on <html data-install-store> (Edge, or Firefox once listed), which the link follows here.
   // The icon follows the same attribute in CSS, so it is right from the first paint.
@@ -151,21 +140,14 @@ export function HeroInstallTooltip({
           collisionPadding={12}
         >
           <div className="hero-browser-tooltip-content">
-            <p className="hero-browser-tooltip-label">{tooltipLabel}</p>
-            <ul className="hero-browser-tooltip-logos" aria-label={tooltipLabel}>
-              {browserLogos.map(({ name, src }) => (
-                <li
-                  className="hero-browser-tooltip-logo"
-                  data-browser-logo={name}
-                  key={name}
-                >
-                  <img src={src} alt={name} width="24" height="24" />
+            <ul className="hero-browser-tooltip-logos" aria-label={browserNames.join(", ")}>
+              {browsersWithLogo.map((name) => (
+                <li className="hero-browser-tooltip-logo" data-browser-logo={name} key={name}>
+                  <img src={BROWSER_LOGOS[name]} alt={name} width="20" height="20" />
                 </li>
               ))}
-              <li className="hero-browser-tooltip-more" aria-hidden="true">
-                …
-              </li>
             </ul>
+            <p className="hero-browser-tooltip-label">{browsersLabel}</p>
           </div>
         </TooltipContent>
       </Tooltip>

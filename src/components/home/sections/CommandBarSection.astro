@@ -1,6 +1,6 @@
 ---
 import { LUMNO_SITE_SEARCH_ICON_ROOT } from "../../../lib/lumno-search-providers";
-import type { HOME_CONTENT } from "../../../lib/home-content";
+import type { HOME_CONTENT, HomeScopeId } from "../../../lib/home-content";
 import TitlePair from "../TitlePair.astro";
 import Painting from "../Painting.astro";
 import { wallpaper } from "../newtab/scene-data";
@@ -107,63 +107,53 @@ const highlight = (text: string, mark: string) => {
   return parts;
 };
 
-const { search, siteSearch, ai } = content;
+const { search, scopes } = content;
 
 /** The result the search demo opens; it ends at the top of the list, so the resting frame starts there too. */
 const PICKED_RESULT = 2;
 
 type Provider = { key: string; name: string };
 
-// Site names are brand names, so only the choice of sites follows the reader.
+// Site names are brand names, so only the choice of sites follows the reader. Eight fill the panel's row.
 const CHINESE_SITES: Provider[] = [
   { key: "yt", name: "YouTube" },
   { key: "bb", name: "Bilibili" },
-  { key: "gh", name: "GitHub" },
-  { key: "zh", name: "知乎" },
   { key: "xhs", name: "小红书" },
+  { key: "zh", name: "知乎" },
+  { key: "gh", name: "GitHub" },
   { key: "jd", name: "京东" },
+  { key: "tb", name: "淘宝" },
+  { key: "wb", name: "微博" },
 ];
 const GLOBAL_SITES: Provider[] = [
   { key: "yt", name: "YouTube" },
-  { key: "rd", name: "Reddit" },
   { key: "gh", name: "GitHub" },
+  { key: "rd", name: "Reddit" },
   { key: "wk", name: "Wikipedia" },
   { key: "mdn", name: "MDN" },
   { key: "tw", name: "X" },
+  { key: "npm", name: "npm" },
+  { key: "maps", name: "Google Maps" },
 ];
+const chinese = locale === "zh-CN";
+const MORE_AI: Provider[] = chinese
+  ? [{ key: "yb", name: "元宝" }, { key: "pplx", name: "Perplexity" }]
+  : [{ key: "grok", name: "Grok" }, { key: "qw", name: "Qwen" }];
 
 /*
- * The two cards about search scopes. Both show the same panel: what is typed,
- * then the menu that switches the scope, open on the one in use.
+ * One panel, three kinds of places to search, in the extension's own order.
+ * The demo sends the same words to each in turn, the way the copy lists them.
  */
-const scopeCards = [
-  {
-    demo: "site",
-    copy: siteSearch,
-    key: "Tab",
-    query: siteSearch.query,
-    keyword: siteSearch.keyword,
-    tabHint: siteSearch.tabHint,
-    resultTitle: siteSearch.resultTitle,
-    actionLabel: siteSearch.actionLabel,
-    groupLabel: siteSearch.label,
-    providers: locale === "zh-CN" ? CHINESE_SITES : GLOBAL_SITES,
-    pick: 2,
-  },
-  {
-    demo: "ai",
-    copy: ai,
-    key: "Enter",
-    query: ai.prompt,
-    keyword: undefined,
-    tabHint: undefined,
-    resultTitle: ai.resultTitle,
-    actionLabel: ai.actionLabel,
-    groupLabel: ai.groupLabel,
-    providers: ai.providers,
-    pick: ai.providers[ai.pick] ? ai.pick : 0,
-  },
-];
+type Option = { key?: string; name: string };
+const groups: Record<HomeScopeId, { icon: string; options: Option[]; pick: number }> = {
+  aggregate: { icon: "ri-stack-line", options: scopes.aggregates.map((name) => ({ name })), pick: 0 },
+  site: { icon: "ri-global-line", options: chinese ? CHINESE_SITES : GLOBAL_SITES, pick: 2 },
+  ai: { icon: "ri-search-ai-line", options: [...scopes.providers, ...MORE_AI], pick: scopes.pick },
+};
+const PANEL_ORDER: HomeScopeId[] = ["aggregate", "site", "ai"];
+const COPY_ORDER: HomeScopeId[] = ["site", "ai", "aggregate"];
+/** The last scene, and so the resting frame. */
+const RESTING: HomeScopeId = "aggregate";
 
 const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
 ---
@@ -212,8 +202,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
                   {/* The list always ends with a web search for what was typed. */}
                   <div class="ov-row" data-row data-active="false" style={`--i:${search.results.length}`}>
                     <span class="ov-row__icon ov-row__icon--inline"><i class="ri-search-line"></i></span>
-                    <span class="ov-row__text"><span class="ov-row__title">{siteSearch.fallbackTitle.replace(siteSearch.query, search.query)}</span></span>
-                    <span class="ov-row__action">{siteSearch.actionLabel}</span>
+                    <span class="ov-row__text"><span class="ov-row__title">{search.webTitle}</span></span>
+                    <span class="ov-row__action">{search.webAction}</span>
                   </div>
                 </div>
               </div>
@@ -223,9 +213,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       </div>
       <div class="bento-copy">
         <div class="bento-tags">
-          <p class="bento-label">{search.label}</p>
           <span class="bento-keys" aria-hidden="true">
-            {OPEN_KEYS.map(({ mac, other }) => <kbd data-cue-key><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>)}
+            {OPEN_KEYS.map(({ mac, other }) => <kbd data-cue-key><span data-key-mac data-key-shift={mac === SHIFT_KEY.mac ? "" : undefined}>{mac}</span><span data-key-other>{other}</span></kbd>)}
           </span>
         </div>
         <div>
@@ -235,78 +224,80 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       </div>
     </article>
 
-    {/* ---------- Site search and AI: the search-scope menu ---------- */}
-    {scopeCards.map((card) => {
-      const picked = card.providers[card.pick];
-      return (
-        <article class="bento-cell home-card" data-reveal>
-          <div class="stage home-art" data-bento-demo={card.demo} data-pick={card.pick} aria-hidden="true">
-            <div class="ov-fit">
-              <div class="ov" data-rows="shown" data-view="menu" data-chip="shown" data-hint="hidden" style={themeStyle(picked.key)}>
-                <div class="ov-input">
-                  <i class="ri-search-line ov-input__icon"></i>
-                  <span class="ov-chip" data-chip-label>
-                    <img src={glyph(picked.key)} width="20" height="20" alt="" loading="lazy" decoding="async" />
-                    <span>{picked.name}</span>
+    {/* ---------- Where a search goes: the scope panel, on the card itself ---------- */}
+    <article class="bento-cell bento-cell--scopes home-card" data-reveal="panel">
+      <div class="stage home-art" data-bento-demo="scopes" aria-hidden="true">
+        <div class="ov-fit" data-scene={RESTING}>
+          <div class="ov" data-view="menu">
+            <div class="ov-input">
+              <i class="ri-search-line ov-input__icon"></i>
+              {COPY_ORDER.map((id) => {
+                const { icon, options, pick } = groups[id];
+                const { key, name } = options[pick];
+                return (
+                  <span class="ov-chip" data-in={id} style={key ? themeStyle(key) : undefined}>
+                    {key ? <img src={glyph(key)} width="20" height="20" alt="" loading="lazy" decoding="async" /> : <i class={`${icon} ov-chip__icon`}></i>}
+                    <span>{name}</span>
                     <i class="ri-arrow-down-s-line"></i>
                   </span>
-                  <span class="ov-field"><span class="ov-query" data-query data-keyword={card.keyword} data-text={card.query}>{card.query}</span><span class="ov-caret"></span></span>
-                  {card.tabHint && <span class="ov-tabhint"><kbd>Tab</kbd>{card.tabHint}</span>}
-                  <i class="ri-settings-line ov-input__tool"></i>
-                  <span class="ov-divider"></span>
-                </div>
-                <div class="ov-reveal">
-                  <div class="ov-rows">
-                    <div class="ov-row" data-row data-active="true" style="--i:0">
-                      <span class="ov-row__icon"><img data-row-icon src={glyph(picked.key)} width="16" height="16" alt="" loading="lazy" decoding="async" /></span>
-                      <span class="ov-row__text">
-                        <span class="ov-row__title">{highlight(card.resultTitle, card.query).map((part) => (part.hit ? <mark data-live>{part.text}</mark> : <span data-names={picked.name}>{part.text}</span>))}</span>
-                      </span>
-                      <span class="ov-row__action"><span data-names={picked.name}>{card.actionLabel}</span></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="ov-menu">
-                <p class="ov-menu__group">{card.groupLabel}</p>
-                <div class="ov-menu__grid">
-                  {card.providers.map((provider, index) => (
+                );
+              })}
+              <span class="ov-field"><span class="ov-query" data-query data-text={scopes.query}>{scopes.query}</span><span class="ov-caret"></span></span>
+              <i class="ri-brush-2-line ov-input__tool ov-input__tool--second"></i>
+              <i class="ri-settings-line ov-input__tool"></i>
+            </div>
+          </div>
+          <div class="ov-menu">
+            <div class="ov-menu__grid">
+              {PANEL_ORDER.map((id) => (
+                <>
+                  <p class="ov-menu__group">{scopes.items[id].title}</p>
+                  {groups[id].options.map(({ key, name }, index) => (
                     <span
                       class="ov-menu__item"
-                      data-menu-item
-                      data-checked={index === card.pick ? "true" : "false"}
-                      data-name={provider.name}
-                      data-glyph={glyph(provider.key)}
-                      style={themeStyle(provider.key)}
+                      data-extra={index > 5 ? "" : undefined}
+                      data-pick={index === groups[id].pick ? id : undefined}
+                      data-checked={id === RESTING && index === groups[id].pick ? "true" : "false"}
+                      style={`${index === 0 ? "grid-column-start:1;" : ""}${key ? themeStyle(key) : ""}`}
                     >
-                      <span class="ov-menu__tile"><img src={tile(provider.key)} width="36" height="36" alt="" loading="lazy" decoding="async" /></span>
-                      <span class="ov-menu__label">{provider.name}</span>
+                      <span class="ov-menu__tile">
+                        {key ? <img src={tile(key)} width="36" height="36" alt="" loading="lazy" decoding="async" /> : <i class={groups[id].icon}></i>}
+                      </span>
+                      <span class="ov-menu__label">{name}</span>
                     </span>
                   ))}
-                </div>
-                <div class="ov-menu__footer">
-                  <span><kbd class="ov-menu__key ov-menu__key--wide" data-nav-key>←↑↓→</kbd>{ai.navigateLabel}</span>
-                  <span><kbd class="ov-menu__key" data-select-key>Enter</kbd>{ai.selectLabel}</span>
-                </div>
+                </>
+              ))}
+            </div>
+            <div class="ov-menu__footer">
+              <span><kbd class="ov-menu__key ov-menu__key--wide">←↑↓→</kbd>{scopes.navigateLabel}</span>
+              <span><kbd class="ov-menu__key" data-select-key>Enter</kbd>{scopes.selectLabel}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bento-copy">
+        <div class="bento-tags">
+          <span class="bento-keys" aria-hidden="true"><kbd data-cue-key>Tab</kbd><kbd data-cue-key>Tab</kbd></span>
+        </div>
+        <h3><TitlePair title={scopes.title} /></h3>
+        <p class="bento-text">{scopes.description}</p>
+        <ul class="scope-list">
+          {COPY_ORDER.map((id) => (
+            <li data-scope={id} data-current={id === RESTING ? "true" : "false"}>
+              <i class={groups[id].icon} aria-hidden="true"></i>
+              <div>
+                <h4 class="home-cell__title">{scopes.items[id].title}</h4>
+                <p class="home-cell__text">{scopes.items[id].description}</p>
               </div>
-            </div>
-          </div>
-          <div class="bento-copy">
-            <div class="bento-tags">
-              <p class="bento-label">{card.copy.label}</p>
-              <span class="bento-keys" aria-hidden="true"><kbd data-cue-key>{card.key}</kbd></span>
-            </div>
-            <div>
-              <h3><TitlePair title={card.copy.title} /></h3>
-              <p class="bento-text">{card.copy.description}</p>
-            </div>
-          </div>
-        </article>
-      );
-    })}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
   </div>
 
-  {/* ---------- Tabs that are already open, and the way over from Arc ---------- */}
+  {/* ---------- Managing the tabs that are already open ---------- */}
   <div class="command-bar__tabs">
     <header class="home-part-head">
       <div class="home-part-head__copy">
@@ -314,19 +305,19 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         <p class="home-part-head__lead" data-reveal="text">{content.tabsPart.lead}</p>
       </div>
     </header>
-    <UtilityCells ids={["tabSwitcher", "pinned", "arc"]} content={utilities} commandBarName={content.eyebrow} locale={locale} heading="h4" look="painted" />
+    <UtilityCells ids={["tabSwitcher", "openTabs", "splitView", "pinned"]} content={utilities} words={{ ...content.tabWords, switchTo: search.switchLabel }} locale={locale} heading="h4" />
   </div>
 </section>
 
 <style>
   /*
-   * A wide lead card over two equal ones. The lead's panel stands on a painting
-   * inset in the card, its copy beside it; the other two put the copy first and
-   * the panel under it, on the card itself.
+   * Two wide cards that mirror each other: the lead's panel stands on a painting
+   * inset in the card, right of its copy; the scope panel stands on the card
+   * itself, left of its own.
    */
   .bento {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--home-grid-gap);
   }
 
@@ -344,7 +335,6 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
 
   .bento-cell--wide {
     --media-pad: 48px;
-    grid-column: 1 / -1;
     gap: 0;
     padding: var(--home-card-inset);
   }
@@ -353,17 +343,13 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     padding: calc(var(--home-card-pad) - var(--home-card-inset));
   }
 
-  .bento-cell--wide .bento-tags {
-    justify-content: flex-start;
-  }
-
   .bento-media {
     position: relative;
     padding: var(--media-pad);
     border-radius: var(--home-radius-inner);
   }
 
-  .bento-cell--wide h3 {
+  .bento-cell h3 {
     font-size: var(--home-part-size);
   }
 
@@ -379,7 +365,6 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--home-space-2) var(--home-space-3);
     margin: 0 0 var(--home-space-3);
   }
@@ -401,8 +386,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     background: var(--ui-surface);
     box-shadow: var(--home-shadow-chip);
     color: var(--ui-500);
-    font-family: inherit;
-    font-size: 12px;
+    font-family: var(--home-key-face);
+    font-size: 13px;
     font-weight: 500;
     line-height: 1;
     transition:
@@ -415,19 +400,10 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     color: var(--home-ink);
   }
 
-  /* What the card is about, quietly over its title. */
-  .bento-label {
-    margin: 0;
-    color: var(--text-sub);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 28px;
-  }
-
-  :where(.bento-cell) h3 {
+  :where(.bento-copy) > h3,
+  :where(.bento-copy) > div > h3 {
     margin: 0;
     color: var(--home-ink);
-    font-size: var(--home-title-lg);
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.02em;
@@ -440,6 +416,43 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     font-size: var(--home-body);
     line-height: var(--home-body-leading);
     text-wrap: var(--home-copy-wrap);
+  }
+
+  /* The three kinds of places; the one the panel is showing has its icon lit. */
+  .scope-list {
+    display: grid;
+    gap: var(--home-space-5);
+    margin: var(--home-space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .scope-list li {
+    display: flex;
+    gap: var(--home-space-3);
+  }
+
+  .scope-list li > div {
+    min-width: 0;
+  }
+
+  .scope-list li > i {
+    display: grid;
+    flex: none;
+    place-items: center;
+    /* One line of the title beside it. */
+    height: calc(var(--home-title-sm) * 1.4);
+    color: var(--ui-400);
+    font-size: 20px;
+    transition: color 200ms ease;
+  }
+
+  .scope-list li[data-current="true"] > i {
+    color: var(--ui-accent);
+  }
+
+  .scope-list .home-cell__text {
+    margin-top: 2px;
   }
 
   /* ---------- Stage ---------- */
@@ -587,7 +600,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
 
   /* Scope chip (extension: 32px tall, 10px radius, accent at 7.5%). */
   .ov-chip {
-    display: none;
+    display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
     gap: 6px;
@@ -601,11 +614,6 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     font-weight: 700;
     line-height: 18px;
     white-space: nowrap;
-    transition: opacity 180ms ease;
-  }
-
-  .ov[data-chip="shown"] .ov-chip {
-    display: inline-flex;
     animation: ov-chip-in 220ms var(--ease) both;
   }
 
@@ -621,6 +629,11 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     opacity: 0.76;
   }
 
+  .ov-chip .ov-chip__icon {
+    font-size: 18px;
+    opacity: 1;
+  }
+
   @keyframes ov-chip-in {
     from {
       opacity: 0;
@@ -628,48 +641,17 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     }
   }
 
-  /* "Tab, Search with GitHub" hint on the right of the input. */
-  .ov-tabhint {
-    position: absolute;
-    right: 52px;
-    top: 50%;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--ui-500);
-    font-size: 13px;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(-50%) translateX(8px);
-    transition:
-      opacity 220ms ease,
-      transform 320ms var(--ease);
+  /* ---------- The scope panel ---------- */
+
+  /* The input, the 12px gap and three groups. */
+  .bento-cell--scopes .stage {
+    --ov-h: 482px;
   }
 
-  .ov-tabhint kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 32px;
-    height: 22px;
-    padding: 0 6px;
-    border: 1px solid rgba(var(--ui-tint), 0.14);
-    border-radius: 7px;
-    background: var(--ui-100);
-    box-shadow: 0 1px 0 rgba(var(--ui-shade), 0.08);
-    color: var(--ui-500);
-    font-size: 11px;
-    font-weight: 700;
-    transition: background-color 120ms ease;
-  }
-
-  .ov[data-hint="shown"] .ov-tabhint,
-  .ov[data-hint="pressed"] .ov-tabhint {
-    opacity: 1;
-    transform: translateY(-50%);
-  }
-
-  .ov[data-hint="pressed"] .ov-tabhint kbd {
-    background: var(--ui-200);
+  .ov-fit[data-scene]:not([data-scene="site"]) [data-in="site"],
+  .ov-fit[data-scene]:not([data-scene="ai"]) [data-in="ai"],
+  .ov-fit[data-scene]:not([data-scene="aggregate"]) [data-in="aggregate"] {
+    display: none;
   }
 
   /* ---------- Rows (extension: 52px, 12px 16px padding, 13px radius) ---------- */
@@ -685,13 +667,11 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     overflow: hidden;
   }
 
-  .ov[data-rows="hidden"] .ov-reveal,
-  .ov[data-view="menu"] .ov-reveal {
+  .ov[data-rows="hidden"] .ov-reveal {
     grid-template-rows: 0fr;
   }
 
-  .ov[data-rows="hidden"] .ov-divider,
-  .ov[data-view="menu"] .ov-divider {
+  .ov[data-rows="hidden"] .ov-divider {
     opacity: 0;
   }
 
@@ -703,8 +683,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   }
 
   /* A 0fr track still keeps its child's padding; fold it so an empty panel ends at the input. */
-  .ov[data-rows="hidden"] .ov-rows,
-  .ov[data-view="menu"] .ov-rows {
+  .ov[data-rows="hidden"] .ov-rows {
     padding-block: 0;
   }
 
@@ -725,8 +704,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     animation-delay: calc(var(--i, 0) * 45ms);
   }
 
-  .ov[data-rows="hidden"] .ov-row,
-  .ov[data-view="menu"] .ov-row {
+  .ov[data-rows="hidden"] .ov-row {
     animation: none;
     opacity: 0;
     transition: opacity 140ms ease;
@@ -888,22 +866,23 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     transition-delay: 120ms;
   }
 
+  .ov-menu__grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px 4px;
+    padding: 16px;
+  }
+
   .ov-menu__group {
+    grid-column: 1 / -1;
     margin: 0;
-    padding: 16px 18px 6px;
+    padding: 0 2px;
     color: var(--ui-500);
     font-size: 11px;
     font-weight: 600;
     line-height: 16px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-  }
-
-  .ov-menu__grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px 4px;
-    padding: 0 16px 14px;
   }
 
   .ov-menu__item {
@@ -945,16 +924,36 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     height: 52px;
   }
 
+  .ov-menu__tile i {
+    color: var(--ui-600);
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .ov-menu__item[data-checked="true"] .ov-menu__tile i {
+    color: var(--ui-accent);
+  }
+
   .ov-menu__tile img {
     width: 36px;
     height: 36px;
     border-radius: 9px;
   }
 
-  /* Below 480px the names need the gaps. */
+  /* As many to a row as fit at the extension's 74px, one row to a group. */
+  @container (max-width: 640px) {
+    .ov-menu__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .ov-menu__item[data-extra] {
+      display: none;
+    }
+  }
+
   @container (max-width: 480px) {
     .ov-menu__grid {
-      gap: 6px 0;
+      column-gap: 0;
       padding-inline: 10px;
     }
 
@@ -1028,6 +1027,21 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       align-items: center;
     }
 
+    .bento-cell--scopes {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--home-space-12);
+    }
+
+    .bento-cell--scopes .stage {
+      --art-w: 60cqw;
+      width: var(--art-w);
+    }
+
+    .bento-cell--scopes .bento-copy {
+      flex: 1;
+    }
+
     .bento-cell--wide .stage {
       --art-w: calc(64cqw - 2 * var(--media-pad));
       width: var(--art-w);
@@ -1038,32 +1052,9 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     }
   }
 
-  /* One column: the other two stand their copy beside the panel as well. */
   @media (min-width: 701px) and (max-width: 900px) {
-    .bento {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .bento-cell {
-      flex-direction: row-reverse;
-      align-items: center;
-    }
-
     .bento-cell--wide {
       --media-pad: 28px;
-    }
-
-    .bento-cell:not(.bento-cell--wide) .stage {
-      --art-w: 58cqw;
-      width: var(--art-w);
-    }
-
-    .bento-copy {
-      flex: 1;
-    }
-
-    .bento-tags {
-      justify-content: flex-start;
     }
   }
 
@@ -1073,10 +1064,6 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
    * input matches the hero and new tab illustrations.
    */
   @media (max-width: 700px) {
-    .bento {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
     .bento-cell {
       gap: var(--home-space-5);
     }
@@ -1115,7 +1102,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
    * on screen, and then rests on the finished frame so the copy beside it can
    * be read without motion pulling the eye back. Cards on screen together take
    * turns in reading order; one waiting for its turn shows its finished frame,
-   * never an empty panel. Hovering a card with a mouse replays it; on phones
+   * never an empty panel. The scope panel plays its three scenes in one pass, and
+   * pointing at one of the places in its list (or tapping it) shows that scene. Hovering a card with a mouse replays it; on phones
    * (home-phone) coming back into view or a tap does. The server markup is the
    * finished frame too, so reduced-motion and no-JS visitors still see a
    * complete illustration.
@@ -1201,46 +1189,19 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     });
   }
 
-  /** The keyboard ring; the extension keeps it separate from the checked scope. */
-  function focusProvider(stage: Stage, index: number) {
-    all(stage, "[data-menu-item]").forEach((item, itemIndex) => {
-      item.dataset.focused = itemIndex === index ? "true" : "false";
+  /** Searches somewhere else: the chip, the panel and the tabs follow (CSS), the list beside it too. */
+  function showScope(stage: Stage, id: string) {
+    one(stage, "[data-scene]").dataset.scene = id;
+    all(stage, ".ov-menu__item").forEach((item) => {
+      item.dataset.checked = item.dataset.pick === id ? "true" : "false";
+      delete item.dataset.focused;
+    });
+    scopeItems(stage).forEach((item) => {
+      item.dataset.current = item.dataset.scope === id ? "true" : "false";
     });
   }
 
-  /** Switches the scope everywhere it shows: the menu, the chip and the row. */
-  function selectProvider(stage: Stage, index: number) {
-    const items = all(stage, "[data-menu-item]");
-    const item = items[index];
-    if (!item) return;
-    items.forEach((candidate, candidateIndex) => {
-      candidate.dataset.checked = candidateIndex === index ? "true" : "false";
-    });
-    const name = item.dataset.name || "";
-    one(stage, ".ov").setAttribute("style", item.getAttribute("style") || "");
-    const chip = one(stage, "[data-chip-label]");
-    one<HTMLImageElement>(chip, "img").src = item.dataset.glyph || "";
-    one(chip, "span").textContent = name;
-    one<HTMLImageElement>(stage, "[data-row-icon]").src = item.dataset.glyph || "";
-    // The row's wording is written around the scope it ends on.
-    all(stage, "[data-names]").forEach((label) => {
-      const text = label.textContent || "";
-      label.textContent = text.replaceAll(label.dataset.names || "", name);
-      label.dataset.names = name;
-    });
-  }
-
-  /** Types into the field; the row below names what has been typed so far. */
-  function typeQuery(stage: Stage, timeline: Timeline, start: number, step: number) {
-    const panel = one(stage, ".ov");
-    const query = one(stage, "[data-query]");
-    const echoes = all(stage, "[data-live]");
-    return type(timeline, query.dataset.text || "", start, step, (typed) => {
-      query.textContent = typed;
-      echoes.forEach((echo) => (echo.textContent = typed));
-      panel.dataset.rows = "shown";
-    });
-  }
+  const scopeItems = (stage: Stage) => all(stage.closest(".bento-cell") ?? stage, "[data-scope]");
 
   type Demo = {
     /** Folds the panel back to its input; what is left changes unseen in `reset`. */
@@ -1292,85 +1253,58 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       },
     },
 
-    site: {
+    scopes: {
       rewind(stage) {
-        const panel = one(stage, ".ov");
-        panel.dataset.rewind = "";
-        panel.dataset.view = "rows";
-        panel.dataset.rows = "hidden";
+        one(stage, ".ov").dataset.rewind = "";
+        one(stage, ".ov").dataset.view = "input";
       },
       reset(stage) {
         const panel = one(stage, ".ov");
-        panel.dataset.view = "rows";
-        panel.dataset.rows = "hidden";
-        panel.dataset.chip = "hidden";
-        panel.dataset.hint = "hidden";
+        panel.dataset.view = "input";
         one(stage, "[data-query]").textContent = "";
-        focusProvider(stage, -1);
+        showScope(stage, "");
         delete panel.dataset.rewind;
       },
       play(stage, timeline) {
         const panel = one(stage, ".ov");
         const query = one(stage, "[data-query]");
-        let at = type(timeline, query.dataset.keyword || "", BEAT.lead, 130, (typed) => {
-          query.textContent = typed;
+        const keys = cueKeys(stage);
+        let at = BEAT.lead;
+        // Tab, Tab: the panel opens under the empty field.
+        keys.forEach((key) => {
+          press(timeline, [key], at);
+          at += BEAT.press + BEAT.follow;
         });
-        timeline.at(at + BEAT.follow, () => (panel.dataset.hint = "shown"));
-        at += BEAT.follow + BEAT.read;
-        press(timeline, cueKeys(stage), at);
-        timeline.at(at, () => (panel.dataset.hint = "pressed"));
-        at += BEAT.press;
-        timeline.at(at, () => {
-          panel.dataset.hint = "hidden";
-          panel.dataset.chip = "shown";
-          query.textContent = "";
-        });
-        at = typeQuery(stage, timeline, at + BEAT.step, 90);
-        // Then the menu shows where else the same search can go.
-        at += BEAT.read;
         timeline.at(at, () => (panel.dataset.view = "menu"));
+        at += BEAT.read;
+        ["site", "ai", "aggregate"].forEach((id, index) => {
+          const item = one(stage, `[data-pick="${id}"]`);
+          if (index) at += BEAT.read * 2;
+          timeline.at(at, () => (item.dataset.focused = "true"));
+          at += BEAT.step;
+          press(timeline, all(stage, "[data-select-key]"), at);
+          at += BEAT.press;
+          timeline.at(at, () => showScope(stage, id));
+          // The words are typed once; every other place gets them as they are.
+          if (index) return;
+          at = type(timeline, query.dataset.text || "", at + BEAT.follow, 90, (typed) => {
+            query.textContent = typed;
+          });
+        });
         return at + BEAT.rest;
       },
     },
-
-    ai: {
-      rewind(stage) {
-        const panel = one(stage, ".ov");
-        panel.dataset.rewind = "";
-        panel.dataset.view = "rows";
-        panel.dataset.rows = "hidden";
-      },
-      reset(stage) {
-        const panel = one(stage, ".ov");
-        panel.dataset.view = "rows";
-        panel.dataset.rows = "hidden";
-        one(stage, "[data-query]").textContent = "";
-        selectProvider(stage, 0);
-        focusProvider(stage, -1);
-        delete panel.dataset.rewind;
-      },
-      play(stage, timeline) {
-        const panel = one(stage, ".ov");
-        const pick = Number(stage.dataset.pick || 0);
-        let at = typeQuery(stage, timeline, BEAT.lead, 80) + BEAT.read;
-        timeline.at(at, () => (panel.dataset.view = "menu"));
-        at += BEAT.read;
-        // Arrow keys walk the ring from the first tile; only Enter switches the scope.
-        for (let index = 0; index <= pick; index += 1) {
-          press(timeline, all(stage, "[data-nav-key]"), at);
-          timeline.at(at, () => focusProvider(stage, index));
-          at += BEAT.step;
-        }
-        at += BEAT.follow;
-        press(timeline, [...all(stage, "[data-select-key]"), ...cueKeys(stage)], at);
-        timeline.at(at + BEAT.press, () => {
-          focusProvider(stage, -1);
-          selectProvider(stage, pick);
-        });
-        return at + BEAT.press + BEAT.rest;
-      },
-    },
   };
+
+  /** The panel open with the words typed, whatever the demo was doing. */
+  function settleScopes(stage: Stage) {
+    const panel = one(stage, ".ov");
+    const query = one(stage, "[data-query]");
+    delete panel.dataset.rewind;
+    [...cueKeys(stage), ...all(stage, "[data-select-key]")].forEach((key) => (key.dataset.pressed = "false"));
+    panel.dataset.view = "menu";
+    query.textContent = query.dataset.text || "";
+  }
 
   function start() {
     const stages = all(document.documentElement, "[data-bento-demo]");
@@ -1459,13 +1393,31 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     stages.forEach((stage) => {
       approach.observe(stage);
       observer.observe(stage);
-      const cell = stage.closest(".bento-cell");
-      cell?.addEventListener("pointerenter", (event) => {
+      const cell = stage.closest<HTMLElement>(".bento-cell");
+      const items = scopeItems(stage);
+      const show = (item: HTMLElement) => {
+        waiting = waiting.filter((other) => other !== stage);
+        playing.get(stage)?.stop();
+        playing.delete(stage);
+        ready.delete(stage);
+        settleScopes(stage);
+        showScope(stage, item.dataset.scope || "");
+        finished.add(stage);
+        next();
+      };
+      items.forEach((item) => {
+        item.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "mouse") show(item);
+        });
+        item.addEventListener("click", () => show(item));
+      });
+      // Beside a list of its own, only the drawing replays the whole pass.
+      (items.length ? stage : cell)?.addEventListener("pointerenter", (event) => {
         if ((event as PointerEvent).pointerType === "mouse" && finished.has(stage)) run(stage);
       });
       // On phones a tap stands in for hover.
       cell?.addEventListener("click", (event) => {
-        if (finished.has(stage) && isPhone() && !(event.target as Element).closest("a, button")) run(stage);
+        if (finished.has(stage) && isPhone() && !(event.target as Element).closest("a, button, [data-scope]")) run(stage);
       });
     });
   }

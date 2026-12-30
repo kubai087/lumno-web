@@ -28,33 +28,55 @@ const { content, aiIntent, utilities, locale } = Astro.props;
     <h2 id="page-tools-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
   </header>
 
-  <div id="ai-intent" class="ai-intent">
+  <article id="ai-intent" class="ai-intent home-card" data-reveal="panel">
     <div class="ai-intent-copy">
-      <h3 class="home-part-head__title" data-reveal="text"><TitlePair title={aiIntent.title} /></h3>
-      <p class="home-part-head__lead" data-reveal="text">{aiIntent.description}</p>
+      <h3><TitlePair title={aiIntent.title} /></h3>
+      <p>{aiIntent.description}</p>
     </div>
-    <div class="ai-intent-demo-slot" data-reveal="panel">
+    <div class="ai-intent-demo-slot">
       <AiIntentDemo locale={locale} client:visible />
     </div>
-  </div>
+  </article>
 
-  <UtilityCells ids={["clip", "linkPreview", "autoPip", "progress"]} content={utilities} locale={locale} look="open" />
+  <UtilityCells ids={["clip", "linkPreview", "autoPip", "progress"]} content={utilities} locale={locale} />
 </section>
 
 <style>
+  /* The lead card, laid out as the command bar's: copy on the left, the demo inset on the right. */
   .ai-intent {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--home-split-gap);
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
     align-items: center;
-    margin-bottom: var(--home-head-gap);
+    margin-bottom: var(--home-grid-gap);
+    padding: var(--home-card-inset);
   }
 
-  /* Center the copy on the browser frame, not frame + scenario switcher:
-     reserve the switcher's height (40px) and the demo's gap (16px) below it. */
   .ai-intent-copy {
-    max-width: 440px;
-    padding-bottom: 56px;
+    padding: calc(var(--home-card-pad) - var(--home-card-inset));
+  }
+
+  .ai-intent-copy h3 {
+    margin: 0;
+    color: var(--home-ink);
+    font-size: var(--home-part-size);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .ai-intent-copy p {
+    margin: var(--home-title-gap) 0 0;
+    color: var(--text-sub);
+    font-size: var(--home-body);
+    line-height: var(--home-body-leading);
+    text-wrap: var(--home-copy-wrap);
+  }
+
+  :global([data-script="cjk"]) .ai-intent-copy :is(h3, p) {
+    word-break: var(--cjk-word-break);
+    overflow-wrap: anywhere;
+    letter-spacing: 0;
   }
 
   .ai-intent-demo-slot {
@@ -65,12 +87,6 @@ const { content, aiIntent, utilities, locale } = Astro.props;
   @media (max-width: 1080px) {
     .ai-intent {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--home-part-head-gap);
-    }
-
-    .ai-intent-copy {
-      max-width: 780px;
-      padding-bottom: 0;
     }
   }
 </style>

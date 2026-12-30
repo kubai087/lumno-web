@@ -127,6 +127,8 @@
   --home-body: 15px;
   --home-body-leading: 1.65;
   --home-title-gap: var(--home-space-2);
+  /* Keycaps: the system face has full-bodied ⌘ ⇧ ⌥; the reading faces draw them thin. */
+  --home-key-face: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Open Sans", sans-serif;
   /* How short copy wraps: full lines on wide screens, even ones on phones (below). */
   --home-copy-wrap: pretty;
 }
@@ -185,6 +187,30 @@
   line-height: 1.4;
 }
 
+/* The places Lumno works in, numbered in page order. */
+body {
+  counter-reset: home-place;
+}
+
+.home-section__head > p.home-eyebrow,
+.hero-parallax__header > .home-eyebrow {
+  counter-increment: home-place;
+}
+
+.home-section__head > p.home-eyebrow::before,
+.hero-parallax__header > .home-eyebrow::before {
+  content: counter(home-place, decimal-leading-zero);
+  color: var(--text-soft);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Over a section title the eyebrow is as large as the lead, so the step up to the title isn't abrupt. */
+.home-section__head > .home-eyebrow,
+.hero-parallax__header > .home-eyebrow {
+  font-size: clamp(16px, 1.3vw, 18px);
+}
+
 /* Feature eyebrows show how the feature is triggered: keycaps for shortcuts. */
 .home-eyebrow__keys {
   display: inline-flex;
@@ -205,6 +231,12 @@
 html:not([data-platform="other"]) [data-key-other],
 html[data-platform="other"] [data-key-mac] {
   display: none;
+}
+
+/* ⇧ is drawn lower than ⌘: a little larger, they stand equally tall. The margin keeps the cap square. */
+[data-key-shift] {
+  margin-inline: -0.14em;
+  font-size: 1.16em;
 }
 
 .home-h2 {
@@ -244,6 +276,8 @@ html[data-platform="other"] [data-key-mac] {
  * crowds Han characters.
  */
 [data-script="cjk"] .home-h2 {
+  /* Han characters fill their box: they look as large as the serif titles at a smaller size. */
+  font-size: clamp(32px, 2.9vw, 40px);
   word-break: var(--cjk-word-break);
   overflow-wrap: anywhere;
   line-height: 1.26;
@@ -502,6 +536,65 @@ html[data-platform="other"] [data-key-mac] {
   letter-spacing: 0;
 }
 
+/*
+ * A feature's title that links to its help page, in a new tab. The mark says
+ * so; resting on it (or on the card it covers) names what is there.
+ */
+.guide-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 1lh;
+  margin-left: 6px;
+  color: var(--text-soft);
+  font-size: 0.88em;
+  font-weight: 400;
+  vertical-align: top;
+  transition: color 160ms ease;
+}
+
+.guide-mark__hint {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: var(--home-radius-xs);
+  background: var(--ui-900);
+  color: var(--ui-50);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 4px;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    translate 160ms ease;
+}
+
+a:focus-visible > .guide-mark {
+  color: inherit;
+}
+
+a:focus-visible > .guide-mark > .guide-mark__hint {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (hover: hover) {
+  a:hover > .guide-mark {
+    color: inherit;
+  }
+
+  a:hover > .guide-mark > .guide-mark__hint {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
 /* The site's one card. Position, padding and layout belong to each component. */
 .home-card {
   border-radius: var(--home-radius-xl);
@@ -511,7 +604,7 @@ html[data-platform="other"] [data-key-mac] {
 /*
  * The page's own tab bars (demo scenes, wallpaper filters, bookmark layouts):
  * the settings kit's tabs without a track, the active one on paper. On a
- * picture (.home-switch--on-art) a white capsule holds them.
+ * picture or a grey card (.home-switch--on-art) a white capsule holds them.
  */
 .lumno-settings-kit.home-switch {
   --lumno-settings-tabs-radius: var(--home-radius-pill);

@@ -11,9 +11,7 @@
   --status-w: 140px;
   --fly-to-x: 60%;
   --fly-to-y: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  position: relative;
   width: 100%;
   color: var(--demo-ink);
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -27,7 +25,7 @@
   aspect-ratio: 1203 / 753;
   isolation: isolate;
   overflow: hidden;
-  border-radius: var(--home-radius-xl);
+  border-radius: var(--home-radius-inner);
   background: var(--art-ground);
 }
 
@@ -45,7 +43,8 @@
 /* Chrome and page read as one object: a translucent shell holding an inset paper card. */
 .ai-intent-demo__window {
   position: absolute;
-  inset: 7.5% 6.5%;
+  /* The scenario switcher stands under it. */
+  inset: 40px 48px 84px;
   display: flex;
   flex-direction: column;
   padding: 0 6px 6px;
@@ -704,8 +703,12 @@
   /* Content-sized, so a short label ("Term") is not padded out to the longest one. */
   grid-auto-columns: auto;
   grid-auto-flow: column;
-  align-self: center;
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  max-width: calc(100% - 24px);
   margin: 0;
+  transform: translateX(-50%);
 }
 
 .ai-intent-demo__scenarios .ai-intent-demo__scenario {
@@ -773,7 +776,7 @@
 @media (max-width: 760px) {
   .ai-intent-demo__stage {
     aspect-ratio: auto;
-    padding: 16px 16px 24px;
+    padding: 16px 16px 76px;
   }
 
   .ai-intent-demo__window {

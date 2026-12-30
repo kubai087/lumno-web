@@ -590,7 +590,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       data-phase={phase}
       data-scenario={scenario}
     >
-      <div className="ai-intent-demo__stage home-media">
+      <div className="ai-intent-demo__stage">
         {/* An image, not a CSS background: those are fetched with the page, seven screens early. */}
         <img
           alt=""
@@ -718,7 +718,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       {/* One Lumno tab bar, like the hero's page switcher; the toolbar above already shows the action. */}
       <SettingsTabs
         ariaLabel={copy.scenariosLabel}
-        className="lumno-settings-kit home-switch ai-intent-demo__scenarios"
+        className="lumno-settings-kit home-switch home-switch--on-art ai-intent-demo__scenarios"
         itemClassName="ai-intent-demo__scenario"
         items={SCENARIO_ACTIONS.map((action, index) => ({ value: action, label: copy.kinds[index] }))}
         onValueChange={(action) => jumpTo(SCENARIO_ACTIONS.indexOf(action))}

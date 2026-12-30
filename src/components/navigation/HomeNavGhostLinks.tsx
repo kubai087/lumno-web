@@ -39,6 +39,8 @@ interface Props {
   releaseLabel: string;
   helpHref: string;
   helpLabel: string;
+  /** The help center opens beside the page, except from inside it. */
+  helpInNewTab: boolean;
   communityLabel: string;
   /** Every community entry opens this panel (lib/community-panel.ts). */
   communityPanel: CommunityPanel;
@@ -54,6 +56,7 @@ export default function HomeNavGhostLinks({
   releaseLabel,
   helpHref,
   helpLabel,
+  helpInNewTab,
   communityLabel,
   communityPanel,
   contactLabel,
@@ -115,6 +118,8 @@ export default function HomeNavGhostLinks({
     },
   ];
 
+  const opensNewTab = (link: NavGhostLink) => link.value === "contact" || (link.value === "help" && helpInNewTab);
+
   // Several profiles are listed under their own heading, so the phone menu shows everything at once.
   const profilesListed = contactItems.length > 1;
   const menuLinks: SettingsSelectItem<string>[] = links.filter((link) => link.value !== "contact" || !profilesListed).map((link) => ({
@@ -122,7 +127,7 @@ export default function HomeNavGhostLinks({
     label: link.label,
     iconClass: link.iconClass,
     href: link.href,
-    ...(link.value === "contact" ? { target: "_blank", rel: "noreferrer noopener", meta: NEW_TAB_MARK } : {}),
+    ...(opensNewTab(link) ? { target: "_blank", rel: "noreferrer noopener", meta: NEW_TAB_MARK } : {}),
     analyticsEvent: link.analyticsEvent,
     analyticsCategory: link.analyticsCategory,
     analyticsLabel: link.analyticsLabel,
@@ -198,8 +203,8 @@ export default function HomeNavGhostLinks({
               href={link.href!}
               aria-label={link.label}
               title={link.label}
-              target={link.value === "contact" ? "_blank" : undefined}
-              rel={link.value === "contact" ? "noreferrer noopener" : undefined}
+              target={opensNewTab(link) ? "_blank" : undefined}
+              rel={opensNewTab(link) ? "noreferrer noopener" : undefined}
               data-analytics-event={link.analyticsEvent}
               data-analytics-category={link.analyticsCategory}
               data-analytics-label={link.analyticsLabel}

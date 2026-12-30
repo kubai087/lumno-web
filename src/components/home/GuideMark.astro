@@ -1,0 +1,13 @@
+---
+import { GUIDE_HINT } from "../../lib/home-content";
+import type { SupportedLocale } from "../../lib/locales";
+
+interface Props {
+  locale: SupportedLocale;
+}
+
+const { locale } = Astro.props;
+---
+
+{/* Ends a link to a help page (styles/home.css .guide-mark). */}
+<span class="guide-mark"><i class="ri-external-link-line" aria-hidden="true"></i><span class="guide-mark__hint">{GUIDE_HINT[locale]}</span></span>

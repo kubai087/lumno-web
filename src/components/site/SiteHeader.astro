@@ -50,6 +50,8 @@ const homeHref = buildLocalizedPath(locale, "/");
 const releaseHref = buildLocalizedPath(locale, "/release/");
 const helpHref = getGuidePath(locale);
 const helpLabel = getGuideContent(locale).ui.navLabel;
+// The privacy policy stands inside the help center too.
+const inHelpCenter = analyticsScope === "guide" || analyticsScope === "privacy";
 // The author's profiles: Xiaohongshu first for Chinese readers, X everywhere.
 const { community } = content;
 const contactItems = [
@@ -87,6 +89,7 @@ const {
       releaseLabel={content.navRelease}
       helpHref={helpHref}
       helpLabel={helpLabel}
+      helpInNewTab={!inHelpCenter}
       communityLabel={content.community.label}
       communityPanel={getCommunityPanel(locale)}
       contactLabel={content.community.contactLabel}

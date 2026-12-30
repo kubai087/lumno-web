@@ -37,7 +37,14 @@ const START_FILTER = "blocks";
 <div class="nt-features">
   {/* Part one: wallpapers, shown by the filter lab. */}
   <div class="nt-part">
-    <NewTabPartHead title={content.wallpaperPart.title} lead={content.wallpaperPart.lead} />
+    <NewTabPartHead title={content.wallpaperPart.title}>
+      {/* The filter on show. All lines share one place, so the heading keeps its height. */}
+      <div slot="lead" class="home-part-head__lead nt-captions" data-reveal="text">
+        {FILTERS.map((id) => (
+          <p class="nt-caption" data-nt-caption data-active={String(id === START_FILTER)}><b>{content.filters.items[id].name}</b>{content.filters.items[id].note}</p>
+        ))}
+      </div>
+    </NewTabPartHead>
   </div>
 
   <article class="nt-showcase" data-reveal="panel" data-nt-switcher data-autoplay="2600" data-start={FILTERS.indexOf(START_FILTER)}>
@@ -95,9 +102,8 @@ const START_FILTER = "blocks";
       </div>
     </div>
 
-    {/* The part heading above already names this card, so the footer is only the switch:
-         tabs on the left, the active filter's line on the right. */}
-    <div class="nt-copy nt-switch">
+    {/* The part heading above names this card and the filter on show; under it is only the switch. */}
+    <div class="nt-copy">
       <div class="lumno-settings-kit lumno-settings-tabs home-switch nt-tabs" role="tablist" aria-label={content.filters.tablistLabel}>
         {FILTERS.map((id) => (
           <button
@@ -115,9 +121,6 @@ const START_FILTER = "blocks";
           </button>
         ))}
       </div>
-      {FILTERS.map((id) => (
-        <p class="nt-caption" data-nt-caption hidden={id !== START_FILTER}>{content.filters.items[id].note}</p>
-      ))}
     </div>
   </article>
 
@@ -159,18 +162,12 @@ const START_FILTER = "blocks";
   }
 
   .nt-copy {
+    display: flex;
+    min-width: 0;
     margin-top: var(--home-space-4);
   }
 
-  /* ---------- Switch: Lumno settings tabs plus the active tab's line ---------- */
-
-  .nt-switch {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--home-space-3) var(--home-space-6);
-    min-width: 0;
-  }
+  /* ---------- Switch: Lumno settings tabs ---------- */
 
   .nt-tabs {
     flex: none;
@@ -178,17 +175,41 @@ const START_FILTER = "blocks";
     margin-bottom: 0;
   }
 
-  .nt-caption {
-    margin: 0;
-    color: var(--text-soft);
-    font-size: 14px;
-    line-height: 1.5;
-    text-align: right;
-    text-wrap: pretty;
+  /* The filter's name and what it does. A change rolls: the old line out at the top, the new one in from below. */
+  .nt-captions {
+    display: grid;
+    overflow: hidden;
   }
 
-  .nt-caption[hidden] {
-    display: none;
+  .nt-caption {
+    grid-area: 1 / 1;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100%);
+  }
+
+  .nt-caption b {
+    margin-right: 0.5em;
+    color: var(--home-ink);
+    font-weight: 500;
+  }
+
+  .nt-caption[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 320ms ease 80ms,
+      transform 520ms var(--home-ease-enter) 80ms;
+  }
+
+  .nt-caption[data-active="leaving"] {
+    transform: translateY(-100%);
+    transition:
+      opacity 220ms ease,
+      transform 420ms var(--home-ease-enter),
+      visibility 0s 420ms;
   }
 
   /* ---------- Stage: crops of real new tab renders ---------- */
@@ -303,17 +324,6 @@ const START_FILTER = "blocks";
     outline-offset: 2px;
   }
 
-  @media (max-width: 980px) {
-    .nt-switch {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .nt-caption {
-      text-align: left;
-    }
-  }
-
   @media (max-width: 760px) {
     .nt-features {
       margin-top: -340px;
@@ -333,7 +343,8 @@ const START_FILTER = "blocks";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .nt-slide {
+    .nt-slide,
+    .nt-caption {
       transition: none;
     }
   }
@@ -353,7 +364,7 @@ const START_FILTER = "blocks";
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nt-tab]"));
     root.querySelectorAll<HTMLElement>(".lumno-settings-tabs").forEach(attachTabsIndicator);
     const slides = Array.from(root.querySelectorAll<HTMLImageElement>("[data-nt-slide]"));
-    const captions = Array.from(root.querySelectorAll<HTMLElement>("[data-nt-caption]"));
+    const captions = Array.from(document.querySelectorAll<HTMLElement>("[data-nt-caption]"));
     const interval = Number(root.dataset.autoplay) || 0;
     let current = Number(root.dataset.start) || 0;
     let timer = 0;
@@ -399,6 +410,7 @@ const START_FILTER = "blocks";
     };
 
     const select = (index: number, focus = false) => {
+      const previous = current;
       current = wrap(index);
       tabs.forEach((tab, tabIndex) => {
         const active = tabIndex === current;
@@ -407,7 +419,8 @@ const START_FILTER = "blocks";
         tab.tabIndex = active ? 0 : -1;
       });
       captions.forEach((caption, captionIndex) => {
-        caption.hidden = captionIndex !== current;
+        if (captionIndex === current) caption.dataset.active = "true";
+        else caption.dataset.active = captionIndex === previous ? "leaving" : "false";
       });
       // The last picture stays until the new one can take its place.
       const picked = current;

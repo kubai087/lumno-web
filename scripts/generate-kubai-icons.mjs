@@ -78,6 +78,8 @@ export const KUBAI_ICONS = {
   "ri-settings-3-line": ["settings-hexagon", 0.91],
   "ri-settings-line": ["settings-hexagon", 0.91],
   "ri-sparkling-2-fill": ["sparkles", 1, "fill"],
+  "ri-stack-line": ["layers", 0.92],
+  "ri-information-line": ["info", 0.92],
   "ri-star-fill": ["star", 0.95, "fill"],
   "ri-star-line": ["star", 1],
   "ri-sun-line": ["sun", 1],

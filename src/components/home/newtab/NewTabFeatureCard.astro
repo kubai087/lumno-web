@@ -8,7 +8,7 @@ import DockScene from "./DockScene.astro";
 import WallpaperScene from "./WallpaperScene.astro";
 import ZenScene from "./ZenScene.astro";
 import Painting from "../Painting.astro";
-import { CARD_PAINTINGS, DAY_NIGHT, PANEL_WALLPAPERS, wallpaper } from "./scene-data";
+import { DAY_NIGHT, PANEL_WALLPAPERS, wallpaper } from "./scene-data";
 import "./newtab-scene.css";
 
 type Content = (typeof HOME_CONTENT)["en"]["newTab"];
@@ -29,17 +29,12 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
 ---
 
 {/*
-  One feature on a painting, as the hero is: the copy in the sky, the
-  extension's UI at its real sizes under it (scaled as one drawing, .home-art),
-  and the scenery left open along the foot. The drawing plays once when first
-  seen; resting the pointer on the card replays it. Where the feature is the
-  wallpaper itself, the whole card changes with it.
+  One feature on a plain card: the copy, then the extension's UI at its real
+  sizes under it (scaled as one drawing, .home-art). The drawing plays once when
+  first seen; resting the pointer on the card replays it. Only the two cards
+  about the wallpaper itself stand on paintings, and change with them.
 */}
 <article class="ntf home-card" aria-labelledby={`ntf-title-${id}`} data-theme={id === "dark" ? "dark" : undefined}>
-  {id in CARD_PAINTINGS && (() => {
-    const { name, x } = CARD_PAINTINGS[id as keyof typeof CARD_PAINTINGS];
-    return <Painting src={wallpaper(name)} x={x} />;
-  })()}
   {id === "wallpapers" && PANEL_WALLPAPERS.map(({ name, x }, index) => (
     <Painting class="ntf-wall" src={wallpaper(name)} x={x} data-wall data-active={String(index === 0)} />
   ))}
@@ -77,7 +72,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
 </article>
 
 <style>
-  /* Hairline and radius come from .home-card, the fill from the painting. */
+  /* Fill and radius come from .home-card. */
   .ntf {
     --edge: var(--home-edge);
     --pad: var(--home-card-pad);
@@ -179,7 +174,7 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     margin-top: auto;
   }
 
-  /* On the copy's edges, and as deep as the card, so the scenery shows below the UI. */
+  /* On the copy's edges, and as deep as the card. */
   .ntf-page {
     position: absolute;
     inset: var(--home-art-gap) var(--pad) 0;

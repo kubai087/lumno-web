@@ -56,7 +56,11 @@ export type HomeUtilityId =
   | "tabSwitcher"
   | "progress"
   | "pinned"
-  | "arc";
+  | "openTabs"
+  | "splitView";
+/** Where a search can go, in the order the demo walks through them. */
+export type HomeArcRowId = "commandBar" | "tabSwitcher" | "splitView" | "copyUrl" | "pinned" | "autoPip" | "sidebar";
+export type HomeScopeId = "site" | "ai" | "aggregate";
 export type HomeTrustId = "local" | "source" | "optional";
 
 /**
@@ -132,44 +136,44 @@ type HomeContent = {
   heroInstallLabel: string;
   /** One per store; the install button speaks the store it links to. */
   heroInstallAria: Record<InstallStore, string>;
-  heroBrowserTooltipLabel: string;
   /** Replaces the Chromium-only browser wording once Firefox Add-ons lists Lumno. */
-  firefoxCopy: { heroBrowserTooltipLabel: string; browsersLabel: string };
+  firefoxCopy: { browsersLabel: string };
   heroDemoAria: string;
 
   commandBar: {
+    /** What the feature is called, as the Arc card's drawing labels it; the eyebrow may say something else. */
+    name: string;
     eyebrow: string;
     title: string;
     /** Heading over the row about open tabs. */
     tabsPart: { title: string; lead: string };
-    search: HomeBentoCard & {
+    /** Its shortcut stands over the title in place of a label. */
+    search: HomeCard & {
       query: string;
       /** The part of each title the query matches (pinyin can match Chinese). */
       mark: string;
       switchLabel: string;
       openLabel: string;
       results: HomeOverlayRow[];
+      /** The last row: a web search for what was typed. */
+      webTitle: string;
+      webAction: string;
     };
-    siteSearch: HomeBentoCard & {
-      keyword: string;
-      target: string;
+    /** The panel that switches where a search goes. */
+    scopes: HomeCard & {
+      /** Titles are the extension's own names for the groups in the panel. */
+      items: Record<HomeScopeId, HomeCard>;
       query: string;
-      tabHint: string;
-      resultTitle: string;
-      actionLabel: string;
-      fallbackTitle: string;
-    };
-    ai: HomeBentoCard & {
-      prompt: string;
-      groupLabel: string;
+      /** Two aggregate searches someone might make; the first is the one the demo runs. */
+      aggregates: [string, string];
       navigateLabel: string;
       selectLabel: string;
       providers: Array<{ key: string; name: string }>;
-      /** Index of the provider the demo settles on. */
+      /** Index of the AI the demo picks. */
       pick: number;
-      resultTitle: string;
-      actionLabel: string;
     };
+    /** The extension's words in the drawings about tabs. */
+    tabWords: { openTabs: string; splitView: string };
   };
   aiIntent: { title: string; description: string };
   newTab: {
@@ -199,7 +203,7 @@ type HomeContent = {
     zen: HomeNewTabFeature;
     scene: HomeNewTabScene;
     /** Heading over the wallpaper cards (filters, daily wallpaper, dark mode). */
-    wallpaperPart: { title: string; lead: string };
+    wallpaperPart: { title: string };
     /** Heading over the carousel of everyday tools. */
     toolsPart: { title: string; lead: string; previous: string; next: string };
   };
@@ -245,6 +249,17 @@ type HomeContent = {
   faqItems: HomeFaqItem[];
   /** Closes the list and points to the help center's FAQ; `lead` carries its own trailing space where the script needs one. */
   /** `expand` shows the rest of the list. */
+  /** After the open source section: what carries over from Arc. */
+  arc: {
+    /** Arc's logo follows its name. */
+    title: string;
+    lead: string;
+    guideLabel: string;
+    note: string;
+    rows: Record<HomeArcRowId, { title: string; description: string }>;
+    /** What stands where a feature has no keys. */
+    states: { custom: string; settings: string; byDefault: string; browser: string };
+  };
   faqMore: { lead: string; link: string; expand: string };
   /** Under the hero title where the closing CTA repeats it. */
   finalDescription: string;
@@ -268,7 +283,21 @@ type HomeContent = {
   languageSelectAria: string;
 };
 
-const BROWSER_NAMES = ["Chrome", "Edge", "Dia", "Brave", "Vivaldi", "Comet", "Atlas", "Helium"];
+const BROWSER_NAMES = ["Chrome", "Edge", "Dia", "Brave", "Vivaldi", "Comet", "Atlas", "Helium", "ego lite", "Aside"];
+
+/** Shown when the pointer rests on a feature that links to its help page. */
+export const GUIDE_HINT: Record<SupportedLocale, string> = {
+  "zh-CN": "了解用法",
+  "zh-TW": "了解用法",
+  en: "How to use it",
+  ja: "使い方を見る",
+  ko: "사용법 보기",
+  de: "So geht’s",
+  fr: "Mode d’emploi",
+  es: "Cómo se usa",
+  "pt-BR": "Como usar",
+  ru: "Как пользоваться",
+};
 
 export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
   "zh-CN": {
@@ -310,28 +339,26 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "在 GitHub 查看 Lumno 的源代码（{count} 个星标）",
     },
     heroDescription:
-      "Lumno 是开源的浏览器命令栏与精美新标签页\n按下快捷键，直接搜标签页、书签和历史记录",
+      "Lumno 是开源的浏览器命令栏与精美新标签页插件\n按下快捷键，直接搜标签页、书签和历史记录",
     heroInstallLabel: "免费安装 Lumno",
     heroInstallAria: {
       chrome: "通过 Chrome 应用商店免费安装 Lumno",
       edge: "通过 Microsoft Edge 加载项免费安装 Lumno",
       firefox: "通过 Firefox 附加组件免费安装 Lumno",
     },
-    heroBrowserTooltipLabel: "基于 GPL-3.0 开源，支持大多数 Chromium 内核浏览器",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "基于 GPL-3.0 开源，支持大多数 Chromium 内核浏览器及 Firefox",
       browsersLabel: "适用于 Chrome、Edge 等 Chromium 浏览器及 Firefox",
     },
     heroDemoAria: "Lumno 命令栏演示：搜索浏览器内容、站内搜索与指令",
 
     commandBar: {
+      name: "命令栏",
       eyebrow: "全局搜索",
       title: "任意网页，一键唤出强大命令栏",
-      tabsPart: { title: "标签页切换更快，固定的也不会丢", lead: "重启后自动恢复固定标签页，Arc\u00A0的常用操作也有对应" },
+      tabsPart: { title: "标签页再多，也管得过来", lead: "你最熟悉的标签管理功能，在任意浏览器上均可使用" },
       search: {
-        label: "统一搜索",
-        title: "标签页、书签和历史，一次搜完",
-        description: "不用记得存在哪里，中文还能用拼音搜",
+        title: "一次搜遍标签页、书签和历史记录",
+        description: "何必记住存在哪里，输入拼音也能搜到",
         query: "sheji",
         mark: "设计",
         switchLabel: "切换",
@@ -342,25 +369,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "bb", title: "交互设计入门 30 讲", detail: "bilibili.com/video", source: "历史", kind: "history" },
           { icon: "xhs", title: "小红书 - 设计灵感", detail: "xiaohongshu.com", source: "常用", kind: "top" },
         ],
+        webTitle: "搜索 \"sheji\"",
+        webAction: "搜索",
       },
-      siteSearch: {
-        label: "站内搜索",
-        title: "不用先打开网站，直接搜站内内容",
-        description: "输入网站简称再按\u00A0Tab，支持\u00A046\u00A0个网站",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "使用 GitHub 搜索",
-        resultTitle: "在 GitHub 中搜索 \"lumno\"",
-        actionLabel: "搜索",
-        fallbackTitle: "搜索 \"lumno\"",
-      },
-      ai: {
-        label: "AI 直达",
-        title: "不用先打开 AI 网站，直接提问",
-        description: "输入问题，选择\u00A0AI，按回车后自动填好问题",
-        prompt: "用三句话讲清楚量子纠缠",
-        groupLabel: "AI 搜索",
+      scopes: {
+        title: "搜网站、问 AI，都不用先打开它们",
+        description: "在搜索框里连按两下\u00A0Tab，选择去哪里搜，再输入内容",
+        items: {
+          site: { title: "站内搜索", description: "直接搜小红书、知乎、GitHub\u00A0等\u00A046\u00A0个网站" },
+          ai: { title: "AI 搜索", description: "选好\u00A0AI，打开时问题已经填好" },
+          aggregate: { title: "聚合搜索", description: "搜一次，同时打开京东、小红书等几个网站" },
+        },
+        query: "降噪耳机",
+        aggregates: ["购物", "学习"],
         navigateLabel: "移动",
         selectLabel: "切换",
         providers: [
@@ -372,9 +393,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "qw", name: "千问" },
         ],
         pick: 2,
-        resultTitle: "向 DeepSeek 提问 \"用三句话讲清楚量子纠缠\"",
-        actionLabel: "打开 DeepSeek 网页版",
       },
+      tabWords: { openTabs: "搜索已打开标签页", splitView: "分屏打开" },
     },
     aiIntent: {
       title: "选中文字，随手问 AI",
@@ -383,7 +403,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     newTab: {
       eyebrow: "新标签页",
       title: "书签和常用网站，打开就有",
-      description: "内置名画壁纸，可以每天自动更换\n不需要的内容都能隐藏",
+      description: "内置海量壁纸，每天都有好心情",
       screenshotAlt: "Lumno 新标签页截图：壁纸、搜索框与常用网站卡片",
       screenshotOpenLabel: "查看大图",
       screenshotCloseLabel: "关闭大图",
@@ -405,39 +425,39 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpapers: {
         label: "壁纸",
-        title: "壁纸每天自动更换",
-        description: "可选名画、风光和\u00A0Bing\u00A0每日一图",
+        title: "壁纸每日更换",
+        description: "来源可选名画、风光和\u00A0Bing\u00A0每日一图",
         alt: "Lumno 外观设置面板：在内置壁纸之间切换",
       },
       dark: {
         label: "深色模式",
-        title: "跟随系统，自动切换深色",
-        description: "壁纸一起换成夜景，晚上看不刺眼",
+        title: "深色模式",
+        description: "跟随系统自动切换，壁纸也一起换成夜景",
         alt: "深色模式下的 Lumno 新标签页，月夜山水壁纸",
       },
       bookmarks: {
         label: "书签",
-        title: "不开书签管理器，也能找书签",
-        description: "文件夹、列表、顶部书签栏，三种布局",
+        title: "三种书签布局",
+        description: "点开文件夹、悬停展开列表，或固定在页面顶部",
         alt: "Lumno 新标签页的三种书签布局：多层文件夹、多级列表与顶部书签栏",
         views: { folder: "多层文件夹", list: "多级列表", top: "顶部书签栏" },
       },
       dock: {
         label: "快捷方式",
-        title: "常用网站，点一下就打开",
-        description: "图标排在搜索框下方，不用每次输入网址",
+        title: "网站快捷方式",
+        description: "常用网站排在搜索框下方，点一下就打开",
         alt: "悬停时放大的快捷方式图标",
       },
       clock: {
         label: "时间与名句",
-        title: "时间和诗词，打开就能看到",
-        description: "时钟在搜索框上方，诗词每天更换",
+        title: "时钟和每日诗词",
+        description: "时钟显示在搜索框上方，诗词每天更换",
         alt: "搜索框上方的时钟与下方的每日名句",
       },
       zen: {
         label: "Zen 模式",
-        title: "想专注时，只留搜索框",
-        description: "输入 /zen 隐藏其他内容，再输一次恢复",
+        title: "Zen\u00A0模式",
+        description: "输入\u00A0/zen，页面只留搜索框，再输一次恢复",
         alt: "Zen 模式下只剩搜索框的新标签页",
       },
       scene: {
@@ -455,12 +475,11 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         quotes: ["无边落木萧萧下，不尽长江滚滚来。", "行到水穷处，坐看云起时。", "海内存知己，天涯若比邻。", "长风破浪会有时，直挂云帆济沧海。"],
       },
       wallpaperPart: {
-        title: "七种滤镜，直接加在壁纸上",
-        lead: "左右拖动，对比原图和滤镜效果",
+        title: "七种自定义滤镜，打造你的个性化主页",
       },
       toolsPart: {
-        title: "留下要用的，隐藏不用的",
-        lead: "书签、时钟和壁纸都能单独设置",
+        title: "简约\u00A0or\u00A0实用，完全由你定义",
+        lead: "100%\u00A0个性化的超级新标签页",
         previous: "上一张",
         next: "下一张",
       },
@@ -482,11 +501,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "自动记录看到哪一集，下次接着看",
       },
       pinned: { title: "固定标签页恢复", description: "重启浏览器后自动恢复，不用重新打开" },
-      arc: { title: "从 Arc 换过来", description: "常用操作和快捷键都有对应，不用重新学" },
+      openTabs: { title: "已打开标签页", description: "唤出命令栏就能看到，按\u00A0Tab\u00A0只搜这些" },
+      splitView: { title: "分屏打开", description: "把搜到的网页放在当前页旁边，需\u00A0Chrome\u00A0155\u00A0及以上" },
     },
     reviews: {
       eyebrow: "Chrome 应用商店",
-      title: "来自用户的真实评价",
+      title: "高分好评插件，Build\u00A0In\u00A0Public",
       ariaLabel: "Chrome 应用商店的真实用户评价轮播",
       avatarLabel: "{name} 的头像",
       storeLinkLabel: "查看全部评价",
@@ -494,7 +514,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["“", "”"],
     },
     openSource: {
-      title: "代码开源，数据归你",
+      title: "注重隐私安全",
       points: {
         local: "不收集任何数据",
         source: "基于 GPL-3.0 协议开源",
@@ -573,6 +593,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "可以。默认通过浏览器账号同步；开启 WebDAV（支持坚果云和自建服务器）后，还能在不同浏览器之间同步图标和壁纸。",
       },
     ],
+    arc: {
+      title: "从 Arc 迁移",
+      lead: "你熟悉的操作与功能，现可在任意浏览器上重现",
+      guideLabel: "查看 Arc 迁移指南",
+      note: "Lumno\u00A0的很多功能受\u00A0Arc\u00A0启发，感谢\u00A0Arc\u00A0团队",
+      rows: {
+        commandBar: { title: "命令栏", description: "搜标签页、书签和历史记录，快捷键可以自己改" },
+        tabSwitcher: { title: "标签切换器", description: "按最近使用的顺序来回切换" },
+        splitView: { title: "分屏", description: "把网页放在当前页旁边，需\u00A0Chrome\u00A0155\u00A0及以上" },
+        copyUrl: { title: "复制当前网址", description: "不用点地址栏，直接复制链接" },
+        pinned: { title: "固定标签页", description: "重启浏览器后自动恢复" },
+        autoPip: { title: "视频画中画", description: "切换标签页后，小窗继续播放" },
+        sidebar: { title: "侧边栏和\u00A0Spaces", description: "扩展无法提供，由浏览器决定" },
+      },
+      states: { custom: "自行设置", settings: "设置中开启", byDefault: "默认开启", browser: "取决于浏览器" },
+    },
     faqMore: { lead: "还有别的疑问？", link: "去帮助中心看看", expand: "查看更多" },
     finalDescription: "开源免费，无需注册，安装后就能用",
 
@@ -637,19 +673,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "透過 Microsoft Edge 附加元件免費安裝 Lumno",
       firefox: "透過 Firefox 附加元件免費安裝 Lumno",
     },
-    heroBrowserTooltipLabel: "以 GPL-3.0 授權開源，支援大多數 Chromium 核心瀏覽器",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "以 GPL-3.0 授權開源，支援大多數 Chromium 核心瀏覽器與 Firefox",
       browsersLabel: "適用於 Chrome、Edge 等 Chromium 瀏覽器與 Firefox",
     },
     heroDemoAria: "Lumno 命令列示範：搜尋瀏覽器內容、站內搜尋與指令",
 
     commandBar: {
+      name: "命令列",
       eyebrow: "命令列",
       title: "任何網頁，一鍵叫出",
-      tabsPart: { title: "分頁切換更快，釘選的也不會遺失", lead: "重啟後自動復原釘選分頁，Arc\u00A0的常用操作也有對應" },
+      tabsPart: { title: "分頁再多，也管得過來", lead: "尋找、切換、分割畫面、復原，都不用在分頁列裡翻" },
       search: {
-        label: "統一搜尋",
         title: "分頁、書籤和瀏覽紀錄，一次搜完",
         description: "不用記得存在哪裡，常用的排在前面",
         query: "設計",
@@ -662,25 +696,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "zw", title: "使用者介面設計 - 維基百科", detail: "zh.wikipedia.org", source: "歷史", kind: "history" },
           { icon: "rd", title: "Reddit - 設計討論區", detail: "reddit.com/r/design", source: "常用", kind: "top" },
         ],
+        webTitle: "搜尋「設計」",
+        webAction: "搜尋",
       },
-      siteSearch: {
-        label: "站內搜尋",
-        title: "不用先打開網站，直接搜站內內容",
-        description: "輸入網站簡稱再按\u00A0Tab，支援\u00A046\u00A0個網站",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "使用 GitHub 搜尋",
-        resultTitle: "在 GitHub 中搜尋「lumno」",
-        actionLabel: "搜尋",
-        fallbackTitle: "搜尋「lumno」",
-      },
-      ai: {
-        label: "AI 直達",
-        title: "不用先打開 AI 網站，直接提問",
-        description: "輸入問題，選擇\u00A0AI，按\u00A0Enter\u00A0後自動填好問題",
-        prompt: "用三句話解釋量子糾纏",
-        groupLabel: "AI 搜尋",
+      scopes: {
+        title: "搜網站、問 AI，都不用先打開它們",
+        description: "在搜尋框裡連按兩下\u00A0Tab，選擇去哪裡搜，再輸入內容",
+        items: {
+          site: { title: "站內搜尋", description: "直接搜\u00A0YouTube、Reddit、GitHub\u00A0等\u00A046\u00A0個網站" },
+          ai: { title: "AI 搜尋", description: "選好\u00A0AI，打開時問題已經填好" },
+          aggregate: { title: "彙整搜尋", description: "搜一次，同時打開\u00A0YouTube、Reddit\u00A0等幾個網站" },
+        },
+        query: "降噪耳機",
+        aggregates: ["購物", "學習"],
         navigateLabel: "移動",
         selectLabel: "切換",
         providers: [
@@ -692,9 +720,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 1,
-        resultTitle: "向 Gemini 提問「用三句話解釋量子糾纏」",
-        actionLabel: "開啟 Gemini 網頁版",
       },
+      tabWords: { openTabs: "搜尋已開啟分頁", splitView: "分割畫面開啟" },
     },
     aiIntent: {
       title: "反白文字，順手問 AI",
@@ -776,7 +803,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "七種濾鏡，直接套用在桌布上",
-        lead: "左右拖曳，比較原圖和濾鏡效果",
       },
       toolsPart: {
         title: "留下要用的，隱藏不用的",
@@ -802,7 +828,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "自動記錄看到哪一集，下次接著看",
       },
       pinned: { title: "釘選分頁復原", description: "重啟瀏覽器後自動復原，不用重新打開" },
-      arc: { title: "從 Arc 換過來", description: "常用操作和快速鍵都有對應，不用重新學" },
+      openTabs: { title: "已開啟的分頁", description: "叫出命令列就能看到，按\u00A0Tab\u00A0只搜這些" },
+      splitView: { title: "分割畫面", description: "把搜到的網頁放在目前頁面旁邊，需\u00A0Chrome\u00A0155\u00A0以上" },
     },
     reviews: {
       eyebrow: "Chrome 線上應用程式商店",
@@ -893,6 +920,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "可以。預設透過瀏覽器帳號同步；開啟 WebDAV（支援堅果雲與自架伺服器）後，還能在不同瀏覽器之間同步圖示與桌布。",
       },
     ],
+    arc: {
+      title: "從 Arc 搬家",
+      lead: "你熟悉的操作與功能，現在任何瀏覽器都能重現",
+      guideLabel: "查看 Arc 搬家指南",
+      note: "Lumno\u00A0的許多功能受\u00A0Arc\u00A0啟發，感謝\u00A0Arc\u00A0團隊",
+      rows: {
+        commandBar: { title: "命令列", description: "搜尋分頁、書籤和瀏覽紀錄，快速鍵可以自己改" },
+        tabSwitcher: { title: "分頁切換器", description: "依最近使用的順序來回切換" },
+        splitView: { title: "分割畫面", description: "把網頁放在目前頁面旁邊，需\u00A0Chrome\u00A0155\u00A0以上" },
+        copyUrl: { title: "複製目前網址", description: "不用點網址列，直接複製連結" },
+        pinned: { title: "固定分頁", description: "重新啟動瀏覽器後自動還原" },
+        autoPip: { title: "影片子母畫面", description: "切換分頁後，小視窗繼續播放" },
+        sidebar: { title: "側邊欄和\u00A0Spaces", description: "擴充功能無法提供，由瀏覽器決定" },
+      },
+      states: { custom: "自行設定", settings: "在設定中開啟", byDefault: "預設開啟", browser: "取決於瀏覽器" },
+    },
     faqMore: { lead: "還有別的疑問？", link: "到說明中心看看", expand: "查看更多" },
     finalDescription: "開源免費，無需註冊，安裝後就能用",
 
@@ -952,19 +995,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "Install Lumno for free from Microsoft Edge Add-ons",
       firefox: "Install Lumno for free from Firefox Add-ons",
     },
-    heroBrowserTooltipLabel: "Open source under GPL-3.0. Works in most Chromium-based browsers.",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "Open source under GPL-3.0. Works in most Chromium-based browsers and Firefox.",
       browsersLabel: "Works in Chrome, Edge, Firefox, and most Chromium-based browsers",
     },
     heroDemoAria: "Lumno command bar demo: browser search, site search, and commands",
 
     commandBar: {
+      name: "Command bar",
       eyebrow: "Command bar",
       title: "Call it up\nfrom any page.",
-      tabsPart: { title: "Find any tab, and keep your pinned ones", lead: "Pinned tabs return after a restart, and Arc’s everyday actions have a match" },
+      tabsPart: { title: "However many tabs, all under control", lead: "Find, switch, split, and restore them without digging through the tab bar" },
       search: {
-        label: "Unified search",
         title: "Tabs, bookmarks, history.\nOne search.",
         description: "No need to remember where you saved it.",
         query: "design",
@@ -977,25 +1018,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "wk", title: "User interface design - Wikipedia", detail: "en.wikipedia.org", source: "History", kind: "history" },
           { icon: "rd", title: "r/design - Reddit", detail: "reddit.com/r/design", source: "Frequent", kind: "top" },
         ],
+        webTitle: "Search \"design\"",
+        webAction: "Search",
       },
-      siteSearch: {
-        label: "Site search",
-        title: "Search a site\nwithout opening it first.",
-        description: "Type its shortcut and press Tab. Works with 46 sites.",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "Search GitHub",
-        resultTitle: "Search in GitHub \"lumno\"",
-        actionLabel: "Search",
-        fallbackTitle: "Search \"lumno\"",
-      },
-      ai: {
-        label: "Ask AI",
-        title: "Ask AI without\nopening its site first.",
-        description: "Pick an AI and press Return. Your question is filled in for you.",
-        prompt: "Explain entanglement simply",
-        groupLabel: "AI search",
+      scopes: {
+        title: "Search a site or ask AI without opening it first",
+        description: "Press Tab twice in the search box, pick where to search, then type.",
+        items: {
+          site: { title: "Site search", description: "Search 46 sites directly, from Reddit to GitHub." },
+          ai: { title: "AI search", description: "Pick an AI, and it opens with your question filled in." },
+          aggregate: { title: "Aggregate searches", description: "One search opens several sites at once, like YouTube and Reddit." },
+        },
+        query: "headphones",
+        aggregates: ["Shopping", "Learning"],
         navigateLabel: "Move",
         selectLabel: "Switch",
         providers: [
@@ -1007,9 +1042,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 2,
-        resultTitle: "Ask Perplexity \"Explain entanglement simply\"",
-        actionLabel: "Open Perplexity web app",
       },
+      tabWords: { openTabs: "Search open tabs", splitView: "Split View" },
     },
     aiIntent: {
       title: "Select text.\nAsk AI.",
@@ -1091,7 +1125,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "Seven filters for your wallpaper",
-        lead: "Drag to compare the original with each filter",
       },
       toolsPart: {
         title: "Keep what you use, hide the rest",
@@ -1120,10 +1153,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "Remembers your episode, so you can pick up where you left off.",
       },
       pinned: { title: "Pinned tab recovery", description: "They come back after a restart, with nothing to reopen." },
-      arc: {
-        title: "Coming from Arc",
-        description: "Everyday actions and shortcuts have a match here.",
-      },
+      openTabs: { title: "Open tabs", description: "Listed as soon as the command bar opens. Press Tab to search only them." },
+      splitView: { title: "Split view", description: "Opens a result beside the page you’re on. Needs Chrome 155 or later." },
     },
     reviews: {
       eyebrow: "Chrome Web Store",
@@ -1213,6 +1244,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Yes. Settings sync through your browser account by default. Turn on WebDAV (Nutstore or your own server) to also sync icons and wallpapers between different browsers.",
       },
     ],
+    arc: {
+      title: "Moving from Arc",
+      lead: "The moves and features you know, now in any browser.",
+      guideLabel: "Read the Arc migration guide",
+      note: "Many of Lumno’s features were inspired by Arc. Thank you to the Arc team.",
+      rows: {
+        commandBar: { title: "Command bar", description: "Search tabs, bookmarks, and history. The shortcut is yours to change." },
+        tabSwitcher: { title: "Tab switcher", description: "Step through tabs in the order you last used them." },
+        splitView: { title: "Split view", description: "Put a page beside this one. Needs Chrome 155 or later." },
+        copyUrl: { title: "Copy the current URL", description: "Without a trip to the address bar." },
+        pinned: { title: "Pinned tabs", description: "Back again after the browser restarts." },
+        autoPip: { title: "Picture-in-picture", description: "Videos keep playing when you switch tabs." },
+        sidebar: { title: "Sidebar and Spaces", description: "An extension can’t add these; it’s up to the browser." },
+      },
+      states: { custom: "Set your own", settings: "On in settings", byDefault: "On by default", browser: "Browser" },
+    },
     faqMore: { lead: "Didn’t find your question? ", link: "Browse the Help Center", expand: "More questions" },
     finalDescription: "Free and open source. No account needed.",
 
@@ -1270,19 +1317,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "Microsoft Edge アドオンから Lumno を無料でインストール",
       firefox: "Firefox アドオンから Lumno を無料でインストール",
     },
-    heroBrowserTooltipLabel: "GPL-3.0 のオープンソース。ほとんどの Chromium 系ブラウザで使えます",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "GPL-3.0 のオープンソース。ほとんどの Chromium 系ブラウザと Firefox で使えます",
       browsersLabel: "Chrome、Edge、Firefox と、ほとんどの Chromium 系ブラウザで使えます",
     },
     heroDemoAria: "Lumno コマンドバーのデモ：ブラウザ内検索、サイト内検索、コマンド",
 
     commandBar: {
+      name: "コマンドバー",
       eyebrow: "コマンドバー",
       title: "どのページでも、すぐ呼び出せる",
-      tabsPart: { title: "タブの切り替えも復元も、すばやく", lead: "固定タブは再起動後も復元。Arc\u00A0の主な操作にも対応" },
+      tabsPart: { title: "タブが増えても、きちんと管理", lead: "検索、切り替え、分割表示、復元。タブバーを探し回る必要はありません" },
       search: {
-        label: "まとめて検索",
         title: "タブも履歴も、まとめて検索",
         description: "どこに保存したか、覚えていなくても見つかります。",
         query: "デザイン",
@@ -1295,25 +1340,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "wk", title: "ユーザーインターフェースデザイン - Wikipedia", detail: "ja.wikipedia.org", source: "履歴", kind: "history" },
           { icon: "rd", title: "Reddit - デザインの話題", detail: "reddit.com/r/design", source: "よく使う", kind: "top" },
         ],
+        webTitle: "「デザイン」を検索",
+        webAction: "検索",
       },
-      siteSearch: {
-        label: "サイト内検索",
-        title: "サイトを開かずに、サイト内を検索",
-        description: "略称を入力して Tab を押すだけ。46 のサイトに対応しています。",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "GitHub で検索",
-        resultTitle: "GitHub で「lumno」を検索",
-        actionLabel: "検索",
-        fallbackTitle: "「lumno」を検索",
-      },
-      ai: {
-        label: "AI に質問",
-        title: "AI のサイトを開かずに、すぐ質問",
-        description: "AI を選んで Enter を押すと、質問が自動で入ります。",
-        prompt: "量子もつれを3行で説明して",
-        groupLabel: "AI検索",
+      scopes: {
+        title: "サイト検索も AI への質問も、開かずにそのまま",
+        description: "検索ボックスで Tab を2回押し、検索先を選んでから入力します。",
+        items: {
+          site: { title: "サイト内検索", description: "YouTube や GitHub など、46 のサイトを直接検索できます。" },
+          ai: { title: "AI検索", description: "AI を選ぶと、質問が入力された状態で開きます。" },
+          aggregate: { title: "一括検索", description: "一度の検索で、YouTube や Reddit など複数のサイトを同時に開きます。" },
+        },
+        query: "ヘッドホン",
+        aggregates: ["買い物", "学習"],
         navigateLabel: "移動",
         selectLabel: "切替",
         providers: [
@@ -1325,9 +1364,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 1,
-        resultTitle: "Gemini に「量子もつれを3行で説明して」と質問",
-        actionLabel: "Gemini Web版を開く",
       },
+      tabWords: { openTabs: "開いているタブを検索", splitView: "分割ビューで開く" },
     },
     aiIntent: {
       title: "文字を選んで、そのまま AI に",
@@ -1408,7 +1446,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "壁紙に使える 7 つのフィルター",
-        lead: "ドラッグして、元の絵とフィルターを見比べる",
       },
       toolsPart: {
         title: "使うものだけ表示、あとは非表示",
@@ -1434,7 +1471,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "どこまで見たかを自動で記録し、続きから見られます。",
       },
       pinned: { title: "固定タブの復元", description: "ブラウザを再起動しても自動で戻ります。" },
-      arc: { title: "Arc からの乗り換え", description: "主な操作とショートカットに対応しています。" },
+      openTabs: { title: "開いているタブ", description: "コマンドバーを開くと一覧に。Tab を押すと、その中だけを検索できます。" },
+      splitView: { title: "分割ビュー", description: "検索結果を今のページの横に並べて表示。Chrome 155 以降が必要です。" },
     },
     reviews: {
       eyebrow: "Chrome ウェブストア",
@@ -1524,6 +1562,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "できます。初期設定ではブラウザのアカウントで同期されます。WebDAV（NAS や自前のサーバーなど）をオンにすると、アイコンや壁紙も別のブラウザ間で同期できます。",
       },
     ],
+    arc: {
+      title: "Arc からの移行",
+      lead: "使い慣れた操作と機能を、どのブラウザでも。",
+      guideLabel: "Arc からの移行ガイドを見る",
+      note: "Lumno の多くの機能は Arc から着想を得ています。Arc チームに感謝します。",
+      rows: {
+        commandBar: { title: "コマンドバー", description: "タブ、ブックマーク、履歴を検索。ショートカットは変更できます" },
+        tabSwitcher: { title: "タブスイッチャー", description: "最近使った順にタブを切り替え" },
+        splitView: { title: "分割ビュー", description: "ページを横に並べて表示。Chrome 155 以降" },
+        copyUrl: { title: "現在の URL をコピー", description: "アドレスバーを使わずにコピー" },
+        pinned: { title: "固定タブ", description: "ブラウザの再起動後に自動で復元" },
+        autoPip: { title: "ピクチャー イン ピクチャー", description: "タブを切り替えても動画を再生" },
+        sidebar: { title: "サイドバーと Spaces", description: "拡張機能では追加できず、ブラウザによります" },
+      },
+      states: { custom: "自分で設定", settings: "設定でオン", byDefault: "初期設定でオン", browser: "ブラウザ次第" },
+    },
     faqMore: { lead: "お探しの質問が見つかりませんか？", link: "ヘルプセンターを見る", expand: "もっと見る" },
     finalDescription: "無料のオープンソース。登録は不要です。",
 
@@ -1581,19 +1635,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "Microsoft Edge 추가 기능에서 Lumno 무료 설치",
       firefox: "Firefox 부가 기능에서 Lumno 무료 설치",
     },
-    heroBrowserTooltipLabel: "GPL-3.0 오픈 소스. 대부분의 Chromium 기반 브라우저에서 작동합니다",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "GPL-3.0 오픈 소스. 대부분의 Chromium 기반 브라우저와 Firefox에서 작동합니다",
       browsersLabel: "Chrome, Edge, Firefox와 대부분의 Chromium 기반 브라우저에서 작동합니다",
     },
     heroDemoAria: "Lumno 커맨드 바 데모: 브라우저 검색, 사이트 내 검색, 명령어",
 
     commandBar: {
+      name: "커맨드 바",
       eyebrow: "커맨드 바",
       title: "어떤 페이지에서든 바로 불러오기",
-      tabsPart: { title: "탭은 빠르게 전환, 고정 탭은 복원", lead: "재시작하면 고정 탭이 돌아오고, Arc의 주요 동작에도 대응합니다" },
+      tabsPart: { title: "탭이 많아져도 손쉽게 관리", lead: "찾기, 전환, 분할 화면, 복원까지 탭 바를 뒤지지 않아도 됩니다" },
       search: {
-        label: "통합 검색",
         title: "탭, 북마크, 기록을 한 번에 검색",
         description: "어디에 저장했는지 기억하지 않아도 됩니다.",
         query: "디자인",
@@ -1606,25 +1658,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "wk", title: "사용자 인터페이스 디자인 - 위키백과", detail: "ko.wikipedia.org", source: "방문 기록", kind: "history" },
           { icon: "rd", title: "Reddit - 디자인 이야기", detail: "reddit.com/r/design", source: "자주 방문", kind: "top" },
         ],
+        webTitle: "\"디자인\" 검색",
+        webAction: "검색",
       },
-      siteSearch: {
-        label: "사이트 내 검색",
-        title: "사이트를 열지 않고, 바로 내부 검색",
-        description: "약어를 입력하고 Tab을 누르세요. 46개 사이트를 지원합니다.",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "GitHub 검색",
-        resultTitle: "GitHub에서 \"lumno\" 검색",
-        actionLabel: "검색",
-        fallbackTitle: "\"lumno\" 검색",
-      },
-      ai: {
-        label: "AI에게 묻기",
-        title: "AI 사이트를 열지 않고, 바로 질문",
-        description: "AI를 고르고 Enter를 누르면 질문이 입력된 채로 열립니다.",
-        prompt: "양자 얽힘을 세 문장으로 설명해 줘",
-        groupLabel: "AI 검색",
+      scopes: {
+        title: "사이트 검색도 AI 질문도, 먼저 열지 않고 바로",
+        description: "검색창에서 Tab을 두 번 누르고, 검색할 곳을 고른 뒤 입력하세요.",
+        items: {
+          site: { title: "사이트 검색", description: "YouTube, GitHub 등 46개 사이트를 바로 검색합니다." },
+          ai: { title: "AI 검색", description: "AI를 고르면 질문이 입력된 상태로 열립니다." },
+          aggregate: { title: "통합 검색", description: "한 번 검색하면 YouTube, Reddit 등 여러 사이트가 함께 열립니다." },
+        },
+        query: "헤드폰",
+        aggregates: ["쇼핑", "공부"],
         navigateLabel: "이동",
         selectLabel: "전환",
         providers: [
@@ -1636,9 +1682,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 1,
-        resultTitle: "Gemini에 \"양자 얽힘을 세 문장으로 설명해 줘\" 질문하기",
-        actionLabel: "Gemini 웹 앱 열기",
       },
+      tabWords: { openTabs: "열린 탭 검색", splitView: "분할 화면으로 열기" },
     },
     aiIntent: {
       title: "텍스트를 선택하고, 바로 AI에게",
@@ -1719,7 +1764,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "배경화면에 바로 쓰는 필터 일곱 가지",
-        lead: "좌우로 드래그해 원본과 필터를 비교해 보세요",
       },
       toolsPart: {
         title: "쓰는 것만 남기고, 나머지는 숨기기",
@@ -1745,7 +1789,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "어디까지 봤는지 자동으로 기록해 이어서 볼 수 있습니다.",
       },
       pinned: { title: "고정 탭 복원", description: "브라우저를 다시 시작하면 자동으로 돌아와 다시 열 필요가 없습니다." },
-      arc: { title: "Arc에서 옮겨 오기", description: "주요 동작과 단축키가 대응해 새로 익힐 것이 적습니다." },
+      openTabs: { title: "열린 탭", description: "커맨드 바를 열면 바로 보이고, Tab을 누르면 그 안에서만 검색합니다." },
+      splitView: { title: "분할 화면", description: "검색 결과를 지금 페이지 옆에 나란히 엽니다. Chrome 155 이상이 필요합니다." },
     },
     reviews: {
       eyebrow: "Chrome 웹 스토어",
@@ -1835,6 +1880,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "네. 기본적으로 브라우저 계정으로 동기화됩니다. WebDAV(NAS나 직접 운영하는 서버 등)를 켜면 아이콘과 배경화면도 다른 브라우저 사이에서 동기화할 수 있습니다.",
       },
     ],
+    arc: {
+      title: "Arc에서 옮겨오기",
+      lead: "익숙한 조작과 기능을 이제 어떤 브라우저에서나.",
+      guideLabel: "Arc 이전 가이드 보기",
+      note: "Lumno의 많은 기능은 Arc에서 영감을 받았습니다. Arc 팀에 감사드립니다.",
+      rows: {
+        commandBar: { title: "커맨드 바", description: "탭, 북마크, 방문 기록 검색. 단축키는 바꿀 수 있습니다" },
+        tabSwitcher: { title: "탭 전환기", description: "최근에 쓴 순서대로 전환" },
+        splitView: { title: "분할 화면", description: "페이지를 옆에 나란히. Chrome 155 이상 필요" },
+        copyUrl: { title: "현재 URL 복사", description: "주소창을 거치지 않고 바로 복사" },
+        pinned: { title: "고정 탭", description: "브라우저를 다시 시작해도 자동 복원" },
+        autoPip: { title: "PIP 모드", description: "탭을 바꿔도 영상이 작은 창에서 계속 재생" },
+        sidebar: { title: "사이드바와 Spaces", description: "확장 프로그램으로는 불가, 브라우저에 따라 다름" },
+      },
+      states: { custom: "직접 설정", settings: "설정에서 켜기", byDefault: "기본으로 켜짐", browser: "브라우저" },
+    },
     faqMore: { lead: "찾는 질문이 없나요? ", link: "도움말 센터 보기", expand: "더 보기" },
     finalDescription: "무료 오픈 소스, 가입도 필요 없습니다.",
 
@@ -1893,19 +1954,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "Lumno kostenlos über Microsoft Edge-Add-ons installieren",
       firefox: "Lumno kostenlos über Firefox-Add-ons installieren",
     },
-    heroBrowserTooltipLabel: "Open Source unter GPL-3.0. Läuft in den meisten Chromium-Browsern.",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "Open Source unter GPL-3.0. Läuft in den meisten Chromium-Browsern und in Firefox.",
       browsersLabel: "Läuft in Chrome, Edge, Firefox und den meisten Chromium-Browsern",
     },
     heroDemoAria: "Demo der Lumno-Befehlsleiste: Browsersuche, Seitensuche und Befehle",
 
     commandBar: {
+      name: "Befehlsleiste",
       eyebrow: "Befehlsleiste",
       title: "Auf jeder Seite\nsofort zur Hand.",
-      tabsPart: { title: "Tabs schnell finden, angeheftete behalten", lead: "Angeheftete Tabs überstehen den Neustart, und Arc-Aktionen haben ein Gegenstück" },
+      tabsPart: { title: "Viele Tabs, alle im Griff", lead: "Finden, wechseln, teilen und wiederherstellen, ohne Suchen in der Tableiste" },
       search: {
-        label: "Alles durchsuchen",
         title: "Tabs, Lesezeichen, Verlauf.\nEine Suche.",
         description: "Du musst nicht wissen, wo du es gespeichert hast.",
         query: "design",
@@ -1918,25 +1977,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "wk", title: "Interfacedesign – Wikipedia", detail: "de.wikipedia.org", source: "Verlauf", kind: "history" },
           { icon: "rd", title: "r/design - Reddit", detail: "reddit.com/r/design", source: "Häufig", kind: "top" },
         ],
+        webTitle: "Nach „design“ suchen",
+        webAction: "Suchen",
       },
-      siteSearch: {
-        label: "Seitensuche",
-        title: "Websites durchsuchen,\nohne sie erst zu öffnen.",
-        description: "Kürzel tippen und Tab drücken. Für 46 Websites.",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "GitHub durchsuchen",
-        resultTitle: "In GitHub nach „lumno“ suchen",
-        actionLabel: "Suchen",
-        fallbackTitle: "Nach „lumno“ suchen",
-      },
-      ai: {
-        label: "KI fragen",
-        title: "KI fragen, ohne erst\ndie Website zu öffnen.",
-        description: "KI wählen, Enter drücken: Deine Frage ist schon eingetragen.",
-        prompt: "Erklär Quantenverschränkung einfach",
-        groupLabel: "KI-Suche",
+      scopes: {
+        title: "Websites durchsuchen oder KI fragen, ohne sie erst zu öffnen",
+        description: "Im Suchfeld zweimal Tab drücken, Ziel wählen, dann tippen.",
+        items: {
+          site: { title: "Websitesuche", description: "46 Websites direkt durchsuchen, von Reddit bis GitHub." },
+          ai: { title: "KI-Suche", description: "KI wählen, und sie öffnet sich mit deiner Frage." },
+          aggregate: { title: "Sammelsuchen", description: "Eine Suche öffnet mehrere Websites zugleich, etwa YouTube und Reddit." },
+        },
+        query: "Kopfhörer",
+        aggregates: ["Einkaufen", "Lernen"],
         navigateLabel: "Bewegen",
         selectLabel: "Wechseln",
         providers: [
@@ -1948,9 +2001,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 2,
-        resultTitle: "Perplexity fragen: „Erklär Quantenverschränkung einfach“",
-        actionLabel: "Perplexity-Web-App öffnen",
       },
+      tabWords: { openTabs: "Offene Tabs durchsuchen", splitView: "Geteilte Ansicht" },
     },
     aiIntent: {
       title: "Text markieren.\nKI fragen.",
@@ -2032,7 +2084,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "Sieben Filter für dein Hintergrundbild",
-        lead: "Ziehen, um Original und Filter zu vergleichen",
       },
       toolsPart: {
         title: "Zeig, was du nutzt, und blende den Rest aus",
@@ -2064,10 +2115,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "Merkt sich die Folge, damit du dort weiterschaust.",
       },
       pinned: { title: "Angeheftete Tabs zurückholen", description: "Sie sind nach einem Neustart wieder da, ohne erneutes Öffnen." },
-      arc: {
-        title: "Umstieg von Arc",
-        description: "Wichtige Aktionen und Kürzel haben ein Gegenstück.",
-      },
+      openTabs: { title: "Offene Tabs", description: "Erscheinen, sobald die Befehlsleiste aufgeht. Tab durchsucht nur sie." },
+      splitView: { title: "Geteilte Ansicht", description: "Öffnet ein Ergebnis neben der aktuellen Seite. Ab Chrome 155." },
     },
     reviews: {
       eyebrow: "Chrome Web Store",
@@ -2157,6 +2206,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Ja. Standardmäßig synchronisieren sie sich über dein Browserkonto. Mit WebDAV (z. B. ein NAS oder ein eigener Server) gleichst du zusätzlich Symbole und Hintergründe zwischen verschiedenen Browsern ab.",
       },
     ],
+    arc: {
+      title: "Umstieg von Arc",
+      lead: "Vertraute Handgriffe und Funktionen, jetzt in jedem Browser.",
+      guideLabel: "Zur Anleitung für den Umstieg von Arc",
+      note: "Viele Funktionen von Lumno sind von Arc inspiriert. Danke an das Arc-Team.",
+      rows: {
+        commandBar: { title: "Befehlsleiste", description: "Durchsucht Tabs, Lesezeichen und Verlauf. Das Kürzel ist änderbar." },
+        tabSwitcher: { title: "Tab-Umschalter", description: "Wechselt in der Reihenfolge der letzten Nutzung." },
+        splitView: { title: "Geteilte Ansicht", description: "Seite neben der aktuellen öffnen. Ab Chrome 155." },
+        copyUrl: { title: "Aktuelle URL kopieren", description: "Ohne Umweg über die Adressleiste." },
+        pinned: { title: "Angeheftete Tabs", description: "Nach einem Neustart wieder da." },
+        autoPip: { title: "Bild-in-Bild", description: "Videos laufen beim Tab-Wechsel weiter." },
+        sidebar: { title: "Seitenleiste und Spaces", description: "Kann keine Erweiterung ergänzen, das ist Sache des Browsers." },
+      },
+      states: { custom: "Selbst festlegen", settings: "In Einstellungen", byDefault: "Standardmäßig an", browser: "Browser" },
+    },
     faqMore: { lead: "Deine Frage ist nicht dabei? ", link: "Zur Hilfe", expand: "Weitere Fragen" },
     finalDescription: "Kostenlos, Open Source und ohne Konto.",
 
@@ -2215,19 +2280,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "Installer gratuitement Lumno depuis les modules complémentaires Microsoft Edge",
       firefox: "Installer gratuitement Lumno depuis les modules complémentaires Firefox",
     },
-    heroBrowserTooltipLabel: "Open source sous licence GPL-3.0. Fonctionne dans la plupart des navigateurs Chromium.",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "Open source sous licence GPL-3.0. Fonctionne dans la plupart des navigateurs Chromium et dans Firefox.",
       browsersLabel: "Fonctionne dans Chrome, Edge, Firefox et la plupart des navigateurs Chromium",
     },
     heroDemoAria: "Démo de la barre de commande Lumno : recherche dans le navigateur, sur les sites et commandes",
 
     commandBar: {
+      name: "Barre de commande",
       eyebrow: "Barre de commande",
       title: "Sur n’importe quelle page,\nà portée de main.",
-      tabsPart: { title: "Retrouvez vos onglets, même épinglés", lead: "Les onglets épinglés reviennent au redémarrage, et les actions d’Arc ont leur équivalent" },
+      tabsPart: { title: "Autant d’onglets que vous voulez, sous contrôle", lead: "Trouver, changer, diviser et restaurer, sans fouiller dans la barre d’onglets" },
       search: {
-        label: "Recherche unifiée",
         title: "Onglets et favoris,\nune seule recherche.",
         description: "Historique compris. Inutile de savoir où c’était enregistré.",
         query: "design",
@@ -2240,25 +2303,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "wk", title: "Design d’interaction — Wikipédia", detail: "fr.wikipedia.org", source: "Historique", kind: "history" },
           { icon: "rd", title: "r/design - Reddit", detail: "reddit.com/r/design", source: "Fréquent", kind: "top" },
         ],
+        webTitle: "Rechercher «\u00A0design\u00A0»",
+        webAction: "Rechercher",
       },
-      siteSearch: {
-        label: "Recherche par site",
-        title: "Cherchez dans un site\nsans l’ouvrir d’abord.",
-        description: "Tapez son abréviation, puis Tab. Compatible avec 46 sites.",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "Rechercher sur GitHub",
-        resultTitle: "Rechercher « lumno » dans GitHub",
-        actionLabel: "Rechercher",
-        fallbackTitle: "Rechercher « lumno »",
-      },
-      ai: {
-        label: "Demander à l’IA",
-        title: "Interrogez l’IA\nsans ouvrir son site.",
-        description: "Choisissez une IA, puis Entrée. La question est déjà saisie.",
-        prompt: "Explique l’intrication simplement",
-        groupLabel: "Recherche IA",
+      scopes: {
+        title: "Chercher sur un site ou interroger une IA, sans l’ouvrir d’abord",
+        description: "Appuyez deux fois sur Tab, choisissez où chercher, puis tapez.",
+        items: {
+          site: { title: "Recherche sur site", description: "Cherchez directement dans 46 sites, de Reddit à GitHub." },
+          ai: { title: "Recherche IA", description: "Choisissez une IA, elle s’ouvre avec votre question." },
+          aggregate: { title: "Recherches combinées", description: "Une recherche ouvre plusieurs sites à la fois, comme YouTube et Reddit." },
+        },
+        query: "casque audio",
+        aggregates: ["Achats", "Études"],
         navigateLabel: "Naviguer",
         selectLabel: "Basculer",
         providers: [
@@ -2270,9 +2327,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 2,
-        resultTitle: "Demander « Explique l’intrication simplement » à Perplexity",
-        actionLabel: "Ouvrir Perplexity sur le Web",
       },
+      tabWords: { openTabs: "Rechercher dans les onglets ouverts", splitView: "Écran partagé" },
     },
     aiIntent: {
       title: "Sélectionnez.\nDemandez à l’IA.",
@@ -2354,7 +2410,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "Sept filtres pour votre fond d’écran",
-        lead: "Faites glisser pour comparer l’original et le filtre",
       },
       toolsPart: {
         title: "Gardez l’utile, masquez le reste",
@@ -2386,10 +2441,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "La carte retient l’épisode, pour reprendre où vous en étiez.",
       },
       pinned: { title: "Onglets épinglés restaurés", description: "Ils reviennent au redémarrage, sans rien rouvrir." },
-      arc: {
-        title: "Passer d’Arc à Lumno",
-        description: "Actions et raccourcis courants ont leur équivalent.",
-      },
+      openTabs: { title: "Onglets ouverts", description: "Affichés dès l’ouverture de la barre. Tab ne cherche que dans ceux-ci." },
+      splitView: { title: "Écran partagé", description: "Ouvre un résultat à côté de la page en cours. Dès Chrome 155." },
     },
     reviews: {
       eyebrow: "Chrome Web Store",
@@ -2479,6 +2532,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Oui. Par défaut, ils se synchronisent via votre compte de navigateur. Activez WebDAV (un NAS ou votre propre serveur, par exemple) pour synchroniser aussi icônes et fonds d’écran entre différents navigateurs.",
       },
     ],
+    arc: {
+      title: "Venir d’Arc",
+      lead: "Vos gestes et fonctions habituels, dans tous les navigateurs.",
+      guideLabel: "Lire le guide pour quitter Arc",
+      note: "Beaucoup de fonctions de Lumno s’inspirent d’Arc. Merci à l’équipe d’Arc.",
+      rows: {
+        commandBar: { title: "Barre de commandes", description: "Cherche onglets, favoris et historique. Raccourci modifiable." },
+        tabSwitcher: { title: "Sélecteur d’onglets", description: "Dans l’ordre de dernière utilisation." },
+        splitView: { title: "Écran partagé", description: "Une page à côté de l’autre. Dès Chrome\u00A0155." },
+        copyUrl: { title: "Copier l’URL", description: "Sans passer par la barre d’adresse." },
+        pinned: { title: "Onglets épinglés", description: "De retour après un redémarrage." },
+        autoPip: { title: "Image dans l’image", description: "La vidéo continue quand vous changez d’onglet." },
+        sidebar: { title: "Barre latérale et Spaces", description: "Hors de portée d’une extension, cela dépend du navigateur." },
+      },
+      states: { custom: "À définir", settings: "Dans les réglages", byDefault: "Activé par défaut", browser: "Navigateur" },
+    },
     faqMore: { lead: "Vous ne trouvez pas votre question\u00A0? ", link: "Consulter le centre d’aide", expand: "Plus de questions" },
     finalDescription: "Gratuit, open source et sans inscription.",
 
@@ -2537,19 +2606,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "Instalar Lumno gratis desde Complementos de Microsoft Edge",
       firefox: "Instalar Lumno gratis desde Complementos de Firefox",
     },
-    heroBrowserTooltipLabel: "Código abierto con licencia GPL-3.0. Funciona en la mayoría de navegadores Chromium.",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "Código abierto con licencia GPL-3.0. Funciona en la mayoría de navegadores Chromium y en Firefox.",
       browsersLabel: "Funciona en Chrome, Edge, Firefox y la mayoría de navegadores Chromium",
     },
     heroDemoAria: "Demostración de la barra de comandos de Lumno: búsqueda en el navegador, en sitios y comandos",
 
     commandBar: {
+      name: "Barra de comandos",
       eyebrow: "Barra de comandos",
       title: "En cualquier página,\nsiempre a mano.",
-      tabsPart: { title: "Encuentra tus pestañas y conserva las fijadas", lead: "Las fijadas vuelven al reiniciar, y las acciones de Arc tienen equivalente" },
+      tabsPart: { title: "Muchas pestañas, todas bajo control", lead: "Encuentra, cambia, divide y recupera sin rebuscar en la barra de pestañas" },
       search: {
-        label: "Búsqueda unificada",
         title: "Pestañas y marcadores,\nuna sola búsqueda.",
         description: "También el historial. No hace falta recordar dónde estaba.",
         query: "diseño",
@@ -2562,25 +2629,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "wk", title: "Diseño de interfaz de usuario - Wikipedia", detail: "es.wikipedia.org", source: "Historial", kind: "history" },
           { icon: "rd", title: "Reddit - Comunidad de diseño", detail: "reddit.com/r/design", source: "Frecuente", kind: "top" },
         ],
+        webTitle: "Buscar \"diseño\"",
+        webAction: "Buscar",
       },
-      siteSearch: {
-        label: "Búsqueda en sitios",
-        title: "Busca en un sitio\nsin abrirlo antes.",
-        description: "Escribe su abreviatura y pulsa Tab. Funciona con 46 sitios.",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "Buscar en GitHub",
-        resultTitle: "Buscar \"lumno\" en GitHub",
-        actionLabel: "Buscar",
-        fallbackTitle: "Buscar \"lumno\"",
-      },
-      ai: {
-        label: "Preguntar a la IA",
-        title: "Pregunta a la IA\nsin abrir antes su web.",
-        description: "Elige una IA y pulsa Intro: tu pregunta ya aparece escrita.",
-        prompt: "Explica el entrelazamiento cuántico fácil",
-        groupLabel: "Búsqueda con IA",
+      scopes: {
+        title: "Busca en un sitio o pregunta a la IA sin abrirlos antes",
+        description: "Pulsa Tab dos veces en el buscador, elige dónde buscar y escribe.",
+        items: {
+          site: { title: "Búsqueda en sitios", description: "Busca directamente en 46 sitios, de Reddit a GitHub." },
+          ai: { title: "Búsqueda con IA", description: "Elige una IA y se abre con tu pregunta escrita." },
+          aggregate: { title: "Búsquedas combinadas", description: "Una búsqueda abre varios sitios a la vez, como YouTube y Reddit." },
+        },
+        query: "auriculares",
+        aggregates: ["Compras", "Estudio"],
         navigateLabel: "Mover",
         selectLabel: "Cambiar",
         providers: [
@@ -2592,9 +2653,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 1,
-        resultTitle: "Preguntar a Gemini \"Explica el entrelazamiento cuántico fácil\"",
-        actionLabel: "Abrir la web de Gemini",
       },
+      tabWords: { openTabs: "Buscar en pestañas abiertas", splitView: "Vista dividida" },
     },
     aiIntent: {
       title: "Selecciona texto.\nPregunta a la IA.",
@@ -2676,7 +2736,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "Siete filtros para tu fondo",
-        lead: "Arrastra para comparar el original con cada filtro",
       },
       toolsPart: {
         title: "Muestra lo que usas y oculta el resto",
@@ -2708,10 +2767,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "Recuerda el episodio para que sigas donde lo dejaste.",
       },
       pinned: { title: "Pestañas fijadas a salvo", description: "Vuelven al reiniciar el navegador, sin tener que abrirlas de nuevo." },
-      arc: {
-        title: "Si vienes de Arc",
-        description: "Las acciones y atajos habituales tienen equivalente.",
-      },
+      openTabs: { title: "Pestañas abiertas", description: "Aparecen al abrir la barra. Pulsa Tab para buscar solo en ellas." },
+      splitView: { title: "Vista dividida", description: "Abre un resultado junto a la página actual. Desde Chrome 155." },
     },
     reviews: {
       eyebrow: "Chrome Web Store",
@@ -2801,6 +2858,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Sí. Por defecto se sincronizan con tu cuenta del navegador. Activa WebDAV (por ejemplo, un NAS o tu propio servidor) para sincronizar también iconos y fondos entre distintos navegadores.",
       },
     ],
+    arc: {
+      title: "Pasarse desde Arc",
+      lead: "Los gestos y funciones que conoces, ahora en cualquier navegador.",
+      guideLabel: "Ver la guía para dejar Arc",
+      note: "Muchas funciones de Lumno se inspiran en Arc. Gracias al equipo de Arc.",
+      rows: {
+        commandBar: { title: "Barra de comandos", description: "Busca pestañas, marcadores e historial. Puedes cambiar el atajo." },
+        tabSwitcher: { title: "Selector de pestañas", description: "En el orden en que las usaste." },
+        splitView: { title: "Vista dividida", description: "Una página junto a otra. Desde Chrome 155." },
+        copyUrl: { title: "Copiar la URL actual", description: "Sin pasar por la barra de direcciones." },
+        pinned: { title: "Pestañas fijadas", description: "Vuelven al reiniciar el navegador." },
+        autoPip: { title: "Imagen en imagen", description: "El vídeo sigue al cambiar de pestaña." },
+        sidebar: { title: "Barra lateral y Spaces", description: "Una extensión no puede añadirlos, depende del navegador." },
+      },
+      states: { custom: "A tu gusto", settings: "En ajustes", byDefault: "Activado", browser: "Navegador" },
+    },
     faqMore: { lead: "¿No encuentras tu pregunta? ", link: "Visita el centro de ayuda", expand: "Más preguntas" },
     finalDescription: "Gratis, de código abierto y sin registro.",
 
@@ -2859,19 +2932,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "Instalar o Lumno grátis pelos Complementos do Microsoft Edge",
       firefox: "Instalar o Lumno grátis pelos Complementos do Firefox",
     },
-    heroBrowserTooltipLabel: "Código aberto sob a licença GPL-3.0. Funciona na maioria dos navegadores Chromium.",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "Código aberto sob a licença GPL-3.0. Funciona na maioria dos navegadores Chromium e no Firefox.",
       browsersLabel: "Funciona no Chrome, no Edge, no Firefox e na maioria dos navegadores Chromium",
     },
     heroDemoAria: "Demonstração da barra de comandos do Lumno: pesquisa no navegador, em sites e comandos",
 
     commandBar: {
+      name: "Barra de comandos",
       eyebrow: "Barra de comandos",
       title: "Em qualquer página,\nsempre à mão.",
-      tabsPart: { title: "Encontre suas abas e mantenha as fixadas", lead: "As fixadas voltam ao reiniciar, e as ações do Arc têm equivalente" },
+      tabsPart: { title: "Muitas abas, todas sob controle", lead: "Encontre, alterne, divida e recupere sem vasculhar a barra de abas" },
       search: {
-        label: "Pesquisa unificada",
         title: "Abas, favoritos, histórico.\nUma só pesquisa.",
         description: "Você não precisa lembrar onde salvou.",
         query: "design",
@@ -2884,25 +2955,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "wk", title: "Design de interação – Wikipédia", detail: "pt.wikipedia.org", source: "Histórico", kind: "history" },
           { icon: "rd", title: "r/design - Reddit", detail: "reddit.com/r/design", source: "Frequente", kind: "top" },
         ],
+        webTitle: "Pesquisar \"design\"",
+        webAction: "Pesquisar",
       },
-      siteSearch: {
-        label: "Pesquisa em sites",
-        title: "Pesquise em um site\nsem abri-lo antes.",
-        description: "Digite a abreviação e aperte Tab. Funciona com 46 sites.",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "Pesquisar em GitHub",
-        resultTitle: "Pesquisar \"lumno\" em GitHub",
-        actionLabel: "Pesquisar",
-        fallbackTitle: "Pesquisar \"lumno\"",
-      },
-      ai: {
-        label: "Pergunte à IA",
-        title: "Pergunte à IA\nsem abrir o site dela.",
-        description: "Escolha uma IA e aperte Enter. A pergunta já vai junto.",
-        prompt: "Explique o emaranhamento quântico fácil",
-        groupLabel: "Pesquisa com IA",
+      scopes: {
+        title: "Pesquise num site ou pergunte à IA sem abri-los antes",
+        description: "Aperte Tab duas vezes na busca, escolha onde pesquisar e digite.",
+        items: {
+          site: { title: "Pesquisa no site", description: "Pesquise direto em 46 sites, do Reddit ao GitHub." },
+          ai: { title: "Pesquisa com IA", description: "Escolha uma IA e ela abre com a pergunta preenchida." },
+          aggregate: { title: "Pesquisas combinadas", description: "Uma pesquisa abre vários sites de uma vez, como YouTube e Reddit." },
+        },
+        query: "fones de ouvido",
+        aggregates: ["Compras", "Estudos"],
         navigateLabel: "Mover",
         selectLabel: "Alternar",
         providers: [
@@ -2914,9 +2979,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 1,
-        resultTitle: "Perguntar ao Gemini \"Explique o emaranhamento quântico fácil\"",
-        actionLabel: "Abrir o app da Web do Gemini",
       },
+      tabWords: { openTabs: "Pesquisar nas guias abertas", splitView: "Tela dividida" },
     },
     aiIntent: {
       title: "Selecione o texto.\nPergunte à IA.",
@@ -2998,7 +3062,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "Sete filtros para o seu fundo",
-        lead: "Arraste para comparar o original com cada filtro",
       },
       toolsPart: {
         title: "Mostre o que usa e esconda o resto",
@@ -3027,10 +3090,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "Lembra o episódio para você continuar de onde parou.",
       },
       pinned: { title: "Abas fixadas de volta", description: "Voltam ao reiniciar o navegador, sem precisar abrir de novo." },
-      arc: {
-        title: "Vindo do Arc",
-        description: "As ações e atalhos comuns têm equivalente aqui.",
-      },
+      openTabs: { title: "Abas abertas", description: "Aparecem ao abrir a barra. Aperte Tab para pesquisar só nelas." },
+      splitView: { title: "Tela dividida", description: "Abre um resultado ao lado da página atual. A partir do Chrome 155." },
     },
     reviews: {
       eyebrow: "Chrome Web Store",
@@ -3120,6 +3181,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Dá. Por padrão, elas sincronizam pela sua conta do navegador. Ative o WebDAV (um NAS ou seu próprio servidor, por exemplo) para sincronizar também ícones e papéis de parede entre navegadores diferentes.",
       },
     ],
+    arc: {
+      title: "Migrar do Arc",
+      lead: "Os gestos e recursos que você conhece, agora em qualquer navegador.",
+      guideLabel: "Ver o guia para sair do Arc",
+      note: "Muitos recursos do Lumno foram inspirados no Arc. Obrigado à equipe do Arc.",
+      rows: {
+        commandBar: { title: "Barra de comandos", description: "Busca abas, favoritos e histórico. Dá para mudar o atalho." },
+        tabSwitcher: { title: "Seletor de abas", description: "Na ordem em que você usou." },
+        splitView: { title: "Tela dividida", description: "Uma página ao lado da outra. Chrome 155 ou superior." },
+        copyUrl: { title: "Copiar a URL atual", description: "Sem passar pela barra de endereço." },
+        pinned: { title: "Abas fixadas", description: "De volta ao reiniciar o navegador." },
+        autoPip: { title: "Picture-in-picture", description: "O vídeo continua ao trocar de aba." },
+        sidebar: { title: "Barra lateral e Spaces", description: "Uma extensão não consegue oferecer, depende do navegador." },
+      },
+      states: { custom: "Você define", settings: "Nas configurações", byDefault: "Ativado", browser: "Navegador" },
+    },
     faqMore: { lead: "Não encontrou sua pergunta? ", link: "Visite a central de ajuda", expand: "Mais perguntas" },
     finalDescription: "Grátis, de código aberto e sem cadastro.",
 
@@ -3178,19 +3255,17 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       edge: "Бесплатно установить Lumno из надстроек Microsoft Edge",
       firefox: "Бесплатно установить Lumno из дополнений Firefox",
     },
-    heroBrowserTooltipLabel: "Открытый код под лицензией GPL-3.0. Работает в большинстве браузеров на Chromium.",
     firefoxCopy: {
-      heroBrowserTooltipLabel: "Открытый код под лицензией GPL-3.0. Работает в большинстве браузеров на Chromium и в Firefox.",
       browsersLabel: "Работает в Chrome, Edge, Firefox и большинстве браузеров на Chromium",
     },
     heroDemoAria: "Демонстрация командной панели Lumno: поиск по браузеру, по сайтам и команды",
 
     commandBar: {
+      name: "Командная панель",
       eyebrow: "Командная панель",
       title: "Откроется на\nлюбой странице.",
-      tabsPart: { title: "Находите вкладки и не теряйте закреплённые", lead: "Закреплённые вернутся после перезапуска, а у действий Arc есть аналоги" },
+      tabsPart: { title: "Вкладок много, и все под контролем", lead: "Находите, переключайте, разделяйте и возвращайте, не роясь в панели вкладок" },
       search: {
-        label: "Единый поиск",
         title: "Вкладки, закладки, история.\nОдин поиск.",
         description: "Не нужно помнить, где вы это сохранили.",
         query: "дизайн",
@@ -3203,25 +3278,19 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { icon: "wk", title: "Дизайн интерфейса — Википедия", detail: "ru.wikipedia.org", source: "История", kind: "history" },
           { icon: "rd", title: "Reddit - Всё про дизайн", detail: "reddit.com/r/design", source: "Частое", kind: "top" },
         ],
+        webTitle: "Искать «дизайн»",
+        webAction: "Найти",
       },
-      siteSearch: {
-        label: "Поиск по сайтам",
-        title: "Ищите на сайте,\nне открывая его.",
-        description: "Введите сокращение и нажмите Tab. Работает с 46 сайтами.",
-        keyword: "gh",
-        target: "GitHub",
-        query: "lumno",
-        tabHint: "Поиск: GitHub",
-        resultTitle: "Искать на сайте GitHub: «lumno»",
-        actionLabel: "Найти",
-        fallbackTitle: "Искать «lumno»",
-      },
-      ai: {
-        label: "Спросить ИИ",
-        title: "Спросите ИИ,\nне открывая его сайт.",
-        description: "Выберите ИИ и нажмите Enter — вопрос уже будет введён.",
-        prompt: "Объясни квантовую запутанность просто",
-        groupLabel: "Поиск с ИИ",
+      scopes: {
+        title: "Ищите на сайтах и спрашивайте ИИ, не открывая их",
+        description: "Дважды нажмите Tab в строке поиска, выберите, где искать, и вводите.",
+        items: {
+          site: { title: "Поиск по сайту", description: "Ищите прямо на 46 сайтах, от Reddit до GitHub." },
+          ai: { title: "Поиск с ИИ", description: "Выберите ИИ — он откроется с вашим вопросом." },
+          aggregate: { title: "Сводные поиски", description: "Один поиск откроет сразу несколько сайтов, например YouTube и Reddit." },
+        },
+        query: "наушники",
+        aggregates: ["Покупки", "Учёба"],
         navigateLabel: "Перемещение",
         selectLabel: "Выбрать",
         providers: [
@@ -3233,9 +3302,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           { key: "mx", name: "MiniMax" },
         ],
         pick: 2,
-        resultTitle: "Спросить DeepSeek: «Объясни квантовую запутанность просто»",
-        actionLabel: "Открыть веб-версию DeepSeek",
       },
+      tabWords: { openTabs: "Поиск по открытым вкладкам", splitView: "Разделить окно" },
     },
     aiIntent: {
       title: "Выделите текст.\nСпросите ИИ.",
@@ -3317,7 +3385,6 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       wallpaperPart: {
         title: "Семь фильтров для обоев",
-        lead: "Потяните, чтобы сравнить оригинал и фильтр",
       },
       toolsPart: {
         title: "Оставьте нужное, скройте остальное",
@@ -3349,10 +3416,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         description: "Запоминает серию, чтобы вы продолжили с того же места.",
       },
       pinned: { title: "Закреплённые вкладки", description: "Вернутся после перезапуска — открывать заново не нужно." },
-      arc: {
-        title: "Переход с Arc",
-        description: "У привычных действий и сочетаний есть аналоги.",
-      },
+      openTabs: { title: "Открытые вкладки", description: "Видны сразу в командной панели. Tab — поиск только по ним." },
+      splitView: { title: "Разделение экрана", description: "Откроет результат рядом с текущей страницей. С Chrome 155." },
     },
     reviews: {
       eyebrow: "Интернет-магазин Chrome",
@@ -3442,6 +3507,22 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           "Да. По умолчанию они синхронизируются через аккаунт браузера. Включите WebDAV (например, NAS или собственный сервер), чтобы синхронизировать между разными браузерами ещё и значки с фонами.",
       },
     ],
+    arc: {
+      title: "Переход с Arc",
+      lead: "Привычные действия и функции — теперь в любом браузере.",
+      guideLabel: "Руководство по переходу с Arc",
+      note: "Многие функции Lumno вдохновлены Arc. Спасибо команде Arc.",
+      rows: {
+        commandBar: { title: "Командная панель", description: "Поиск по вкладкам, закладкам и истории. Сочетание можно изменить." },
+        tabSwitcher: { title: "Переключатель вкладок", description: "В порядке последнего использования." },
+        splitView: { title: "Разделение экрана", description: "Страница рядом с текущей. Нужен Chrome 155 или новее." },
+        copyUrl: { title: "Копирование адреса", description: "Без перехода в адресную строку." },
+        pinned: { title: "Закреплённые вкладки", description: "Возвращаются после перезапуска браузера." },
+        autoPip: { title: "Картинка в картинке", description: "Видео продолжается при смене вкладки." },
+        sidebar: { title: "Боковая панель и Spaces", description: "Расширение их добавить не может, это зависит от браузера." },
+      },
+      states: { custom: "Задаёте сами", settings: "В настройках", byDefault: "Включено", browser: "Браузер" },
+    },
     faqMore: { lead: "Не нашли свой вопрос? ", link: "Загляните в справку", expand: "Ещё вопросы" },
     finalDescription: "Бесплатно, с открытым кодом и без регистрации.",
 
@@ -3474,7 +3555,6 @@ export function getHomeContent(
   if (!firefoxListed) return { ...content, faqItems: content.faqItems.filter((item) => !item.firefoxOnly) };
   return {
     ...content,
-    heroBrowserTooltipLabel: content.firefoxCopy.heroBrowserTooltipLabel,
     openSource: {
       ...content.openSource,
       browsersLabel: content.firefoxCopy.browsersLabel,

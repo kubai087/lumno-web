@@ -290,24 +290,13 @@ test("homepage install tooltip communicates broad Chromium browser support", () 
   const sharedTooltipStyles = readSource("src/components/ui/tooltip.css");
   const content = readSource("src/lib/home-content.ts");
 
-  assert.match(source, /tooltipLabel=\{content\.heroBrowserTooltipLabel\}/);
+  assert.match(source, /browserNames=\{content\.openSource\.browserNames\}/);
   assert.match(installTooltip, /<TooltipProvider delayDuration=\{180\}/);
   assert.match(installTooltip, /<TooltipTrigger asChild>/);
   assert.match(installTooltip, /side="bottom"[\s\S]*?align="start"/);
-  assert.match(installTooltip, /name: "Chrome"/);
-  assert.match(installTooltip, /name: "Edge"/);
-  assert.match(installTooltip, /name: "Perplexity Comet"/);
-  assert.match(installTooltip, /name: "Dia"/);
-  assert.match(installTooltip, /name: "Brave"/);
-  assert.match(installTooltip, /name: "Opera"/);
-  assert.doesNotMatch(installTooltip, /name: "Helium"/);
-  assert.match(installTooltip, /className="hero-browser-tooltip-more"[\s\S]*?…/);
-  assert.match(installTooltip, /assets\/browser-logos\/chrome\.webp/);
-  assert.match(installTooltip, /assets\/browser-logos\/dia\.webp/);
-  assert.match(
-    installTooltipStyles,
-    /\.hero-browser-tooltip-logo img\s*\{[\s\S]*?border-radius:\s*6px/,
-  );
+  // The same browsers, in the same order, as the facts line under the hero.
+  assert.match(installTooltip, /import \{ BROWSER_LOGOS \} from "\.\.\/\.\.\/lib\/browser-logos"/);
+  assert.match(installTooltip, /\{browsersLabel\}/);
   assert.match(
     installTooltipStyles,
     /\.hero-install-butterfly\s*\{[\s\S]*?width:\s*18px;[\s\S]*?height:\s*18px;[\s\S]*?flex:\s*0 0 18px;[\s\S]*?margin-inline-end:\s*-6px;[\s\S]*?color:\s*var\(--ui-primary-text\);[\s\S]*?contain:\s*layout size style;/,
@@ -327,23 +316,6 @@ test("homepage install tooltip communicates broad Chromium browser support", () 
   assert.match(sharedTooltipStyles, /border-radius:\s*10px/);
   assert.match(sharedTooltipStyles, /0 16px 36px rgba\(var\(--ui-shade\), 0\.08\)/);
   assert.doesNotMatch(installTooltip, /function (Chrome|Edge|Comet|Brave|Opera|Helium)Logo/);
-  assert.match(content, /基于 GPL-3\.0 开源，支持大多数 Chromium 内核浏览器/);
-  assert.match(content, /以 GPL-3\.0 授權開源，支援大多數 Chromium 核心瀏覽器/);
-  assert.match(content, /Open source under GPL-3\.0\. Works in most Chromium-based browsers\./);
-});
-
-test("homepage moves the open-source note into the install tooltip", () => {
-  const source = readSource("src/pages/index.astro");
-  const content = readSource("src/lib/home-content.ts");
-
-  assert.match(source, /tooltipLabel=\{content\.heroBrowserTooltipLabel\}/);
-  assert.doesNotMatch(source, /GITHUB_LICENSE_URL|hero-open-source-note|hero-license-link/);
-  assert.doesNotMatch(content, /heroOpenSourceNote|heroLicenseLabel|heroLicenseAria/);
-  assert.match(
-    content,
-    /heroBrowserTooltipLabel: "基于 GPL-3\.0 开源，支持大多数 Chromium 内核浏览器"/,
-  );
-  assert.doesNotMatch(content, /隐私边界透明|隱私界線透明|transparent privacy boundaries/);
 });
 
 test("hero demo restores the dithered background behind the search overlay", () => {

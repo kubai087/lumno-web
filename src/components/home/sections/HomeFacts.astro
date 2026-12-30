@@ -1,5 +1,6 @@
 ---
 import type { HOME_CONTENT } from "../../../lib/home-content";
+import { BROWSER_LOGOS } from "../../../lib/browser-logos";
 import SourceLink from "../SourceLink.astro";
 
 /*
@@ -14,16 +15,7 @@ interface Props {
 
 const { browsers, store, press } = Astro.props;
 
-// Logos we ship (see HeroInstallTooltip); the caption covers the rest.
-const BROWSER_LOGOS: Record<string, string> = {
-  Chrome: "/assets/browser-logos/chrome.webp",
-  Edge: "/assets/browser-logos/edge.webp",
-  Firefox: "/assets/browser-logos/firefox.webp",
-  Dia: "/assets/browser-logos/dia.webp",
-  Brave: "/assets/browser-logos/brave.webp",
-  Comet: "/assets/browser-logos/comet.webp",
-  Helium: "/assets/browser-logos/helium.webp",
-};
+// The caption covers the ones without a logo.
 const browsersWithLogo = browsers.browserNames.filter((name) => BROWSER_LOGOS[name]);
 ---
 

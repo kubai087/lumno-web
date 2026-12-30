@@ -74,35 +74,23 @@
   margin: 0;
   padding: 0;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   list-style: none;
 }
 
 .hero-browser-tooltip-logo {
   display: grid;
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
   place-items: center;
 }
 
 .hero-browser-tooltip-logo img {
   display: block;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  object-fit: contain;
-}
-
-.hero-browser-tooltip-more {
-  display: grid;
   width: 20px;
-  height: 24px;
-  flex: 0 0 20px;
-  place-items: center;
-  color: inherit;
-  font-size: 20px;
-  line-height: 1;
+  height: 20px;
+  object-fit: contain;
 }
 
 .hero-browser-tooltip-label {

@@ -105,7 +105,7 @@ const { firefox: firefoxStoreVersion } = await getSiteStoreVersions();
       title: content.footerProduct,
       links: [
         { label: content.footerRelease, href: buildLocalizedPath(locale, "/release/") },
-        { label: getGuideContent(locale).ui.navLabel, href: getGuidePath(locale) },
+        { label: getGuideContent(locale).ui.navLabel, href: getGuidePath(locale), external: analyticsScope !== "guide" && analyticsScope !== "privacy" },
       ],
     },
     {

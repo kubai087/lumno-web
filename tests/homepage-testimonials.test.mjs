@@ -163,7 +163,7 @@ test("homepage places the new-tab showcase and the page tools before the review 
 test("review marquee copy is localized for every homepage locale", () => {
   const source = readSource("src/lib/home-content.ts");
 
-  assert.match(source, /title: "来自用户的真实评价"/);
+  assert.match(source, /title: "高分好评插件，Build\\u00A0In\\u00A0Public"/);
   assert.match(source, /title: "來自使用者的真實評價"/);
   assert.match(source, /title: "What people say\\nabout Lumno\."/);
   assert.match(source, /eyebrow: "Chrome 应用商店"/);

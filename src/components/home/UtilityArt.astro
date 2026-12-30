@@ -1,17 +1,13 @@
 ---
 import type { HomeUtilityId } from "../../lib/home-content";
-import { MOD_KEY, SHIFT_KEY, TAB_SWITCHER_KEYS, type PlatformKey } from "../../lib/shortcut-keys";
 import SceneFavicon from "./newtab/SceneFavicon.astro";
 import { wallpaper, wallpaperThumb } from "./newtab/scene-data";
-import Painting from "./Painting.astro";
-import { UTILITY_GROUND } from "./utility-grounds";
 
 /*
- * Art for a utilities cell: the feature at work on one of Lumno's paintings, as
- * in the hero. Every scene is one whole browser window or page, and what the
- * feature adds happens inside it or against its edge; nothing floats on the
- * painting by itself. A scene is laid out 400px wide and scaled as one drawing
- * (.home-art); the painting behind it keeps its own grain and isn't scaled.
+ * Art for a utilities cell: the feature at work in one browser window or page
+ * that stands on the card's foot. What the feature adds happens inside it or
+ * against its edge. A scene is laid out 400px wide and scaled as one drawing
+ * (.home-art).
  *
  * Each scene leads with what the reader does (a key, a click) and then shows
  * what comes of it. Every element's resting style is the last frame, so
@@ -20,31 +16,28 @@ import { UTILITY_GROUND } from "./utility-grounds";
  */
 interface Props {
   id: HomeUtilityId;
-  /** A picture of its own, with its painting; otherwise the scene stands on the card's. */
-  framed: boolean;
-  /** What each row of Arc's table is about (ARC_ROWS), in the page's language. */
-  arcNames: string[];
+  words?: UtilityWords;
 }
 
-const { id, framed, arcNames } = Astro.props;
+/** What the extension calls these, in the page's language. */
+export interface UtilityWords {
+  openTabs: string;
+  splitView: string;
+  switchTo: string;
+}
 
-const same = (key: string): PlatformKey => ({ mac: key, other: key });
-
-/*
- * What carries over from Arc (help center, arc-command-bar#mapping): the
- * command bar and the tab switcher by shortcut, pinned tabs and automatic
- * picture-in-picture as they are.
- */
-const ARC_ROWS: Array<{ arc?: PlatformKey[]; lumno?: PlatformKey[] }> = [
-  { arc: [MOD_KEY, same("T")], lumno: [MOD_KEY, SHIFT_KEY, same("K")] },
-  { arc: [{ mac: "⌃", other: "Ctrl" }, same("Tab")], lumno: TAB_SWITCHER_KEYS },
-  {},
-];
+const { id, words } = Astro.props;
 
 const SWITCHER_TABS = [
   { icon: "github", name: "GitHub", host: "github.com", page: "repo" },
   { icon: "youtube", name: "YouTube", host: "youtube.com", page: "video" },
   { icon: "figma", name: "Figma", host: "figma.com", page: "canvas" },
+];
+/** Open tabs as the command bar lists them. */
+const OPEN_TABS = [
+  { icon: "github", title: "kubai087/lumno" },
+  { icon: "figma", title: "Homepage v3" },
+  { icon: "medium", title: "The shape of quiet interfaces" },
 ];
 const PINNED = ["github", "figma", "youtube", "dribbble"];
 
@@ -53,8 +46,7 @@ const picture = (name: string) => `--picture: url("${wallpaperThumb(name)}")`;
 const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
 ---
 
-<div class:list={["util-art home-art", `util-art--${id}`, { "util-art--framed": framed }]} aria-hidden="true">
-  {framed && <Painting {...UTILITY_GROUND[id]} y={1} />}
+<div class:list={["util-art home-art", `util-art--${id}`]} aria-hidden="true">
   <div class="util-art__stage">
     {id === "tabSwitcher" && (
       <div class="ua-window">
@@ -64,7 +56,6 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
             <span class:list={["ua-tab", { "ua-tab--active": i === 0 }]}><SceneFavicon icon={icon} />{name}</span>
           ))}
         </div>
-        <span class="ua-text">{[42, 92, 84, 96, 70, 88, 94, 62, 90, 78].map((w) => <i style={`--w: ${w}%`} />)}</span>
         <div class="ua-sw">
           <span class="ua-sw__mark" />
           {SWITCHER_TABS.map(({ icon, name, host, page }) => (
@@ -100,24 +91,47 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
       </div>
     )}
 
-    {id === "arc" && (
-      <div class="ua-window ua-map">
-        <div class="ua-map__row ua-map__row--head">
-          <span />
-          <span class="ua-map__brand"><SceneFavicon icon="arc" />Arc</span>
-          <span class="ua-map__brand"><img src="/assets/app-icon-64.png" width="18" height="18" alt="" loading="lazy" decoding="async" />Lumno</span>
+    {id === "openTabs" && (
+      <div class="ua-window">
+        <div class="ua-tabs">
+          <span class="ua-lights"><i /><i /><i /></span>
+          <span class="ua-tab ua-tab--active"><i class="ua-pins__mark" />Lumno</span>
+          {OPEN_TABS.map(({ icon }) => <span class="ua-tab"><SceneFavicon icon={icon} /></span>)}
         </div>
-        {ARC_ROWS.map(({ arc, lumno }, i) => (
-          <div class="ua-map__row" style={`--i: ${i}`}>
-            <span class="ua-map__what">{arcNames[i]}</span>
-            <span class="ua-keys ua-map__from">
-              {arc ? arc.map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>) : <i class="ri-check-line" />}
+        <div class="ua-bar">
+          <span class="ua-bar__input">
+            <i class="ri-search-line" />
+            <span class="ua-bar__scope">{words?.openTabs}</span>
+            <span class="ua-bar__caret" />
+          </span>
+          {OPEN_TABS.map(({ icon, title }, i) => (
+            <span class:list={["ua-bar__row", { "ua-bar__row--active": i === 1 }]} data-row={i}>
+              <SceneFavicon icon={icon} /><span class="ua-bar__title">{title}</span><span class="ua-bar__action">{words?.switchTo}</span>
             </span>
-            <span class="ua-keys ua-map__to">
-              {lumno ? lumno.map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>) : <i class="ri-check-line" />}
-            </span>
-          </div>
-        ))}
+          ))}
+        </div>
+      </div>
+    )}
+
+    {id === "splitView" && (
+      <div class="ua-window ua-split">
+        <div class="ua-tabs">
+          <span class="ua-lights"><i /><i /><i /></span>
+          <span class="ua-tab ua-tab--active"><SceneFavicon icon="github" />GitHub</span>
+          <span class="ua-tab ua-tab--active ua-split__tab"><SceneFavicon icon="youtube" />YouTube</span>
+        </div>
+        <div class="ua-split__views">
+          <span class="ua-split__view ua-split__view--here"></span>
+          <span class="ua-split__view ua-split__view--beside">
+            {["monet-coastal-white", "impressionist-orchard-white", "seurat-riverside-white", "monet-lily-pond-white"].map((name) => <i style={picture(name)} />)}
+          </span>
+        </div>
+        <div class="ua-bar ua-split__bar">
+          <span class="ua-bar__input"><i class="ri-search-line" />youtube</span>
+          <span class="ua-bar__row ua-bar__row--active">
+            <SceneFavicon icon="youtube" /><span class="ua-bar__title">YouTube</span><span class="ua-bar__action">{words?.splitView}</span>
+          </span>
+        </div>
       </div>
     )}
 
@@ -133,7 +147,6 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
             </svg>
             <span class="ua-clip__mark" />
           </div>
-          <span class="ua-text">{[92, 100, 74].map((w) => <i style={`--w: ${w}%`} />)}</span>
         </div>
         <div class="ua-clip__window">
           <span class="ua-clip__bar"><SceneFavicon icon="github" />github.com<i class="ri-close-line" /></span>
@@ -151,11 +164,11 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     {id === "linkPreview" && (
       <>
         <div class="ua-window ua-lp__page">
-          <span class="ua-text">{[46, 96, 88].map((w) => <i style={`--w: ${w}%`} />)}</span>
+          <span class="ua-text">{[96, 62].map((w) => <i style={`--w: ${w}%`} />)}</span>
           <span class="ua-lp__link"><SceneFavicon icon="medium" /><u>medium.com</u></span>
-          <span class="ua-text">{[94, 82, 90, 60].map((w) => <i style={`--w: ${w}%`} />)}</span>
+          <span class="ua-text">{[90, 48].map((w) => <i style={`--w: ${w}%`} />)}</span>
         </div>
-        <span class="ua-keys ua-lp__key"><kbd><span data-key-mac>⇧</span><span data-key-other>Shift</span></kbd></span>
+        <span class="ua-keys ua-lp__key"><kbd><span data-key-mac data-key-shift>⇧</span><span data-key-other>Shift</span></kbd></span>
         <span class="ua-lp__scrim" />
         <div class="ua-lp__panel">
           <span class="ua-lp__site"><SceneFavicon icon="medium" />Medium</span>
@@ -242,19 +255,12 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     pointer-events: none;
   }
 
-  .util-art--framed {
-    --ua-h: 256px;
+  /* Scenes that are one page from edge to edge: the frame is the window. */
+  .util-art:is(.util-art--clip, .util-art--linkPreview, .util-art--autoPip, .util-art--progress) {
     overflow: hidden;
-    border-radius: var(--home-radius-lg);
-  }
-
-  /* The picture's edge, over everything that runs up to it. */
-  .util-art--framed::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(var(--ui-tint), 0.08);
+    border-radius: calc(16px * var(--art-scale)) calc(16px * var(--art-scale)) 0 0;
+    background: var(--ui-surface);
+    box-shadow: var(--ua-float);
   }
 
   .util-art__stage {
@@ -279,20 +285,17 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     inset: 0;
   }
 
-  /* A window on the painting, running off the foot. On a painted card its sides stand on the copy's lines. */
+  /* The window, as wide as the card's copy and running off its foot. */
   .ua-window {
     position: absolute;
-    inset: 28px 28px 0;
+    inset: 0;
     overflow: hidden;
     border-radius: 16px 16px 0 0;
     background: var(--ui-surface);
     box-shadow: var(--ua-float);
   }
 
-  .util-art:not(.util-art--framed) .ua-window {
-    inset: 0;
-  }
-
+  .ua-win > .ua-tabs,
   .ua-window > .ua-tabs {
     background: var(--ui-100);
   }
@@ -309,10 +312,6 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     height: 5px;
     border-radius: 3px;
     background: var(--ui-200);
-  }
-
-  .ua-window > .ua-tabs + .ua-text {
-    padding: 20px 20px 0;
   }
 
   .ua-tabs {
@@ -392,7 +391,7 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
       0 0 0 1px rgba(var(--ui-tint), 0.09),
       0 1.5px 0 rgba(var(--ui-shade), 0.09);
     color: var(--ui-600);
-    font-family: inherit;
+    font-family: var(--home-key-face);
     font-size: 12px;
     font-weight: 500;
     line-height: 1;
@@ -632,72 +631,141 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     background: url("/assets/app-icon-64.png") center / contain no-repeat;
   }
 
-  /* ---------- Coming from Arc: the old shortcut on the left, Lumno's on the right ---------- */
+  /* ---------- The command bar over a page ---------- */
 
-  .ua-map {
-    padding: 0 20px;
+  .ua-bar {
+    position: absolute;
+    top: 56px;
+    right: 26px;
+    left: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+    padding: 0 8px 8px;
+    border-radius: 18px;
+    background: var(--ui-surface);
+    box-shadow: var(--ua-float);
   }
 
-  .ua-map__row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 84px 92px;
-    align-items: center;
-    gap: 10px;
-    height: 54px;
-    border-top: 1px solid var(--ui-200);
-  }
-
-  .ua-map__row--head {
-    border-top: 0;
-  }
-
-  .ua-map__brand {
+  .ua-bar__input {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
+    height: 44px;
+    margin-bottom: 4px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--ui-200);
+    color: var(--ui-800);
     font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ua-bar__input > i {
+    color: var(--ui-400);
+    font-size: 14px;
+  }
+
+  .ua-bar__scope {
+    min-width: 0;
+    overflow: hidden;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
+    font-size: 12px;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+  }
+
+  .ua-bar__caret {
+    width: 1px;
+    height: 16px;
+    margin-left: -3px;
+    background: var(--ui-accent);
+  }
+
+  .ua-bar__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 11px;
+    font-size: 12.5px;
+  }
+
+  .ua-bar__row--active {
+    background: var(--ui-accent-soft);
     font-weight: 600;
   }
 
-  .ua-map__brand img {
-    display: block;
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-    object-fit: contain;
+  .ua-bar__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .ua-map__brand :global(.nts-fav) {
-    width: 19px;
-    height: 17px;
+  .ua-bar__action {
+    flex: none;
+    color: var(--ui-500);
+    font-size: 11px;
+    font-weight: 400;
   }
 
-  .ua-map__what {
-    color: var(--ui-600);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.3;
-    text-wrap: balance;
-  }
-
-  .ua-map__from > i,
-  .ua-map__to > i {
-    padding-left: 4px;
-    color: var(--ui-400);
-    font-size: 17px;
-    line-height: 1;
-  }
-
-  .ua-map__to > i {
-    color: var(--ua-accent);
-  }
-
-  .ua-map__to kbd {
-    background: var(--ui-accent-soft);
-    box-shadow:
-      0 0 0 1px var(--ui-accent-line),
-      0 1.5px 0 var(--ui-accent-line);
+  .ua-bar__row--active .ua-bar__action {
     color: var(--ui-accent);
+  }
+
+  /* ---------- Split view: the result opens beside the page ---------- */
+
+  .ua-split__views {
+    position: absolute;
+    inset: 40px 0 0;
+    background: var(--ui-100);
+  }
+
+  .ua-split__view {
+    position: absolute;
+    top: 4px;
+    bottom: 0;
+    overflow: hidden;
+    border-radius: 11px 11px 0 0;
+    background: var(--ui-surface);
+    box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.1);
+  }
+
+  .ua-split__view--here {
+    right: calc(50% + 3px);
+    left: 6px;
+    box-sizing: border-box;
+    padding: 20px 18px 0;
+  }
+
+  .ua-split__view--beside {
+    right: 6px;
+    left: calc(50% + 3px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 16px 14px 0;
+  }
+
+  .ua-split__view--beside i {
+    aspect-ratio: 16 / 10;
+    border-radius: 7px;
+    background: var(--ui-200) var(--picture) 50% 60% / cover no-repeat;
+  }
+
+  /* Only on the way there: the result picked in the command bar. */
+  .ua-split__bar {
+    opacity: 0;
   }
 
   /* ---------- Web clip: pick a block on the page, and it stays in a window of its own, still live ---------- */
@@ -752,13 +820,8 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
   }
 
   .ua-clip__page {
-    inset: 24px 52px 0 24px;
     box-sizing: border-box;
-    padding: 16px;
-  }
-
-  .ua-clip__page .ua-text {
-    margin-top: 18px;
+    padding: 20px;
   }
 
   .ua-clip__site {
@@ -822,7 +885,6 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
   /* ---------- Link preview: ⇧ and a click on a link, and it opens over the page ---------- */
 
   .ua-lp__page {
-    inset: 14px 14px 0;
     padding: 20px 24px 0;
   }
 
@@ -1141,18 +1203,32 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
       animation: ua-pin-back 360ms var(--ua-ease) calc(620ms + var(--i) * 150ms) both var(--ua-state);
     }
 
-    .util-art[data-armed] .ua-map__from > * {
-      animation: ua-cue-press 300ms ease calc(260ms + var(--i) * 360ms) both var(--ua-state);
+    .util-art[data-armed] .ua-bar__scope {
+      animation: ua-slide-in 280ms var(--ua-ease) 460ms both var(--ua-state);
     }
 
-    .util-art[data-armed] .ua-map__to > i {
-      animation: ua-check-lit 240ms ease calc(440ms + var(--i) * 360ms) both var(--ua-state);
+    .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="0"] {
+      animation: ua-row-active 160ms ease 1180ms both reverse var(--ua-state);
     }
 
-    .util-art[data-armed] .ua-map__to > kbd {
-      animation:
-        ua-map-lit 240ms ease calc(440ms + var(--i) * 360ms) both var(--ua-state),
-        ua-cue-press 300ms ease calc(440ms + var(--i) * 360ms) both var(--ua-state);
+    .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="1"] {
+      animation: ua-row-active 160ms ease 1180ms both var(--ua-state);
+    }
+
+    .util-art[data-armed] .ua-split__bar {
+      animation: ua-split-bar 220ms ease 560ms both var(--ua-state);
+    }
+
+    .util-art[data-armed] .ua-split__view--here {
+      animation: ua-split-here 520ms var(--ua-ease) 700ms both var(--ua-state);
+    }
+
+    .util-art[data-armed] .ua-split__view--beside {
+      animation: ua-split-beside 520ms var(--ua-ease) 700ms both var(--ua-state);
+    }
+
+    .util-art[data-armed] .ua-split__tab {
+      animation: ua-slide-in 280ms var(--ua-ease) 760ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-clip__mark {
@@ -1270,20 +1346,31 @@ const CHART = "M0 46 L22 38 L44 42 L66 27 L88 32 L110 18 L132 23";
     }
   }
 
-  /* Lumno's keys wait in grey and light up in turn. */
-  @keyframes ua-map-lit {
+  @keyframes ua-row-active {
     from {
-      background: var(--ui-surface);
-      box-shadow:
-        0 0 0 1px rgba(var(--ui-tint), 0.09),
-        0 1.5px 0 rgba(var(--ui-shade), 0.09);
-      color: var(--ui-300);
+      background: transparent;
+    }
+    to {
+      background: var(--ui-accent-soft);
     }
   }
 
-  @keyframes ua-check-lit {
+  @keyframes ua-split-bar {
     from {
-      color: var(--ui-300);
+      opacity: 1;
+    }
+  }
+
+  @keyframes ua-split-here {
+    from {
+      right: 6px;
+    }
+  }
+
+  @keyframes ua-split-beside {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
     }
   }
 

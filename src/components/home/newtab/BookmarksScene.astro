@@ -118,16 +118,23 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
     inset: 0;
     z-index: 2;
     opacity: 0;
-    transition: opacity 320ms ease;
+    transition: opacity 120ms ease;
   }
 
+  /* One layout leaves before the next comes in, so they never show through each other. */
   .bm-view[data-active="true"] {
     opacity: 1;
+    transition: opacity 260ms ease 140ms;
+  }
+
+  .bm .nts-line--clock {
+    transition: opacity 260ms ease 140ms;
   }
 
   /* The bar takes the top of the page, where the clock was. */
   .bm[data-layout="top"] .nts-line--clock {
     opacity: 0;
+    transition: opacity 120ms ease;
   }
 
   /* The bookmarks section, under the search box. */

@@ -2,28 +2,22 @@
 import type { HOME_CONTENT, HomeUtilityId } from "../../lib/home-content";
 import { getGuidePath, type GuideSlug } from "../../lib/guides";
 import type { SupportedLocale } from "../../lib/locales";
-import { TAB_SWITCHER_KEYS } from "../../lib/shortcut-keys";
-import Painting from "./Painting.astro";
-import UtilityArt from "./UtilityArt.astro";
-import { UTILITY_GROUND } from "./utility-grounds";
+import { TAB_SWITCHER_KEYS, type PlatformKey } from "../../lib/shortcut-keys";
+import GuideMark from "./GuideMark.astro";
+import UtilityArt, { type UtilityWords } from "./UtilityArt.astro";
 
 interface Props {
-  /** Three or four features, in reading order. */
+  /** Four features, in reading order. */
   ids: HomeUtilityId[];
   content: (typeof HOME_CONTENT)["en"]["utilities"];
-  /** What the site calls the command bar, for the drawing that maps Arc's shortcuts. */
-  commandBarName?: string;
+  /** The extension's own words in the drawings that show the command bar. */
+  words?: UtilityWords;
   locale: SupportedLocale;
   /** One level under the heading the row stands below. */
   heading?: "h3" | "h4";
-  /**
-   * painted: a card with its painting edge to edge, the scene standing at its foot.
-   * open: no card; the scene is a picture of its own, the copy under it on the page.
-   */
-  look: "painted" | "open";
 }
 
-const { ids, content, commandBarName, locale, heading: Heading = "h3", look } = Astro.props;
+const { ids, content, words, locale, heading: Heading = "h3" } = Astro.props;
 
 // The help center section that explains each one; the card links there.
 const GUIDES: Record<HomeUtilityId, { slug: GuideSlug; anchor?: string }> = {
@@ -33,7 +27,15 @@ const GUIDES: Record<HomeUtilityId, { slug: GuideSlug; anchor?: string }> = {
   progress: { slug: "newtab-frequent-sites", anchor: "progress" },
   tabSwitcher: { slug: "tab-switcher" },
   pinned: { slug: "arc-command-bar", anchor: "mapping" },
-  arc: { slug: "arc-command-bar" },
+  openTabs: { slug: "search-tabs-bookmarks-history", anchor: "open-tabs" },
+  splitView: { slug: "browser-compatibility", anchor: "split-view" },
+};
+
+/** The keys that start a feature, beside its title. */
+const KEYS: Partial<Record<HomeUtilityId, PlatformKey[]>> = {
+  tabSwitcher: TAB_SWITCHER_KEYS,
+  openTabs: [{ mac: "Tab", other: "Tab" }],
+  splitView: [{ mac: "⌥", other: "Alt" }, { mac: "↩", other: "Enter" }],
 };
 const guideHref = (id: HomeUtilityId) => {
   const { slug, anchor } = GUIDES[id];
@@ -41,30 +43,25 @@ const guideHref = (id: HomeUtilityId) => {
 };
 ---
 
-{/* Small features that close a section: title, one line, and the feature at work on a painting. */}
-<ul class="home-cells utilities__grid" data-look={look}>
+{/* Small features that close a section: title, one line, and the feature at work. */}
+<ul class="home-cells utilities__grid">
   {ids.map((id) => (
-    <li data-reveal class:list={{ "home-card": look === "painted" }}>
-      {look === "painted" && <Painting {...UTILITY_GROUND[id]} />}
+    <li data-reveal class="home-card">
       <div class="utilities__cell">
         <div class="utilities__copy">
           <div class="utilities__head">
             <Heading class="home-cell__title">
-              <a class="utilities__link" href={guideHref(id)}>{content[id].title}<i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+              <a class="utilities__link" href={guideHref(id)} target="_blank" rel="noopener">{content[id].title}<GuideMark locale={locale} /></a>
             </Heading>
-            {id === "tabSwitcher" && (
-              <span class="utilities__keys" aria-hidden="true">
-                {TAB_SWITCHER_KEYS.map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>)}
+            {KEYS[id] && (
+              <span class="utilities__keys" data-keys={id} aria-hidden="true">
+                {KEYS[id].map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>)}
               </span>
             )}
           </div>
           <p class="home-cell__text">{content[id].description}</p>
         </div>
-        <UtilityArt
-          id={id}
-          framed={look === "open"}
-          arcNames={[commandBarName ?? "", content.tabSwitcher.title, content.pinned.title]}
-        />
+        <UtilityArt id={id} words={words} />
       </div>
     </li>
   ))}
@@ -210,11 +207,7 @@ const guideHref = (id: HomeUtilityId) => {
 </script>
 
 <style>
-  /*
-   * Painted cards stand three in a row, the scene on the card's bottom edge with
-   * its sides on the same lines as the text. Open ones stand four in a row, each
-   * picture as wide as its column.
-   */
+  /* Two in a row, the scene on the card's bottom edge with its sides on the same lines as the text. */
   .utilities__grid > li {
     position: relative;
     container: utility / inline-size;
@@ -231,36 +224,18 @@ const guideHref = (id: HomeUtilityId) => {
     --art-w: 100cqw;
   }
 
-  [data-look="painted"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .utilities__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  [data-look="painted"] > li {
+  .utilities__grid > li {
+    overflow: hidden; /* The window runs off the foot, and its shadow with it. */
     padding-bottom: 0;
   }
 
-  [data-look="painted"] .utilities__cell {
+  .utilities__cell {
     justify-content: space-between;
     gap: var(--home-space-6);
-  }
-
-  [data-look="open"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: var(--home-space-10);
-  }
-
-  [data-look="open"] > li {
-    padding: 0;
-  }
-
-  [data-look="open"] .utilities__cell {
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: var(--home-space-5);
-  }
-
-  [data-look="open"] .utilities__copy {
-    padding-inline: 4px;
   }
 
   .utilities__head {
@@ -290,7 +265,7 @@ const guideHref = (id: HomeUtilityId) => {
     background: var(--ui-surface);
     box-shadow: var(--home-shadow-chip);
     color: var(--ui-600);
-    font-family: inherit;
+    font-family: var(--home-key-face);
     font-size: 12px;
     font-weight: 500;
     line-height: 1;
@@ -301,7 +276,7 @@ const guideHref = (id: HomeUtilityId) => {
       animation: ua-cue-press 300ms ease 260ms both;
     }
 
-    .utilities__grid > li:has(.util-art[data-armed][data-played]) .utilities__keys kbd:last-child {
+    .utilities__grid > li:has(.util-art[data-armed][data-played]) .utilities__keys[data-keys="tabSwitcher"] kbd:last-child {
       animation:
         ua-cue-press 300ms ease 260ms,
         ua-cue-press 300ms ease 1180ms;
@@ -331,41 +306,8 @@ const guideHref = (id: HomeUtilityId) => {
     border-radius: var(--home-radius-inner);
   }
 
-  [data-look="open"] .utilities__link:focus-visible::after {
-    outline-offset: 6px;
-    border-radius: var(--home-radius-lg);
-  }
-
-  /* A box one line tall, centring the chevron on the line it ends, for CJK and Latin titles alike. */
-  .utilities__link i {
-    display: inline-flex;
-    align-items: center;
-    height: 1lh;
-    margin-left: 2px;
-    color: var(--text-soft);
-    font-weight: 400;
-    vertical-align: top;
-    transition: transform 180ms ease, color 180ms ease;
-  }
-
-  .utilities__grid > li:hover .utilities__link i,
-  .utilities__link:focus-visible i {
-    color: inherit;
-    transform: translateX(2px);
-  }
-
-  @media (max-width: 1080px) {
-    [data-look] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    [data-look="painted"] > li:last-child {
-      grid-column: 1 / -1;
-    }
-  }
-
   @media (max-width: 700px) {
-    [data-look] {
+    .utilities__grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }

@@ -130,3 +130,11 @@ test("new tab filter lab loads renders sized to the screen", () => {
   assert.match(sectionSource, /fx-\$\{id\}-800\.webp 800w, \/assets\/feature-newtab\/fx\/fx-\$\{id\}-1200\.webp 1200w, \$\{fxShot\(id\)\} 1600w/);
   assert.equal(sectionSource.match(/srcset=\{fxSrcSet\((?:"none"|id)\)\}\s*sizes=\{FX_SIZES\}/g)?.length, 2);
 });
+
+test("new tab filter lab fetches a filter only when it is about to show", () => {
+  const sectionSource = readSource("src/components/home/sections/NewTabSection.astro");
+  // A hidden lazy picture isn't fetched, as long as no other rule gives it a box.
+  assert.match(sectionSource, /class="nt-slide"[\s\S]*?loading="lazy"[\s\S]*?hidden=\{id !== START_FILTER\}/);
+  assert.match(sectionSource, /\.nt-slide\[hidden\] \{\s*display: none;/);
+  assert.match(sectionSource, /slide\.hidden = false;\s*slide\.loading = "eager";/);
+});

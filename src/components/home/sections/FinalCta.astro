@@ -88,6 +88,11 @@ const { title, description } = Astro.props;
       display: block;
     }
 
+    /* As blocks their margins collapse: take back both clauses' padding here. */
+    .final-cta :global(.home-title-clause + .home-title-clause) {
+      margin-top: -0.3em;
+    }
+
     .final-cta :global(.home-title-comma) {
       display: none;
     }

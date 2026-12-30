@@ -56,7 +56,8 @@ const START_FILTER = "blocks";
             decoding="async"
           />
         </div>
-        {/* Slides behind the first one yield to the pictures on screen on a slow connection. */}
+        {/* Only the first filter comes with the section. A lazy picture that is hidden isn't fetched;
+             the script below shows each of the others shortly before its turn. */}
         <div class="nt-compare__layer nt-compare__layer--fx">
           {FILTERS.map((id) => (
             <img
@@ -73,6 +74,7 @@ const START_FILTER = "blocks";
               data-nt-slide
               data-active={id === START_FILTER ? "true" : "false"}
               aria-hidden={id === START_FILTER ? undefined : "true"}
+              hidden={id !== START_FILTER}
             />
           ))}
         </div>
@@ -222,6 +224,11 @@ const START_FILTER = "blocks";
     opacity: 1;
   }
 
+  /* Not asked for yet: without a box, the lazy picture stays unfetched. */
+  .nt-slide[hidden] {
+    display: none;
+  }
+
   /* ---------- Filter compare ---------- */
 
   .nt-compare {
@@ -345,24 +352,41 @@ const START_FILTER = "blocks";
   document.querySelectorAll<HTMLElement>("[data-nt-switcher]").forEach((root) => {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nt-tab]"));
     root.querySelectorAll<HTMLElement>(".lumno-settings-tabs").forEach(attachTabsIndicator);
-    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-nt-slide]"));
+    const slides = Array.from(root.querySelectorAll<HTMLImageElement>("[data-nt-slide]"));
     const captions = Array.from(root.querySelectorAll<HTMLElement>("[data-nt-caption]"));
     const interval = Number(root.dataset.autoplay) || 0;
     let current = Number(root.dataset.start) || 0;
     let timer = 0;
     let stopped = reduceMotion || !interval;
+    const wrap = (index: number) => (index + tabs.length) % tabs.length;
 
-    const select = (index: number, focus = false) => {
-      current = (index + tabs.length) % tabs.length;
-      tabs.forEach((tab, tabIndex) => {
-        const active = tabIndex === current;
-        tab.setAttribute("aria-selected", String(active));
-        tab.dataset.active = String(active);
-        tab.tabIndex = active ? 0 : -1;
+    // Each filter is a large picture, so it is fetched only when it is about to be needed.
+    const requests = new Map<number, Promise<void>>();
+    const ready = new Set<number>();
+    const load = (index: number) => {
+      let request = requests.get(index);
+      if (!request) {
+        const slide = slides[index];
+        slide.hidden = false;
+        slide.loading = "eager";
+        // A picture that fails counts as ready too: the tabs keep working over the original.
+        request = slide.decode().catch(() => {}).then(() => void ready.add(index));
+        requests.set(index, request);
+      }
+      return request;
+    };
+    const loadNext = () => {
+      load(current).then(() => {
+        if (!stopped) load(wrap(current + 1));
       });
-      captions.forEach((caption, captionIndex) => {
-        caption.hidden = captionIndex !== current;
-      });
+    };
+    // Someone trying the filters goes through them quickly: have the rest at hand, one after another.
+    const loadRest = async () => {
+      await load(current);
+      for (let step = 1; step < slides.length; step += 1) await load(wrap(current + step));
+    };
+
+    const showSlide = () => {
       slides.forEach((slide, slideIndex) => {
         const active = slideIndex === current;
         slide.dataset.active = String(active);
@@ -372,6 +396,23 @@ const START_FILTER = "blocks";
           slide.setAttribute("aria-hidden", "true");
         }
       });
+    };
+
+    const select = (index: number, focus = false) => {
+      current = wrap(index);
+      tabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === current;
+        tab.setAttribute("aria-selected", String(active));
+        tab.dataset.active = String(active);
+        tab.tabIndex = active ? 0 : -1;
+      });
+      captions.forEach((caption, captionIndex) => {
+        caption.hidden = captionIndex !== current;
+      });
+      // The last picture stays until the new one can take its place.
+      const picked = current;
+      if (ready.has(picked)) showSlide();
+      else load(picked).then(() => current === picked && showSlide());
       // Keep the active tab visible when the tab bar scrolls sideways (phones).
       const bar = tabs[current].parentElement;
       if (bar && bar.scrollWidth > bar.clientWidth) {
@@ -386,7 +427,14 @@ const START_FILTER = "blocks";
     const pause = () => window.clearInterval(timer);
     const play = () => {
       pause();
-      if (!stopped) timer = window.setInterval(() => select(current + 1), interval);
+      if (stopped) return;
+      loadNext();
+      timer = window.setInterval(() => {
+        // On a slow connection the picture on screen waits for the next one.
+        if (!ready.has(wrap(current + 1))) return;
+        select(current + 1);
+        loadNext();
+      }, interval);
     };
     const stop = () => {
       stopped = true;
@@ -394,9 +442,12 @@ const START_FILTER = "blocks";
     };
 
     tabs.forEach((tab, index) => {
+      // A pointer on its way to a tab gives its picture a head start.
+      tab.addEventListener("pointerenter", () => void load(index));
       tab.addEventListener("click", () => {
         stop();
         select(index);
+        loadRest();
       });
       tab.addEventListener("keydown", (event) => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
@@ -404,10 +455,12 @@ const START_FILTER = "blocks";
           event.preventDefault();
           stop();
           select(event.key === "Home" ? 0 : tabs.length - 1, true);
+          loadRest();
         } else if (step) {
           event.preventDefault();
           stop();
           select(current + step, true);
+          loadRest();
         }
       });
     });

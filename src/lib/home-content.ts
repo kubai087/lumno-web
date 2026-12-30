@@ -310,7 +310,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "在 GitHub 查看 Lumno 的源代码（{count} 个星标）",
     },
     heroDescription:
-      "Lumno 是开源的浏览器命令栏与新标签页\n按下快捷键，直接搜标签页、书签和历史记录",
+      "Lumno 是开源的浏览器命令栏与精美新标签页\n按下快捷键，直接搜标签页、书签和历史记录",
     heroInstallLabel: "免费安装 Lumno",
     heroInstallAria: {
       chrome: "通过 Chrome 应用商店免费安装 Lumno",
@@ -325,8 +325,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     heroDemoAria: "Lumno 命令栏演示：搜索浏览器内容、站内搜索与指令",
 
     commandBar: {
-      eyebrow: "命令栏",
-      title: "任意网页，一键唤出",
+      eyebrow: "全局搜索",
+      title: "任意网页，一键唤出强大命令栏",
       tabsPart: { title: "标签页切换更快，固定的也不会丢", lead: "重启后自动恢复固定标签页，Arc\u00A0的常用操作也有对应" },
       search: {
         label: "统一搜索",

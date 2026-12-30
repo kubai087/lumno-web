@@ -256,6 +256,34 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 /*
+ * Title ink: the hero, section and part titles; card titles stay plain. Each line of a
+ * title carries the whole gradient. It only paints inside the box, so boxes with tight
+ * leading are padded out around descenders and overhangs, and a negative margin takes
+ * the padding back.
+ */
+.hero-title-segment,
+.home-h2 .home-title-clause,
+.home-h2 > .home-title-lead,
+.home-h2 > .home-title-accent,
+.home-part-head__title {
+  background: var(--home-title-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-title-serif-accent .hero-title-segment,
+.home-h2 > .home-title-accent {
+  background-image: var(--home-title-ink-soft);
+}
+
+.home-h2 .home-title-clause,
+.home-h2 > .home-title-lead {
+  margin: -0.1em -0.06em -0.2em;
+  padding: 0.1em 0.06em 0.2em;
+}
+
+/*
  * A "\n" in lead copy marks a sentence that should start on its own line. Each sentence
  * renders as its own block so text-wrap (balance/pretty, inherited from the paragraph)
  * evens out that sentence alone; a forced break inside one block defeats balancing in
@@ -332,9 +360,12 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 .home-h2 > .home-title-accent {
-  /* Its capitals start a little further in than the roman's. */
-  margin: 0 0 0 -0.02em;
-  color: var(--home-ink-soft);
+  /*
+   * Its capitals start a little further in than the roman's (-0.02em). The top margin also
+   * takes back the lead's bottom padding: the two margins collapse into the larger one.
+   */
+  margin: -0.37em -0.2em -0.25em -0.08em;
+  padding: 0.2em 0.2em 0.25em 0.06em;
   font-family: "Cormorant Garamond", "EB Garamond", "Iowan Old Style", Georgia, serif;
   /* Cormorant's small x-height needs a larger size to balance the roman lead. */
   font-size: 1.18em;
@@ -457,10 +488,6 @@ html[data-platform="other"] [data-key-mac] {
   line-height: 1.35;
   letter-spacing: -0.02em;
   text-wrap: balance;
-}
-
-.home-part-head__title {
-  color: var(--home-ink);
 }
 
 .home-part-head__lead {

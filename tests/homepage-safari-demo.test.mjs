@@ -572,7 +572,7 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(styles, /site-search-demo-prefix-icon-pop 180ms linear/);
   assert.match(styles, /translateY\(-50%\) translateX\(-4px\) scaleX\(0\.92\)/);
   assert.doesNotMatch(styles, /site-search-demo-prefix-press|site-search-demo-prefix-click-ring/);
-  assert.match(styles, /site-search-demo-scope-menu-open 260ms/);
+  assert.match(styles, /site-search-demo-scope-menu-open 420ms/);
   assert.match(styles, /height: min\(220px, 36vh\);/);
   assert.match(styles, /onboarding-cursor-site-search-open 6600ms/);
   assert.match(styles, /--site-search-tag-cursor-left/);

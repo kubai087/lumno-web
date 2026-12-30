@@ -605,8 +605,8 @@
       var(--lumno-settings-menu-padding)
     )
   );
-  --lumno-settings-menu-closed-transform: translateY(-4px);
-  --lumno-settings-menu-open-transform: translateY(0);
+  --lumno-settings-menu-closed-transform: translateY(-6px) scale(0.96, 0.86);
+  --lumno-settings-menu-open-transform: translateY(0) scale(1, 1);
   position: absolute;
   z-index: 20;
   top: calc(100% + 6px);
@@ -629,8 +629,8 @@
   will-change: transform, opacity;
   transition:
     opacity 170ms ease,
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 200ms;
+    transform 360ms cubic-bezier(0.2, 1.45, 0.35, 1),
+    visibility 0s linear 360ms;
 }
 
 .lumno-settings-kit[data-theme="dark"] .lumno-settings-select-menu {
@@ -638,7 +638,7 @@
 }
 
 .lumno-settings-select-menu[data-placement="above"] {
-  --lumno-settings-menu-closed-transform: translateY(4px);
+  --lumno-settings-menu-closed-transform: translateY(6px) scale(0.96, 0.86);
   top: auto;
   bottom: calc(100% + 8px);
   transform-origin: bottom center;

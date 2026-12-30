@@ -982,8 +982,8 @@ html.dark .hero-safari-dither {
 
       .site-search-demo-scope-menu {
         --x-lumno-search-mode-menu-result-offset: 76px;
-        --x-extension-menu-surface-closed-transform: translateY(calc(var(--x-lumno-search-mode-menu-result-offset) - 4px));
-        --x-extension-menu-surface-open-transform: translateY(var(--x-lumno-search-mode-menu-result-offset));
+        --x-extension-menu-surface-closed-transform: translateY(calc(var(--x-lumno-search-mode-menu-result-offset) - 6px)) scale(0.96, 0.86);
+        --x-extension-menu-surface-open-transform: translateY(var(--x-lumno-search-mode-menu-result-offset)) scale(1, 1);
         --x-extension-menu-surface-transform-origin: top center;
         position: absolute;
         left: -1px;
@@ -1004,7 +1004,7 @@ html.dark .hero-safari-dither {
         opacity: 0;
         transform: var(--x-extension-menu-surface-closed-transform);
         z-index: 40;
-        animation: site-search-demo-scope-menu-open 260ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--case-delay, 0ms) + 5900ms) both;
+        animation: site-search-demo-scope-menu-open 420ms cubic-bezier(0.2, 1.45, 0.35, 1) calc(var(--case-delay, 0ms) + 5900ms) both;
       }
 
       .site-search-demo-result {

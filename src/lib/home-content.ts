@@ -984,7 +984,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "View Lumno's source code on GitHub ({count} stars)",
     },
     heroDescription:
-      "Lumno is an open-source command bar and a beautifully crafted new tab.\nPress one shortcut to search your tabs, bookmarks, and history.",
+      "Lumno is a minimal, open-source command bar and a new tab that saves you time.\nPress one shortcut to search your tabs, bookmarks, and history.",
     heroInstallLabel: "Install Lumno — it’s free",
     heroInstallAria: {
       chrome: "Install Lumno for free from the Chrome Web Store",
@@ -1304,7 +1304,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "GitHub で Lumno のソースコードを見る（スター {count} 件）",
     },
     heroDescription:
-      "Lumno は、オープンソースのコマンドバーと美しい新しいタブ拡張機能です。\nショートカットひとつで、タブ、ブックマーク、履歴を検索できます。",
+      "Lumno は、ミニマルなオープンソースのコマンドバーと、時短になる新しいタブです。\nショートカットひとつで、タブ、ブックマーク、履歴を検索できます。",
     heroInstallLabel: "Lumno を無料でインストール",
     heroInstallAria: {
       chrome: "Chrome ウェブストアから Lumno を無料でインストール",
@@ -1621,7 +1621,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "GitHub에서 Lumno 소스 코드 보기 (스타 {count}개)",
     },
     heroDescription:
-      "Lumno는 오픈소스 브라우저 커맨드 바와 아름다운 새 탭 확장 프로그램입니다.\n단축키 하나로 탭, 북마크, 방문 기록을 검색합니다.",
+      "Lumno는 미니멀한 오픈소스 커맨드 바와 작업 효율을 높이는 새 탭 확장 프로그램입니다.\n단축키 하나로 탭, 북마크, 방문 기록을 검색합니다.",
     heroInstallLabel: "Lumno 무료 설치",
     heroInstallAria: {
       chrome: "Chrome 웹 스토어에서 Lumno 무료 설치",
@@ -1939,7 +1939,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Lumnos Quellcode auf GitHub ansehen ({count} Sterne)",
     },
     heroDescription:
-      "Lumno ist eine quelloffene Befehlsleiste und eine stilvolle Neuer-Tab-Erweiterung.\nEin Kürzel durchsucht Tabs, Lesezeichen und Verlauf.",
+      "Lumno ist eine schlanke Open-Source-Befehlsleiste mit zeitsparendem neuen Tab.\nEin Kürzel durchsucht Tabs, Lesezeichen und Verlauf.",
     heroInstallLabel: "Lumno kostenlos installieren",
     heroInstallAria: {
       chrome: "Lumno kostenlos im Chrome Web Store installieren",
@@ -2263,7 +2263,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Voir le code source de Lumno sur GitHub ({count} étoiles)",
     },
     heroDescription:
-      "Lumno est une barre de commandes et une extension de nouvel onglet soignée et open source.\nUn raccourci suffit pour chercher dans vos onglets, favoris et historique.",
+      "Lumno est une barre de commandes open source épurée et un nouvel onglet efficace.\nUn raccourci suffit pour chercher dans vos onglets, favoris et historique.",
     heroInstallLabel: "Installer Lumno, c’est gratuit",
     heroInstallAria: {
       chrome: "Installer gratuitement Lumno depuis le Chrome Web Store",
@@ -2587,7 +2587,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Ver el código fuente de Lumno en GitHub ({count} estrellas)",
     },
     heroDescription:
-      "Lumno es una barra de comandos y una cuidada nueva pestaña de código abierto.\nCon un atajo buscas en tus pestañas, marcadores e historial.",
+      "Lumno es una barra de comandos open source minimalista y una nueva pestaña ágil.\nCon un atajo buscas en tus pestañas, marcadores e historial.",
     heroInstallLabel: "Instalar Lumno, es gratis",
     heroInstallAria: {
       chrome: "Instalar Lumno gratis desde Chrome Web Store",
@@ -2911,7 +2911,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Ver o código-fonte do Lumno no GitHub ({count} estrelas)",
     },
     heroDescription:
-      "O Lumno é uma barra de comandos e uma nova aba caprichada de código aberto.\nCom um atalho, você pesquisa abas, favoritos e histórico.",
+      "O Lumno é uma barra de comandos minimalista e uma nova aba ágil de código aberto.\nCom um atalho, você pesquisa abas, favoritos e histórico.",
     heroInstallLabel: "Instalar o Lumno, é grátis",
     heroInstallAria: {
       chrome: "Instalar o Lumno grátis pela Chrome Web Store",
@@ -3232,7 +3232,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Исходный код Lumno на GitHub (звёзд: {count})",
     },
     heroDescription:
-      "Lumno — командная панель и красивая новая вкладка с открытым кодом.\nОдно сочетание клавиш ищет по вкладкам, закладкам и истории.",
+      "Lumno — простая командная панель и удобная новая вкладка с открытым кодом.\nОдно сочетание клавиш ищет по вкладкам, закладкам и истории.",
     heroInstallLabel: "Установить Lumno — бесплатно",
     heroInstallAria: {
       chrome: "Бесплатно установить Lumno из интернет-магазина Chrome",

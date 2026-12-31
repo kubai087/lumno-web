@@ -6,11 +6,11 @@ import path from "node:path";
 const read = (file) => fs.readFileSync(path.join(import.meta.dirname, "..", file), "utf8");
 const page = read("src/pages/index.astro");
 
-test("sections below the screen sit out the opening, except where their heights are needed at once", () => {
-  assert.match(page, /startsAtTop = !isSearchCrawler && !location\.hash && openedAs === "navigate"/);
-  assert.match(page, /getItem\("lumno-language-scroll"\)\) startsAtTop = false/);
-  assert.match(page, /html\[data-home-opening\] main > section:not\(\.hero-section\):not\(\[data-laid-out\]\) \{\s*content-visibility: auto;/);
-  assert.match(read("src/scripts/home-opening.ts"), /closest\('a\[href\*="#"\]'\)\) root\.removeAttribute\("data-home-opening"\)/);
+test("no homepage section is held back with content-visibility, which closes the tab in Chromium 156", () => {
+  assert.doesNotMatch(page, /content-visibility/);
+  for (const file of fs.readdirSync(path.join(import.meta.dirname, "..", "src/components/home/sections"))) {
+    assert.doesNotMatch(read(`src/components/home/sections/${file}`), /content-visibility/, file);
+  }
 });
 
 test("states on <html> and <body> name the elements they change", () => {

@@ -44,17 +44,17 @@ const { scene, alt } = Astro.props;
 
   .zen-clock {
     position: absolute;
-    top: calc(var(--page-top) + 6px);
+    top: var(--page-top);
     right: var(--page-side);
     left: var(--page-side);
     display: grid;
     place-items: center;
-    height: 54px;
+    height: 70px;
   }
 
   .zen-search {
     position: absolute;
-    top: calc(var(--page-top) + 76px);
+    top: calc(var(--page-top) + 98px);
     right: var(--page-side);
     left: var(--page-side);
     /* Leaving Zen: the box rises first, the page fills back in under it. */
@@ -63,7 +63,7 @@ const { scene, alt } = Astro.props;
 
   /* Once everything else has gone, the search box settles in the middle. */
   .zen[data-zen="on"] .zen-search {
-    translate: 0 calc(120px - var(--page-top));
+    translate: 0 calc(98px - var(--page-top));
     transition: translate 760ms cubic-bezier(0.65, 0, 0.35, 1) 160ms;
   }
 
@@ -86,14 +86,14 @@ const { scene, alt } = Astro.props;
 
   .zen-tiles {
     position: absolute;
-    top: calc(var(--page-top) + 144px);
+    top: calc(var(--page-top) + 166px);
     right: var(--page-side);
     left: var(--page-side);
   }
 
   .zen-bookmarks {
     position: absolute;
-    top: calc(var(--page-top) + 228px);
+    top: calc(var(--page-top) + 250px);
     right: var(--page-side);
     left: var(--page-side);
   }
@@ -213,7 +213,7 @@ const { scene, alt } = Astro.props;
     const badge = holder.querySelector<HTMLElement>("[data-search-badge]")!;
     const row = holder.querySelector<HTMLElement>("[data-suggest-row]")!;
     badge.textContent = holder.dataset.badgeOff || "";
-    // Replaying from the resting Zen frame (hover, first view) animates the page
+    // Replaying from the resting Zen frame animates the page
     // back in, so the pass waits for it before focusing the box.
     const RETURN = 620;
     let lead = 0;
@@ -257,6 +257,6 @@ const { scene, alt } = Astro.props;
         });
         return enter + 160 + 1100;
       },
-    }, { loopOnPhone: 2400 });
+    });
   });
 </script>

@@ -4,7 +4,7 @@ Esta Política de privacidad (la «Política») explica cómo la extensión de n
 
 - **Desarrollador y responsable del tratamiento:** Lumno lo desarrolla y mantiene un desarrollador independiente, Kubai087 (枯白啃设计), responsable del tratamiento descrito en esta Política.
 - **Contacto:** [i@kubai.design](mailto:i@kubai.design). Consulta también la sección 15.
-- **Fecha de entrada en vigor:** 31 de diciembre de 2026.
+- **Fecha de entrada en vigor:** 1 de enero de 2027.
 - **Idioma de referencia:** la versión en chino simplificado de esta Política es la que rige. Las demás versiones son traducciones informativas; si hay diferencias, prevalece la versión en chino simplificado.
 
 Lumno no ofrece cuentas ni almacenamiento en la nube, y no gestiona servidores que guarden datos de la extensión. El desarrollador solo aloja por su cuenta la analítica de visitas del sitio web (consulta la sección 6). El inicio de sesión con cuenta, la sincronización en la nube y las analíticas de uso del producto se eliminaron de la extensión en la versión 0.9.40.
@@ -112,7 +112,7 @@ Lumno no ofrece sincronización en la nube. Tus ajustes solo pasan de un disposi
 
 Las páginas públicas del sitio web cargan el script de analítica de trace.0http.com. trace.0http.com lo aloja y gestiona el propio desarrollador, no usa cookies y solo cuenta las visitas a `lumno.kubai.design`. Registra las URL de las páginas (incluidos los parámetros de consulta) y sus títulos, las horas de visita, las páginas de referencia, el navegador, el sistema operativo, el tipo de dispositivo, el tamaño de pantalla, el idioma del navegador y el país, la región y la ciudad deducidos de tu dirección IP. La dirección IP solo se usa para deducir la ubicación y distinguir las sesiones de visita, y no se guarda en su forma original. También registra lo que ocurre en una página: los enlaces, botones y pestañas en los que se hace clic, las secciones que se ven, hasta dónde se desplaza la página, el tiempo de permanencia, cuántos resultados devuelve una búsqueda en la ayuda (sin las palabras buscadas) y la velocidad de carga. Además, para una parte aleatoria de las visitas (actualmente alrededor del 15 %), trace.0http.com graba reproducciones de sesión y mapas de calor: el contenido de la página, los movimientos del ratón, los clics, el desplazamiento y el tamaño de la ventana, para entender cómo se usa el sitio web. Lo que escribes en los campos de entrada se oculta y no se graba.
 
-Las páginas públicas del sitio web también cargan el script de analítica de VibeLoft y pueden activar Google Analytics (con anonimización de IP) en el despliegue. Estos servicios pueden tratar las URL de las páginas (incluidos los parámetros de consulta) y sus títulos, las horas de visita, las páginas de referencia, los eventos de clic, el idioma del navegador, el tipo de dispositivo y navegador, la ubicación aproximada, las direcciones IP y cookies o identificadores seudónimos similares.
+Las páginas públicas del sitio web también pueden activar Google Analytics (con anonimización de IP) en el despliegue. Si está activado, puede tratar las URL de las páginas (incluidos los parámetros de consulta) y sus títulos, las horas de visita, las páginas de referencia, los eventos de clic, el idioma del navegador, el tipo de dispositivo y navegador, la ubicación aproximada, las direcciones IP y cookies o identificadores seudónimos similares.
 
 Usamos estos datos solo para entender el tráfico, las fuentes y el rendimiento del sitio web, y nunca los vinculamos con datos de la extensión. La extensión en sí no carga estos scripts. Puedes bloquear la analítica del sitio web con las funciones de cookies, bloqueo de scripts o protección contra rastreo de tu navegador sin que ninguna función de la extensión se vea afectada.
 
@@ -131,7 +131,7 @@ Terceros que pueden recibir datos:
 | Servicio de favicons de Google, Favicon.is | Dirección del sitio o dominio | Mostrar los iconos de los sitios. |
 | Hitokoto, Bing, Lorem Picsum, Cleveland Museum of Art | Categoría, mercado, ID y tamaño de la imagen | Citas del día y fondos en línea que activas. |
 | GitHub | Versión de la extensión y registros de acceso de las solicitudes al sitio web y a las versiones | Avisos de actualización y alojamiento del sitio web. |
-| [VibeLoft](https://vibeloft.ai/privacy), Google Analytics (si está activado) | Información de visitas y técnica del sitio web | Analizar el tráfico, las fuentes y el rendimiento del sitio web. |
+| Google Analytics (si está activado) | Información de visitas y técnica del sitio web | Analizar el tráfico, las fuentes y el rendimiento del sitio web. |
 
 Si Lumno se fusiona, se transfiere o pasa a un nuevo responsable de mantenimiento, exigiremos al receptor que siga vinculado por esta Política, o te pediremos de nuevo tu consentimiento antes de que cambie la forma de tratar tu información. Podemos divulgar información cuando lo exija la ley o una solicitud legítima de una autoridad competente; como no tenemos información personal sobre ti, normalmente solo afectaría a los datos de analítica del sitio web.
 
@@ -182,7 +182,7 @@ Lumno está pensado para el público general, no está diseñado para menores y 
 
 ## 12. Tratamiento internacional
 
-Los datos de la extensión nunca se transfieren a sistemas que Lumno controle. La analítica del sitio web se envía a trace.0http.com, alojado por el propio desarrollador, cuyo servidor puede estar fuera de tu país o región. Los fabricantes de navegadores, los servicios de búsqueda, IA, WebDAV e imágenes que elijas, así como GitHub, VibeLoft y Google Analytics, pueden tratar datos fuera de tu país o región conforme a sus propias políticas de privacidad y mecanismos de transferencia.
+Los datos de la extensión nunca se transfieren a sistemas que Lumno controle. La analítica del sitio web se envía a trace.0http.com, alojado por el propio desarrollador, cuyo servidor puede estar fuera de tu país o región. Los fabricantes de navegadores, los servicios de búsqueda, IA, WebDAV e imágenes que elijas, así como GitHub y Google Analytics (si está activado), pueden tratar datos fuera de tu país o región conforme a sus propias políticas de privacidad y mecanismos de transferencia.
 
 ## 13. Políticas de datos de usuario de las tiendas
 

@@ -55,9 +55,9 @@ test("AI intent demo is as tall as its article and keeps the arrow off the text"
   assert.match(component, /phase !== "sending" && restY - click\.y > REST_OFFSET\.y/);
 });
 
-test("the section's one main button is at its title, not at the AI demo", () => {
+test("only the page tools themselves have buttons, not their section's title or the AI demo", () => {
   const section = readSource("src/components/home/sections/PageToolsSection.astro");
-  assert.match(section, /<SectionMore\s+titleId="page-tools-title"/);
-  assert.doesNotMatch(section.slice(section.indexOf('id="ai-intent"')), /<SettingsButton|<SectionMore/);
+  assert.doesNotMatch(section, /<SettingsButton|<SectionMore/);
+  assert.match(section, /<PageToolColumns [^>]*learnMore=/);
   assert.match(readSource("src/components/home/ai-intent-demo.css"), /\.ai-intent-demo__window \{[^}]*max-width: 860px;/);
 });

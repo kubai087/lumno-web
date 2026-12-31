@@ -4,7 +4,7 @@
 // fetch the new pictures, and put the same date in src/lib/seo.ts:
 //   npm i --no-save playwright && npx playwright install chromium
 //   npm run dev
-//   node scripts/build-og-images.mjs 20261231 [http://localhost:4321]
+//   node scripts/build-og-images.mjs 20270101 [http://localhost:4321]
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import sharp from "sharp";
@@ -47,11 +47,11 @@ for (const picture of PICTURES) {
         #og canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
         #og .veil { position: absolute; inset: 0; background: radial-gradient(ellipse 56% 46% at 50% ${((picture.top + picture.title) / picture.height) * 100}%, rgba(250, 250, 246, 0.82), rgba(250, 250, 246, 0) 100%); }
         #og .copy { position: absolute; top: ${picture.top}px; left: 0; right: 0; }
-        #og .slogan { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 0.16em; font: 500 ${picture.title}px/1.02 "EB Garamond"; letter-spacing: -0.025em; white-space: nowrap; }
+        #og .slogan { display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: center; font: 500 ${picture.title}px/1.02 "EB Garamond"; letter-spacing: -0.025em; white-space: nowrap; }
         #og .slogan > * { -webkit-background-clip: text; background-clip: text; color: transparent; }
-        #og .lead { padding: 0.1em 0.12em 0.2em 0.04em; margin: -0.1em -0.12em -0.2em -0.04em; background-image: var(--home-title-ink); }
-        #og .accent { grid-area: 2 / 1 / 3 / 3; justify-self: start; padding: 0.2em 0.2em 0.24em 0.04em; margin: -0.29em -0.08em -0.24em calc((var(--slogan-step) - 0.04) * 1em); background-image: var(--home-title-ink-soft); font: italic 600 1.18em/1 "Cormorant Garamond"; letter-spacing: -0.005em; word-spacing: var(--accent-word-spacing); }
-        #og .icon { position: relative; width: 0.74em; height: 0.74em; translate: 0 -0.12em; rotate: 4deg; }
+        #og .lead { grid-column: 2; padding: 0.1em 0.12em 0.2em 0.04em; margin: -0.1em -0.12em -0.2em -0.04em; background-image: var(--home-title-ink); }
+        #og .accent { grid-area: 2 / 1 / 3 / -1; justify-self: center; padding: 0.2em 0.2em 0.24em 0.04em; margin: -0.29em -0.08em -0.24em -0.04em; background-image: var(--home-title-ink-soft); font: italic 600 1.18em/1 "Cormorant Garamond"; letter-spacing: -0.005em; word-spacing: var(--accent-word-spacing); }
+        #og .icon { grid-column: 3; margin-left: 0.2em; position: relative; width: 0.74em; height: 0.74em; translate: 0 -0.12em; rotate: 4deg; }
         #og .icon svg { position: absolute; width: calc(100% * 63 / 48); height: calc(100% * 69 / 48); left: calc(100% * -13 / 48); top: calc(100% * -1 / 48); }
         #og .line { margin: ${picture.gap}px 0 0; color: var(--home-ink-soft); font: 500 ${picture.line}px/1.4 "Open Sans"; text-align: center; }
         #og .panel { position: absolute; top: ${picture.panelTop}px; left: 50%; width: ${picture.panel}px; translate: -50% 0; transform: scale(${picture.scale}); transform-origin: 50% 0; container-type: inline-size; }

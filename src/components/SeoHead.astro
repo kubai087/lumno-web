@@ -127,15 +127,6 @@ const normalizedCurrentHreflang = locale === "en_US" ? "en" : locale.replace("_"
 <meta name="twitter:site" content="@Kubai087" />
 <meta name="twitter:creator" content="@Kubai087" />
 
-{/* async, not defer: deferred scripts run in order, so a slow analytics host would hold back the page's own modules. */}
-<script
-  is:inline
-  async
-  src="https://vibeloft.ai/telemetry/v1.js"
-  data-vl-product-id="0e7d5952-e389-4515-9021-ccbea09452ba"
-  data-vl-auth-key="vl_web.F7PpXm95_ASgDflv47lpGy6Zy3uFKqLOADrwMHIbJPw"
-></script>
-
 <Analytics />
 
 {schemaItems.map((item) => (

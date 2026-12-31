@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 
 import type { SupportedLocale } from "@/lib/locales";
 import { LUMNO_SITE_SEARCH_ICON_ROOT } from "@/lib/lumno-search-providers";
@@ -7,6 +7,8 @@ import { whenArrived } from "@/scripts/reveal-arrival";
 
 import { SettingsTabs } from "../extension-settings/SettingsKit";
 import { POINTER_LAYERS, POINTER_PATH, POINTER_VIEW_BOX, glidePointer, pressPointer } from "./demo-pointer";
+import "./browser-window.css";
+import "./demo-switcher.css";
 import "./ai-intent-demo.css";
 
 const TOOLBAR_FALLBACK_ACTIONS = ["explain", "search", "translate"] as const;
@@ -65,6 +67,8 @@ const SELECT_DURATION_MS = 480;
 const SELECT_TICK_MS = 30;
 const MARK_DELAY_MS = 140;
 const MAX_TABS = 3;
+/** A scenario from its first phase to its last. */
+const SCENARIO_MS = Object.values(PHASE_DELAYS).reduce((total, delay) => total + delay, SELECT_DURATION_MS + MARK_DELAY_MS);
 /** Half of the 14px favicon; the tab's inline padding comes from its --tab-pad. */
 const TAB_ICON_HALF = 7;
 /** Half of the 26px spinner dot the status pill folds into while it travels. */
@@ -83,7 +87,6 @@ interface Segment {
 interface DemoCopy {
   actionLabels: Record<Action, string>;
   groupLabel: string;
-  kicker: string;
   kinds: [string, string, string];
   pageTitle: string;
   provider: { key: string; name: string };
@@ -107,16 +110,15 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "翻译",
     },
     groupLabel: "AI 查询",
-    kicker: "光学小科普",
     kinds: ["问句", "术语", "外文"],
-    pageTitle: "一束阳光的旅程",
+    pageTitle: "天空的颜色",
     provider: { key: "ds", name: "DeepSeek" },
     scenariosLabel: "选中不同的文字",
     segments: [
       { text: "为什么天空是蓝色的？", scenario: 0 },
-      { text: "阳光穿过大气层时，会被空气分子向四面八方散射，波长越短，散射越强——这就是" },
+      { text: "阳光穿过大气层时，会被空气分子散射到各个方向，波长越短，散射越强。这种现象叫" },
       { text: "瑞利散射", scenario: 1 },
-      { text: "。英文教材里这样写：" },
+      { text: "。英文教材里是这样写的：" },
       { text: "Blue light scatters more because its wavelength is shorter.", scenario: 2 },
     ],
     sendingLabel: "正在后台打开…",
@@ -131,16 +133,15 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "翻譯",
     },
     groupLabel: "AI 查詢",
-    kicker: "光學小科普",
     kinds: ["問句", "術語", "外文"],
-    pageTitle: "一束陽光的旅程",
+    pageTitle: "天空的顏色",
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "選取不同的文字",
     segments: [
       { text: "為什麼天空是藍色的？", scenario: 0 },
-      { text: "陽光穿過大氣層時，會被空氣分子往四面八方散射，波長越短，散射越強——這就是" },
+      { text: "陽光穿過大氣層時，會被空氣分子散射到各個方向，波長越短，散射越強。這種現象叫" },
       { text: "瑞利散射", scenario: 1 },
-      { text: "。英文教科書這樣寫：" },
+      { text: "。英文教科書是這樣寫的：" },
       { text: "Blue light scatters more because its wavelength is shorter.", scenario: 2 },
     ],
     sendingLabel: "正在背景開啟…",
@@ -155,16 +156,15 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "Translate",
     },
     groupLabel: "AI Search",
-    kicker: "Optics, briefly",
     kinds: ["Question", "Term", "Foreign text"],
-    pageTitle: "A sunbeam’s short trip",
+    pageTitle: "The color of the sky",
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "Select different text",
     segments: [
       { text: "Why is the sky blue?", scenario: 0 },
-      { text: " Sunlight scatters off air molecules, and shorter wavelengths scatter the most — an effect called " },
+      { text: " Air molecules scatter sunlight in every direction, and the shortest wavelengths scatter the most. This is called " },
       { text: "Rayleigh scattering", scenario: 1 },
-      { text: ". A Japanese textbook puts it this way: " },
+      { text: ". A Japanese textbook explains it like this: " },
       { text: "青い光は波長が短いため、赤い光よりも強く散乱されます。", scenario: 2 },
     ],
     sendingLabel: "Opening in the background…",
@@ -179,9 +179,8 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "翻訳",
     },
     groupLabel: "AI 検索",
-    kicker: "光の豆知識",
     kinds: ["質問", "用語", "外国語"],
-    pageTitle: "ひと筋の太陽光の旅",
+    pageTitle: "空の色のひみつ",
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "選択するテキストを切り替え",
     segments: [
@@ -203,9 +202,8 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "번역",
     },
     groupLabel: "AI 검색",
-    kicker: "1분 광학 상식",
     kinds: ["질문", "용어", "외국어"],
-    pageTitle: "햇빛 한 줄기의 짧은 여행",
+    pageTitle: "하늘의 색",
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "선택할 텍스트 바꾸기",
     segments: [
@@ -227,9 +225,8 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "Übersetzen",
     },
     groupLabel: "KI-Suche",
-    kicker: "Optik, kurz erklärt",
     kinds: ["Frage", "Fachbegriff", "Fremdsprache"],
-    pageTitle: "Die kurze Reise eines Sonnenstrahls",
+    pageTitle: "Die Farbe des Himmels",
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "Anderen Text markieren",
     segments: [
@@ -251,9 +248,8 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "Traduire",
     },
     groupLabel: "Recherche IA",
-    kicker: "L’optique en bref",
     kinds: ["Question", "Terme", "Langue étrangère"],
-    pageTitle: "Le court voyage d’un rayon de soleil",
+    pageTitle: "La couleur du ciel",
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "Sélectionner un autre texte",
     segments: [
@@ -275,9 +271,8 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "Traducir",
     },
     groupLabel: "Búsqueda IA",
-    kicker: "Óptica en pocas palabras",
     kinds: ["Pregunta", "Término", "Idioma extranjero"],
-    pageTitle: "El breve viaje de un rayo de sol",
+    pageTitle: "El color del cielo",
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "Seleccionar otro texto",
     segments: [
@@ -299,9 +294,8 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "Traduzir",
     },
     groupLabel: "Pesquisa com IA",
-    kicker: "Óptica em poucas palavras",
     kinds: ["Pergunta", "Termo", "Idioma estrangeiro"],
-    pageTitle: "A curta viagem de um raio de sol",
+    pageTitle: "A cor do céu",
     provider: { key: "gpt", name: "ChatGPT" },
     scenariosLabel: "Selecionar outro trecho",
     segments: [
@@ -323,9 +317,8 @@ const COPY: Record<SupportedLocale, DemoCopy> = {
       translate: "Перевести",
     },
     groupLabel: "Поиск ИИ",
-    kicker: "Оптика в двух словах",
     kinds: ["Вопрос", "Термин", "Иностранный текст"],
-    pageTitle: "Короткий путь солнечного луча",
+    pageTitle: "Цвет неба",
     provider: { key: "ds", name: "DeepSeek" },
     scenariosLabel: "Выделить другой текст",
     segments: [
@@ -384,12 +377,14 @@ interface SentTab {
 
 interface AiIntentDemoProps {
   locale: SupportedLocale;
+  /** The painting behind the window. */
+  children?: ReactNode;
 }
 
 /** The article quotes a Japanese or an English textbook; its lines break by that language's rules. */
 const quoteLanguage = (text: string) => (/^[\u3040-\u9fff].*[\u3040-\u30ff]/.test(text) ? "ja" : undefined);
 
-export function AiIntentDemo({ locale }: AiIntentDemoProps) {
+export function AiIntentDemo({ locale, children }: AiIntentDemoProps) {
   const copy = COPY[locale];
   const demoRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -409,6 +404,8 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
 
   const [scenario, setScenario] = useState(0);
   const [phase, setPhase] = useState<DemoPhase>("idle");
+  /** Counts the scenarios played, a second play of the same one included. */
+  const [turn, setTurn] = useState(0);
   const [selected, setSelected] = useState(0);
   const [tabs, setTabs] = useState<SentTab[]>([]);
   const [visible, setVisible] = useState(false);
@@ -433,6 +430,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
 
   const jumpTo = useCallback((next: number) => {
     setScenario(next);
+    setTurn((current) => current + 1);
     setSelected(0);
     setPhase("idle");
   }, []);
@@ -637,30 +635,21 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       <div className="ai-intent-demo__stage">
         {/* An image, not a CSS background: those are fetched with the page, seven screens early. */}
         {/* scripts/picture-drift.ts moves it, and may have started before this hydrates. */}
-        <span className="ai-intent-demo__ground" data-picture-drift="" suppressHydrationWarning>
-          {["/assets/lumno-newtab-monet-coastal-white.webp", "/assets/lumno-newtab-dark-monet-coastal.webp"].map((src) => (
-            <img
-              alt=""
-              className="ai-intent-demo__wallpaper"
-              decoding="async"
-              height={1152}
-              key={src}
-              loading="lazy"
-              src={src}
-              width={2048}
-            />
-          ))}
-        </span>
+        {children}
 
-        <div ref={frameRef} className="ai-intent-demo__window">
-          <div className="ai-intent-demo__tabs" aria-hidden="true">
-            <span className="ai-intent-demo__lights">
+        <div ref={frameRef} className="browser-window ai-intent-demo__window">
+          <div className="browser-window__tabs" aria-hidden="true">
+            <span className="browser-window__lights">
               <i />
               <i />
               <i />
             </span>
-            <span className="ai-intent-demo__tab ai-intent-demo__tab--page">
-              <i className="ri-article-line" />
+            <span className="browser-window__tab ai-intent-demo__tab--page" data-active="">
+              {/* The site's favicon: a cloud on its sky. */}
+              <svg className="ai-intent-demo__favicon" viewBox="0 0 16 16">
+                <rect fill="#4a9ff5" height="16" rx="4" width="16" />
+                <path d="M5.1 11.6a2.3 2.3 0 0 1-.35-4.57 3.35 3.35 0 0 1 6.4-.5A2.6 2.6 0 0 1 10.9 11.6Z" fill="#fff" />
+              </svg>
               <span>{copy.pageTitle}</span>
             </span>
             {tabs.length > 0 && (
@@ -686,7 +675,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
                     <span
                       key={tab.id}
                       ref={isLatest ? latestTabRef : undefined}
-                      className="ai-intent-demo__tab ai-intent-demo__tab--ai"
+                      className="browser-window__tab ai-intent-demo__tab--ai"
                       data-state={state}
                     >
                       <span className="ai-intent-demo__tab-icon">
@@ -702,7 +691,6 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
           </div>
 
           <article className="ai-intent-demo__page">
-            <p className="ai-intent-demo__kicker">{copy.kicker}</p>
             <p className="ai-intent-demo__title">{copy.pageTitle}</p>
             <p ref={bodyRef} className="ai-intent-demo__body">
               {copy.segments.map((segment, index) =>
@@ -768,8 +756,11 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       {/* One Lumno tab bar, like the hero's page switcher; the toolbar above already shows the action. */}
       <SettingsTabs
         ariaLabel={copy.scenariosLabel}
-        className="lumno-settings-kit home-switch home-switch--on-art ai-intent-demo__scenarios"
-        itemClassName="ai-intent-demo__scenario"
+        className="lumno-settings-kit home-switch home-switch--on-art demo-switcher ai-intent-demo__scenarios"
+        data-paused={visible ? "false" : "true"}
+        data-turn={turn % 2}
+        itemClassName="demo-switcher__tab"
+        style={{ "--scene-ms": `${SCENARIO_MS}ms` } as CSSProperties}
         items={SCENARIO_ACTIONS.map((action, index) => ({ value: action, label: copy.kinds[index] }))}
         onValueChange={(action) => jumpTo(SCENARIO_ACTIONS.indexOf(action))}
         value={SCENARIO_ACTIONS[scenario]}

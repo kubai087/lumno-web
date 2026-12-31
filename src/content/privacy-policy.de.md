@@ -4,7 +4,7 @@ Diese Datenschutzerklärung („diese Erklärung“) beschreibt, wie die Browser
 
 - **Entwickler und Verantwortlicher:** Lumno wird vom unabhängigen Entwickler Kubai087 (枯白啃设计) entwickelt und gepflegt, der für die in dieser Erklärung beschriebene Verarbeitung verantwortlich ist.
 - **Kontakt:** [i@kubai.design](mailto:i@kubai.design). Siehe auch Abschnitt 15.
-- **Gültig ab:** 31. Dezember 2026.
+- **Gültig ab:** 1. Januar 2027.
 - **Maßgebliche Sprache:** Maßgeblich ist die vereinfacht-chinesische Fassung dieser Erklärung. Andere Sprachfassungen sind Übersetzungen zur Information; bei Abweichungen gilt die vereinfacht-chinesische Fassung.
 
 Lumno bietet keine Konten und keinen Cloudspeicher an und betreibt keine Server, die Daten der Erweiterung speichern. Selbst gehostet wird nur die Besucheranalyse der Website (siehe Abschnitt 6). Kontoanmeldung, Cloud-Synchronisierung und Nutzungsanalysen wurden in Version 0.9.40 aus der Erweiterung entfernt.
@@ -112,7 +112,7 @@ Lumno bietet keine Cloud-Synchronisierung. Deine Einstellungen wandern nur auf d
 
 Die öffentlichen Seiten der Website laden das Analyseskript von trace.0http.com. trace.0http.com wird vom Entwickler selbst gehostet und betrieben, verwendet keine Cookies und erfasst nur Besuche auf `lumno.kubai.design`. Es speichert Seiten-URLs (einschließlich Abfrageparametern) und Titel, Besuchszeiten, verweisende Seiten, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Browsersprache sowie Land, Region und Stadt, die aus deiner IP-Adresse abgeleitet werden. Die IP-Adresse dient nur dazu, den Standort abzuleiten und Besuchssitzungen zu unterscheiden, und wird nicht in ihrer ursprünglichen Form gespeichert. Außerdem erfasst es, was auf einer Seite geschieht: welche Links, Schaltflächen und Tabs angeklickt und welche Abschnitte angesehen werden, wie weit gescrollt wird, wie lange die Seite geöffnet ist, wie viele Treffer eine Suche in der Hilfe liefert (ohne die Suchbegriffe) und wie schnell die Seite lädt. Für einen zufälligen Teil der Besuche (derzeit etwa 15 %) zeichnet trace.0http.com außerdem Sitzungswiedergaben und Heatmaps auf: Seiteninhalt, Mausbewegungen, Klicks, Scrollen und Fenstergröße, um zu verstehen, wie Besucher die Website nutzen. Eingaben in Formularfeldern werden maskiert und nicht aufgezeichnet.
 
-Die öffentlichen Seiten der Website laden außerdem das Analyseskript von VibeLoft und können bei der Bereitstellung Google Analytics (mit IP-Anonymisierung) aktivieren. Diese Dienste können Seiten-URLs (einschließlich Abfrageparametern) und Titel, Besuchszeiten, verweisende Seiten, Klickereignisse, Browsersprache, Geräte- und Browsertyp, ungefähren Standort, IP-Adressen sowie Cookies oder ähnliche pseudonyme Kennungen verarbeiten.
+Die öffentlichen Seiten der Website können bei der Bereitstellung außerdem Google Analytics (mit IP-Anonymisierung) aktivieren. Ist es aktiviert, kann es Seiten-URLs (einschließlich Abfrageparametern) und Titel, Besuchszeiten, verweisende Seiten, Klickereignisse, Browsersprache, Geräte- und Browsertyp, ungefähren Standort, IP-Adressen sowie Cookies oder ähnliche pseudonyme Kennungen verarbeiten.
 
 Wir nutzen diese Daten nur, um Zugriffe, Herkunft und Leistung der Website zu verstehen, und verknüpfen sie nie mit Daten in der Erweiterung. Die Erweiterung selbst lädt diese Skripte nicht. Du kannst die Website-Analyse mit den Cookie-, Skriptblocker- oder Trackingschutz-Funktionen deines Browsers blockieren, ohne dass eine Funktion der Erweiterung beeinträchtigt wird.
 
@@ -131,7 +131,7 @@ Dritte, die Daten erhalten können:
 | Favicon-Dienst von Google, Favicon.is | Adresse der Website oder Domain | Anzeige von Website-Symbolen. |
 | Hitokoto, Bing, Lorem Picsum, Cleveland Museum of Art | Kategorie, Markt, Bild-ID und Größe | Zitate des Tages und Online-Hintergründe, die du aktivierst. |
 | GitHub | Erweiterungsversion sowie Zugriffsprotokolle für Website- und Release-Anfragen | Update-Hinweise und Hosting der Website. |
-| [VibeLoft](https://vibeloft.ai/privacy), Google Analytics (falls aktiviert) | Informationen zu Website-Besuchen und technische Informationen | Analyse von Zugriffen, Herkunft und Leistung der Website. |
+| Google Analytics (falls aktiviert) | Informationen zu Website-Besuchen und technische Informationen | Analyse von Zugriffen, Herkunft und Leistung der Website. |
 
 Wird Lumno fusioniert, übertragen oder an einen neuen Betreuer übergeben, verpflichten wir den Empfänger auf diese Erklärung oder holen erneut deine Einwilligung ein, bevor sich der Umgang mit deinen Informationen ändert. Wir können Informationen offenlegen, wenn das Gesetz oder eine rechtmäßige Anfrage einer zuständigen Behörde es verlangt; da wir keine personenbezogenen Daten über dich speichern, betrifft das in der Regel nur Daten der Website-Analyse.
 
@@ -182,7 +182,7 @@ Lumno richtet sich an ein allgemeines Publikum, ist nicht für Kinder gestaltet 
 
 ## 12. Verarbeitung im Ausland
 
-Daten der Erweiterung werden nie in Systeme übertragen, die Lumno kontrolliert. Die Website-Analyse wird an das vom Entwickler selbst gehostete trace.0http.com gesendet, dessen Server außerhalb deines Landes oder deiner Region stehen kann. Browserhersteller, die von dir gewählten Such-, KI-, WebDAV- und Bilddienste sowie GitHub, VibeLoft und Google Analytics können Daten außerhalb deines Landes oder deiner Region nach ihren eigenen Datenschutzerklärungen und Übermittlungsmechanismen verarbeiten.
+Daten der Erweiterung werden nie in Systeme übertragen, die Lumno kontrolliert. Die Website-Analyse wird an das vom Entwickler selbst gehostete trace.0http.com gesendet, dessen Server außerhalb deines Landes oder deiner Region stehen kann. Browserhersteller, die von dir gewählten Such-, KI-, WebDAV- und Bilddienste sowie GitHub und Google Analytics (falls aktiviert) können Daten außerhalb deines Landes oder deiner Region nach ihren eigenen Datenschutzerklärungen und Übermittlungsmechanismen verarbeiten.
 
 ## 13. Nutzerdatenrichtlinien der Stores
 

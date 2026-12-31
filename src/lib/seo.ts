@@ -4,9 +4,9 @@ export const SITE_URL = "https://lumno.kubai.design";
 export const SITE_NAME = "Lumno";
 export const SITE_TITLE = "Lumno | Browser Command Bar, Tab Search & Minimal New Tab";
 export const SITE_LOGO_IMAGE = `${SITE_URL}/assets/logo@3x.png`;
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-image-20261231.png`;
-export const DEFAULT_TWITTER_IMAGE = `${SITE_URL}/assets/og-image-twitter-20261231.png`;
-export const DEFAULT_SOCIAL_SQUARE_IMAGE = `${SITE_URL}/assets/og-image-square-20261231.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-image-20270101.png`;
+export const DEFAULT_TWITTER_IMAGE = `${SITE_URL}/assets/og-image-twitter-20270101.png`;
+export const DEFAULT_SOCIAL_SQUARE_IMAGE = `${SITE_URL}/assets/og-image-square-20270101.png`;
 export const CHROME_STORE_URL =
   "https://chromewebstore.google.com/detail/lumno-%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E5%91%BD%E4%BB%A4%E6%B5%AE%E5%B1%82/nggfkkbmogmadfoikakkfegkoilfcfao";
 export const EDGE_STORE_URL = "https://microsoftedge.microsoft.com/addons/detail/pfbklkaefmfamjpibfiapaiihlddhchc";

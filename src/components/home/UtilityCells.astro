@@ -3,7 +3,6 @@ import type { HOME_CONTENT, HomeTabFeatureId } from "../../lib/home-content";
 import { getGuidePath, type GuideSlug } from "../../lib/guides";
 import type { SupportedLocale } from "../../lib/locales";
 import { TAB_SWITCHER_KEYS, keyLabel, type PlatformKey } from "../../lib/shortcut-keys";
-import GuideMark from "./GuideMark.astro";
 import UtilityArt, { type UtilityWords } from "./UtilityArt.astro";
 
 interface Props {
@@ -49,7 +48,7 @@ const guideHref = (id: HomeTabFeatureId) => {
         <div class="utilities__copy">
           <div class="utilities__head">
             <Heading class="home-cell__title">
-              <a class="utilities__link" href={guideHref(id)} target="_blank" rel="noopener"><GuideMark>{content[id].title}</GuideMark></a>
+              <a class="utilities__link" href={guideHref(id)} target="_blank" rel="noopener">{content[id].title}</a>
             </Heading>
             {KEYS[id] && (
               <span class="home-keys utilities__keys" data-keys={id} aria-hidden="true">
@@ -79,7 +78,6 @@ const guideHref = (id: HomeTabFeatureId) => {
 <script>
   import { whenArrived } from "../../scripts/reveal-arrival";
   import { setupCardRow } from "../../scripts/card-row";
-  import { HOVER_INTENT } from "./newtab/scene-runtime";
 
   document.querySelectorAll<HTMLElement>("[data-utilities-nav]").forEach((nav) => {
     const row = nav.previousElementSibling as HTMLElement;
@@ -89,15 +87,11 @@ const guideHref = (id: HomeTabFeatureId) => {
   });
 
   /*
-   * Each cell plays its art once, a moment after it is mostly on screen, then
-   * rests on the finished frame like the other homepage demos. Until its turn, the art holds its first frame
-   * ([data-armed], UtilityArt). Cells that arrive together play one after
-   * another, in reading order.
-   *
-   * A cell is one link to its help page (the title's link covers it). The
-   * pointer entering it, or keyboard focus reaching it, replays its art; a tap follows the link. A pointer only crossing it does
-   * nothing. The art runs back to its first frame in place, then plays: its
-   * ground and everything the scene leaves alone stay where they are.
+   * The cells on screen play their art over and over, one after another in
+   * reading order, and rest together on the finished frames in between. Until its
+   * first turn, the art holds its first frame ([data-armed], UtilityArt). To play
+   * again it runs back to that frame in place: its ground and everything the scene
+   * leaves alone stay where they are.
    */
   const cells = Array.from(document.querySelectorAll<HTMLElement>(".utilities__grid > li"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -111,12 +105,10 @@ const guideHref = (id: HomeTabFeatureId) => {
     // The next cell starts once this one has shown its result; art that takes longer says so ([data-shown]).
     const TURN = 700;
     const REWIND = 260;
-    // The longest scene; a replay sooner would cut it short.
-    const PLAY_LENGTH = 1700;
-    // On screen and yet to play; a cell that leaves gives up its place.
-    const waiting = new Set<HTMLElement>();
+    /** From the start of one pass to the next: the longest scene, and a rest to read the copy in. */
+    const PERIOD = 5200;
+    const onScreen = new Set<HTMLElement>();
     const playedAt = new Map<HTMLElement, number>();
-    const rewinding = new Set<HTMLElement>();
     let freeAt = 0;
     let timer = 0;
 
@@ -129,24 +121,21 @@ const guideHref = (id: HomeTabFeatureId) => {
         art.dataset.armed = "";
         art.dataset.played = "";
       }
-      playedAt.set(cell, performance.now());
-    };
-
-    const playFirst = (cell: HTMLElement) => {
-      waiting.delete(cell);
-      observer.unobserve(cell);
-      freeAt = performance.now() + (Number(artOf(cell)?.dataset.shown) || TURN);
-      playArt(cell);
-      playNext();
     };
 
     const playNext = () => {
       window.clearTimeout(timer);
-      if (!waiting.size) return;
+      // The one that has waited longest; cells yet to play come first, in reading order.
+      const lastOf = (cell: HTMLElement) => playedAt.get(cell) ?? -Infinity;
+      const next = cells.filter((cell) => onScreen.has(cell)).sort((a, b) => (lastOf(a) === lastOf(b) ? 0 : lastOf(a) - lastOf(b)))[0];
+      if (!next) return;
       timer = window.setTimeout(() => {
-        const cell = cells.find((other) => waiting.has(other));
-        if (cell) playFirst(cell);
-      }, Math.max(DELAY, freeAt - performance.now()));
+        freeAt = performance.now() + (Number(artOf(next)?.dataset.shown) || TURN);
+        if (playedAt.has(next)) rewind(next, () => playArt(next));
+        else playArt(next);
+        playedAt.set(next, performance.now());
+        playNext();
+      }, Math.max(DELAY, freeAt - performance.now(), lastOf(next) + PERIOD - performance.now()));
     };
 
     /**
@@ -175,22 +164,9 @@ const guideHref = (id: HomeTabFeatureId) => {
       step();
     };
 
-    const replay = (cell: HTMLElement) => {
-      if (!playedAt.has(cell)) {
-        playFirst(cell);
-        return;
-      }
-      if (rewinding.has(cell) || performance.now() - (playedAt.get(cell) ?? -Infinity) < PLAY_LENGTH) return;
-      rewinding.add(cell);
-      rewind(cell, () => {
-        playArt(cell);
-        rewinding.delete(cell);
-      });
-    };
-
     const queue = (cell: HTMLElement) => whenArrived(cell, () => {
-      if (!cell.hasAttribute("data-on-screen") || playedAt.has(cell)) return;
-      waiting.add(cell);
+      if (!cell.hasAttribute("data-on-screen")) return;
+      onScreen.add(cell);
       playNext();
     });
 
@@ -200,7 +176,7 @@ const guideHref = (id: HomeTabFeatureId) => {
           const cell = target as HTMLElement;
           cell.toggleAttribute("data-on-screen", isIntersecting);
           if (!isIntersecting) {
-            waiting.delete(cell);
+            onScreen.delete(cell);
             return;
           }
           queue(cell);
@@ -213,14 +189,6 @@ const guideHref = (id: HomeTabFeatureId) => {
     cells.forEach((cell) => {
       artOf(cell)?.setAttribute("data-armed", "");
       observer.observe(cell);
-      let intent: number | undefined;
-      cell.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse") intent = window.setTimeout(() => replay(cell), HOVER_INTENT);
-      });
-      cell.addEventListener("pointerleave", () => window.clearTimeout(intent));
-      cell.addEventListener("focusin", (event) => {
-        if ((event.target as Element).matches(":focus-visible")) replay(cell);
-      });
     });
   }
 </script>
@@ -230,15 +198,6 @@ const guideHref = (id: HomeTabFeatureId) => {
   .utilities__grid > li {
     position: relative;
     container: utility / inline-size;
-  }
-
-  /* The scenes are white windows: a tinted card shows where they begin and end, and needs no outline itself. */
-  :global(html:not(.dark)) .utilities__grid > li {
-    background: var(--home-fill);
-  }
-
-  :global(html:not(.dark)) .utilities__grid > li::after {
-    content: none;
   }
 
   .utilities__cell {

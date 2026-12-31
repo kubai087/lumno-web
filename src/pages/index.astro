@@ -2,7 +2,6 @@
 import heroArtPlaceholder from "../assets/hero-art-placeholder.png?inline";
 import heroArtPlaceholderNight from "../assets/hero-art-placeholder-night.png?inline";
 import ThemeInit from "../components/ThemeInit.astro";
-import GroundChange from "../components/site/GroundChange.astro";
 import parallaxPreviews from "../assets/parallax-previews.json";
 import LocaleNormalizer from "../components/LocaleNormalizer.astro";
 import SeoHead from "../components/SeoHead.astro";
@@ -225,7 +224,6 @@ import LanguageHint from "../components/LanguageHint.astro";
   <head>
     <meta charset="UTF-8" />
     <ThemeInit />
-    <GroundChange />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <LocaleNormalizer />
     {
@@ -307,14 +305,6 @@ import LanguageHint from "../components/LanguageHint.astro";
         } catch {}
       }
       document.documentElement.setAttribute(playHomeIntro ? "data-home-intro-js" : "data-home-intro-skip", "");
-      // The sections below the screen are laid out after the opening (scripts/home-opening.ts), unless
-      // this view starts further down the page, which needs their real heights at once.
-      const openedAs = performance.getEntriesByType("navigation")[0]?.type;
-      let startsAtTop = !isSearchCrawler && !location.hash && openedAs === "navigate";
-      try {
-        if (sessionStorage.getItem("lumno-language-scroll")) startsAtTop = false;
-      } catch {}
-      if (startsAtTop) document.documentElement.setAttribute("data-home-opening", "");
       // Without the intro, the hero makes a short entrance of its own (home-hero-enter and home-hero-open below). The demo
       // card rises last; once it has, drop the attribute so nothing later on can start it again.
       const finishHomeEnter = (event) => {
@@ -663,7 +653,6 @@ import LanguageHint from "../components/LanguageHint.astro";
     <script>
       import "../scripts/language-preference";
       import "../scripts/language-runtime";
-      import "../scripts/home-opening";
       import "../scripts/home-reveal";
       import "../scripts/offscreen-rest";
       import "../scripts/hero-drift";
@@ -1030,14 +1019,16 @@ import LanguageHint from "../components/LanguageHint.astro";
         margin-top: clamp(44px, 4vw, 64px);
       }
 
-      /* Portrait screens: the card stops at the demo's native ratio, and the hero centres on the screen instead of filling it. */
+      /* Portrait screens: the card stops at the demo's native ratio, and the page goes on below it. */
       @media (min-width: 761px) and (max-aspect-ratio: 1 / 1) {
         .hero-section {
           grid-template-rows: auto auto;
+          align-content: start;
+          min-height: 0;
         }
 
         .hero-demo-slot {
-          height: max(300px, calc(100svh - 546px));
+          height: max(460px, calc(100svh - 546px));
           max-height: calc(100cqw * 753 / 1203);
         }
       }
@@ -1101,15 +1092,6 @@ import LanguageHint from "../components/LanguageHint.astro";
       }
 
       /*
-       * While the hero opens, sections that are nowhere near the screen are not laid out or
-       * painted; one reached early appears as usual. scripts/home-opening.ts brings them in.
-       */
-      html[data-home-opening] main > section:not(.hero-section):not([data-laid-out]) {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 740px;
-      }
-
-      /*
        * The same entrance when the intro doesn't play, minus the head start the shrinking
        * artwork takes, with the demo card opening last.
        */
@@ -1145,6 +1127,11 @@ import LanguageHint from "../components/LanguageHint.astro";
 
       .hero-description {
         --hero-enter-delay: 300ms;
+      }
+
+      /* What it is, then how it is used: a step lighter. */
+      .hero-description .home-copy-line + .home-copy-line {
+        color: var(--ui-500);
       }
 
       .hero-actions {
@@ -1358,9 +1345,9 @@ import LanguageHint from "../components/LanguageHint.astro";
           font-size: clamp(36px, 12.4vw, 54px);
         }
 
-        /* "The whole browser,", "Votre navigateur," and "Весь браузер —" are longer: with the icon they fill the column at these sizes. */
+        /* "at your command.", "Votre navigateur," and "Весь браузер —" are longer: they fill the column at these sizes. */
         .hero-copy h1.hero-title-serif:lang(en) {
-          font-size: clamp(32px, 10.3vw, 54px);
+          font-size: clamp(34px, 10.9vw, 54px);
         }
 
         .hero-copy h1.hero-title-serif:lang(fr) {
@@ -1388,6 +1375,22 @@ import LanguageHint from "../components/LanguageHint.astro";
           margin-left: calc((var(--slogan-step) - 0.04) * 1em);
         }
 
+        /* Lines this uneven stand centred one over the other, the icon beside the "d" below it. */
+        .hero-copy h1.hero-title-serif:lang(en) {
+          grid-template-columns: 1fr auto auto 1fr;
+          column-gap: 0;
+        }
+
+        .hero-title-serif:lang(en) .hero-title-serif-lead .hero-title-segment {
+          grid-area: 1 / 2;
+        }
+
+        .hero-title-serif:lang(en) .hero-title-serif-accent .hero-title-segment {
+          grid-area: 2 / 1 / 3 / -1;
+          justify-self: center;
+          margin-left: 0;
+        }
+
         /*
          * The icon scales with the type here (40px at 375px) and sits a little
          * above centre, so its square clears the italic ascenders below it
@@ -1398,6 +1401,11 @@ import LanguageHint from "../components/LanguageHint.astro";
           grid-area: 1 / 2;
           margin-left: 0;
           translate: 0 -0.14em;
+        }
+
+        .hero-title-serif:lang(en) .hero-title-app-icon {
+          grid-area: 1 / 3;
+          margin-left: 0.2em;
         }
 
         .hero-title-serif .hero-title-segment {
@@ -1440,8 +1448,27 @@ import LanguageHint from "../components/LanguageHint.astro";
           margin-inline: -12px;
         }
 
+        /* The longest of the labels that otherwise fit. */
+        .lumno-settings-button.hero-community-button[href]:is(:lang(de), :lang(fr)) {
+          gap: 0;
+          width: 42px;
+          padding-inline: 0;
+          font-size: 0;
+        }
+
         .lumno-settings-button.hero-actions-button {
           padding-inline: 11px;
+        }
+      }
+
+      @media (max-width: 374px) {
+        .hero-actions:lang(zh-TW) {
+          gap: 6px;
+        }
+
+        .hero-actions:lang(zh-TW) .lumno-settings-button.hero-actions-button {
+          padding-inline: 8px;
+          font-size: var(--type-caption);
         }
       }
 

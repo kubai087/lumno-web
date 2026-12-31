@@ -1,10 +1,9 @@
 ---
 import type { HOME_CONTENT } from "../../../lib/home-content";
 import type { SupportedLocale } from "../../../lib/locales";
-import { getGuidePath } from "../../../lib/guides";
 import { AiIntentDemo } from "../AiIntentDemo";
+import Painting from "../Painting.astro";
 import TitlePair from "../TitlePair.astro";
-import SectionMore from "../SectionMore.astro";
 import PageToolColumns from "../PageToolColumns.astro";
 
 type Content = (typeof HOME_CONTENT)["en"];
@@ -28,13 +27,6 @@ const { content, aiIntent, utilities, locale } = Astro.props;
   <header class="home-section__head">
     <p class="home-eyebrow" data-reveal="text">{content.eyebrow}</p>
     <h2 id="page-tools-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
-    <SectionMore
-      titleId="page-tools-title"
-      label={content.learnMore}
-      href={`${getGuidePath(locale, "what-is-lumno")}#more`}
-      analyticsEvent="open_guide"
-      analyticsLabel="home_page_tools_guide"
-    />
   </header>
 
   <PageToolColumns content={utilities} learnMore={content.learnMore} locale={locale} />
@@ -45,7 +37,9 @@ const { content, aiIntent, utilities, locale } = Astro.props;
       <p>{aiIntent.description}</p>
     </div>
     <div class="ai-intent-demo-slot">
-      <AiIntentDemo locale={locale} client:visible />
+      <AiIntentDemo locale={locale} client:visible>
+        <Painting class="ai-intent-demo__ground" src="/assets/lumno-newtab-monet-coastal-white.webp" night="/assets/lumno-newtab-dark-monet-coastal.webp" y={0.5} />
+      </AiIntentDemo>
     </div>
   </article>
 </section>

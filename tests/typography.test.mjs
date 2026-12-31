@@ -48,8 +48,8 @@ test("homepage copy takes its size from the type tokens", () => {
   ];
   // Icons and round controls are sized to what they stand beside.
   const ICON = /(\bi|icon|arrow|knob|check|socials a|\.ri-[\w-]+\)?|\.home-new-tab[^,]*|__more[^,]*|__none|td)$/;
-  // The hero's slogan is fitted to its longest line on phones.
-  const FITTED = /\.hero-copy h1/;
+  // The slogan is fitted to its longest line on phones, in the hero and on the closing panel.
+  const FITTED = /\.hero-copy h1|\.final-cta h2$/;
   const odd = files.flatMap((file) => {
     const source = fs.readFileSync(path.join(workspaceRoot, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     return [...source.matchAll(/([^{}]*)\{([^{}]*)\}/g)].flatMap(([, selector, body]) => {

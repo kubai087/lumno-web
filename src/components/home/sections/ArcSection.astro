@@ -6,7 +6,7 @@ import type { SupportedLocale } from "../../../lib/locales";
 import arcLogo from "../../../assets/home-favicons/arc.svg?raw";
 import arcMark from "../../../assets/home-icons/arc-mark.svg?raw";
 import lumnoMark from "../../../assets/home-icons/lumno-mark.svg?raw";
-import { SettingsButton } from "../../extension-settings/SettingsKit";
+import SectionMore from "../SectionMore.astro";
 import GuideMark from "../GuideMark.astro";
 
 /*
@@ -58,26 +58,17 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
 <section id="arc" class="home-section arc" aria-labelledby="arc-title">
   <header class="home-section__head">
     <h2 id="arc-title" class="home-h2" data-reveal="text">{beforeArc && <span class="home-title-clause">{beforeArc}</span>}<span class="arc__logo"><span class="sr-only">Arc</span><Fragment set:html={arcLogo} /></span>{afterArc && <span class="home-title-clause">{afterArc}</span>}</h2>
+    <SectionMore
+      titleId="arc-title"
+      variant="secondary"
+      label={content.guideLabel}
+      href={guide("arc-command-bar")}
+      analyticsEvent="open_arc_guide"
+      analyticsLabel="home_arc_guide"
+    />
   </header>
 
-  <SettingsButton
-    as="a"
-    variant="secondary"
-    className="hero-actions-button home-new-tab arc__guide"
-    iconClass="ri-external-link-line"
-    iconPosition="end"
-    href={guide("arc-command-bar")}
-    target="_blank"
-    rel="noopener"
-    data-analytics-event="open_arc_guide"
-    data-analytics-category="cta"
-    data-analytics-label="home_arc_guide"
-    data-reveal
-  >
-    {content.guideLabel}
-  </SettingsButton>
-
-  <div class="arc__panel home-card" data-arc data-reveal="panel">
+  <div class="arc__panel home-card home-card--framed" data-arc data-reveal="panel">
     {/* The browsers ride an arc over Lumno; the one at the top is the one named below. */}
     <div class="arc__show">
       <div class="arc__sky" role="img" aria-label={browsers.browserNames.join(", ")} style={`--count: ${logos.length}`} data-arc-wheel>
@@ -145,20 +136,7 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
     shape-rendering: geometricPrecision;
   }
 
-  .arc {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--home-space-8);
-  }
-
-  /* Level with the title, at the panel's right edge. */
-  .arc :global(.arc__guide) {
-    align-self: center;
-    margin-bottom: var(--home-head-gap);
-  }
-
   .arc__panel {
-    grid-column: 1 / -1;
     display: grid;
     /* The picture takes a little more than the table, which ends at the panel's own padding. */
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
@@ -428,20 +406,6 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
 
     .arc__show {
       margin-top: 0;
-    }
-  }
-
-  /* No room beside the title: the button follows the panel. */
-  @media (max-width: 760px) {
-    .arc :global(.arc__guide) {
-      grid-column: 1 / -1;
-      order: 1;
-      justify-self: start;
-      margin-block: var(--home-part-actions-gap) 0;
-    }
-
-    .home-section__head {
-      grid-column: 1 / -1;
     }
   }
 

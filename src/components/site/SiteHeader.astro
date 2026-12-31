@@ -361,8 +361,7 @@ const {
 
 <style is:global>
   /*
-   * Moving between pages: the new page appears at once (no fade), or comes in over
-   * the old one where the two stand on different grounds (GroundChange.astro). The
+   * Moving between pages: the new page appears at once (no fade). The
    * bar morphs from where it was (the glass pill, or scrolled out of view) to
    * where it rests on the new page, so the switch reads as one motion even
    * from halfway down the old page.
@@ -383,38 +382,6 @@ const {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
-  }
-
-  /* The old page stays whole below, so the change never dips to the blank canvas. */
-  :root:active-view-transition-type(ground)::view-transition-new(root) {
-    animation: page-over 320ms ease;
-  }
-
-  @keyframes page-over {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :root[data-ground-from]:not(.dark),
-    :root[data-ground-from]:not(.dark) body {
-      animation: ground-over 320ms ease;
-    }
-  }
-
-  :root[data-ground-from="white"] {
-    --ground-from: #ffffff;
-  }
-
-  :root[data-ground-from="paper"] {
-    --ground-from: #fbfaf8;
-  }
-
-  @keyframes ground-over {
-    from {
-      background-color: var(--ground-from);
-    }
   }
 
   /* Under both pages, should the browser have no picture of the old one. */

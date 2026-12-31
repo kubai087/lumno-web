@@ -4,7 +4,6 @@
  * visitors still get the whole picture; scripts only add motion on top.
  */
 
-import { isPhone } from "../../../scripts/home-phone";
 import { beforeArrival, whenArrived } from "../../../scripts/reveal-arrival";
 import { glidePointer, pressPointer } from "../demo-pointer";
 
@@ -33,60 +32,39 @@ export type Scene = {
 // Scenes that come into view together start a beat apart, in reading order,
 // so their first moves never coincide.
 const STAGGER = 300;
-/** How long a pointer rests on a card before it replays. */
-export const HOVER_INTENT = 140;
+/** How long a scene rests on its finished frame before the next pass. */
+const REST = 2600;
 let nextStart = 0;
 
 /**
- * Plays `scene` once, the first time `root` is mostly on screen, then rests on
- * the finished frame so the copy can be read without motion pulling the eye
- * away (the command bar cards behave the same). Hovering the card replays it;
- * a pass cut short by scrolling away starts over when the card comes back.
- *
- * Phones have no hover (see home-phone), so there a finished card replays
- * when it comes back into view (swiping the carousel back to it, say) or is
- * tapped, and `loopOnPhone` keeps a scene whose last frame says little on its
- * own (Zen's lone search box) going: it rests that many ms on the frame, then
- * replays, for as long as it stays on screen.
+ * Plays `scene` over and over while `root` is mostly on screen, resting on the
+ * finished frame between passes so the copy can be read. A card that leaves
+ * the screen stops, and starts a pass when it comes back.
  *
  * Scenes place their pointer and highlights in pixels, so when the card
- * changes size (the window is resized) the frame on screen is replayed at
- * the new size; a card out of view replays when it comes back instead.
+ * changes size (the window is resized) the pass starts over at the new size.
  */
 export function playOnView(
   root: HTMLElement,
   scene: Scene,
-  {
-    threshold = 0.35,
-    replayOnHover = true,
-    loopOnPhone = 0,
-  }: { threshold?: number; replayOnHover?: boolean; loopOnPhone?: number } = {},
+  { threshold = 0.35 }: { threshold?: number } = {},
 ) {
   // `replay` lets a control (the bookmark layout tabs) start a pass on demand.
   if (prefersReducedMotion()) return { replay() {} };
   let timeline: Timeline | null = null;
-  let finished = false;
   let inView = false;
 
   const run = (delay: number) => {
     timeline?.stop();
     const current = new Timeline();
     timeline = current;
-    finished = false;
     current.at(delay, () => {
       scene.reset();
       // One frame on the reset state, so transitions start from it.
       requestAnimationFrame(() => {
         if (timeline !== current) return;
-        current.at(scene.play(current), () => {
-          // Still counts as playing while it rests, so scrolling away cancels the next pass.
-          if (loopOnPhone && inView && isPhone()) {
-            current.at(loopOnPhone, () => run(0));
-            return;
-          }
-          timeline = null;
-          finished = true;
-        });
+        // The rest is part of the pass, so scrolling away cancels the next one.
+        current.at(scene.play(current) + REST, () => run(0));
       });
     });
   };
@@ -99,7 +77,7 @@ export function playOnView(
       inView = entry.isIntersecting;
       if (entry.isIntersecting) {
         whenArrived(root, () => {
-          if (!inView || timeline || (finished && !isPhone())) return;
+          if (!inView || timeline) return;
           const now = performance.now();
           const delay = Math.max(0, nextStart - now);
           nextStart = now + delay + STAGGER;
@@ -120,33 +98,12 @@ export function playOnView(
     const next = Math.round(entry.contentRect.width);
     const changed = width && next !== width;
     width = next;
-    if (!changed || (!timeline && !finished)) return;
+    if (!changed || !timeline) return;
     window.clearTimeout(settle);
     settle = window.setTimeout(() => {
-      if (inView) {
-        run(0);
-      } else {
-        timeline?.stop();
-        timeline = null;
-        finished = false;
-      }
+      if (inView) run(0);
     }, 200);
   }).observe(root);
-
-  if (replayOnHover) {
-    const card = root.closest("article") || root;
-    // Only for a pointer that rests on the card, not one that crosses it.
-    let intent: number | undefined;
-    card.addEventListener("pointerenter", (event) => {
-      if ((event as PointerEvent).pointerType !== "mouse") return;
-      intent = window.setTimeout(() => finished && run(0), HOVER_INTENT);
-    });
-    card.addEventListener("pointerleave", () => window.clearTimeout(intent));
-    // On phones a tap stands in for hover; the card's own controls keep their clicks.
-    card.addEventListener("click", (event) => {
-      if (finished && isPhone() && !(event.target as Element).closest("a, button")) run(0);
-    });
-  }
 
   return { replay: () => run(0) };
 }

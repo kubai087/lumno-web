@@ -88,7 +88,7 @@ const { title, description } = Astro.props;
     animation-delay: calc(140ms + var(--reveal-delay, 0ms));
   }
 
-  /* The slogan's two lines interlock as they do in the hero on phones; the pair stands centred. */
+  /* The slogan's two lines interlock (--slogan-step, styles/home.css); the pair stands centred. */
   :global([data-script="alphabetic"]) .final-cta h2 {
     width: fit-content;
     margin-inline: auto;
@@ -98,6 +98,15 @@ const { title, description } = Astro.props;
   .final-cta h2 > :global(.home-title-accent) {
     margin-top: -0.53em;
     margin-left: calc((var(--slogan-step) - 0.06) * 1em);
+  }
+
+  /* English: lines this uneven stand centred one over the other. */
+  :global(:root:lang(en)) .final-cta h2 {
+    text-align: center;
+  }
+
+  :global(:root:lang(en)) .final-cta h2 > :global(.home-title-accent) {
+    margin-left: -0.06em;
   }
 
   .final-cta .home-lead {
@@ -117,6 +126,16 @@ const { title, description } = Astro.props;
 
   /* Phones: one clause a line and no comma between them, as the hero sets the same title. */
   @media (max-width: 760px) {
+    /* The slogan again, so near the hero's size rather than a section title's. */
+    .final-cta h2 {
+      font-size: clamp(32px, 10vw, 44px);
+    }
+
+    /* Its first line is nine full-width characters long. */
+    :global(:root:lang(ja)) .final-cta h2 {
+      font-size: clamp(27px, 8.4vw, 44px);
+    }
+
     .final-cta :global(.home-title-clause) {
       display: block;
     }

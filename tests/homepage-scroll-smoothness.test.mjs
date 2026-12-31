@@ -92,7 +92,7 @@ test("the browser moves the parallax with the scroll, off the main thread in Saf
     assert.doesNotMatch(source, /addEventListener\("scroll"/, file);
   }
   assert.match(read("src/pages/index.astro"), /import "\.\.\/scripts\/picture-drift";/);
-  for (const file of ["Painting.astro", "AiIntentDemo.tsx", "sections/FinalCta.astro"]) {
+  for (const file of ["Painting.astro", "sections/FinalCta.astro"]) {
     assert.match(read(`src/components/home/${file}`), /data-picture-drift/, file);
   }
 });
@@ -129,11 +129,21 @@ test("both rows of cards are moved by the same arrows", () => {
 
 test("each tab feature is drawn in an outline of its own", () => {
   const art = read("src/components/home/UtilityArt.astro");
-  for (const scene of ["ua-sw", "ua-window", "ua-bar ua-list", "ua-split"]) {
+  for (const scene of ["ua-sw", "browser-window ua-window", "ua-bar ua-list", "ua-split"]) {
     assert.equal(art.match(new RegExp(`<div class="${scene}">`, "g"))?.length, 1, scene);
   }
   // Five tabs, as the card's text says.
   assert.equal(art.match(/const SWITCHER_TABS = \[([\s\S]*?)\] as const/)[1].match(/icon:/g).length, 5);
+});
+
+test("every drawn browser window is made of the same parts", () => {
+  for (const file of ["UtilityArt.astro", "AiIntentDemo.tsx"]) {
+    const drawing = read(`src/components/home/${file}`);
+    assert.match(drawing, /import "\.\/browser-window\.css";/);
+    for (const part of ["browser-window ", "browser-window__tabs", "browser-window__lights", "browser-window__tab "]) {
+      assert.ok(drawing.includes(part), `${file}: ${part}`);
+    }
+  }
 });
 
 test("the page tools share their lines across four columns", () => {
@@ -211,12 +221,7 @@ test("spacing steps down with the level", () => {
   }
 });
 
-test("cards are white on an off-white page and a row of dots opens each section", () => {
-  const theme = read("src/styles/theme.css");
-  const ground = theme.match(/\n  --bg: (#[0-9a-f]{6});/)[1];
-  assert.notEqual(ground, "#ffffff");
-  assert.match(theme, /--home-paper: #ffffff;/);
-  assert.ok(read("src/components/ThemeInit.astro").includes(`content="${ground}"`));
+test("cards carry no gradient and a row of dots opens each section", () => {
   const styles = read("src/styles/home.css");
   assert.match(styles, /\.home-section:not\(\.final-cta\),\s*\.home-rule,\s*\.hero-parallax__header::after \{\s*background: linear-gradient\(90deg, var\(--home-dots\) 1px/);
   assert.doesNotMatch(styles.match(/\.home-card \{[^}]*\}/)[0], /gradient/);

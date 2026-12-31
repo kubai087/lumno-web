@@ -99,7 +99,7 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
     /rel: "preload",\s*as: "image",\s*type: "image\/webp",\s*fetchPriority: "high",\s*href: document\.documentElement\.classList\.contains\("dark"\)\s*\? "\/assets\/settings-bg-dark-monet-newtab\.webp"\s*: "\/assets\/settings-bg-light-monet-newtab\.webp"/,
   );
   // Paintings further down load when they come near instead of competing with the hero's.
-  assert.match(readSource("src/components/home/AiIntentDemo.tsx"), /className="ai-intent-demo__wallpaper"\s+decoding="async"\s+height=\{1152\}\s+key=\{src\}\s+loading="lazy"/);
+  assert.match(readSource("src/components/home/Painting.astro"), /<img [^>]*loading="lazy"/);
   // A hidden Russian label must not pull the Cyrillic Open Sans cut onto other locales.
   assert.match(readSource("src/styles/locale-fonts.css"), /:root:not\(:lang\(ru\)\) :is\(\.lang-select \[data-lang-value="ru"\], \.site-footer__languages \[data-lang-value="ru"\]\)/);
   // The intro replays only after the homepage has gone unseen for a while; refreshes inside that window skip it.
@@ -149,7 +149,7 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
   assert.match(component, /className="hero-safari-dither--continuous"/);
   assert.match(component, /--hero-intro-source-width/);
   assert.match(component, /--hero-intro-source-height/);
-  assert.match(source, /\.hero-demo-slot \{[\s\S]*?height: max\(300px, calc\(100svh - 546px\)\);/);
+  assert.match(source, /\.hero-demo-slot \{[\s\S]*?height: max\(460px, calc\(100svh - 546px\)\);/);
   assert.match(component, /const HOME_INTRO_DESKTOP_SCALE_MAX = 1\.32/);
   assert.match(component, /const HOME_INTRO_MOBILE_SCALE_MIN = 0\.94/);
   assert.match(component, /const HOME_INTRO_MOBILE_SCALE_MAX = 1\.02/);
@@ -459,7 +459,7 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(component, /actionTagLabel: "切换"/);
   assert.doesNotMatch(component, /setInterval/);
   assert.match(component, /hero-demo-page-switcher/);
-  assert.match(component, /<SettingsTabs[\s\S]*?className="lumno-settings-kit home-switch home-switch--on-art hero-demo-page-switcher"/);
+  assert.match(component, /<SettingsTabs[\s\S]*?className="lumno-settings-kit home-switch home-switch--on-art demo-switcher hero-demo-page-switcher"/);
   assert.match(component, /value=\{copy\.scenes\[sceneIndex\]\.id\}/);
   assert.match(component, /setReplayKey\(\(currentKey\) => currentKey \+ 1\)/);
   assert.match(component, /HERO_INTRO_SEQUENCE = \[/);
@@ -563,23 +563,20 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.doesNotMatch(component, /hero-demo-page-indicator/);
   assert.doesNotMatch(styles, /hero-demo-page-indicator/);
   assert.doesNotMatch(switcherStyles, /backdrop-filter/);
-  assert.match(homepage, /height: max\(300px, calc\(100svh - 546px\)\);/);
+  assert.match(homepage, /height: max\(460px, calc\(100svh - 546px\)\);/);
   assert.match(homepage, /\.hero-demo-slot \{\s*height: calc\(60px \+ 353px \* var\(--home-ui-scale\)\);\s*max-height: none;/);
-  assert.match(
-    styles,
-    /@media \(max-width: 760px\)[\s\S]*?\.lumno-settings-tabs\.hero-demo-page-switcher \{[\s\S]*?top: calc\(100% \+ 16px\);[\s\S]*?width: max-content;[\s\S]*?max-width: calc\(100vw - 32px\);/,
-  );
+  // The hero and the AI intent demo share one switcher: over the picture's foot, and below the picture on phones.
+  const switcher = readSource("src/components/home/demo-switcher.css");
+  for (const file of ["HeroSafariDemo.tsx", "AiIntentDemo.tsx"]) {
+    const demo = readSource(`src/components/home/${file}`);
+    assert.match(demo, /import "\.\/demo-switcher\.css";/);
+    assert.match(demo, /home-switch--on-art demo-switcher [\s\S]*?itemClassName="demo-switcher__tab"[\s\S]*?"--scene-ms"/);
+  }
+  assert.match(switcher, /@media \(max-width: 760px\) \{\s*\.lumno-settings-tabs\.demo-switcher \{\s*top: calc\(100% \+ 16px\);[\s\S]*?width: max-content;\s*max-width: calc\(100vw - 32px\);[\s\S]*?min-width: 76px;/);
+  assert.match(readSource("src/components/home/ai-intent-demo.css"), /\.ai-intent-demo \{\s*margin-bottom: 56px;/);
   // Touch screens get an invisible 44px-tall hit area around the 32px tabs.
-  assert.match(
-    styles,
-    /@media \(pointer: coarse\)[\s\S]*?\.hero-demo-page-button::after \{[\s\S]*?inset: -6px -1px;/,
-  );
-  // Phones share the AI intent demo's compact tab bar; tabs keep a 76px minimum width.
-  assert.match(styles, /\.hero-demo-page-switcher \.hero-demo-page-button \{[\s\S]*?min-height: 32px;/);
-  assert.match(
-    styles,
-    /@media \(max-width: 760px\)[\s\S]*?\.hero-demo-page-switcher \.hero-demo-page-button \{[\s\S]*?min-width: 76px;/,
-  );
+  assert.match(switcher, /@media \(pointer: coarse\)[\s\S]*?\.demo-switcher__tab::after \{[\s\S]*?inset: -6px -1px;/);
+  assert.match(switcher, /\.demo-switcher \.demo-switcher__tab \{[\s\S]*?min-height: 32px;/);
   assert.match(
     styles,
     /\.lumno-overlay-result\[data-active="true"\][\s\S]*?box-shadow: none;/,

@@ -21,19 +21,11 @@ html.dark .ai-intent-demo {
   --demo-muted: rgba(240, 240, 239, 0.66);
   --demo-group: #8ab4f8;
   --demo-group-text: #202124;
-  --demo-page: #1c1c1d;
-  --demo-kicker: #9fb193;
   --demo-selection: rgba(96, 158, 206, 0.44);
   --demo-selection-text: #f4f7f9;
 }
 
-/* The day picture, then the same one at night. */
-html:not(.dark) .ai-intent-demo__wallpaper + .ai-intent-demo__wallpaper,
-html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
-  display: none;
-}
-
-/* ---------- Stage: a frosted browser resting on the wallpaper ---------- */
+/* ---------- Stage: a browser window resting on the wallpaper ---------- */
 
 .ai-intent-demo__stage {
   position: relative;
@@ -48,31 +40,22 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 
 .ai-intent-demo__ground {
   z-index: -1;
-  pointer-events: none;
 }
 
 /* The window covers most of the picture, so it takes a longer way for its drift to show. */
 @media (prefers-reduced-motion: no-preference) {
-  .ai-intent-demo__stage > .ai-intent-demo__ground {
+  .ai-intent-demo__ground [data-picture-drift] {
     --drift: 112px;
   }
 }
 
 @media (max-width: 620px) and (prefers-reduced-motion: no-preference) {
-  .ai-intent-demo__stage > .ai-intent-demo__ground {
+  .ai-intent-demo__ground [data-picture-drift] {
     --drift: 72px;
   }
 }
 
-.ai-intent-demo__wallpaper {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Chrome and page read as one object: a translucent shell holding an inset paper card, as tall as the article. */
+/* As tall as the article. */
 .ai-intent-demo__window {
   position: relative;
   display: flex;
@@ -80,73 +63,22 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
   /* The size of a page being read; a wide picture shows at its sides. */
   max-width: 860px;
   margin-inline: auto;
-  padding: 0 6px 6px;
-  border-radius: 18px;
-  background: rgba(var(--ui-surface-rgb), 0.62);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  backdrop-filter: blur(22px) saturate(140%);
-  box-shadow:
-    inset 0 0 0 1px rgba(var(--ui-gloss), min(0.72, var(--ring-max))),
-    0 0 0 var(--home-outline-width, 1px) var(--home-card-edge, transparent),
-    0 1px 2px rgba(var(--home-edge, 32, 38, 46), 0.06),
-    0 3px 8px -2px rgba(var(--home-edge, 32, 38, 46), 0.12);
 }
 
-.ai-intent-demo__tabs {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  height: 44px;
-  padding: 0 6px;
-  overflow: hidden;
-}
-
-.ai-intent-demo__lights {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 6px;
-  margin-inline-end: 8px;
-}
-
-.ai-intent-demo__lights i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  --lumno-corner-shape: round;
-  background: rgba(var(--ui-tint), 0.16);
-}
-
-.ai-intent-demo__tab {
-  display: inline-flex;
-  flex: 0 1 auto;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 9px;
-  color: rgba(var(--ui-tint), 0.66);
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.ai-intent-demo__tab > span:last-child {
+.ai-intent-demo__window .browser-window__tab > span:last-child {
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .ai-intent-demo__tab--page {
   max-width: 190px;
-  background: rgba(var(--ui-surface-rgb), 0.94);
-  box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07), 0 0 0 0.5px rgba(var(--ui-tint), min(0.05, var(--ring-max)));
-  color: var(--demo-ink);
 }
 
-.ai-intent-demo__tab--page i {
-  color: rgba(var(--ui-tint), 0.5);
-  font-size: 14px;
+.ai-intent-demo__favicon {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 
 /* Chrome tab group: a solid label chip, with the group colour running under its tabs. */
@@ -156,7 +88,7 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
   flex: 0 1 auto;
   align-items: center;
   min-width: 0;
-  height: 30px;
+  height: 32px;
   margin-inline-start: 6px;
   transition: opacity 360ms ease;
 }
@@ -298,22 +230,10 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
   flex: none;
   /* One reading column in the middle, with room under the last line for the selection toolbar. */
   padding: 48px max(32px, (100% - 648px) / 2) 72px;
-  border-radius: 12px;
-  background: var(--demo-page, #fffffd);
-  box-shadow: 0 0 0 1px rgba(var(--ui-tint), min(0.05, var(--ring-max))), 0 1px 3px rgba(var(--ui-shade), 0.05);
-}
-
-.ai-intent-demo__kicker {
-  margin: 0;
-  color: var(--demo-kicker, #6d7f63);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .ai-intent-demo__title {
-  margin: 6px 0 clamp(12px, 1.6vw, 18px);
+  margin: 0 0 clamp(12px, 1.6vw, 18px);
   color: var(--demo-ink);
   font-size: clamp(20px, 2vw, 27px);
   font-weight: 600;
@@ -602,7 +522,8 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 .ai-intent-demo[data-phase="press"] .ai-intent-demo__toolbar {
   opacity: 1;
   transform: translateX(0);
-  transition: opacity 240ms ease 90ms, transform 380ms var(--demo-ease) 40ms;
+  /* The words come in once the bar has opened under them. */
+  transition: opacity 200ms ease 220ms, transform 380ms var(--demo-ease) 160ms;
 }
 
 .ai-intent-demo__toolbar button {
@@ -736,36 +657,9 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 
 /* ---------- Scenario switcher ---------- */
 
-/* A Lumno tab bar (SettingsTabs); only its placement and size live here. */
-.lumno-settings-tabs.ai-intent-demo__scenarios {
-  display: grid;
-  /* Content-sized, so a short label ("Term") is not padded out to the longest one. */
-  grid-auto-columns: max-content;
-  grid-auto-flow: column;
-  position: absolute;
-  bottom: 22px;
-  left: 50%;
-  max-width: calc(100% - 24px);
-  margin: 0;
-  transform: translateX(-50%);
-}
-
-.ai-intent-demo__scenarios .ai-intent-demo__scenario {
-  min-width: 76px;
-  min-height: 32px;
-  padding: 0 16px;
-}
-
-/*
- * Touch screens: grow the hit area out to the bar's padding (40px tall). The bar
- * scrolls sideways for long labels on narrow phones, so it clips anything beyond.
- */
-@media (pointer: coarse) {
-  .ai-intent-demo__scenarios .ai-intent-demo__scenario::after {
-    content: "";
-    position: absolute;
-    inset: -4px -1px;
-  }
+/* The demos' shared tab bar (demo-switcher.css), in the middle of the space under the window. */
+.ai-intent-demo__scenarios {
+  --demo-switcher-bottom: 22px;
 }
 
 @keyframes ai-intent-demo-fade-in {
@@ -812,8 +706,12 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
  * the page's one scale; zoom, unlike a transform, takes its height along.
  */
 @media (max-width: 760px) {
+  .ai-intent-demo {
+    margin-bottom: 56px; /* For the scenario switcher. */
+  }
+
   .ai-intent-demo__stage {
-    padding: 16px 16px 76px;
+    padding: 16px;
   }
 
   .ai-intent-demo__window {
@@ -833,18 +731,6 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
   .ai-intent-demo__body {
     font-size: 17.5px;
     line-height: 1.8;
-  }
-
-  .ai-intent-demo__scenarios .ai-intent-demo__scenario {
-    min-width: 0;
-    padding: 0 12px;
-  }
-}
-
-@media (max-width: 359px) {
-  .ai-intent-demo__scenarios .ai-intent-demo__scenario {
-    padding: 0 6px;
-    font-size: 11.5px;
   }
 }
 

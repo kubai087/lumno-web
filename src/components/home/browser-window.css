@@ -1,0 +1,62 @@
+/*
+ * The browser window of the drawings: Chrome's tab strip on a Mac, with the page
+ * filling the rest edge to edge. Whatever draws a window uses these parts at
+ * Chrome's own sizes and scales the window as a whole.
+ */
+.browser-window {
+  --browser-radius: 16px;
+  position: relative;
+  border-radius: var(--browser-radius);
+  background: var(--ui-surface);
+  box-shadow: var(--home-shadow-window);
+}
+
+.browser-window__tabs {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 42px;
+  padding: 0 8px 0 16px;
+  overflow: hidden;
+  border-radius: var(--browser-radius) var(--browser-radius) 0 0;
+  background: var(--ui-100);
+}
+
+.browser-window__lights {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  margin-right: 12px;
+}
+
+.browser-window__lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  --lumno-corner-shape: round;
+  background: rgba(var(--ui-tint), 0.16);
+}
+
+.browser-window__tab {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--ui-500);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.browser-window__tab[data-active] {
+  background: var(--ui-surface);
+  box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07);
+  color: var(--ui-800);
+}

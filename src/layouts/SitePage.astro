@@ -3,7 +3,6 @@ import LocaleNormalizer from "../components/LocaleNormalizer.astro";
 import ThemeInit from "../components/ThemeInit.astro";
 import SeoHead from "../components/SeoHead.astro";
 import PageFooter from "../components/site/PageFooter.astro";
-import GroundChange from "../components/site/GroundChange.astro";
 import SiteHeader from "../components/site/SiteHeader.astro";
 import "../styles/globals.css";
 import "../styles/kubai-icons.css";
@@ -35,8 +34,6 @@ interface Props {
   navHandoff: string;
   /** Languages that have this page; hreflang lists only these. Defaults to every language. */
   alternateLocales?: readonly SupportedLocale[];
-  /** What the page stands on (theme.css): white for the help center, warm paper unless said. */
-  ground?: "white";
 }
 
 const {
@@ -53,7 +50,6 @@ const {
   analyticsScope,
   navHandoff,
   alternateLocales,
-  ground,
 } = Astro.props;
 const alternateLinks = buildAlternateLinks(
   alternateLocales
@@ -66,11 +62,10 @@ import LanguageHint from "../components/LanguageHint.astro";
 ---
 
 <!doctype html>
-<html lang={locale} data-ground={ground}>
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <ThemeInit />
-    <GroundChange />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <LocaleNormalizer />
     {

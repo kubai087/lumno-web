@@ -20,7 +20,7 @@ import privacySummaryPtBr from "../content/privacy-summary.pt-BR.md?raw";
 import privacySummaryRu from "../content/privacy-summary.ru.md?raw";
 import type { SupportedLocale } from "./locales";
 
-export const PRIVACY_LAST_UPDATED = "2026-12-31";
+export const PRIVACY_LAST_UPDATED = "2027-01-01";
 /** The extension version the policy text was checked against. */
 export const PRIVACY_POLICY_VERSION = "1.5.0";
 

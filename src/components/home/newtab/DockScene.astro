@@ -69,7 +69,7 @@ const { scene, alt } = Astro.props;
 
   /* No script: pin it under ChatGPT, the tile in the resting frame. */
   .dock:not([data-live]) .dock-tip {
-    top: calc(var(--page-top) + 222px);
+    top: calc(var(--page-top) + 244px);
     left: calc(50% + 68px);
     opacity: 1;
     transform: translateX(-50%);
@@ -97,7 +97,7 @@ const { scene, alt } = Astro.props;
     const tip = root.querySelector<HTMLElement>("[data-tip]")!;
     const cursor = root.querySelector<HTMLElement>("[data-cursor]")!;
     let pointerIsReal = false;
-    // Once a real mouse has been over the row, it owns the row: no more script.
+    // A real mouse over the row owns it until the next pass after it has left.
     let handedOver = false;
     let frame = 0;
 
@@ -115,6 +115,15 @@ const { scene, alt } = Astro.props;
         return { ...toScene(rect.left + rect.width / 2, rect.top + rect.height / 2), bottom: toScene(0, rect.bottom).y };
       });
 
+    // The whole row is one hit area (tile edge to tile edge, gaps included),
+    // so sliding across it hands off tile to tile instead of dropping out
+    // between them and snapping every icon back.
+    const isInRow = (pointer: Point, centers: Point[]) =>
+      pointer.y > centers[0].y - 48 &&
+      pointer.y < centers[0].y + 40 &&
+      pointer.x > centers[0].x - 34 &&
+      pointer.x < centers[centers.length - 1].x + 34;
+
     /*
      * lumno-extension/src/newtab/shortcut-dock.js: influence fades over
      * max(144px, four icon widths), the hovered tile grows 28% and rises 6px,
@@ -124,17 +133,7 @@ const { scene, alt } = Astro.props;
       const centers = measure();
       const radius = Math.max(144, 48 * 4);
       let active = -1;
-      // The whole row is one hit area (tile edge to tile edge, gaps included),
-      // so sliding across it hands off tile to tile instead of dropping out
-      // between them and snapping every icon back.
-      const half = 34;
-      const inRow =
-        pointer &&
-        pointer.y > centers[0].y - 48 &&
-        pointer.y < centers[0].y + 40 &&
-        pointer.x > centers[0].x - half &&
-        pointer.x < centers[centers.length - 1].x + half;
-      if (pointer && inRow) {
+      if (pointer && isInRow(pointer, centers)) {
         let best = Infinity;
         centers.forEach((center, index) => {
           const distance = Math.abs(pointer.x - center.x);
@@ -209,13 +208,13 @@ const { scene, alt } = Astro.props;
     root.dataset.live = "";
     magnify(null);
 
-    // Hovering doesn't replay this one: the visitor's own pointer is the demo.
     playOnView(
       root,
       {
         reset() {
           cancelAnimationFrame(frame);
-          if (handedOver) return;
+          if (pointerIsReal) return;
+          handedOver = false;
           const centers = measure();
           place({ x: centers[5].x + ENTRY.x, y: centers[5].y + ENTRY.y });
           magnify(null);
@@ -235,25 +234,29 @@ const { scene, alt } = Astro.props;
           return 3300;
         },
       },
-      { replayOnHover: false },
     );
 
     // A real mouse drives the row directly; the scripted pointer steps aside.
-    root.addEventListener("pointermove", (event) => {
+    // The card's link lies over the scene, so the card is what hears the mouse.
+    const card = root.closest<HTMLElement>("article") ?? root;
+    const letGo = () => {
+      if (!pointerIsReal) return;
+      pointerIsReal = false;
+      // Every tile settles back.
+      magnify(null);
+    };
+    card.addEventListener("pointermove", (event) => {
       if (event.pointerType !== "mouse") return;
+      const point = toScene(event.clientX, event.clientY);
+      if (!isInRow(point, measure())) return letGo();
       pointerIsReal = true;
       if (!handedOver) {
         handedOver = true;
         cancelAnimationFrame(frame);
         cursor.dataset.visible = "false";
       }
-      magnify(toScene(event.clientX, event.clientY));
+      magnify(point);
     });
-    // Leaving lets every tile settle back; nothing replays.
-    root.addEventListener("pointerleave", () => {
-      if (!pointerIsReal) return;
-      pointerIsReal = false;
-      magnify(null);
-    });
+    card.addEventListener("pointerleave", letGo);
   });
 </script>

@@ -49,6 +49,23 @@ const clausesOf = (text: string) => (locale.startsWith("zh") ? text.split(/(?<=ï
   ))}
 </ul>
 
+<script>
+  /*
+   * Without a mouse, the entry being read has the dots along its line: the one at the
+   * middle of the screen, or the last to pass it.
+   */
+  const entries = Array.from(document.querySelectorAll<HTMLElement>(".page-tools__columns > li"));
+  const atMiddle = new Set<Element>();
+  const observer = new IntersectionObserver(
+    (changes) => {
+      changes.forEach(({ target, isIntersecting }) => (isIntersecting ? atMiddle.add(target) : atMiddle.delete(target)));
+      if (atMiddle.size) entries.forEach((entry) => entry.toggleAttribute("data-reading", atMiddle.has(entry)));
+    },
+    { rootMargin: "-55% 0px -44% 0px" },
+  );
+  entries.forEach((entry) => observer.observe(entry));
+</script>
+
 <style>
   .page-tools__columns {
     display: grid;
@@ -74,7 +91,8 @@ const clausesOf = (text: string) => (locale.startsWith("zh") ? text.split(/(?<=ï
   /*
    * Dots turn into the line: they thin out over the same stretch in which the
    * line comes in, so neither has an end. Under a mouse the dots run along the
-   * whole of it.
+   * whole of it. On phones and touch screens the line is plain, and the dots run
+   * along the one of the entry being read ([data-reading]).
    */
   .page-tools__columns > li::before,
   .page-tools__columns > li::after {
@@ -112,9 +130,25 @@ const clausesOf = (text: string) => (locale.startsWith("zh") ? text.split(/(?<=ï
     }
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 701px) {
     .page-tools__columns > li:hover::before {
       width: 100%;
+    }
+  }
+
+  @media (hover: none), (max-width: 700px) {
+    .page-tools__columns > li::before {
+      width: 0;
+      transition-duration: 700ms;
+    }
+
+    .page-tools__columns > li[data-reading]::before {
+      width: 100%;
+    }
+
+    .page-tools__columns > li::after {
+      -webkit-mask-image: none;
+      mask-image: none;
     }
   }
 

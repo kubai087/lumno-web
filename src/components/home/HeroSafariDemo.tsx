@@ -43,6 +43,7 @@ import {
 
 import "./onboarding-source/search-input.css";
 import "./onboarding-source/suggestions-view.css";
+import "./demo-switcher.css";
 import "./hero-safari-demo.css";
 
 const PANEL_ID = "_x_extension_onboarding_overlay_demo_2026_unique_";
@@ -1999,13 +2000,13 @@ export function HeroSafariDemo({
           ) : null}
         </div>
       </div>
-      {/* Outside the clipped visual: on phones it sits below the card (hero-safari-demo.css). */}
+      {/* Outside the clipped visual: on phones it sits below the card (demo-switcher.css). */}
       <SettingsTabs
         ariaLabel={`${siteCopy.scenePickerLabel}: ${ariaLabel}`}
-        className="lumno-settings-kit home-switch home-switch--on-art hero-demo-page-switcher"
+        className="lumno-settings-kit home-switch home-switch--on-art demo-switcher hero-demo-page-switcher"
         data-auto-playing={isAutoPlaying ? "true" : "false"}
         data-turn={replayKey % 2}
-        itemClassName="hero-demo-page-button"
+        itemClassName="demo-switcher__tab"
         style={{ "--scene-ms": `${SCENE_MS[scene.id as SceneId]}ms` } as CSSProperties}
         items={copy.scenes.map((item) => ({ value: item.id, label: siteCopy.scenes[item.id as SceneId] || item.label }))}
         onValueChange={(id) => handleSceneSelect(copy.scenes.findIndex((item) => item.id === id))}

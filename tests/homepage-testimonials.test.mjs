@@ -87,7 +87,7 @@ test("testimonial marquee fills two continuous lanes with hover-intent pause and
   assert.match(source, /<SourceLink[\s\S]*?href=\{storeUrl\}[\s\S]*?analyticsEvent="open_chrome_web_store_reviews"/);
   // The reviews sit straight on the page, on the same card as every other section.
   assert.doesNotMatch(source, /DitherShader|home-media/);
-  assert.match(source, /<article class="chrome-review-card home-card"/);
+  assert.match(source, /<article class="chrome-review-card home-card home-card--framed"/);
   assert.match(source, /chrome-review-marquee__header[\s\S]*?chrome-review-marquee__frame[\s\S]*?chrome-review-marquee__rows/);
   assert.match(source, /\.chrome-review-marquee__frame \{[\s\S]*?width: var\(--home-column\);/);
   assert.match(source, /font-size: var\(--type-body\);\s*font-weight: var\(--type-regular\)/);
@@ -150,11 +150,11 @@ test("homepage places the new-tab showcase and the page tools before the review 
 
   const pageTools = readSource("src/components/home/sections/PageToolsSection.astro");
   assert.match(pageTools, /<h2 id="page-tools-title" class="home-h2"[^>]*><TitlePair title=\{content\.title\} \/><\/h2>/);
-  assert.match(pageTools, /<AiIntentDemo locale=\{locale\} client:visible \/>/);
+  assert.match(pageTools, /<AiIntentDemo locale=\{locale\} client:visible>\s*<Painting /);
   assert.match(pageTools, /\.ai-intent-demo-slot\s*\{[\s\S]*?min-width: 0;/);
   assert.match(source, /reviews=\{showcaseReviews\}/);
   assert.match(source, /padding: 120px 0 clamp\(var\(--home-gutter\), calc\(\(100% - var\(--home-column\)\) \/ 2\), 40px\);/);
-  assert.match(source, /height: max\(300px, calc\(100svh - 546px\)\)/);
+  assert.match(source, /height: max\(460px, calc\(100svh - 546px\)\)/);
   assert.match(source, /@media \(max-width: 760px\)[\s\S]*?\.hero-demo-slot \{[\s\S]*?height: calc\(60px \+ 353px \* var\(--home-ui-scale\)\);[\s\S]*?max-height: none;/);
 });
 

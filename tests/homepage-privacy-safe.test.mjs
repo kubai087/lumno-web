@@ -52,11 +52,12 @@ test("a new filter picture comes in over the last one, which stays whole", () =>
   assert.doesNotMatch(section.match(/\n  \.nt-slide \{[^}]*\}/)[0], /transition/);
 });
 
-test("every section title has its main button, and the first three open their part of the overview", () => {
-  const overview = read("src/pages/index.astro") + read("src/components/home/sections/CommandBarSection.astro") + read("src/components/home/sections/PageToolsSection.astro");
-  for (const part of ["command-bar", "new-tab", "more"]) assert.ok(overview.includes(`"what-is-lumno")}#${part}`), part);
-  assert.match(read("src/components/home/SectionMore.astro"), /variant="primary"[\s\S]*?aria-labelledby/);
-  assert.match(read("src/components/home/ChromeReviewMarquee.astro"), /<SectionMore\s+titleId="reviews-title"/);
+test("section titles have their button, and the first two open their part of the overview", () => {
+  const overview = read("src/pages/index.astro") + read("src/components/home/sections/CommandBarSection.astro");
+  for (const part of ["command-bar", "new-tab"]) assert.ok(overview.includes(`"what-is-lumno")}#${part}`), part);
+  assert.match(read("src/components/home/SectionMore.astro"), /variant = "primary"[\s\S]*?variant=\{variant\}[\s\S]*?aria-labelledby/);
+  assert.match(read("src/components/home/ChromeReviewMarquee.astro"), /<SectionMore\s+titleId="reviews-title"\s+variant="secondary"/);
+  assert.match(read("src/components/home/sections/ArcSection.astro"), /<SectionMore\s+titleId="arc-title"\s+variant="secondary"/);
   const faq = read("src/components/home/sections/FaqSection.astro");
   assert.match(faq, /<CommunityTrigger[\s\S]*?variant="primary"[\s\S]*?<SettingsButton\s+as="a"\s+variant="secondary"/);
 });

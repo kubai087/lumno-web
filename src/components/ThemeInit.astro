@@ -8,14 +8,12 @@
  */
 ---
 
-<meta name="theme-color" content="#fbfaf8" />
+<meta name="theme-color" content="#ffffff" />
 <script is:inline>
   (() => {
     const KEY = "lumno-site-theme";
     const root = document.documentElement;
     const system = window.matchMedia("(prefers-color-scheme: dark)");
-    // The page's own ground (theme.css).
-    const light = root.dataset.ground === "white" ? "#ffffff" : "#fbfaf8";
     let choice = "system";
     const read = () => {
       try {
@@ -29,7 +27,7 @@
     const apply = () => {
       const dark = isDark();
       root.classList.toggle("dark", dark);
-      document.querySelector('meta[name="theme-color"]').content = dark ? "#121213" : light;
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#121213" : "#ffffff";
       document.dispatchEvent(new Event("lumno:theme"));
     };
 

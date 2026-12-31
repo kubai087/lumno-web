@@ -1,0 +1,105 @@
+/*
+ * The tab bar under a demo that picks its scene: the hero's and the AI intent
+ * demo's. It is a Lumno tab bar (SettingsTabs) in the page's capsule
+ * (.home-switch--on-art); its place, size and progress live here. The demo
+ * around it is positioned, and on phones leaves 56px free below itself.
+ */
+.lumno-settings-tabs.demo-switcher {
+  position: absolute;
+  bottom: var(--demo-switcher-bottom, 18px);
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  /* Each tab hugs its label: equal columns would size every tab to the longest
+     one ("Run Commands"), padding the short ones and pushing past phone width. */
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+
+.demo-switcher .demo-switcher__tab {
+  min-height: 32px;
+  padding: 0 15px;
+}
+
+/*
+ * Touch screens: the compact 32px tabs get an invisible 44px-tall hit area. The
+ * switcher doesn't clip (overflow: visible), so it reaches past the bar; the
+ * 1px sides stop at the middle of the 2px gap between tabs.
+ */
+@media (pointer: coarse) {
+  .demo-switcher .demo-switcher__tab::after {
+    content: "";
+    position: absolute;
+    inset: -6px -1px;
+  }
+}
+
+/* Phones: below the picture instead of across its foot. */
+@media (max-width: 760px) {
+  .lumno-settings-tabs.demo-switcher {
+    top: calc(100% + 16px);
+    bottom: auto;
+    /* Absolutely placed from the centre, it would otherwise shrink to half the picture. */
+    width: max-content;
+    max-width: calc(100vw - 32px);
+  }
+
+  .demo-switcher .demo-switcher__tab {
+    min-width: 76px;
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .demo-switcher .demo-switcher__tab {
+    min-width: 0;
+    padding: 0 10px;
+  }
+}
+
+/*
+ * The chosen tab's face fills from the left while its scene plays (--scene-ms),
+ * and is a whole face once the scene is over. Two names for one animation:
+ * changing the name (data-turn) starts it again when a scene follows or is
+ * chosen a second time. In the hero it waits for the opening to end.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :is(:not([data-home-intro]), [data-home-intro="complete"]) > .demo-switcher > .lumno-tabs-indicator {
+    overflow: hidden;
+    background: color-mix(in srgb, var(--lumno-tab-active-bg) 45%, var(--lumno-tab-bg));
+  }
+
+  :is(:not([data-home-intro]), [data-home-intro="complete"]) > .demo-switcher > .lumno-tabs-indicator::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--lumno-tab-active-bg);
+    transform-origin: left;
+    animation: demo-switcher-fill-a var(--scene-ms) linear both;
+  }
+
+  :is(:not([data-home-intro]), [data-home-intro="complete"]) > .demo-switcher[data-turn="1"] > .lumno-tabs-indicator::before {
+    animation-name: demo-switcher-fill-b;
+  }
+
+  /* A demo that is off screen holds still, and so does its progress. */
+  .demo-switcher[data-paused="true"] > .lumno-tabs-indicator::before {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes demo-switcher-fill-a {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes demo-switcher-fill-b {
+  from {
+    transform: scaleX(0);
+  }
+}

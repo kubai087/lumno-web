@@ -24,7 +24,7 @@ const POINTS: HomeTrustId[] = ["account", "source", "permissions", "optional"];
       <h2 id="open-source-title" class="home-h2" data-reveal="text"><i class="ri-lock-line open-source__lock" aria-hidden="true"></i><TitlePair title={content.title} /></h2>
       <ul class="open-source__points" data-reveal="text">
         {POINTS.map((id) => (
-          <li><span class="open-source__check" aria-hidden="true"><i class="ri-check-line"></i></span>{content.points[id]}</li>
+          <li><span class="open-source__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.4 3 3 6-6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{content.points[id]}</li>
         ))}
       </ul>
       <SettingsButton
@@ -86,8 +86,9 @@ const POINTS: HomeTrustId[] = ["account", "source", "permissions", "optional"];
     min-width: 0;
   }
 
+  /* Well clear of the list, whose own rows stand 16px apart. */
   .open-source__claim :global(.open-source__link) {
-    margin-top: var(--home-part-actions-gap);
+    margin-top: var(--home-space-10);
   }
 
   .open-source__points {
@@ -117,8 +118,11 @@ const POINTS: HomeTrustId[] = ["account", "source", "permissions", "optional"];
     height: 28px;
     border-radius: 8px;
     background: var(--home-fill);
-    font-size: 16px;
-    line-height: 1;
+  }
+
+  .open-source__check svg {
+    width: 16px;
+    height: 16px;
   }
 
   :global([data-script="cjk"]) .open-source__points li {
@@ -130,6 +134,10 @@ const POINTS: HomeTrustId[] = ["account", "source", "permissions", "optional"];
     .open-source__body {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--home-head-gap);
+    }
+
+    .open-source__claim :global(.open-source__link) {
+      margin-top: var(--home-space-8);
     }
   }
 </style>

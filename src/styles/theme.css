@@ -64,9 +64,9 @@
   --home-title-ink: linear-gradient(180deg, #231e18 20%, #64584a 100%);
   --home-title-ink-soft: linear-gradient(180deg, #5a5146 20%, #8a7c69 100%);
   --home-paper: #ffffff;
-  --home-fill: #f1f0ec;
-  --home-paper-deep: #eae9e5;
-  --home-edge: 36, 33, 28;
+  --home-fill: #f5f5f4;
+  --home-paper-deep: #ebebe9;
+  --home-edge: 30, 31, 33;
   --home-select-ink: #1f5fbf;
   --surface-blue: #eef6fb;
   --line: #e4e4e2;
@@ -127,22 +127,13 @@
 }
 
 :root {
-  --bg: #fbfaf8;
-  --bg-rgb: 251, 250, 248;
+  --bg: #ffffff;
+  --bg-rgb: 255, 255, 255;
 }
 
 :root.dark {
   --bg: #121213;
   --bg-rgb: 18, 18, 19;
-}
-
-/* The help center and the release notes are read on white, with fills and edges to match. */
-:root[data-ground="white"]:not(.dark) {
-  --bg: #ffffff;
-  --bg-rgb: 255, 255, 255;
-  --home-fill: #f5f5f4;
-  --home-paper-deep: #ebebe9;
-  --home-edge: 30, 31, 33;
 }
 
 /*

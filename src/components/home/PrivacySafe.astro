@@ -75,13 +75,18 @@
   const ARRIVAL_TURN = { steps: 4, length: 1300 };
   const HOVER_TURN = { steps: 2, length: 800 };
   const SWEEP_MS = 1200;
+  /** One spoke on to the next in this time, whenever the safe is on screen. */
+  const DRIFT_STEP_MS = 9000;
+  /** The slow turn alone changes few cells at a time, so it is drawn this far apart. */
+  const DRIFT_FRAME_MS = 50;
 
   const easeInOut = (share: number) => (share < 0.5 ? 4 * share ** 3 : 1 - (2 - 2 * share) ** 3 / 2);
   const shareOf = (time: number, start: number, length: number) => Math.min(1, Math.max(0, (time - start) / length));
 
   /*
-   * Coming on screen, the safe's wheel turns shut and a light passes over it. A mouse
-   * turns the wheel again, and the light follows the pointer until it leaves.
+   * Coming on screen, the safe's wheel spins and a light passes over it; from then on it
+   * turns by itself, very slowly, while it is on screen. A mouse spins it again, and the
+   * light follows the pointer until it leaves.
    */
   document.querySelectorAll<HTMLElement>("[data-privacy-safe]").forEach((safe) => {
     const canvas = safe.querySelector("canvas");
@@ -94,7 +99,12 @@
 
     const light = { x: 0, y: ROWS / 2, strength: 0 };
     const pointer = { x: 0, y: 0, over: false };
-    /** The wheel's turn under way; `start` is -1 while it rests. */
+    /** Where the slow turn has brought the wheel, in steps. */
+    let drift = 0;
+    let drawnAt = 0;
+    let onScreen = false;
+    let arrived = false;
+    /** The spin under way, on top of the slow turn; `start` is -1 without one. */
     const wheel = { start: -1, steps: 0, length: 1 };
     let sweepAt = -1;
     let frame = 0;
@@ -113,7 +123,7 @@
       safe.dataset.moving = "";
     };
 
-    // Whole steps, so the wheel ends as it is drawn at rest.
+    // Whole steps, so the slow turn goes on from where a spin ends.
     const turnAt = (now: number) => {
       if (wheel.start < 0) return 0;
       const share = shareOf(now, wheel.start, wheel.length);
@@ -124,7 +134,8 @@
     const step = (now: number) => {
       const passed = Math.min(64, now - last);
       last = now;
-      const turn = turnAt(now);
+      drift = (drift + passed / DRIFT_STEP_MS) % 1;
+      const turn = turnAt(now) + drift * WHEEL_STEP;
       if (pointer.over) {
         const follow = 1 - Math.exp(-passed / 90);
         light.x += (pointer.x - light.x) * follow;
@@ -140,16 +151,16 @@
         light.strength *= Math.exp(-passed / 160);
         if (light.strength < 0.02) light.strength = 0;
       }
-      if (pointer.over || wheel.start >= 0 || sweepAt >= 0 || light.strength > 0) {
+      const isLively = pointer.over || wheel.start >= 0 || sweepAt >= 0 || light.strength > 0;
+      if (isLively || now - drawnAt >= DRIFT_FRAME_MS) {
         draw(turn);
-        frame = requestAnimationFrame(step);
-      } else {
-        frame = 0;
-        delete safe.dataset.moving;
+        drawnAt = now;
       }
+      // Off screen it stops as it stands.
+      frame = onScreen ? requestAnimationFrame(step) : 0;
     };
     const run = () => {
-      if (frame) return;
+      if (frame || !onScreen || !arrived) return;
       last = performance.now();
       frame = requestAnimationFrame(step);
     };
@@ -158,11 +169,17 @@
       Object.assign(wheel, { start: performance.now(), steps, length });
     };
 
-    const observer = new IntersectionObserver(
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      run();
+    }).observe(safe);
+
+    const arrival = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        observer.disconnect();
+        arrival.disconnect();
         whenArrived(safe, () => {
+          arrived = true;
           turnWheel(ARRIVAL_TURN);
           if (!pointer.over) sweepAt = performance.now() + ARRIVAL_TURN.length * 0.8;
           run();
@@ -170,7 +187,7 @@
       },
       { threshold: 0.5 },
     );
-    observer.observe(safe);
+    arrival.observe(safe);
 
     const aim = (event: PointerEvent) => {
       const box = safe.getBoundingClientRect();

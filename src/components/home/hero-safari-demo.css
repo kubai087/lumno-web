@@ -296,21 +296,9 @@ html.dark .hero-safari-dither {
   will-change: transform, opacity;
 }
 
-/* The scene picker is a Lumno tab bar (SettingsTabs); only its placement and size live here. */
-.lumno-settings-tabs.hero-demo-page-switcher {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(14px, 2.2%, 18px);
-  z-index: 5;
-  display: grid;
-  /* Each tab hugs its label: equal columns would size every tab to the longest
-     one ("Run Commands"), padding the short ones and pushing past phone width. */
-  grid-auto-columns: auto;
-  grid-auto-flow: column;
-  max-width: none;
-  margin: 0;
-  overflow: visible;
-  transform: translateX(-50%);
+/* The scene picker is the demos' shared tab bar (demo-switcher.css); it comes in after the opening. */
+.hero-demo-page-switcher {
+  --demo-switcher-bottom: clamp(14px, 2.2%, 18px);
 }
 
 .hero-safari-demo[data-home-intro="pending"] .hero-demo-page-switcher,
@@ -343,62 +331,6 @@ html.dark .hero-safari-dither {
   to {
     opacity: 1;
     translate: 0 0;
-  }
-}
-
-/*
- * The chosen tab's face fills from the left while its scene plays, and is a whole
- * face once the scene is over. Two names for one animation: changing the name
- * (data-turn) starts it again when a scene follows or is chosen a second time.
- */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-safari-demo[data-home-intro="complete"] .hero-demo-page-switcher > .lumno-tabs-indicator {
-    overflow: hidden;
-    background: color-mix(in srgb, var(--lumno-tab-active-bg) 45%, var(--lumno-tab-bg));
-  }
-
-  .hero-safari-demo[data-home-intro="complete"] .hero-demo-page-switcher > .lumno-tabs-indicator::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--lumno-tab-active-bg);
-    transform-origin: left;
-    animation: hero-demo-tab-fill-a var(--scene-ms) linear both;
-  }
-
-  .hero-safari-demo[data-home-intro="complete"] .hero-demo-page-switcher[data-turn="1"] > .lumno-tabs-indicator::before {
-    animation-name: hero-demo-tab-fill-b;
-  }
-}
-
-@keyframes hero-demo-tab-fill-a {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes hero-demo-tab-fill-b {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-.hero-demo-page-switcher .hero-demo-page-button {
-  min-height: 32px;
-  padding: 0 15px;
-  font-size: 13px;
-}
-
-/*
- * Touch screens: the compact 32px tabs get an invisible 44px-tall hit area. The
- * switcher doesn't clip (overflow: visible), so it reaches past the bar; the
- * 1px sides stop at the middle of the 2px gap between tabs.
- */
-@media (pointer: coarse) {
-  .hero-demo-page-switcher .hero-demo-page-button::after {
-    content: "";
-    position: absolute;
-    inset: -6px -1px;
   }
 }
 
@@ -1339,24 +1271,6 @@ html.dark .hero-safari-dither {
     left: 50%;
     top: 16px;
   }
-
-  /*
-   * Phones: below the card instead of across its foot, the same quiet tab bar
-   * as the AI intent demo's scenario switcher (ai-intent-demo.css). The hero
-   * slot leaves room for it (index.astro).
-   */
-  .lumno-settings-tabs.hero-demo-page-switcher {
-    top: calc(100% + 16px);
-    bottom: auto;
-    /* Absolutely placed from the centre, it would otherwise shrink to half the card. */
-    width: max-content;
-    max-width: calc(100vw - 32px);
-  }
-
-  .hero-demo-page-switcher .hero-demo-page-button {
-    min-width: 76px;
-    padding: 0 14px;
-  }
 }
 
 /* Upright tablets: the panel starts higher, clear of the scene switcher. */
@@ -1407,8 +1321,8 @@ html.dark .hero-safari-dither {
   }
 }
 
-/* The lowest cards: whole rows, one or two fewer, instead of a last row cut in half. */
-@media (min-width: 761px) and (max-height: 720px) {
+/* Lower cards: whole rows, one or two fewer, instead of a last row cut in half. */
+@media (min-width: 761px) and (min-aspect-ratio: 1 / 1) and (max-height: 950px) {
   .lumno-overlay-results .lumno-overlay-result:nth-child(n + 5) {
     display: none !important;
   }
@@ -1487,7 +1401,7 @@ html.dark .hero-safari-dither {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-demo-page-button {
+  .demo-switcher__tab {
     transition: none;
   }
 

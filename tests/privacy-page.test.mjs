@@ -125,7 +125,7 @@ test("privacy policy discloses all material data paths and maintenance-sensitive
   for (const file of POLICY_FILES) {
     const policy = readSource(file);
     assert.ok(policy.includes(`**${version}**`), file);
-    assert.match(policy, /VibeLoft/, file);
+    assert.doesNotMatch(policy, /VibeLoft/i, file);
     assert.match(policy, /Google Analytics/, file);
     assert.match(policy, /WebDAV/, file);
     assert.match(policy, /`chrome\.storage\.sync`/, file);

@@ -4,7 +4,7 @@ La présente politique de confidentialité (la «&nbsp;Politique&nbsp;») expliq
 
 - **Développeur et responsable du traitement&nbsp;:** Lumno est développé et maintenu par un développeur indépendant, Kubai087 (枯白啃设计), responsable des traitements décrits dans la présente Politique.
 - **Contact&nbsp;:** [i@kubai.design](mailto:i@kubai.design). Voir aussi la section&nbsp;15.
-- **Date d’entrée en vigueur&nbsp;:** 31&nbsp;décembre&nbsp;2026.
+- **Date d’entrée en vigueur&nbsp;:** 1<sup>er</sup>&nbsp;janvier&nbsp;2027.
 - **Langue de référence&nbsp;:** la version en chinois simplifié de la présente Politique fait foi. Les autres versions sont des traductions fournies à titre indicatif&nbsp;; en cas de divergence, la version en chinois simplifié prévaut.
 
 Lumno ne propose ni compte ni stockage dans le cloud, et n’exploite aucun serveur qui stocke les données de l’extension. Le développeur n’auto-héberge que la mesure d’audience du site (voir la section&nbsp;6). La connexion à un compte, la synchronisation dans le cloud et les statistiques d’utilisation du produit ont été retirées de l’extension dans la version 0.9.40.
@@ -112,7 +112,7 @@ Lumno ne propose pas de synchronisation dans le cloud. Vos réglages ne passent 
 
 Les pages publiques du site chargent le script de mesure d’audience de trace.0http.com. trace.0http.com est auto-hébergé et exploité par le développeur, n’utilise aucun cookie et ne mesure que les visites sur `lumno.kubai.design`. Il enregistre les URL des pages (paramètres de requête compris) et leurs titres, les heures de visite, les pages de provenance, le navigateur, le système d’exploitation, le type d’appareil, la taille d’écran, la langue du navigateur, ainsi que le pays, la région et la ville déduits de votre adresse IP. L’adresse IP sert uniquement à déduire la localisation et à distinguer les sessions de visite&nbsp;; elle n’est pas conservée sous sa forme d’origine. Il enregistre aussi ce qui se passe sur une page&nbsp;: les liens, boutons et onglets cliqués, les sections vues, la profondeur de défilement, le temps passé, le nombre de résultats d’une recherche dans l’aide (sans les mots recherchés) et la vitesse de chargement. Pour une part aléatoire des visites (environ 15&nbsp;% actuellement), trace.0http.com enregistre aussi des relectures de session et des cartes de chaleur&nbsp;: contenu de la page, mouvements de la souris, clics, défilement et taille de la fenêtre, afin de comprendre comment les visiteurs utilisent le site. Ce qui est saisi dans les champs de formulaire est masqué et n’est pas enregistré.
 
-Les pages publiques du site chargent également le script de mesure d’audience de VibeLoft et peuvent activer Google Analytics (avec anonymisation de l’IP) lors du déploiement. Ces services peuvent traiter les URL des pages (paramètres de requête compris) et leurs titres, les heures de visite, les pages de provenance, les clics, la langue du navigateur, le type d’appareil et de navigateur, la localisation approximative, les adresses IP, ainsi que des cookies ou identifiants pseudonymes similaires.
+Les pages publiques du site peuvent également activer Google Analytics (avec anonymisation de l’IP) lors du déploiement. Une fois activé, ce service peut traiter les URL des pages (paramètres de requête compris) et leurs titres, les heures de visite, les pages de provenance, les clics, la langue du navigateur, le type d’appareil et de navigateur, la localisation approximative, les adresses IP, ainsi que des cookies ou identifiants pseudonymes similaires.
 
 Nous utilisons ces données uniquement pour comprendre la fréquentation, les sources et les performances du site, et ne les associons jamais à des données de l’extension. L’extension elle-même ne charge pas ces scripts. Vous pouvez bloquer la mesure d’audience du site avec les fonctions de gestion des cookies, de blocage de scripts ou de protection contre le pistage de votre navigateur, sans incidence sur les fonctionnalités de l’extension.
 
@@ -131,7 +131,7 @@ Tiers susceptibles de recevoir des données&nbsp;:
 | Service de favicons de Google, Favicon.is | Adresse du site ou domaine | Affichage des icônes des sites. |
 | Hitokoto, Bing, Lorem Picsum, Cleveland Museum of Art | Catégorie, marché, identifiant et taille de l’image | Citations du jour et fonds d’écran en ligne que vous activez. |
 | GitHub | Version de l’extension et journaux d’accès des requêtes vers le site et les versions | Avis de mise à jour et hébergement du site. |
-| [VibeLoft](https://vibeloft.ai/privacy), Google Analytics (si activé) | Informations de visite et informations techniques du site | Analyse de la fréquentation, des sources et des performances du site. |
+| Google Analytics (si activé) | Informations de visite et informations techniques du site | Analyse de la fréquentation, des sources et des performances du site. |
 
 Si Lumno fait l’objet d’une fusion, d’une cession ou d’une reprise par un nouveau mainteneur, nous exigerons du destinataire qu’il reste lié par la présente Politique, ou nous vous redemanderons votre consentement avant toute modification du traitement de vos informations. Nous pouvons divulguer des informations lorsque la loi l’exige ou sur demande légitime d’une autorité compétente&nbsp;; comme nous ne détenons aucune donnée personnelle vous concernant, cela ne concernerait en général que les données de mesure d’audience du site.
 
@@ -182,7 +182,7 @@ Lumno s’adresse au grand public, n’est pas conçu pour les enfants et ne col
 
 ## 12. Traitement international
 
-Les données de l’extension ne sont jamais transférées vers des systèmes contrôlés par Lumno. La mesure d’audience du site est envoyée à trace.0http.com, auto-hébergé par le développeur, dont le serveur peut se trouver hors de votre pays ou région. Les éditeurs de navigateurs, les services de recherche, d’IA, WebDAV et d’images que vous choisissez, ainsi que GitHub, VibeLoft et Google Analytics, peuvent traiter des données hors de votre pays ou région selon leurs propres politiques de confidentialité et mécanismes de transfert.
+Les données de l’extension ne sont jamais transférées vers des systèmes contrôlés par Lumno. La mesure d’audience du site est envoyée à trace.0http.com, auto-hébergé par le développeur, dont le serveur peut se trouver hors de votre pays ou région. Les éditeurs de navigateurs, les services de recherche, d’IA, WebDAV et d’images que vous choisissez, ainsi que GitHub et Google Analytics (si activé), peuvent traiter des données hors de votre pays ou région selon leurs propres politiques de confidentialité et mécanismes de transfert.
 
 ## 13. Règles des boutiques relatives aux données utilisateur
 

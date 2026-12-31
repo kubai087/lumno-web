@@ -8,16 +8,18 @@ interface Props {
   href: string;
   analyticsEvent: string;
   analyticsLabel: string;
+  /** Light where the button is a reference rather than the way on. */
+  variant?: "primary" | "secondary";
 }
 
-const { titleId, label, href, analyticsEvent, analyticsLabel } = Astro.props;
+const { titleId, label, href, analyticsEvent, analyticsLabel, variant = "primary" } = Astro.props;
 const id = `${titleId}-more`;
 ---
 
 {/* The way to more, at the right of a section's title (.home-section__head, styles/home.css). */}
 <SettingsButton
   as="a"
-  variant="primary"
+  variant={variant}
   className="hero-actions-button home-new-tab home-head-more"
   id={id}
   href={href}

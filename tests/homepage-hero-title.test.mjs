@@ -53,8 +53,8 @@ test("hero description is two short lines that break at punctuation in Chinese",
 });
 
 test("English hero uses the editorial serif slogan", () => {
-  assert.match(contentSource, /heroTitle: "The whole browser, at your command\.",/);
-  assert.match(contentSource, /heroTitleSerif: \{ lead: "The whole browser,", accent: "at your command\." \}/);
+  assert.match(contentSource, /heroTitle: "Your browser, at your command\.",/);
+  assert.match(contentSource, /heroTitleSerif: \{ lead: "Your browser,", accent: "at your command\." \}/);
   assert.match(source, /import "@fontsource\/eb-garamond\/500\.css";/);
   assert.match(source, /import "@fontsource\/cormorant-garamond\/600-italic\.css";/);
   assert.match(source, /\.hero-title-serif-accent\s*\{[\s\S]*?font-style:\s*italic;/);

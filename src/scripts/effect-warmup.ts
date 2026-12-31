@@ -129,7 +129,6 @@ const SAMPLES: Array<() => HTMLElement | null> = [
   () => copyStyle(".bento-cell.home-card"),
   () => copyStyle(".bento-cell .ov"),
   () => copyStyle(".ai-intent-demo__window", { fullSize: true }),
-  () => copyStyle(".ai-intent-demo__page", { fullSize: true }),
   () => copyStyle(".ai-intent-demo__material"),
   clippedGlass,
   () => movingOutline(".ai-intent-demo__caret"),

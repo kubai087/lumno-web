@@ -241,8 +241,7 @@ function parseAnswer(answer: string): AnswerPart[] {
   /* data-expanded is set by the script below; [open] covers the page without JS. */
   .faq__list:not([data-enhanced]) .faq__item[open],
   .faq__item[data-expanded="true"] {
-    background: var(--home-paper);
-    box-shadow: inset 0 0 0 var(--home-outline-width) var(--home-card-edge);
+    background: var(--home-fill);
   }
 
   .faq__list:not([data-enhanced]) .faq__item[open]::before,

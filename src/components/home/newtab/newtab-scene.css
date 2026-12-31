@@ -56,7 +56,7 @@
   --page-w: 820px;
   --page-col: 640px;
   --page-side: calc((var(--page-w) - var(--page-col)) / 2);
-  --page-top: 36px;
+  --page-top: 24px;
   --nts-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nts-ease-menu: cubic-bezier(0.22, 1, 0.36, 1);
   --nts-ease-emphasized: cubic-bezier(0.2, 0.9, 0.2, 1);
@@ -92,6 +92,7 @@
  * Every card shows the same new tab: the clock over the search box, and a row
  * under it for what the page holds next. The three lines sit at one height
  * across the cards, so the row of cards reads as one page in six states.
+ * The clock's line is 70px tall and keeps the extension's 28px over the box.
  */
 
 .nts-line {
@@ -103,14 +104,14 @@
 }
 
 .nts-line--clock {
-  top: calc(var(--page-top) + 6px);
-  height: 54px;
+  top: var(--page-top);
+  height: 70px;
   align-items: center;
   transition: opacity 320ms ease;
 }
 
 .nts-line--search {
-  top: calc(var(--page-top) + 76px);
+  top: calc(var(--page-top) + 98px);
   z-index: 1;
 }
 
@@ -119,12 +120,12 @@
 }
 
 .nts-line--row {
-  top: calc(var(--page-top) + 152px);
+  top: calc(var(--page-top) + 174px);
 }
 
 /* A section further down the page, where the row above it leaves off (--below). */
 .nts-line--section {
-  top: calc(var(--page-top) + 152px + var(--below, 0px));
+  top: calc(var(--page-top) + 174px + var(--below, 0px));
   display: block;
 }
 

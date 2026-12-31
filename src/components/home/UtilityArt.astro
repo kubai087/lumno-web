@@ -8,6 +8,7 @@ import SceneSearch from "./newtab/SceneSearch.astro";
 import SceneShortcuts from "./newtab/SceneShortcuts.astro";
 import SceneWordmark from "./newtab/SceneWordmark.astro";
 import "./newtab/newtab-scene.css";
+import "./browser-window.css";
 import "./site-pages.css";
 import PageThumb from "./PageThumb.astro";
 
@@ -89,15 +90,15 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     )}
 
     {id === "pinned" && (
-      <div class="ua-window">
-        <div class="ua-tabs">
-          <span class="ua-lights"><i /><i /><i /></span>
+      <div class="browser-window ua-window">
+        <div class="browser-window__tabs">
+          <span class="browser-window__lights"><i /><i /><i /></span>
           <span class="ua-pins">
             {PINNED.map((icon, i) => (
               <span class="ua-pins__tab" style={`--i: ${i}`}><SceneFavicon icon={icon} /></span>
             ))}
           </span>
-          <span class="ua-tab ua-tab--active ua-pins__new"><i class="ua-pins__mark" />Lumno</span>
+          <span class="browser-window__tab ua-pins__new" data-active><i class="ua-pins__mark" />Lumno</span>
         </div>
         {/* A plain new tab page: the bookmark bar docked to its top, the wordmark, the search box and the shortcuts. */}
         <div class="ua-page">
@@ -198,50 +199,6 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1;
     -webkit-font-smoothing: antialiased;
-  }
-
-  /* Chrome's tab strip on a Mac. */
-  .ua-tabs {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    box-sizing: border-box;
-    height: 42px;
-    padding: 0 8px 0 16px;
-    background: rgba(var(--ui-surface-rgb), 0.56);
-  }
-
-  .ua-lights {
-    display: flex;
-    gap: 8px;
-    margin-right: 12px;
-  }
-
-  .ua-lights i {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    --lumno-corner-shape: round;
-    background: rgba(var(--ui-tint), 0.16);
-  }
-
-  .ua-tab {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-sizing: border-box;
-    height: 32px;
-    padding: 0 12px;
-    border-radius: 10px;
-    color: var(--ui-500);
-    font-size: 12px;
-    white-space: nowrap;
-  }
-
-  .ua-tab--active {
-    background: var(--ui-surface);
-    box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.07);
-    color: var(--ui-800);
   }
 
   .util-art :global(.nts-fav) {
@@ -371,9 +328,7 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     width: calc((100% + var(--home-card-pad) / var(--art-scale)) / var(--zoom));
     height: calc(100% / var(--zoom));
     overflow: hidden;
-    border-radius: 16px 0 0;
-    background: var(--ui-surface);
-    box-shadow: var(--ua-float);
+    border-radius: var(--browser-radius) 0 0;
     transform: scale(var(--zoom));
     transform-origin: 0 0;
   }
@@ -381,10 +336,6 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
   /* On the dark card a surface's fill is edge enough. */
   :global(html.dark) :is(.ua-window, .ua-list) {
     box-shadow: none;
-  }
-
-  .ua-window > .ua-tabs {
-    background: var(--ui-100);
   }
 
   /* The page: its wordmark and search box in the middle of the window. */

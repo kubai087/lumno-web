@@ -926,8 +926,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     installChromeRecommendation: "Recommended",
     installChromeRecommendationNote: "Faster updates",
 
-    heroTitle: "The whole browser, at your command.",
-    heroTitleSerif: { lead: "The whole browser,", accent: "at your command." },
+    heroTitle: "Your browser, at your command.",
+    heroTitleSerif: { lead: "Your browser,", accent: "at your command." },
     heroOpenSource: {
       label: "Open source under GPL 3.0",
       aria: "View Lumno's source code on GitHub",
@@ -935,7 +935,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     heroDescription:
       "Lumno is an open-source command bar and a new tab that saves you time.\nPress one shortcut to search your tabs, bookmarks, and history.",
-    heroInstallLabel: "Install Lumno — it’s free",
+    heroInstallLabel: "Install Lumno for free",
     heroInstallAria: {
       chrome: "Install Lumno for free from the Chrome Web Store",
       edge: "Install Lumno for free from Microsoft Edge Add-ons",
@@ -1418,7 +1418,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["「", "」"],
     },
     openSource: {
-      title: "プライバシーと安全を大切に、利用データの収集なし",
+      title: "プライバシー重視、利用データの収集なし",
       points: {
         account: "アカウント登録は不要",
         source: "GPL-3.0 のオープンソース",
@@ -1725,7 +1725,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["“", "”"],
     },
     openSource: {
-      title: "개인정보와 보안을 최우선으로, 사용 데이터는 수집하지 않음",
+      title: "개인정보 보호 최우선, 사용 데이터 수집 없음",
       points: {
         account: "계정 가입 불필요",
         source: "GPL-3.0 오픈 소스",
@@ -2174,11 +2174,11 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     heroDescription:
       "Lumno est une barre de commandes open source et un nouvel onglet efficace.\nUn raccourci suffit pour chercher dans vos onglets, favoris et historique.",
-    heroInstallLabel: "Installer Lumno, c’est gratuit",
+    heroInstallLabel: "Installer Lumno gratuitement",
     heroInstallAria: {
-      chrome: "Installer gratuitement Lumno depuis le Chrome Web Store",
-      edge: "Installer gratuitement Lumno depuis les modules complémentaires Microsoft Edge",
-      firefox: "Installer gratuitement Lumno depuis les modules complémentaires Firefox",
+      chrome: "Installer Lumno gratuitement depuis le Chrome Web Store",
+      edge: "Installer Lumno gratuitement depuis les modules complémentaires Microsoft Edge",
+      firefox: "Installer Lumno gratuitement depuis les modules complémentaires Firefox",
     },
     firefoxCopy: {
       browsersLabel: "Fonctionne dans Chrome, Edge, Firefox et la plupart des navigateurs Chromium",
@@ -2488,7 +2488,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     heroDescription:
       "Lumno es una barra de comandos open source y una nueva pestaña ágil.\nCon un atajo buscas en tus pestañas, marcadores e historial.",
-    heroInstallLabel: "Instalar Lumno, es gratis",
+    heroInstallLabel: "Instalar Lumno gratis",
     heroInstallAria: {
       chrome: "Instalar Lumno gratis desde Chrome Web Store",
       edge: "Instalar Lumno gratis desde Complementos de Microsoft Edge",
@@ -2802,7 +2802,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     heroDescription:
       "O Lumno é uma barra de comandos e uma nova aba ágil de código aberto.\nCom um atalho, você pesquisa abas, favoritos e histórico.",
-    heroInstallLabel: "Instalar o Lumno, é grátis",
+    heroInstallLabel: "Instalar o Lumno grátis",
     heroInstallAria: {
       chrome: "Instalar o Lumno grátis pela Chrome Web Store",
       edge: "Instalar o Lumno grátis pelos Complementos do Microsoft Edge",
@@ -3113,11 +3113,11 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     heroDescription:
       "Lumno — командная панель и удобная новая вкладка с открытым кодом.\nОдно сочетание клавиш ищет по вкладкам, закладкам и истории.",
-    heroInstallLabel: "Установить Lumno — бесплатно",
+    heroInstallLabel: "Установить Lumno бесплатно",
     heroInstallAria: {
-      chrome: "Бесплатно установить Lumno из интернет-магазина Chrome",
-      edge: "Бесплатно установить Lumno из надстроек Microsoft Edge",
-      firefox: "Бесплатно установить Lumno из дополнений Firefox",
+      chrome: "Установить Lumno бесплатно из интернет-магазина Chrome",
+      edge: "Установить Lumno бесплатно из надстроек Microsoft Edge",
+      firefox: "Установить Lumno бесплатно из дополнений Firefox",
     },
     firefoxCopy: {
       browsersLabel: "Работает в Chrome, Edge, Firefox и большинстве браузеров на Chromium",

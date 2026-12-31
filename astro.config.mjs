@@ -45,5 +45,9 @@ export default defineConfig({
   integrations: [react(), islandModulePreload(), minifyInlineScripts(), quietRedirects()],
   vite: {
     plugins: [tailwindcss()],
+    // Loaded on the first hover (CommandBarSection.astro): unprepared, the dev server drops that first request.
+    optimizeDeps: {
+      include: ["kubai-icons/runtime", ...["layers", "globe", "search-ai"].map((icon) => `kubai-icons/line/icons/${icon}`)],
+    },
   },
 });

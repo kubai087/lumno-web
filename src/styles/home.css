@@ -174,8 +174,9 @@
 :root,
 [data-theme] {
   /*
-   * Surface system: a card (.home-card) is white on the off-white page, with a
-   * faint edge and no shade or gradient, and colour comes from
+   * Surface system: a card (.home-card) is told from the white page by a pale
+   * grey fill, or by a faint edge where it holds only words and marks
+   * (.home-card--framed), never by shade or gradient, and colour comes from
    * the paintings and from what the cards show. Only the extension's panels and
    * windows float, and only the page's controls (--home-shadow-control) have an
    * edge. Neighbouring sections don't repeat each other's cards:
@@ -546,7 +547,8 @@ html[data-platform="other"] [data-key-mac] {
  * letters of its two lines interlock: the italic line stands one step (in its
  * own em) in from the roman one, where its ascenders and accents meet a gap
  * between the descenders above, so that both lines can stand 1.02em apart in
- * every language. A new slogan needs a new step.
+ * every language. A new slogan needs a new step. Where one line is much longer
+ * than the other (English) the two are centred instead.
  */
 :root {
   --slogan-step: 0.14;
@@ -555,7 +557,6 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 :root:lang(en) {
-  --slogan-step: 0.3;
   --accent-word-spacing: -0.07em;
 }
 
@@ -753,11 +754,18 @@ a:focus-visible > .guide-mark > .guide-mark__icon {
   }
 }
 
-/* The site's one card: plain white with a faint edge. Padding and layout belong to each component. */
+/*
+ * The site's one card: a pale grey fill, or white with a faint edge (--framed).
+ * Padding and layout belong to each component.
+ */
 .home-card {
   position: relative;
   isolation: isolate;
   border-radius: var(--home-radius-xl);
+  background: var(--home-fill);
+}
+
+.home-card--framed {
   background: var(--home-paper);
 }
 
@@ -770,6 +778,11 @@ a:focus-visible > .guide-mark > .guide-mark__icon {
   border-radius: inherit;
   box-shadow: inset 0 0 0 var(--home-outline-width) var(--home-card-edge);
   pointer-events: none;
+}
+
+/* The fill is enough by day; on dark paper every card keeps its edge. */
+html:not(.dark) .home-card:not(.home-card--framed)::after {
+  content: none;
 }
 
 /*

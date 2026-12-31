@@ -1,7 +1,6 @@
 ---
 import bannerPlaceholder from "../../assets/release-banner-placeholder.jpg?inline";
 import ThemeInit from "../../components/ThemeInit.astro";
-import GroundChange from "../../components/site/GroundChange.astro";
 import SeoHead from "../../components/SeoHead.astro";
 import PageFooter from "../../components/site/PageFooter.astro";
 import SiteHeader from "../../components/site/SiteHeader.astro";
@@ -399,11 +398,10 @@ const STORE_CHIPS = [
 ] as const;
 ---
 
-<html lang={uiLocale} data-ground="white">
+<html lang={uiLocale}>
   <head>
     <meta charset="UTF-8" />
     <ThemeInit />
-    <GroundChange />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <LocaleNormalizer />
     {

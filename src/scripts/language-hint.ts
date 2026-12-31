@@ -32,18 +32,18 @@ const CHOICE_KEY = "_x_extension_language_2024_unique_";
 const DELAY = 1500;
 const LEAVE_MS = 220;
 
-/** In each language: the offer, the switch, turning it down, closing. */
+/** In each language: the offer, with the language's name between asterisks, the switch, turning it down, closing. */
 const TEXT: Record<SupportedLocale, [string, string, string, string]> = {
-  "zh-CN": ["本页面有简体中文版本", "切换到简体中文", "暂不切换", "关闭"],
-  "zh-TW": ["本頁面有繁體中文版本", "切換到繁體中文", "暫不切換", "關閉"],
-  en: ["This page is available in English.", "Switch to English", "Not now", "Close"],
-  ja: ["このページは日本語でもご覧いただけます。", "日本語に切り替える", "今はしない", "閉じる"],
-  ko: ["이 페이지는 한국어로도 볼 수 있습니다.", "한국어로 전환", "나중에", "닫기"],
-  de: ["Diese Seite gibt es auch auf Deutsch.", "Auf Deutsch wechseln", "Jetzt nicht", "Schließen"],
-  fr: ["Cette page est disponible en français.", "Passer en français", "Pas maintenant", "Fermer"],
-  es: ["Esta página está disponible en español.", "Cambiar a español", "Ahora no", "Cerrar"],
-  "pt-BR": ["Esta página está disponível em português.", "Mudar para português", "Agora não", "Fechar"],
-  ru: ["Эта страница доступна на русском языке.", "Перейти на русский", "Не сейчас", "Закрыть"],
+  "zh-CN": ["本页面有*简体中文*版本", "切换到简体中文", "暂不切换", "关闭"],
+  "zh-TW": ["本頁面有*繁體中文*版本", "切換到繁體中文", "暫不切換", "關閉"],
+  en: ["This page is available in *English*.", "Switch to English", "Not now", "Close"],
+  ja: ["このページは*日本語*でもご覧いただけます。", "日本語に切り替える", "今はしない", "閉じる"],
+  ko: ["이 페이지는 *한국어*로도 볼 수 있습니다.", "한국어로 전환", "나중에", "닫기"],
+  de: ["Diese Seite gibt es auch auf *Deutsch*.", "Auf Deutsch wechseln", "Jetzt nicht", "Schließen"],
+  fr: ["Cette page est disponible en *français*.", "Passer en français", "Pas maintenant", "Fermer"],
+  es: ["Esta página está disponible en *español*.", "Cambiar a español", "Ahora no", "Cerrar"],
+  "pt-BR": ["Esta página está disponível em *português*.", "Mudar para português", "Agora não", "Fechar"],
+  ru: ["Эта страница доступна на *русском* языке.", "Перейти на русский", "Не сейчас", "Закрыть"],
 };
 
 const storage = (() => {
@@ -108,8 +108,11 @@ function show(target: SupportedLocale, path: string) {
   writeState(state);
 
   card.lang = target;
-  card.setAttribute("aria-label", offer);
-  card.querySelector(".lang-hint__text")!.textContent = offer;
+  const [before, name, after] = offer.split("*");
+  const strong = document.createElement("strong");
+  strong.textContent = name;
+  card.setAttribute("aria-label", before + name + after);
+  card.querySelector(".lang-hint__text")!.replaceChildren(before, strong, after);
   const link = card.querySelector<HTMLAnchorElement>("[data-lang-hint-go]")!;
   link.textContent = go;
   link.href = `${path}${window.location.search}${window.location.hash}`;

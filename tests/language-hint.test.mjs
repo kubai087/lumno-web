@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 
 import {
   markHintDeclined,
@@ -38,6 +39,13 @@ test("the first browser language the page has is offered", () => {
 test("nothing is offered when no browser language is a site language", () => {
   assert.equal(pickHintLocale("en", ["nl", "sv"], ALL), null);
   assert.equal(pickHintLocale("zh-CN", ["ko"], ["zh-CN", "en"]), null);
+});
+
+test("the card falls back on the footer's language links, by the names they carry", () => {
+  const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+  assert.match(read("src/scripts/language-hint.ts"), /"\.site-footer__languages a\[data-lang-value\]"/);
+  assert.match(read("src/components/site/FooterLanguageMenu.tsx"), /site-footer__languages/);
+  assert.match(read("src/components/extension-settings/SettingsKit.tsx"), /data-lang-value/);
 });
 
 test("shown and left alone, the card waits a day", () => {

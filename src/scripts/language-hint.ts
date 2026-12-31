@@ -73,12 +73,18 @@ function writeState(state: LanguageHintState) {
   }
 }
 
-/** This page's other languages, from its hreflang links, with the path of each. */
-function alternates(): Map<SupportedLocale, string> {
+/** The languages the page is fully written in. */
+const TRANSLATIONS = 'link[rel="alternate"][hreflang]';
+/** Every language it opens in: the release notes keep English notes under some of them. */
+const FOOTER_LANGUAGES = ".site-footer__languages a[data-lang-value]";
+
+/** The languages these links lead to, with the path of each. */
+function pathsOf(selector: string): Map<SupportedLocale, string> {
   const paths = new Map<SupportedLocale, string>();
-  document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((link) => {
-    if (link.hreflang === "x-default") return;
-    const locale = toSiteLocale(link.hreflang);
+  document.querySelectorAll<HTMLLinkElement | HTMLAnchorElement>(selector).forEach((link) => {
+    const tag = link.dataset.langValue || link.hreflang;
+    if (tag === "x-default") return;
+    const locale = toSiteLocale(tag);
     if (!locale || paths.has(locale)) return;
     try {
       paths.set(locale, new URL(link.href, window.location.href).pathname);
@@ -155,12 +161,13 @@ function start() {
   if (document.documentElement.hasAttribute("data-crawler") || hasSavedChoice()) return;
   const page = toSiteLocale(document.documentElement.lang);
   if (!page) return;
-  const paths = alternates();
   const browserTags = navigator.languages?.length ? navigator.languages : [navigator.language];
-  const target = pickHintLocale(page, browserTags, [...paths.keys()]);
-  const path = target && paths.get(target);
-  if (!target || !path || !mayShowHint(readState(), target, Date.now())) return;
-  show(target, path);
+  for (const paths of [pathsOf(TRANSLATIONS), pathsOf(FOOTER_LANGUAGES)]) {
+    const target = pickHintLocale(page, browserTags, [...paths.keys()]);
+    if (!target) continue;
+    if (mayShowHint(readState(), target, Date.now())) show(target, paths.get(target)!);
+    return;
+  }
 }
 
 /** The homepage hides everything else while its intro plays; wait for it to finish. */

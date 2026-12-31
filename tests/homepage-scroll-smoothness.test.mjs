@@ -94,10 +94,10 @@ test("the card deck follows the scroll and leaves the row to low windows and red
   assert.match(deck, /max-width: 700px\) and \(min-height: 620px\) and \(prefers-reduced-motion: no-preference/);
   // The scroll is the visitor's: never held or redirected. Only at rest between two cards is the nearer one brought in.
   assert.doesNotMatch(deck, /preventDefault|"wheel"|"touchmove"|setInterval/);
-  assert.match(deck, /if \(touching \|\| !near/);
+  assert.match(deck, /if \(touching \|\| mouse\.matches/);
   // A page that can snap brakes every swipe on an iPhone: on touch screens the stops are on only around the deck.
   assert.match(deck, /setStops\(fits\.matches && mouse\.matches\)/);
-  assert.match(deck, /if \(way && !mouse\.matches\) setStops\(deals\(way\)\)/);
+  assert.match(deck, /if \(touching \|\| !on\) setStops\(on\)/);
   // The browser moves the cards where it can, by transform alone (all that iPhones update at 120Hz); draw() is for the rest.
   assert.match(deck, /new Timeline\(\{ subject: deck/);
   assert.match(deck, /if \(!moves\.length\) write\(card, "transform"/);

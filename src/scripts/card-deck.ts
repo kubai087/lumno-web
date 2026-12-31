@@ -200,42 +200,67 @@ document.querySelectorAll<HTMLElement>("[data-card-deck]").forEach((deck) => {
     requestDraw();
   }, { rootMargin: "200px 0px" }).observe(deck);
 
-  /** Whether going on this way (1 down the page, -1 up) deals a card, or brings the deck in from close by. */
-  const deals = (way: number) => {
-    if (!near || !fits.matches) return false;
-    const progress = progressNow();
-    return way > 0 ? progress > -1 && progress < last - 0.01 : progress > 0.01 && progress < last + 1;
-  };
-
+  /*
+   * Touch screens. What a swipe does is mostly fixed as it starts, so the stops
+   * are on while the page rests on a card with another to come, and come on
+   * under the finger at the deck's ends. They never come on in mid-glide: iOS
+   * then jumps to a stop as the glide ends.
+   */
   let touching = false;
   let scrolled = window.scrollY;
+  /** Where the visitor's last swipe led: 1 down the page, -1 up. */
+  let way = 1;
+  let settling = false;
   let rest: number | undefined;
-  /*
-   * A swipe from further up glides in at the page's own pace and may end between
-   * two cards: once it has come to rest, the nearer one is brought in whole.
-   */
-  const settle = () => {
-    if (touching || !near || !fits.matches || mouse.matches) return;
+
+  /** Whether the finger, going on this way (1 down the page, -1 up), deals a card or brings the deck in from close by. */
+  const deals = () => {
+    if (!near || !fits.matches) return false;
     const progress = progressNow();
-    if (progress <= 0 || progress >= last) return;
-    const off = progress - Math.round(progress - GONE / 2 + 0.5);
-    if (Math.abs(off) * step > 2) window.scrollBy({ top: -off * step, behavior: "smooth" });
+    // Let go of, the last deal is settled, and the next swipe is the one that leaves the deck: it must not be braked.
+    const margin = touching ? 0.01 : 0.5;
+    return way > 0 ? progress > -1 && progress < last - margin : progress > margin && progress < last + 1;
   };
+
+  /** At rest: a glide from further away may have ended between two cards, and the nearer one is brought in whole. */
+  const settle = () => {
+    if (touching || mouse.matches || !fits.matches) return;
+    const progress = near ? progressNow() : -1;
+    const within = progress > 0 && progress < last;
+    const off = within ? progress - Math.round(progress - GONE / 2 + 0.5) : 0;
+    settling = Math.abs(off) * step > 2;
+    if (settling) {
+      window.scrollBy({ top: -off * step, behavior: "smooth" });
+      return;
+    }
+    // Below the deck they stay off whichever way it goes: the page there is an ordinary page.
+    setStops(near && (way > 0 ? progress > -1 && progress < last - 0.5 : progress > 0.5 && progress < last + 0.01));
+  };
+  // A slow glide can pause between two scroll events, so only the browser knows for sure when it is over.
+  const tellsEnd = "onscrollend" in window;
+  if (tellsEnd) window.addEventListener("scrollend", settle);
   const settleSoon = () => {
+    if (tellsEnd) return;
     window.clearTimeout(rest);
-    if (near) rest = window.setTimeout(settle, 140);
+    if (near) rest = window.setTimeout(settle, 260);
   };
-  window.addEventListener("touchstart", () => (touching = true), { passive: true });
+  window.addEventListener("touchstart", () => {
+    touching = true;
+    settling = false;
+  }, { passive: true });
   ["touchend", "touchcancel"].forEach((type) => window.addEventListener(type, (event) => {
     touching = (event as TouchEvent).touches.length > 0;
     settleSoon();
   }, { passive: true }));
   window.addEventListener("scroll", () => {
-    const way = window.scrollY - scrolled;
+    const moved = window.scrollY - scrolled;
     scrolled = window.scrollY;
-    // An iPhone fixes how a swipe will brake before the finger moves, so the stops are set by where the last one led.
-    if (way && !mouse.matches) setStops(deals(way));
+    if (!moved || mouse.matches) return;
     settleSoon();
+    if (settling) return;
+    way = Math.sign(moved);
+    const on = deals();
+    if (touching || !on) setStops(on);
   }, { passive: true });
 
   // The keyboard reaches a card that lies under another: scroll to its turn.

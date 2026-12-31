@@ -226,7 +226,7 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
     badge.textContent = holder.dataset.badgeOff || "";
     // Replaying from the resting Zen frame (hover, first view) animates the page
     // back in, so the pass waits for it before focusing the box.
-    const RETURN = 700;
+    const RETURN = 620;
     let lead = 0;
 
     playOnView(root, {
@@ -248,11 +248,11 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
         delete root.dataset.instant;
       },
       play(timeline) {
-        timeline.at(lead + 500, () => (search.dataset.focus = "true"));
-        const typed = typeText(timeline, text, "/zen", lead + 700, 140);
+        timeline.at(lead + 120, () => (search.dataset.focus = "true"));
+        const typed = typeText(timeline, text, "/zen", lead + 220, 90);
         // "/z" already matches only /zen (mode-commands.js): the badge names the
         // current state and the one suggestion row offers to switch.
-        timeline.at(lead + 700 + 2 * 140 + 60, () => {
+        timeline.at(lead + 220 + 2 * 90 + 40, () => {
           badge.hidden = false;
           holder.dataset.open = "";
         });

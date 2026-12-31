@@ -73,7 +73,7 @@
 }
 
 .osa-data li {
-  --delay: calc(0.25s + var(--i) * 0.22s);
+  --delay: calc(0.08s + var(--i) * 0.13s);
   display: flex;
   align-items: center;
   gap: 9px;
@@ -215,7 +215,7 @@
 }
 
 .osa-sync[data-state="run"] li {
-  animation: osa-sync-in 0.4s ease calc(0.2s + var(--i) * 0.18s) both;
+  animation: osa-sync-in 0.4s ease calc(0.06s + var(--i) * 0.12s) both;
 }
 
 @keyframes osa-sync-in {

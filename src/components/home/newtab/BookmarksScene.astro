@@ -349,17 +349,17 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
       },
       play({ root, view, cursor, timeline }, at) {
         const card = one(view, '[data-card="0"]');
-        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 6, 10), 800));
-        timeline.at(at + 800, () => (card.dataset.hover = "true"));
-        clickCursor(timeline, cursor, at + 1100);
-        timeline.at(at + 1100, () => (card.dataset.pressed = "true"));
-        timeline.at(at + 1240, () => {
+        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 6, 10), 560));
+        timeline.at(at + 560, () => (card.dataset.hover = "true"));
+        clickCursor(timeline, cursor, at + 760);
+        timeline.at(at + 760, () => (card.dataset.pressed = "true"));
+        timeline.at(at + 900, () => {
           card.dataset.pressed = "false";
           card.dataset.hover = "false";
           one(view, "[data-grids]").dataset.level = "child";
           one(view, "[data-crumbs]").dataset.level = "child";
         });
-        return at + 2200;
+        return at + 1800;
       },
     },
     list: {
@@ -445,9 +445,9 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
       play(timeline) {
         if (picked >= 0) {
           const view = views[picked];
-          return layoutOf(view).play({ root, view, cursor, timeline }, 200) + 300;
+          return layoutOf(view).play({ root, view, cursor, timeline }, 80) + 300;
         }
-        let at = 300;
+        let at = 100;
         views.forEach((view, index) => {
           if (index > 0) {
             timeline.at(at, () => {

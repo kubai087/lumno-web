@@ -33,8 +33,8 @@ const SCENARIO_ACTIONS: readonly Action[] = ["ask", "explain", "translate"];
 
 /** How long each phase holds before the next one; selecting advances itself. */
 const PHASE_DELAYS: Partial<Record<DemoPhase, number>> = {
-  idle: 760,
-  mark: 680,
+  idle: 260,
+  mark: 420,
   toolbar: 900,
   press: 160,
   // The toolbar folds into the status pill, which stays long enough to read.
@@ -53,9 +53,9 @@ const NEXT_PHASE: Partial<Record<DemoPhase, DemoPhase>> = {
   landing: "sent",
   sent: "clearing",
 };
-const SELECT_DURATION_MS = 900;
+const SELECT_DURATION_MS = 480;
 const SELECT_TICK_MS = 30;
-const MARK_DELAY_MS = 280;
+const MARK_DELAY_MS = 140;
 const MAX_TABS = 3;
 /** Half of the 14px favicon; the tab's inline padding comes from its --tab-pad. */
 const TAB_ICON_HALF = 7;

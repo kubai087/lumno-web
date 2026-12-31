@@ -119,12 +119,12 @@ const guideHref = (id: HomeUtilityId) => {
   if (reduceMotion) {
     // No motion: the art already stands on its finished frame.
   } else if (cells.length) {
-    const DELAY = 80;
-    // One scene, up to its rest: the next cell starts as this one settles.
-    const TURN = 1700;
+    const DELAY = 30;
+    // The next cell starts once this one has shown its result.
+    const TURN = 700;
     const REWIND = 260;
     // The longest scene; a replay sooner would cut it short.
-    const PLAY_LENGTH = 2100;
+    const PLAY_LENGTH = 1700;
     // On screen and yet to play; a cell that leaves gives up its place.
     const waiting = new Set<HTMLElement>();
     const playedAt = new Map<HTMLElement, number>();
@@ -219,7 +219,7 @@ const guideHref = (id: HomeUtilityId) => {
         });
         playNext();
       },
-      { threshold: 0.6 },
+      { threshold: 0.4 },
     );
 
     cells.forEach((cell) => {
@@ -318,13 +318,13 @@ const guideHref = (id: HomeUtilityId) => {
 
   @media (prefers-reduced-motion: no-preference) {
     .utilities__grid > li:has(.util-art[data-armed][data-played]) .utilities__keys kbd {
-      animation: ua-cue-press 300ms ease 260ms both;
+      animation: ua-cue-press 300ms ease 60ms both;
     }
 
     .utilities__grid > li:has(.util-art[data-armed][data-played]) .utilities__keys[data-keys="tabSwitcher"] kbd:last-child {
       animation:
-        ua-cue-press 300ms ease 260ms,
-        ua-cue-press 300ms ease 1180ms;
+        ua-cue-press 300ms ease 60ms,
+        ua-cue-press 300ms ease 800ms;
     }
   }
 

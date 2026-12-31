@@ -770,7 +770,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   .ov-reveal {
     display: grid;
     grid-template-rows: 1fr;
-    transition: grid-template-rows 360ms var(--ease);
+    transition: grid-template-rows 280ms var(--ease);
   }
 
   .ov-reveal > * {
@@ -790,7 +790,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     display: grid;
     gap: 4px;
     padding: 12px;
-    transition: padding-block 360ms var(--ease);
+    transition: padding-block 280ms var(--ease);
   }
 
   /* A 0fr track still keeps its child's padding; fold it so an empty panel ends at the input. */
@@ -811,8 +811,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     background: var(--ui-surface);
     line-height: 1.5;
     transition: background-color 240ms ease;
-    animation: ov-row-in 320ms var(--ease) both;
-    animation-delay: calc(var(--i, 0) * 45ms);
+    animation: ov-row-in 260ms var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 30ms);
   }
 
   .ov[data-rows="hidden"] .ov-row {
@@ -979,7 +979,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   .ov[data-view="menu"] + .ov-menu {
     opacity: 1;
     transform: none;
-    transition-delay: 120ms;
+    transition-delay: 60ms;
   }
 
   .ov-menu__grid {
@@ -1360,7 +1360,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
    * Each stage plays its short scripted demo once, the first time it is mostly
    * on screen, and then rests on the finished frame so the copy beside it can
    * be read without motion pulling the eye back. Cards on screen together take
-   * turns in reading order; one waiting for its turn shows its finished frame,
+   * turns in reading order, the next one starting once the results of the one
+   * before it are in; one waiting for its turn shows its finished frame,
    * never an empty panel. The scope panel plays its three scenes in one pass, and
    * pointing at one of the places in its list (or tapping it) shows that scene. Hovering a card with a mouse replays it; on phones
    * (home-phone) coming back into view or a tap does. The server markup is the
@@ -1393,22 +1394,22 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   /* The beats every demo keeps, in milliseconds. */
   const BEAT = {
     /** Before the first key. */
-    lead: 360,
+    lead: 100,
     /** A key held down. */
-    press: 160,
+    press: 120,
     /** One thing following another without a pause. */
-    follow: 120,
+    follow: 60,
     /** One step of the arrow keys. */
-    step: 340,
+    step: 260,
     /** Long enough to read what just appeared. */
-    read: 620,
-    /** After the last change, before the next card may start. */
-    rest: 560,
+    read: 520,
+    /** After the last change. */
+    rest: 400,
   };
   /** The rows folding away and the text fading before a replay ([data-rewind]). */
-  const REWIND = 340;
+  const REWIND = 240;
   /** However long the text is, typing it takes no longer than this. */
-  const TYPING_MAX = 900;
+  const TYPING_MAX = 420;
 
   /** Types `text` one character at a time; returns the end time. */
   function type(timeline: Timeline, text: string, start: number, step: number, show: (typed: string) => void) {
@@ -1466,8 +1467,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     /** Folds the panel back to its input; what is left changes unseen in `reset`. */
     rewind(stage: Stage): void;
     reset(stage: Stage): void;
-    /** Schedules one pass and returns its length in milliseconds. */
-    play(stage: Stage, timeline: Timeline): number;
+    /** Schedules one pass; returns when its results are in and when it ends, in milliseconds. */
+    play(stage: Stage, timeline: Timeline): { shown: number; end: number };
   };
 
   const DEMOS: Record<string, Demo> = {
@@ -1497,6 +1498,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         });
         at += BEAT.follow;
         timeline.at(at, () => (panel.dataset.rows = "shown"));
+        const shown = at + BEAT.read;
         at += BEAT.read + 200;
         // The arrow keys walk down to a result further down and open it.
         for (let index = 1; index <= picked; index += 1) {
@@ -1508,7 +1510,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         at += BEAT.press + BEAT.follow;
         // What gets opened moves up the list.
         timeline.at(at, () => riseToTop(rows, rows[picked]));
-        return at + 560;
+        return { shown, end: at + 560 };
       },
     },
 
@@ -1536,6 +1538,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         });
         timeline.at(at, () => (panel.dataset.view = "menu"));
         at += BEAT.read;
+        const shown = at;
         ["site", "ai", "aggregate"].forEach((id, index) => {
           const item = one(stage, `[data-pick="${id}"]`);
           // On phones the text under the row changes with the place: time to read it.
@@ -1551,7 +1554,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
             query.textContent = typed;
           });
         });
-        return at + BEAT.rest;
+        return { shown, end: at + BEAT.rest };
       },
     },
   };
@@ -1580,6 +1583,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     const playing = new Map<Stage, Timeline>();
     const onScreen = new Set<Stage>();
     const finished = new Set<Stage>();
+    /** Playing with its results not in yet: the next card holds until they are. */
+    let busy: Stage | null = null;
     /** Folded back to the first frame while still out of sight. */
     const ready = new Set<Stage>();
     /** On screen, waiting for the card before it. */
@@ -1595,26 +1600,34 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       playing.get(stage)?.stop();
       const timeline = new Timeline();
       playing.set(stage, timeline);
+      busy = stage;
       finished.delete(stage);
       const lead = ready.delete(stage) ? 0 : REWIND;
       if (lead) demo.rewind(stage);
       timeline.at(lead, () => {
         demo.reset(stage);
-        timeline.at(demo.play(stage, timeline), () => {
+        const { shown, end } = demo.play(stage, timeline);
+        timeline.at(shown, () => release(stage));
+        timeline.at(end, () => {
           playing.delete(stage);
           finished.add(stage);
-          next();
         });
       });
     };
 
     const next = () => {
-      if (!playing.size && waiting.length) run(waiting[0]);
+      if (!busy && waiting.length) run(waiting[0]);
     };
 
-    /** Every card before this one has played, or has been scrolled past. */
+    /** Lets the next card start. */
+    const release = (stage: Stage) => {
+      if (busy === stage) busy = null;
+      next();
+    };
+
+    /** Every card before this one has shown its results, or has been scrolled past. */
     const isNext = (stage: Stage) =>
-      stages.slice(0, stages.indexOf(stage)).every((other) => finished.has(other) || other.getBoundingClientRect().bottom < 0);
+      stages.slice(0, stages.indexOf(stage)).every((other) => finished.has(other) || (playing.has(other) && busy !== other) || other.getBoundingClientRect().bottom < 0);
 
     // A card whose turn it is folds back before it shows; any other arrives on its finished frame.
     const approach = new IntersectionObserver(
@@ -1623,7 +1636,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
           const stage = entry.target as Stage;
           if (!entry.isIntersecting) return;
           approach.unobserve(stage);
-          if (playing.size || waiting.length || ready.size || !isNext(stage) || entry.boundingClientRect.top < window.innerHeight) return;
+          if (busy || waiting.length || ready.size || !isNext(stage) || entry.boundingClientRect.top < window.innerHeight) return;
           DEMOS[stage.dataset.bentoDemo || ""]?.reset(stage);
           ready.add(stage);
         });
@@ -1650,11 +1663,12 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
             waiting = waiting.filter((other) => other !== stage);
             playing.get(stage)?.stop();
             playing.delete(stage);
+            if (busy === stage) busy = null;
           }
         });
         next();
       },
-      { threshold: 0.6 },
+      { threshold: 0.4 },
     );
 
     stages.forEach((stage) => {
@@ -1670,7 +1684,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         settleScopes(stage);
         showScope(stage, item.dataset.scope || "");
         finished.add(stage);
-        next();
+        release(stage);
       };
       items.forEach((item) => {
         item.addEventListener("pointerenter", (event) => {

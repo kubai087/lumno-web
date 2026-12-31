@@ -199,15 +199,15 @@ const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
       play(timeline: Timeline) {
         const next = (current + 1) % tiles.length;
         const tile = tiles[next];
-        timeline.at(0, () => moveCursor(cursor, centerOf(root, tile, 8, 6), 760));
-        clickCursor(timeline, cursor, 900);
-        timeline.at(900, () => (tile.dataset.pressed = "true"));
-        timeline.at(1040, () => {
+        timeline.at(0, () => moveCursor(cursor, centerOf(root, tile, 8, 6), 520));
+        clickCursor(timeline, cursor, 620);
+        timeline.at(620, () => (tile.dataset.pressed = "true"));
+        timeline.at(760, () => {
           tile.dataset.pressed = "false";
           current = next;
           setActive(tiles, next, "selected");
         });
-        return 2200;
+        return 1900;
       },
     });
   });

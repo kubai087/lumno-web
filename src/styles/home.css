@@ -898,17 +898,17 @@ html[data-home-reveal] [data-reveal]:not([data-revealed]) {
 
 html[data-home-reveal] [data-revealed="in"],
 html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > li {
-  animation: home-reveal 800ms var(--home-ease-enter) var(--reveal-delay, 0ms) backwards;
+  animation: home-reveal 620ms var(--home-ease-enter) var(--reveal-delay, 0ms) backwards;
 }
 
 html[data-home-reveal] [data-reveal="text"][data-revealed="in"] {
   animation-name: home-reveal-text;
-  animation-duration: 640ms;
+  animation-duration: 520ms;
 }
 
 html[data-home-reveal] [data-reveal="panel"][data-revealed="in"] {
   animation-name: home-reveal-panel;
-  animation-duration: 1100ms;
+  animation-duration: 800ms;
 }
 
 /*
@@ -919,8 +919,8 @@ html[data-home-reveal] [data-reveal="row"][data-revealed="in"] {
   animation: none;
 }
 
-html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > li:nth-child(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 100ms); }
-html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > li:nth-child(n + 3) { animation-delay: calc(var(--reveal-delay, 0ms) + 200ms); }
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > li:nth-child(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 70ms); }
+html[data-home-reveal] [data-reveal="row"][data-revealed="in"] > li:nth-child(n + 3) { animation-delay: calc(var(--reveal-delay, 0ms) + 140ms); }
 
 @keyframes home-reveal {
   from {

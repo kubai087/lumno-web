@@ -810,8 +810,8 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
 
   /*
    * ---------- Motion ----------
-   * A key or a click first (about 300ms in), its result next, and a rest by
-   * about 1700ms; one thing moves at a time. Every style above is the last frame.
+   * A key or a click first (about 100ms in), its result next, and a rest by
+   * about 1300ms; one thing moves at a time. Every style above is the last frame.
    * Keyframes named ua-cue-* start and end on the same look; UtilityCells passes
    * over them when it takes a scene back to its first frame.
    */
@@ -826,67 +826,67 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     }
 
     .util-art[data-armed] .ua-sw {
-      animation: ua-rise 320ms var(--ua-ease) 440ms both var(--ua-state);
+      animation: ua-rise 320ms var(--ua-ease) 240ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-sw__card:nth-child(2)::before {
-      animation: ua-sw-pick 1ms linear 1320ms both reverse var(--ua-state);
+      animation: ua-sw-pick 1ms linear 940ms both reverse var(--ua-state);
     }
 
     .util-art[data-armed] .ua-sw__card:last-child::before {
-      animation: ua-sw-pick 1ms linear 1320ms both var(--ua-state);
+      animation: ua-sw-pick 1ms linear 940ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-pins {
-      animation: ua-fade-in 200ms ease 420ms both var(--ua-state);
+      animation: ua-fade-in 200ms ease 220ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-pins__new {
-      animation: ua-pins-make-room 520ms var(--ua-ease) 420ms both var(--ua-state);
+      animation: ua-pins-make-room 520ms var(--ua-ease) 220ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-pins__tab {
-      animation: ua-pin-back 360ms var(--ua-ease) calc(620ms + var(--i) * 150ms) both var(--ua-state);
+      animation: ua-pin-back 360ms var(--ua-ease) calc(380ms + var(--i) * 110ms) both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-bar__field--idle {
-      animation: ua-bar-idle 120ms ease 400ms both var(--ua-state);
+      animation: ua-bar-idle 120ms ease 200ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-bar__field--scoped {
-      animation: ua-slide-in 280ms var(--ua-ease) 460ms both var(--ua-state);
+      animation: ua-slide-in 280ms var(--ua-ease) 260ms both var(--ua-state);
     }
 
     .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="0"] {
-      animation: ua-row-active 160ms ease 1180ms both reverse var(--ua-state);
+      animation: ua-row-active 160ms ease 800ms both reverse var(--ua-state);
     }
 
     .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="1"] {
-      animation: ua-row-active 160ms ease 1180ms both var(--ua-state);
+      animation: ua-row-active 160ms ease 800ms both var(--ua-state);
     }
 
     .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="0"] .ua-bar__action {
-      animation: ua-row-action 160ms ease 1180ms both reverse var(--ua-state);
+      animation: ua-row-action 160ms ease 800ms both reverse var(--ua-state);
     }
 
     .util-art[data-armed].util-art--openTabs .ua-bar__row[data-row="1"] .ua-bar__action {
-      animation: ua-row-action 160ms ease 1180ms both var(--ua-state);
+      animation: ua-row-action 160ms ease 800ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-split__bar {
-      animation: ua-split-bar 220ms ease 560ms both var(--ua-state);
+      animation: ua-split-bar 220ms ease 340ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-split__view--here {
-      animation: ua-split-here 520ms var(--ua-ease) 700ms both var(--ua-state);
+      animation: ua-split-here 520ms var(--ua-ease) 460ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-split__view--beside {
-      animation: ua-split-beside 520ms var(--ua-ease) 700ms both var(--ua-state);
+      animation: ua-split-beside 520ms var(--ua-ease) 460ms both var(--ua-state);
     }
 
     .util-art[data-armed] .ua-split__tab {
-      animation: ua-slide-in 280ms var(--ua-ease) 760ms both var(--ua-state);
+      animation: ua-slide-in 280ms var(--ua-ease) 520ms both var(--ua-state);
     }
   }
 

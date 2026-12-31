@@ -30,8 +30,8 @@ export type Scene = {
 };
 
 // Scenes that come into view together start a beat apart, in reading order,
-// so only one thing is moving when the eye lands on it.
-const STAGGER = 900;
+// so their first moves never coincide.
+const STAGGER = 300;
 /** How long a pointer rests on a card before it replays. */
 export const HOVER_INTENT = 140;
 let nextStart = 0;
@@ -56,7 +56,7 @@ export function playOnView(
   root: HTMLElement,
   scene: Scene,
   {
-    threshold = 0.5,
+    threshold = 0.35,
     replayOnHover = true,
     loopOnPhone = 0,
   }: { threshold?: number; replayOnHover?: boolean; loopOnPhone?: number } = {},

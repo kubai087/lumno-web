@@ -71,13 +71,13 @@ const MODES = [
         show("light");
       },
       play(timeline: Timeline) {
-        timeline.at(1000, () => moveCursor(cursor, centerOf(root, tabs[1], 6, 4), 700));
-        clickCursor(timeline, cursor, 1800);
-        timeline.at(1800, () => {
+        timeline.at(300, () => moveCursor(cursor, centerOf(root, tabs[1], 6, 4), 560));
+        clickCursor(timeline, cursor, 960);
+        timeline.at(960, () => {
           selectTab(tabsEl, 1);
           show("dark");
         });
-        return 3100;
+        return 2200;
       },
     });
   });

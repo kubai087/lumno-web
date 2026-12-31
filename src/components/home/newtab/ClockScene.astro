@@ -92,14 +92,14 @@ const quotes = scene.quotes || [];
     playOnView(root, {
       reset() {},
       play(timeline: Timeline) {
-        timeline.at(1600, () => quote.setAttribute("data-leaving", ""));
-        timeline.at(2040, () => {
+        timeline.at(900, () => quote.setAttribute("data-leaving", ""));
+        timeline.at(1340, () => {
           quote.removeAttribute("data-leaving");
           quoteIndex = (quoteIndex + 1) % quotes.length;
           quote.textContent = quotes[quoteIndex];
           replay(quote, "data-swap");
         });
-        return 2600;
+        return 1900;
       },
     });
   });

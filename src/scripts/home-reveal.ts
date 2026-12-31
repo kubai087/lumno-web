@@ -15,12 +15,12 @@ import { ARRIVED_EVENT } from "./reveal-arrival";
  * order: lines close together, a breath before the picture they introduce, then
  * card after card. Demos inside wait for ARRIVED_EVENT (reveal-arrival.ts).
  */
-const GAP_MS = { line: 70, picture: 140, card: 100 };
-const MAX_DELAY_MS = 420;
+const GAP_MS = { line: 50, picture: 80, card: 70 };
+const MAX_DELAY_MS = 260;
 /** How far into its entrance an element looks settled; the rest is the curve's tail. */
-const ARRIVED_AT = 0.6;
+const ARRIVED_AT = 0.3;
 // Kept with the durations in home.css.
-const DURATION_MS: Record<string, number> = { text: 640, panel: 1100, row: 1000, "": 800 };
+const DURATION_MS: Record<string, number> = { text: 520, panel: 800, row: 760, "": 620 };
 
 const root = document.documentElement;
 const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -94,7 +94,7 @@ const start = () => {
         settle(element);
       });
     },
-    { rootMargin: "0px 0px -10% 0px" },
+    { rootMargin: "0px 0px -4% 0px" },
   );
   pending.forEach((element) => observer.observe(element));
 };

@@ -16,7 +16,7 @@ import "./open-source-art.css";
  */
 function useReplay(anchor: RefObject<HTMLElement | null>) {
   const [run, setRun] = useState(0);
-  const onScreen = useInView(anchor, { once: true, amount: 0.4 });
+  const onScreen = useInView(anchor, { once: true, amount: 0.3 });
   const [inView, setInView] = useState(false);
   const prefersReduced = useReducedMotion();
   // Known only in the browser: the first render has to match the server's.
@@ -186,11 +186,11 @@ export function SourceTerminalArt() {
   return (
     <div className="osa-terminal-anchor home-art" ref={anchorRef}>
       <Terminal key={run} className="osa-terminal">
-        <TypingAnimation className="osa-terminal__cmd" duration={28}>
+        <TypingAnimation className="osa-terminal__cmd" duration={16}>
           {CLONE_COMMAND}
         </TypingAnimation>
         <AnimatedSpan className="osa-terminal__out">{OUTPUT.clone}</AnimatedSpan>
-        <TypingAnimation className="osa-terminal__cmd" duration={36}>
+        <TypingAnimation className="osa-terminal__cmd" duration={20}>
           {LICENSE_COMMAND}
         </TypingAnimation>
         <AnimatedSpan className="osa-terminal__out osa-terminal__out--strong">{OUTPUT.license}</AnimatedSpan>

@@ -120,7 +120,7 @@ const guideHref = (id: HomeUtilityId) => {
     // No motion: the art already stands on its finished frame.
   } else if (cells.length) {
     const DELAY = 30;
-    // The next cell starts once this one has shown its result.
+    // The next cell starts once this one has shown its result; art that takes longer says so ([data-shown]).
     const TURN = 700;
     const REWIND = 260;
     // The longest scene; a replay sooner would cut it short.
@@ -148,7 +148,7 @@ const guideHref = (id: HomeUtilityId) => {
     const playFirst = (cell: HTMLElement) => {
       waiting.delete(cell);
       observer.unobserve(cell);
-      freeAt = performance.now() + TURN;
+      freeAt = performance.now() + (Number(artOf(cell)?.dataset.shown) || TURN);
       playArt(cell);
       playNext();
     };

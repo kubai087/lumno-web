@@ -633,15 +633,12 @@ html.dark .nts-shortcut[data-dark-mark] .nts-shortcut__icon {
   top: 0;
   left: 0;
   z-index: 30;
-  width: 20px;
+  width: 24px;
   height: 24px;
   /* The tip of the arrow, not the box corner, lands on the point. */
-  margin: -3px 0 0 -4px;
+  margin: -2px 0 0 -2px;
   opacity: 0;
-  filter: drop-shadow(0 5px 7px rgba(var(--ui-shade), 0.24));
-  transition-property: transform, opacity;
-  transition-duration: 700ms, 200ms;
-  transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1), ease;
+  transition: opacity 200ms ease;
   pointer-events: none;
 }
 
@@ -654,12 +651,7 @@ html.dark .nts-shortcut[data-dark-mark] .nts-shortcut__icon {
   width: 100%;
   height: 100%;
   overflow: visible;
-  transform-origin: 18% 11%;
-  transition: transform 120ms ease;
-}
-
-.nts-cursor[data-pressed="true"] svg {
-  transform: scale(0.94);
+  transform-origin: 9% 9%;
 }
 
 @media (prefers-reduced-motion: reduce) {

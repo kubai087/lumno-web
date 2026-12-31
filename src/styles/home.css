@@ -993,3 +993,22 @@ body .lumno-settings-button-secondary:active:not(:disabled) {
     --drift: 0px;
   }
 }
+
+/* The demos' pointer (components/home/demo-pointer.ts): white on dark panels, the page's or a [data-theme="dark"] card's. */
+:is(html.dark, [data-theme="dark"]) .demo-pointer-outline {
+  stroke: #16181d;
+}
+
+:is(html.dark, [data-theme="dark"]) .demo-pointer-body {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+html.dark [data-theme="light"] .demo-pointer-outline {
+  stroke: #ffffff;
+}
+
+html.dark [data-theme="light"] .demo-pointer-body {
+  fill: #16181d;
+  stroke: #16181d;
+}

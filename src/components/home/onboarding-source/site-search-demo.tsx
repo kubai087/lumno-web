@@ -6,6 +6,11 @@ import {
   type ReactNode
 } from 'react';
 
+import { typingDelays } from './typing-rhythm';
+
+/** Once the pointer has opened the menu and settled on a provider (HeroSafariDemo). */
+const SCOPE_MENU_SCROLL_START_MS = 4_400;
+
 type Rgb = number[];
 
 export interface SiteSearchTheme {
@@ -179,7 +184,7 @@ function TypedText({
     '--typed-width': `calc(${typedWidth} + var(--typed-width-buffer, 0.65em))`,
     '--typing-steps': String(Math.max(1, characters.length))
   } as CSSProperties;
-  const stepMs = durationMs / Math.max(1, characters.length);
+  const delays = typingDelays(characters.length, durationMs);
 
   return (
     <span
@@ -188,7 +193,7 @@ function TypedText({
     >
       {characters.map((character, index) => {
         const style = {
-          '--typing-char-delay': `${Math.round((index + 1) * stepMs)}ms`
+          '--typing-char-delay': `${delays[index]}ms`
         } as CSSProperties;
         return (
           <span
@@ -330,12 +335,15 @@ function ScopeMenu({ model }: { model: SiteSearchScopeMenuModel }) {
       } else {
         scrollProgress = 1 - smoothstep((cycleProgress - 0.77) / 0.23);
       }
+      if (scrollProgress > 0) {
+        content.querySelector('[data-demo-hover]')?.removeAttribute('data-demo-hover');
+      }
       content.scrollTop = maxScroll * scrollProgress;
       animationFrame = window.requestAnimationFrame(animateScroll);
     };
     const startTimer = window.setTimeout(() => {
       animationFrame = window.requestAnimationFrame(animateScroll);
-    }, 6_700);
+    }, SCOPE_MENU_SCROLL_START_MS);
 
     return () => {
       window.clearTimeout(startTimer);
@@ -353,7 +361,6 @@ function ScopeMenu({ model }: { model: SiteSearchScopeMenuModel }) {
     >
       <div
         className="x-lumno-search-input-mode__menu-content"
-        data-demo-cursor-target="site-search-menu"
         ref={contentRef}
         role="presentation"
       >
@@ -463,12 +470,12 @@ function SearchInput({
       >
         <TypedText
           className="site-search-demo-query-token--trigger"
-          durationMs={760}
+          durationMs={420}
           text={String(item.triggerQuery || '')}
         />
         <TypedText
           className="site-search-demo-query-token--prompt"
-          durationMs={900}
+          durationMs={620}
           text={String(item.promptQuery || '')}
           width={item.promptWidth}
         />

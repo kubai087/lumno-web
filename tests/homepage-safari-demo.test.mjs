@@ -116,11 +116,10 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
   assert.match(component, /skipIntroLabel: "Click anywhere to skip"/);
   assert.match(component, /className="hero-safari-visual home-media"\s*onClick=\{handleHomeIntroSkip\}/);
   assert.match(component, /const HOME_INTRO_MOVE_MS = 960/);
-  // The intro's first Search All playthrough runs on a brisker clock that later scene visits don't share.
-  assert.match(component, /setIntroPaced\(true\);\s*demo\.dataset\.introReady = "true";/);
-  assert.match(component, /data-intro-pace=\{introPaced \? "brisk" : undefined\}/);
-  assert.match(component, /scene\.id !== pacedSceneIdRef\.current\) setIntroPaced\(false\)/);
-  assert.match(styles, /\.hero-safari-demo\[data-intro-pace\] #_x_extension_onboarding_overlay_demo_2026_unique_ \.lumno-overlay-results \{\s*animation-duration: 760ms;\s*animation-delay: 760ms;/);
+  // One clock for every playthrough; the intro's first one plays on without a remount, and the pointer waits for its end.
+  assert.doesNotMatch(component + styles, /intro-pace|introPaced/);
+  assert.match(component, /if \(sequenceIndex > 0 \|\| demoRef\.current\?\.dataset\.introReady !== "true"\) \{\s*showScene\(nextSceneIndex, "forward"\);/);
+  assert.match(component, /function runPastIntro\([\s\S]*?"lumno:home-intro-complete", schedule, \{ once: true \}/);
   assert.match(styles, /animation: hero-demo-stage-settle 960ms/);
   assert.match(component, /HOME_INTRO_COMPLETION_FALLBACK_MS = HOME_INTRO_MOVE_MS \+ 240/);
   assert.match(component, /const visualRef = useRef<HTMLDivElement>\(null\)/);
@@ -369,10 +368,11 @@ test("hero demo keeps the background free of browser chrome and page blocks", ()
   const styles = readSource("src/components/home/hero-safari-demo.css");
   assert.doesNotMatch(component, /BrowserWindow|BrowserBar|SurfaceRail|browser-page-skeleton|browser-page-row/);
   assert.doesNotMatch(styles, /browser-window|browser-bar|browser-page-skeleton|browser-page-row|browser-page-hero-media/);
-  assert.match(component, /<OverlayPanel activeIndex=\{activeIndex\} model=\{model\} \/>/);
+  assert.match(component, /return \(\s*<div\s*aria-label=\{model\.overlayAriaLabel\}\s*className="lumno-overlay-panel"/);
 });
 
 test("hero demo exposes three replayable plugin-consistent search scenes", () => {
+  const pointer = readSource("src/components/home/demo-pointer.ts");
   const component = readSource("src/components/home/HeroSafariDemo.tsx");
   const onboardingComponent = readSource(
     "src/components/home/onboarding-source/bookmark-focus-demo.tsx",
@@ -439,11 +439,11 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(component, /actionTagLabel: "新开"/);
   assert.match(component, /actionTagLabel: "新開"/);
   assert.match(component, /actionTagLabel: "New Tab"/);
-  assert.match(component, /COMMAND_BROWSER_PAGE_START_MS = 4_680/);
-  assert.match(component, /COMMAND_BROWSER_PAGE_HOLD_MS = 1_800/);
+  assert.match(component, /COMMAND_BROWSER_PAGE_START_MS = 2_200/);
+  assert.match(component, /COMMAND_BROWSER_PAGE_HOLD_MS = 1_200/);
   assert.match(component, /presentation: "complete"/);
   assert.match(component, /setPhaseIndex\(index \+ 1\)/);
-  assert.match(component, /data-command-demo-phase=\{phaseId\}/);
+  assert.match(component, /data-command-demo-phase=\{followup\?\.id \|\| "slash-commands"\}/);
   assert.match(component, /userHasSelectedSceneRef\.current = true/);
   assert.match(component, /if \(userHasSelectedSceneRef\.current\) \{[\s\S]*?setIsAutoPlaying\(false\)/);
   assert.match(styles, /\.bookmark-focus-demo-phase \{[\s\S]*?position: absolute;[\s\S]*?inset: 0;/);
@@ -457,17 +457,17 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(component, /value=\{copy\.scenes\[sceneIndex\]\.id\}/);
   assert.match(component, /setReplayKey\(\(currentKey\) => currentKey \+ 1\)/);
   assert.match(component, /HERO_INTRO_SEQUENCE = \[/);
-  assert.match(component, /\{ id: "site-search", durationMs: 7_200 \}/);
-  assert.match(component, /\{ id: "commands", durationMs: 10_280 \}/);
-  assert.match(component, /\{ id: "browser-search", durationMs: 5_680 \}/);
+  assert.match(component, /\{ id: "site-search", durationMs: 4_600 \}/);
+  assert.match(component, /\{ id: "commands", durationMs: 5_800 \}/);
+  assert.match(component, /\{ id: "browser-search", durationMs: 3_100 \}/);
   assert.match(component, /setIsAutoPlaying\(false\)/);
   assert.match(component, /data-auto-playing=\{isAutoPlaying \? "true" : "false"\}/);
   assert.match(component, /AnimatePresence custom=\{sceneDirection\} mode="wait"/);
   assert.match(component, /exit=\{reducedMotion \? undefined : "exit"\}/);
   // Each blur radius is a separate GPU program to compile on a first visit.
   assert.doesNotMatch(component, /filter: "blur\(/);
-  assert.match(component, /duration: 0\.2/);
-  assert.match(component, /duration: 0\.32/);
+  assert.match(component, /duration: 0\.14/);
+  assert.match(component, /duration: 0\.28/);
   assert.match(component, /highlightBg: "rgb\(236, 236, 237\)"/);
   assert.match(component, /highlightBg: "rgb\(223, 238, 249\)"/);
   assert.match(component, /highlightBg: "rgb\(228, 237, 250\)"/);
@@ -476,38 +476,28 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(styles, /--x-ov-hover-bg: rgba\(200, 208, 218, 0\.45\);/);
   assert.match(component, /brandAccentRgb: \[36, 41, 46\]/);
   assert.match(component, /accentRgb: \[156, 159, 161\]/);
-  assert.match(component, /hoverLeadMs: 0/);
-  assert.match(component, /default: \{ delayMs: 1_120, durationMs: 2_600, syncMs: \[600, 2_480, 3_780\] \}/);
-  // The intro's brisk clock moves the cursor with its faster typing and results (hero-safari-demo.css).
-  assert.match(component, /brisk: \{ delayMs: 560, durationMs: 1_560, syncMs: \[300, 1_560, 2_240\] \}/);
-  assert.match(component, /const SEARCH_RESULT_HIGHLIGHT_LAG_MS = 120/);
-  assert.match(component, /hoverStartMs: cursorTiming\.delayMs \+ cursorTiming\.durationMs \+ SEARCH_RESULT_HIGHLIGHT_LAG_MS/);
-  assert.match(component, /timing=\{cursorTiming\}/);
-  assert.match(component, /hoverStepMs: 0/);
-  assert.match(component, /hoverWrapStepMs: 0/);
+  // The pointer decides which result is highlighted.
+  assert.match(component, /activeIndex: reducedMotion \? 0 : pointedResult/);
+  assert.match(component, /onPointAt=\{setPointedResult\}/);
   assert.match(component, /scene\.id !== "commands" \? \(/);
-  assert.match(component, /data-cursor-mode=\{mode\}/);
   assert.match(component, /mode=\{isBrowserSearch \? "search-result" : "site-search"\}/);
-  assert.match(component, /CURSOR_TIP_OFFSET_X = 5/);
-  assert.match(component, /CURSOR_TIP_OFFSET_Y = 5/);
-  assert.match(component, /--\$\{name\}-cursor-left/);
-  assert.match(component, /--\$\{name\}-cursor-top/);
-  // The cursor measures the query once per sync (its corners and width), never tracks the caret frame by frame.
-  assert.doesNotMatch(component, /lumno-overlay-query-caret|queryTrackingFrame|trackQueryCaret/);
-  assert.match(component, /const stageScaleX = stageRect\.width \/ Math\.max\(stage\.offsetWidth, 1\)/);
-  assert.match(component, /const stageScaleY = stageRect\.height \/ Math\.max\(stage\.offsetHeight, 1\)/);
-  assert.match(component, /renderedLeft \/ Math\.max\(stageScaleX, Number\.EPSILON\)/);
-  assert.match(component, /renderedTop \/ Math\.max\(stageScaleY, Number\.EPSILON\)/);
-  assert.match(component, /document\.addEventListener\("lumno:home-intro-complete", scheduleCursorSync\)/);
-  assert.match(component, /document\.removeEventListener\("lumno:home-intro-complete", scheduleCursorSync\)/);
-  assert.match(component, /"search-result",[\s\S]*?data-demo-index="0"/);
-  assert.match(component, /"site-search-tag",[\s\S]*?data-demo-cursor-target="site-search-tag"/);
-  assert.match(component, /"site-search-menu",[\s\S]*?data-demo-cursor-target="site-search-menu"/);
+  // Every target is measured in the stage's own pixels, whatever scale the intro shows it at.
+  assert.match(component, /const scale = stageRect\.width \/ Math\.max\(stage\.offsetWidth, 1\) \|\| 1/);
+  assert.match(component, /data-demo-index="0"/);
+  assert.match(component, /data-demo-cursor-target="site-search-tag"/);
+  // The glide moves by transform alone; the tip never follows the typing.
+  assert.match(pointer, /transform: `translate3d\(/);
+  assert.doesNotMatch(pointer, /\b(left|top):/);
+  assert.doesNotMatch(component, /lumno-overlay-query-caret|onboarding-typing-char/);
+  // One arrow for every demo on the page.
+  for (const file of ["src/components/home/AiIntentDemo.tsx", "src/components/home/newtab/SceneCursor.astro"]) {
+    assert.match(readSource(file), /POINTER_LAYERS\.map/);
+  }
   assert.match(
     component,
     /_x_extension_onboarding_overlay_demo_2026_unique_/,
   );
-  assert.match(onboardingComponent, /const stepMs = 1040 \/ Math\.max/);
+  assert.match(onboardingComponent, /typingDelays\(characters\.length, typingMs\)/);
   assert.match(onboardingComponent, /BROWSER_INTERNAL_URL_PATTERN/);
   assert.match(onboardingComponent, /hasBrowserPageIcon/);
   assert.match(onboardingComponent, /x-ov-suggestion-favicon--browser-page-icon/);
@@ -525,7 +515,6 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(onboardingStyles, /\.x-ov-close-other-tabs \.ri-icon \{[\s\S]*?font-size: 16px;/);
   assert.match(onboardingComponent, /data-row-state=\{active \? 'active' : undefined\}/);
   assert.match(onboardingComponent, /x-ov-action-tag__label/);
-  assert.match(onboardingComponent, /if \(model\.hoverStepMs <= 0\)/);
   assert.match(onboardingComponent, /model\.sceneId/);
   assert.match(onboardingComponent, /theme\?\.highlightBg \|\| 'var\(--x-ov-hover-bg, #f3f4f6\)'/);
   assert.match(siteSearchComponent, /x-lumno-search-input-mode__menu _x_extension_menu_surface_2024_unique_/);
@@ -533,31 +522,11 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(siteSearchComponent, /aria-checked=\{item\.active \? 'true' : 'false'\}/);
   assert.match(siteSearchComponent, /data-mode-menu-open="true"/);
   assert.match(siteSearchComponent, /data-demo-cursor-target="site-search-tag"/);
-  assert.match(siteSearchComponent, /data-demo-cursor-target="site-search-menu"/);
   assert.match(siteSearchComponent, /content\.scrollTop = maxScroll \* scrollProgress/);
   assert.match(siteSearchComponent, /window\.requestAnimationFrame\(animateScroll\)/);
-  assert.match(styles, /onboarding-overlay-input-shell-expand 980ms/);
-  assert.match(styles, /onboarding-overlay-results-reveal 980ms/);
-  assert.match(component, /--search-result-cursor-delay/);
-  assert.match(component, /--search-result-cursor-duration/);
-  assert.match(styles, /onboarding-cursor-type[\s\S]*?--search-result-cursor-duration/);
-  assert.match(styles, /\[data-cursor-mode="search-result"\][\s\S]*?--search-result-cursor-delay/);
-  assert.match(styles, /--search-result-cursor-left/);
-  assert.match(styles, /--search-result-cursor-top/);
-  // The input point is measured from the drawn field, like the result point.
-  // It sets off from the typed query's bottom-left corner and travels its measured width to the bottom-right.
-  assert.match(component, /const queryText = stage\.querySelector\("\.lumno-overlay-query-text"\);\s*setCursorPoint\("search-result-input", queryText, 0, 1\);/);
-  assert.match(component, /layer\.style\.setProperty\("--search-result-input-cursor-travel"/);
-  assert.match(styles, /var\(--search-result-input-cursor-left, 29%\)/);
-  assert.match(styles, /var\(--search-result-input-cursor-top, 22%\)/);
-  assert.doesNotMatch(styles, /--search-result-input-cursor-(left|top):/);
-  assert.match(styles, /--search-result-input-cursor-travel: 48px;/);
-  assert.match(styles, /8% \{[\s\S]*?animation-timing-function: linear;[\s\S]*?40%,\s*72% \{[\s\S]*?--search-result-input-cursor-travel/);
-  assert.match(styles, /@media \(max-width: 760px\)[\s\S]*?\.cursor-layer \{[\s\S]*?--search-result-input-cursor-travel: 36px;/);
-  assert.doesNotMatch(styles, /onboarding-cursor-type-mobile/);
-  assert.doesNotMatch(styles, /onboarding-cursor-hover-loop/);
-  assert.doesNotMatch(styles, /onboarding-command-cursor-hide/);
-  assert.match(styles, /site-search-demo-tab-hint-cycle 1120ms/);
+  assert.match(styles, /onboarding-overlay-input-shell-expand 560ms/);
+  assert.match(styles, /onboarding-overlay-results-reveal 560ms/);
+  assert.match(styles, /site-search-demo-tab-hint-cycle 700ms/);
   assert.match(styles, /site-search-demo-mode-prefix[\s\S]*?height: 32px;/);
   assert.match(styles, /site-search-demo-mode-prefix[\s\S]*?gap: 6px;/);
   assert.match(styles, /site-search-demo-mode-prefix[\s\S]*?border-radius: 10px;/);
@@ -572,17 +541,13 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(styles, /site-search-demo-prefix-icon-pop 180ms linear/);
   assert.match(styles, /translateY\(-50%\) translateX\(-4px\) scaleX\(0\.92\)/);
   assert.doesNotMatch(styles, /site-search-demo-prefix-press|site-search-demo-prefix-click-ring/);
-  assert.match(styles, /site-search-demo-scope-menu-open 420ms/);
+  // The scope menu opens on the pointer's click, not on a clock of its own.
+  assert.match(styles, /\.hero-safari-stage\[data-scope-menu="open"\] \.site-search-demo-scope-menu \{\s*animation: site-search-demo-scope-menu-open 280ms/);
   assert.match(styles, /height: min\(220px, 36vh\);/);
-  assert.match(styles, /onboarding-cursor-site-search-open 6600ms/);
-  assert.match(styles, /--site-search-tag-cursor-left/);
-  assert.match(styles, /--site-search-tag-cursor-top/);
-  assert.match(styles, /--site-search-menu-cursor-left/);
-  assert.match(styles, /--site-search-menu-cursor-top/);
   assert.match(styles, /\.site-search-demo-stack \{[\s\S]*?top: 18%;/);
   assert.match(styles, /@media \(max-width: 760px\)[\s\S]*?\.lumno-overlay-panel \{[\s\S]*?top: 16px;[\s\S]*?\.site-search-demo-stack \{[\s\S]*?top: 16px;/);
   assert.match(component, /data-scene-direction=\{sceneDirection\}/);
-  assert.match(component, /x: direction === "forward" \? 42 : -42/);
+  assert.match(component, /x: direction === "forward" \? 24 : -24/);
   assert.doesNotMatch(component, /hero-demo-page-indicator/);
   assert.doesNotMatch(styles, /hero-demo-page-indicator/);
   assert.doesNotMatch(switcherStyles, /backdrop-filter/);

@@ -73,18 +73,19 @@ const { scene, alt } = Astro.props;
     transform: translateX(-50%);
   }
 
-  .dock :global(.nts-cursor) {
-    transition-property: opacity;
-  }
 </style>
 
 <script>
   import { Timeline, playOnView, prefersReducedMotion } from "./scene-runtime";
+  import { glidePoint } from "../demo-pointer";
 
   type Point = { x: number; y: number };
 
   const smoothstep = (value: number) => value * value * (3 - 2 * value);
   const easeInOut = (value: number) => (value < 0.5 ? 4 * value ** 3 : 1 - (-2 * value + 2) ** 3 / 2);
+  const easeOut = (value: number) => 1 - (1 - value) ** 4;
+  /** Where the pointer comes in from, relative to the first tile it reaches. */
+  const ENTRY: Point = { x: 64, y: 104 };
 
   document.querySelectorAll<HTMLElement>("[data-dock-scene]").forEach((root) => {
     if (prefersReducedMotion()) return;
@@ -174,19 +175,33 @@ const { scene, alt } = Astro.props;
       if (!pointerIsReal) magnify(point);
     };
 
-    /** Glides the fake pointer, updating the row every frame. */
-    const glide = (to: Point, duration: number) => {
+    /** Moves the pointer along `path` (0 to 1), updating the row every frame. */
+    const follow = (path: (progress: number) => Point, duration: number) => {
       cancelAnimationFrame(frame);
       if (handedOver) return;
-      const from = at;
       const start = performance.now();
       const step = (now: number) => {
         const progress = Math.min(1, (now - start) / duration);
-        const eased = easeInOut(progress);
-        place({ x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased });
+        place(path(progress));
         if (progress < 1) frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);
+    };
+
+    /** In from below, on the arc every pointer takes. */
+    const enter = (to: Point, duration: number) =>
+      follow((progress) => {
+        const offset = glidePoint(ENTRY, easeOut(progress));
+        return { x: to.x + offset.x, y: to.y + offset.y };
+      }, duration);
+
+    /** Along the row, at a pace the tiles can be read at. */
+    const slide = (to: Point, duration: number) => {
+      const from = at;
+      follow((progress) => {
+        const eased = easeInOut(progress);
+        return { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased };
+      }, duration);
     };
 
     root.dataset.live = "";
@@ -200,7 +215,7 @@ const { scene, alt } = Astro.props;
           cancelAnimationFrame(frame);
           if (handedOver) return;
           const centers = measure();
-          place({ x: centers[5].x + 20, y: centers[5].y + 90 });
+          place({ x: centers[5].x + ENTRY.x, y: centers[5].y + ENTRY.y });
           magnify(null);
         },
         play(timeline: Timeline) {
@@ -212,10 +227,10 @@ const { scene, alt } = Astro.props;
           const right = centers[5];
           const pick = centers[4];
           timeline.at(0, () => (cursor.dataset.visible = String(!pointerIsReal)));
-          timeline.at(80, () => glide({ x: right.x, y }, 700));
-          timeline.at(900, () => glide({ x: left.x, y }, 2400));
-          timeline.at(3500, () => glide({ x: pick.x + 2, y }, 1300));
-          return 4900;
+          timeline.at(0, () => enter({ x: right.x, y }, 620));
+          timeline.at(620, () => slide({ x: left.x, y }, 1600));
+          timeline.at(2300, () => slide({ x: pick.x + 2, y }, 900));
+          return 3300;
         },
       },
       { replayOnHover: false },

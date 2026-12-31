@@ -1,9 +1,6 @@
-import {
-  useEffect,
-  useState,
-  type CSSProperties
-} from 'react';
+import { useState, type CSSProperties } from 'react';
 import { HighlightedText } from './site-search-demo';
+import { typingDelays } from './typing-rhythm';
 
 const BROWSER_INTERNAL_URL_PATTERN = /^(?:chrome|edge|brave|vivaldi|opera):\/\/|^about:/i;
 
@@ -44,11 +41,9 @@ export interface BookmarkFocusResultTheme {
 }
 
 export interface BookmarkFocusModel {
+  /** The highlighted row, or -1 for none. */
+  activeIndex: number;
   closeOtherTabsLabel: string;
-  hoverLeadMs: number;
-  hoverStartMs: number;
-  hoverStepMs: number;
-  hoverWrapStepMs: number;
   openLabel: string;
   overlayAriaLabel: string;
   panelId: string;
@@ -60,6 +55,8 @@ export interface BookmarkFocusModel {
   searchAriaLabel: string;
   sceneId: string;
   settingsLabel: string;
+  /** How long the query takes to type; 0 shows it at once. */
+  typingMs: number;
 }
 
 function Icon({ className }: { className: string }) {
@@ -387,45 +384,34 @@ function OverlayResult({
 }
 
 function QueryText({
-  complete,
-  query
+  query,
+  typingMs
 }: {
-  complete: boolean;
   query: string;
+  typingMs: number;
 }) {
-  if (complete) {
+  if (typingMs <= 0) {
     return <span className="lumno-overlay-query-text">{query}</span>;
   }
 
   const characters = Array.from(String(query || ''));
-  const stepMs = 1040 / Math.max(1, characters.length);
+  const delays = typingDelays(characters.length, typingMs);
   return (
     <span className="lumno-overlay-query-text">
-      {characters.map((character, index) => {
-        const style = {
-          '--typing-char-delay': `${Math.round((index + 1) * stepMs)}ms`
-        } as CSSProperties;
-        return (
-          <span
-            className="onboarding-typing-char"
-            key={`${character}-${index}`}
-            style={style}
-          >
-            {character}
-          </span>
-        );
-      })}
+      {characters.map((character, index) => (
+        <span
+          className="onboarding-typing-char"
+          key={`${character}-${index}`}
+          style={{ '--typing-char-delay': `${delays[index]}ms` } as CSSProperties}
+        >
+          {character}
+        </span>
+      ))}
     </span>
   );
 }
 
-function OverlayPanel({
-  activeIndex,
-  model
-}: {
-  activeIndex: number;
-  model: BookmarkFocusModel;
-}) {
+export function BookmarkFocusDemo({ model }: { model: BookmarkFocusModel }) {
   const complete = model.presentation === 'complete';
 
   return (
@@ -434,6 +420,7 @@ function OverlayPanel({
       className="lumno-overlay-panel"
       data-demo-scene={model.sceneId}
       data-presentation={complete ? 'complete' : 'animated'}
+      data-typing={model.typingMs > 0 ? 'true' : undefined}
       id={model.panelId}
     >
       <div className="x-lumno-search-input x-lumno-search-input__container">
@@ -445,7 +432,7 @@ function OverlayPanel({
           className="x-lumno-search-input__field lumno-overlay-query"
           role="searchbox"
         >
-          <QueryText complete={complete} key={model.sceneId} query={model.query} />
+          <QueryText key={model.sceneId} query={model.query} typingMs={model.typingMs} />
           <span aria-hidden="true" className="lumno-overlay-query-caret" />
         </div>
         <span className="x-lumno-search-input__divider" />
@@ -472,7 +459,7 @@ function OverlayPanel({
       <div className="x-ov-suggestions-container lumno-overlay-results">
         {model.results.map((result, index) => (
           <OverlayResult
-            active={index === activeIndex}
+            active={index === model.activeIndex}
             index={index}
             key={`${model.sceneId}-${String(result.type || '')}-${index}`}
             model={model}
@@ -481,77 +468,5 @@ function OverlayPanel({
         ))}
       </div>
     </div>
-  );
-}
-
-export function BookmarkFocusDemo({ model }: { model: BookmarkFocusModel }) {
-  const resultCount = model.results.length;
-  const complete = model.presentation === 'complete';
-  const [activeIndex, setActiveIndex] = useState(
-    (model.reducedMotion || complete) && resultCount > 0 ? 0 : -1
-  );
-
-  useEffect(() => {
-    if (model.reducedMotion || complete) {
-      setActiveIndex(resultCount > 0 ? 0 : -1);
-      return undefined;
-    }
-    setActiveIndex(-1);
-    if (resultCount <= 0) {
-      return undefined;
-    }
-
-    let startTimeout = 0;
-    let stepTimeout = 0;
-    const scheduleStep = (
-      currentIndex: number,
-      firstStepDelay?: number
-    ): void => {
-      const wrapping = currentIndex >= resultCount - 1;
-      const delay = Number(firstStepDelay) > 0
-        ? Number(firstStepDelay)
-        : (
-            wrapping
-              ? model.hoverStepMs + model.hoverWrapStepMs
-              : model.hoverStepMs
-          );
-      stepTimeout = window.setTimeout(() => {
-        const nextIndex = wrapping ? 0 : currentIndex + 1;
-        setActiveIndex(nextIndex);
-        scheduleStep(nextIndex);
-      }, delay);
-    };
-
-    startTimeout = window.setTimeout(() => {
-      setActiveIndex(0);
-      if (model.hoverStepMs <= 0) {
-        return;
-      }
-      scheduleStep(0, model.hoverStepMs + model.hoverLeadMs);
-    }, model.hoverStartMs);
-
-    return () => {
-      if (startTimeout) {
-        window.clearTimeout(startTimeout);
-      }
-      if (stepTimeout) {
-        window.clearTimeout(stepTimeout);
-      }
-    };
-  }, [
-    model.hoverLeadMs,
-    model.hoverStartMs,
-    model.hoverStepMs,
-    model.hoverWrapStepMs,
-    complete,
-    model.reducedMotion,
-    model.sceneId,
-    resultCount
-  ]);
-
-  return (
-    <>
-      <OverlayPanel activeIndex={activeIndex} model={model} />
-    </>
   );
 }

@@ -71,8 +71,8 @@ const MODES = [
         show("light");
       },
       play(timeline: Timeline) {
-        timeline.at(300, () => moveCursor(cursor, centerOf(root, tabs[1], 6, 4), 560));
-        clickCursor(timeline, cursor, 960);
+        timeline.at(260, () => moveCursor(cursor, centerOf(root, tabs[1], 14, 8), 540));
+        clickCursor(timeline, cursor, 900, tabs[1]);
         timeline.at(960, () => {
           selectTab(tabsEl, 1);
           show("dark");

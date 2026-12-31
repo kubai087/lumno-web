@@ -6,6 +6,7 @@
 
 import { isPhone } from "../../../scripts/home-phone";
 import { beforeArrival, whenArrived } from "../../../scripts/reveal-arrival";
+import { glidePointer, pressPointer } from "../demo-pointer";
 
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -161,20 +162,47 @@ export function centerOf(root: HTMLElement, target: Element, dx = 0, dy = 0) {
   };
 }
 
-/** Glides the fake pointer to a point inside its scene. */
-export function moveCursor(cursor: HTMLElement, point: { x: number; y: number }, duration = 700) {
-  cursor.style.transitionDuration = `${duration}ms, 200ms`;
-  cursor.style.transform = `translate(${Math.round(point.x)}px, ${Math.round(point.y)}px)`;
+/** Where a pointer that isn't on screen yet comes in from, relative to its first stop. */
+const CURSOR_ENTRY = { x: 104, y: 92 };
+const cursorGlides = new WeakMap<HTMLElement, Animation>();
+
+/** The tip's place on screen, part-way through a glide included. */
+function cursorPoint(cursor: HTMLElement) {
+  const offset = new DOMMatrixReadOnly(getComputedStyle(cursor).transform);
+  return {
+    x: (Number.parseFloat(cursor.style.left) || 0) + offset.m41,
+    y: (Number.parseFloat(cursor.style.top) || 0) + offset.m42,
+  };
+}
+
+function placeCursor(cursor: HTMLElement, point: { x: number; y: number }) {
+  cursorGlides.get(cursor)?.cancel();
+  cursorGlides.delete(cursor);
+  cursor.style.left = `${point.x.toFixed(2)}px`;
+  cursor.style.top = `${point.y.toFixed(2)}px`;
+}
+
+/** Glides the pointer to a point inside its scene, from where it is or, if hidden, in from the side. */
+export function moveCursor(cursor: HTMLElement, point: { x: number; y: number }, durationMs = 520) {
+  const enter = cursor.dataset.visible !== "true";
+  const current = cursorPoint(cursor);
+  const from = enter ? CURSOR_ENTRY : { x: current.x - point.x, y: current.y - point.y };
+  placeCursor(cursor, point);
   cursor.dataset.visible = "true";
+  const glide = glidePointer(cursor, from, { durationMs, enter });
+  cursorGlides.set(cursor, glide);
+  // At rest the element's own styles hold it, so it can fade out like any other.
+  glide.onfinish = () => glide.cancel();
 }
 
 export function hideCursor(cursor: HTMLElement) {
+  placeCursor(cursor, cursorPoint(cursor));
   cursor.dataset.visible = "false";
 }
 
-export function clickCursor(timeline: Timeline, cursor: HTMLElement, at: number) {
-  timeline.at(at, () => (cursor.dataset.pressed = "true"));
-  timeline.at(at + 140, () => (cursor.dataset.pressed = "false"));
+/** A click at `at`: the arrow dips, and `target` gives with it. */
+export function clickCursor(timeline: Timeline, cursor: HTMLElement, at: number, target: Element | null = null) {
+  timeline.at(at, () => pressPointer(cursor.querySelector("svg")!, target));
 }
 
 /** Types `text` into `target` one character at a time; returns the end time. */

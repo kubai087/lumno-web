@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 import type { SupportedLocale } from "@/lib/locales";
 import { LUMNO_SITE_SEARCH_ICON_ROOT } from "@/lib/lumno-search-providers";
@@ -6,6 +6,7 @@ import { LUMNO_SITE_SEARCH_ICON_ROOT } from "@/lib/lumno-search-providers";
 import { whenArrived } from "@/scripts/reveal-arrival";
 
 import { SettingsTabs } from "../extension-settings/SettingsKit";
+import { POINTER_LAYERS, POINTER_PATH, POINTER_VIEW_BOX, glidePointer, pressPointer } from "./demo-pointer";
 import "./ai-intent-demo.css";
 
 const TOOLBAR_FALLBACK_ACTIONS = ["explain", "search", "translate"] as const;
@@ -33,9 +34,9 @@ const SCENARIO_ACTIONS: readonly Action[] = ["ask", "explain", "translate"];
 
 /** How long each phase holds before the next one; selecting advances itself. */
 const PHASE_DELAYS: Partial<Record<DemoPhase, number>> = {
-  idle: 260,
-  mark: 420,
-  toolbar: 900,
+  idle: 480,
+  mark: 460,
+  toolbar: 760,
   press: 160,
   // The toolbar folds into the status pill, which stays long enough to read.
   sending: 640,
@@ -53,6 +54,12 @@ const NEXT_PHASE: Partial<Record<DemoPhase, DemoPhase>> = {
   landing: "sent",
   sent: "clearing",
 };
+/** How long the cursor takes to reach each phase's spot. */
+const GLIDE_DURATIONS: Partial<Record<DemoPhase, number>> = {
+  idle: 460,
+  mark: 360,
+  toolbar: 520,
+};
 const SELECT_DURATION_MS = 480;
 const SELECT_TICK_MS = 30;
 const MARK_DELAY_MS = 140;
@@ -61,6 +68,8 @@ const MAX_TABS = 3;
 const TAB_ICON_HALF = 7;
 /** Half of the 26px spinner dot the status pill folds into while it travels. */
 const DOT_HALF = 13;
+/** The click lands low on the button, so the arrow leaves its label readable. */
+const PRESS_OFFSET = { x: 8, y: 8 };
 const IN_FLIGHT_PHASES = new Set<DemoPhase>(["flying", "landing"]);
 
 interface Segment {
@@ -336,7 +345,6 @@ const ACTION_ICONS: Record<Action, string> = {
   translate: "ri-translate",
 };
 
-const ARROW_PATH = "M8.5 6.5 L43.5 28.7 L29.3 33 L20.8 50 Z";
 const TEXT_CURSOR_PHASES = new Set<DemoPhase>(["idle", "selecting"]);
 const TOOLBAR_PHASES = new Set<DemoPhase>(["toolbar", "press"]);
 
@@ -348,20 +356,18 @@ function getToolbarActions(primary: Action): Action[] {
 }
 
 /** One cursor for the whole loop: an I-beam while selecting, an arrow while clicking. */
-function DemoCursor() {
+function DemoCursor({ ref }: { ref: RefObject<HTMLSpanElement | null> }) {
   return (
-    <span aria-hidden="true" className="ai-intent-demo__cursor">
+    <span aria-hidden="true" className="ai-intent-demo__cursor" ref={ref}>
       <span className="ai-intent-demo__caret">
         <span className="ai-intent-demo__caret-cap ai-intent-demo__caret-cap--top" />
         <span className="ai-intent-demo__caret-stem" />
         <span className="ai-intent-demo__caret-cap ai-intent-demo__caret-cap--bottom" />
       </span>
-      {/* Same arrow as the hero demo cursor (HeroSafariDemo), drawn smaller. */}
-      <svg className="ai-intent-demo__arrow" viewBox="0 0 48 58">
-        <g transform="rotate(-6 8.5 6.5)" strokeLinecap="round" strokeLinejoin="round">
-          <path d={ARROW_PATH} fill="none" stroke="#fff" strokeWidth="10" />
-          <path d={ARROW_PATH} fill="#303030" stroke="#303030" strokeWidth="2" />
-        </g>
+      <svg className="ai-intent-demo__arrow" viewBox={POINTER_VIEW_BOX}>
+        {POINTER_LAYERS.map((layer) => (
+          <path d={POINTER_PATH} key={layer.className} strokeLinejoin="round" {...layer} />
+        ))}
       </svg>
     </span>
   );
@@ -391,6 +397,9 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
   const markRef = useRef<HTMLButtonElement>(null);
   const latestTabRef = useRef<HTMLSpanElement>(null);
   const statusRef = useRef<HTMLSpanElement>(null);
+  const cursorRef = useRef<HTMLSpanElement>(null);
+  const cursorGlideRef = useRef<Animation | null>(null);
+  const cursorPointRef = useRef<{ x: number; y: number } | null>(null);
   const clickPointRef = useRef<{ x: number; y: number } | null>(null);
   const tabIdRef = useRef(0);
 
@@ -569,15 +578,30 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
       } else if (phase === "mark") {
         cursor = markRef.current ? local(markRef.current.getBoundingClientRect()) : null;
       } else if (TOOLBAR_PHASES.has(phase) && primaryButton) {
-        cursor = { x: primaryButton.x, y: primaryButton.y };
+        // The toolbar may still be sliding in: aim at where the button comes to rest.
+        const toolbar = primaryRef.current?.closest(".ai-intent-demo__toolbar");
+        const slide = toolbar ? new DOMMatrixReadOnly(getComputedStyle(toolbar).transform).m41 : 0;
+        cursor = { x: primaryButton.x - slide + PRESS_OFFSET.x, y: primaryButton.y + PRESS_OFFSET.y };
         clickPointRef.current = cursor;
       } else {
         // After the click the cursor stays put; only the request (and the button with it) moves.
         cursor = clickPointRef.current;
       }
-      if (cursor) {
-        set("--cursor-x", cursor.x);
-        set("--cursor-y", cursor.y);
+      const pointer = cursorRef.current;
+      const last = cursorPointRef.current;
+      if (!cursor || !pointer || (last && Math.hypot(cursor.x - last.x, cursor.y - last.y) < 0.5)) {
+        return;
+      }
+      // Read before the move: the tip may still be on its way to the last spot.
+      const shown = local(pointer.getBoundingClientRect());
+      cursorGlideRef.current?.cancel();
+      cursorGlideRef.current = null;
+      set("--cursor-x", cursor.x);
+      set("--cursor-y", cursor.y);
+      cursorPointRef.current = cursor;
+      const durationMs = GLIDE_DURATIONS[phase];
+      if (last && durationMs && !reducedMotion) {
+        cursorGlideRef.current = glidePointer(pointer, { x: shown.left - cursor.x, y: shown.top - cursor.y }, { durationMs });
       }
     };
 
@@ -585,7 +609,12 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
     const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(updateGeometry) : null;
     resizeObserver?.observe(frame);
     return () => resizeObserver?.disconnect();
-  }, [phase, scenario, selected, tabs]);
+  }, [phase, reducedMotion, scenario, selected, tabs]);
+
+  useEffect(() => {
+    const arrow = cursorRef.current?.querySelector("svg");
+    if (phase === "press" && arrow && !reducedMotion) pressPointer(arrow, null);
+  }, [phase, reducedMotion]);
 
   return (
     <div
@@ -722,7 +751,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
             </div>
           </div>
 
-          <DemoCursor />
+          <DemoCursor ref={cursorRef} />
         </div>
       </div>
 

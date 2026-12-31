@@ -200,14 +200,14 @@ const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
         const next = (current + 1) % tiles.length;
         const tile = tiles[next];
         timeline.at(0, () => moveCursor(cursor, centerOf(root, tile, 8, 6), 520));
-        clickCursor(timeline, cursor, 620);
+        clickCursor(timeline, cursor, 620, tile);
         timeline.at(620, () => (tile.dataset.pressed = "true"));
         timeline.at(760, () => {
           tile.dataset.pressed = "false";
           current = next;
           setActive(tiles, next, "selected");
         });
-        return 1900;
+        return 1500;
       },
     });
   });

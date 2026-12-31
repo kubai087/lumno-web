@@ -3,7 +3,6 @@
   --demo-muted: rgba(36, 49, 48, 0.68);
   --demo-group: #1a73e8;
   --demo-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --demo-glide: cubic-bezier(0.45, 0, 0.2, 1);
   --anchor-x: 70%;
   --anchor-y: 50%;
   --cursor-x: 50%;
@@ -645,7 +644,6 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
   width: 0;
   height: 0;
   pointer-events: none;
-  transition: top 620ms var(--demo-glide), left 620ms var(--demo-glide);
 }
 
 .ai-intent-demo[data-phase="selecting"] .ai-intent-demo__cursor {
@@ -655,7 +653,7 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 .ai-intent-demo__caret,
 .ai-intent-demo__arrow {
   position: absolute;
-  transition: opacity 180ms ease, transform 160ms ease;
+  transition: opacity 180ms ease;
 }
 
 .ai-intent-demo__caret {
@@ -667,14 +665,13 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 }
 
 .ai-intent-demo__arrow {
-  top: -3px;
-  left: -4px;
-  width: 20px;
+  top: -2px;
+  left: -2px;
+  width: 24px;
   height: 24px;
   overflow: visible;
   opacity: 0;
-  filter: drop-shadow(0 5px 7px rgba(var(--ui-shade), 0.24));
-  transform-origin: 3.5px 2.7px;
+  transform-origin: 2px 2px;
 }
 
 .ai-intent-demo[data-cursor="arrow"] .ai-intent-demo__caret {
@@ -683,10 +680,6 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 
 .ai-intent-demo[data-cursor="arrow"] .ai-intent-demo__arrow {
   opacity: 1;
-}
-
-.ai-intent-demo[data-phase="press"] .ai-intent-demo__arrow {
-  transform: scale(0.86);
 }
 
 .ai-intent-demo__caret-stem {

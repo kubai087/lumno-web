@@ -331,7 +331,7 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
 </style>
 
 <script>
-  import { Timeline, centerOf, clickCursor, hideCursor, moveCursor, playOnView, setActive } from "./scene-runtime";
+  import { Timeline, centerOf, clickCursor, moveCursor, playOnView, setActive } from "./scene-runtime";
   import { attachTabsIndicator } from "../../extension-settings/tabs-indicator";
 
   const all = (root: Element, selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector));
@@ -349,17 +349,17 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
       },
       play({ root, view, cursor, timeline }, at) {
         const card = one(view, '[data-card="0"]');
-        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 6, 10), 560));
-        timeline.at(at + 560, () => (card.dataset.hover = "true"));
-        clickCursor(timeline, cursor, at + 760);
-        timeline.at(at + 760, () => (card.dataset.pressed = "true"));
-        timeline.at(at + 900, () => {
+        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 6, 10), 540));
+        timeline.at(at + 260, () => (card.dataset.hover = "true"));
+        clickCursor(timeline, cursor, at + 640, card);
+        timeline.at(at + 640, () => (card.dataset.pressed = "true"));
+        timeline.at(at + 760, () => {
           card.dataset.pressed = "false";
           card.dataset.hover = "false";
           one(view, "[data-grids]").dataset.level = "child";
           one(view, "[data-crumbs]").dataset.level = "child";
         });
-        return at + 1800;
+        return at + 1400;
       },
     },
     list: {
@@ -376,17 +376,17 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
         const items = all(view, "[data-item]");
         const submenu = one(view, "[data-submenu]");
         const subItems = all(view, "[data-sub-item]");
-        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 6, 10), 800));
-        timeline.at(at + 800, () => {
+        timeline.at(at, () => moveCursor(cursor, centerOf(root, card, 6, 10), 420));
+        timeline.at(at + 220, () => {
           card.dataset.hover = "true";
           menu.dataset.open = "true";
         });
-        timeline.at(at + 1400, () => moveCursor(cursor, centerOf(root, items[0], 34, 6), 440));
-        timeline.at(at + 1700, () => setActive(items, 0));
-        timeline.at(at + 1950, () => (submenu.dataset.open = "true"));
-        timeline.at(at + 2450, () => moveCursor(cursor, centerOf(root, subItems[subItems.length - 1], 46, 6), 560));
-        timeline.at(at + 2920, () => setActive(subItems, subItems.length - 1));
-        return at + 3700;
+        timeline.at(at + 800, () => moveCursor(cursor, centerOf(root, items[0], 34, 6), 400));
+        timeline.at(at + 940, () => setActive(items, 0));
+        timeline.at(at + 1140, () => (submenu.dataset.open = "true"));
+        timeline.at(at + 1540, () => moveCursor(cursor, centerOf(root, subItems[subItems.length - 1], 46, 6), 480));
+        timeline.at(at + 1740, () => setActive(subItems, subItems.length - 1));
+        return at + 2500;
       },
     },
     top: {
@@ -399,16 +399,16 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
         const item = one(view, "[data-bar-item]");
         const menu = one(view, "[data-menu]");
         const items = all(view, "[data-item]");
-        timeline.at(at, () => moveCursor(cursor, centerOf(root, item, 24, 8), 800));
-        timeline.at(at + 800, () => (item.dataset.hover = "true"));
-        clickCursor(timeline, cursor, at + 1050);
-        timeline.at(at + 1110, () => (menu.dataset.open = "true"));
+        timeline.at(at, () => moveCursor(cursor, centerOf(root, item, 24, 8), 560));
+        timeline.at(at + 280, () => (item.dataset.hover = "true"));
+        clickCursor(timeline, cursor, at + 660, item);
+        timeline.at(at + 720, () => (menu.dataset.open = "true"));
         [0, 2].forEach((index, step) => {
-          const time = at + 1600 + step * 560;
-          timeline.at(time, () => moveCursor(cursor, centerOf(root, items[index], 52, 6), 400));
-          timeline.at(time + 260, () => setActive(items, index));
+          const time = at + 1140 + step * 480;
+          timeline.at(time, () => moveCursor(cursor, centerOf(root, items[index], 52, 6), 380));
+          timeline.at(time + 150, () => setActive(items, index));
         });
-        return at + 3500;
+        return at + 2400;
       },
     },
   };
@@ -438,9 +438,6 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
         const shown = picked >= 0 ? [views[picked]] : views;
         shown.forEach((view) => layoutOf(view).reset(view));
         show(picked >= 0 ? picked : 0);
-        cursor.style.transitionDuration = "0ms, 200ms";
-        cursor.style.transform = `translate(${root.clientWidth * 0.62}px, ${root.clientHeight + 20}px)`;
-        hideCursor(cursor);
       },
       play(timeline) {
         if (picked >= 0) {
@@ -450,13 +447,10 @@ const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-lin
         let at = 100;
         views.forEach((view, index) => {
           if (index > 0) {
-            timeline.at(at, () => {
-              hideCursor(cursor);
-              show(index);
-            });
-            at += 500;
+            timeline.at(at, () => show(index));
+            at += 240;
           }
-          at = layoutOf(view).play({ root, view, cursor, timeline }, at) + 700;
+          at = layoutOf(view).play({ root, view, cursor, timeline }, at) + 400;
         });
         return at;
       },

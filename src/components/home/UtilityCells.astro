@@ -137,7 +137,8 @@ const guideHref = (id: HomeUtilityId) => {
       const art = artOf(cell);
       if (art) {
         delete art.dataset.armed;
-        void art.offsetWidth;
+        // Some art is an SVG, which has no offsetWidth to force the pass with.
+        art.getBoundingClientRect();
         art.dataset.armed = "";
         art.dataset.played = "";
       }

@@ -252,7 +252,9 @@ test("homepage navbar animates in the community action and opens the community p
   assert.match(ghostLinks, /<SettingsSelect[\s\S]*triggerMode="icon"[\s\S]*triggerIconClass="ri-menu-line"/);
   assert.match(ghostLinks, /menuRole="menu"[\s\S]*optionRole="menuitem"/);
   assert.match(ghostLinks, /showSelected=\{false\}/);
-  assert.match(ghostLinks, /className="top-nav-community-slot"[\s\S]*?data-nav-primary-only=""[\s\S]*?data-visible="false"/);
+  assert.match(ghostLinks, /className="top-nav-community-slot"[\s\S]*?data-nav-primary-only=""[\s\S]*?data-visible=\{String\(communityShown\)\}/);
+  // Pages whose bar keeps its install button have the entry in the HTML, so the links never move once the page is up.
+  assert.match(fs.readFileSync(path.join(workspaceRoot, "src/components/site/SiteHeader.astro"), "utf8"), /communityShown=\{keepInstall\}/);
   assert.match(ghostLinkStyles, /\.top-nav-community-slot\s*\{[\s\S]*?grid-template-columns:\s*0fr;[\s\S]*?overflow:\s*clip;[\s\S]*?pointer-events:\s*none;/);
   assert.match(ghostLinkStyles, /\.top-nav-community-slot\[data-visible="true"\]\s*\{[\s\S]*?grid-template-columns:\s*1fr;[\s\S]*?opacity:\s*1;[\s\S]*?visibility:\s*visible;/);
   assert.doesNotMatch(ghostLinkStyles, /\.top-nav-community-slot\s*\{[^}]*transition:/);
@@ -393,6 +395,9 @@ test("bar links to the open page glide back to the top, and the bar morphs betwe
   // Across pages: the page swaps at once and only the bar morphs.
   assert.match(header, /@view-transition \{\s*navigation: auto;\s*\}[\s\S]*?\.top-nav \{\s*view-transition-name: site-nav;/);
   assert.match(header, /::view-transition-old\(root\),\s*::view-transition-new\(root\) \{\s*animation: none;/);
+  // The new bar is there from the first frame: no cross-fade to dim it.
+  assert.match(header, /::view-transition-old\(site-nav\) \{\s*display: none;/);
+  assert.match(header, /::view-transition-new\(site-nav\) \{\s*height: 100%;\s*animation: none;/);
   assert.match(header, /@media \(prefers-reduced-motion: reduce\) \{\s*@view-transition \{\s*navigation: none;/);
 });
 

@@ -71,15 +71,6 @@ const pictures = night ? [src, night] : [src];
   .painting[data-ready] canvas {
     opacity: 1;
   }
-
-  /* The skies are as pale as the page: a faint edge closes the picture. */
-  .painting::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: var(--home-shadow-picture);
-  }
 </style>
 
 <script>

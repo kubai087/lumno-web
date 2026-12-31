@@ -95,7 +95,7 @@ const browsersWithLogo = browsers.browserNames.filter((name) => BROWSER_LOGOS[na
   }
 
   .home-facts__sources :global(.source-link) {
-    font-size: 14px;
+    font-size: var(--type-label);
   }
 
   /* Small logos and a caption, no container. */
@@ -110,7 +110,7 @@ const browsersWithLogo = browsers.browserNames.filter((name) => BROWSER_LOGOS[na
     order: 2;
     margin: 0;
     color: var(--text-sub);
-    font-size: 14px;
+    font-size: var(--type-label);
     line-height: 22px;
     text-wrap: var(--home-copy-wrap);
   }

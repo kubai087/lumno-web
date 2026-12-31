@@ -1,13 +1,7 @@
-import { useEffect, useState } from "react";
 import { BROWSER_LOGOS } from "../../lib/browser-logos";
 import type { InstallStore } from "../../lib/site-links";
 import { SettingsButton } from "../extension-settings/SettingsKit";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "../ui/tooltip";
+import "../ui/tooltip.css";
 import "./hero-install-tooltip.css";
 import { WING_OPEN, WING_REST } from "../../lib/butterfly";
 
@@ -84,6 +78,10 @@ interface Props {
   showFirefox?: boolean;
 }
 
+/*
+ * Static HTML: scripts/install-links.ts points the link at the visitor's store and shows
+ * the template as a tooltip.
+ */
 export function HeroInstallTooltip({
   label,
   ariaLabels,
@@ -95,50 +93,39 @@ export function HeroInstallTooltip({
   showFirefox = false,
 }: Props) {
   const browsersWithLogo = browserNames.filter((name) => BROWSER_LOGOS[name]);
-  // The server HTML links the Chrome Web Store; the homepage's head script names the visitor's
-  // store on <html data-install-store> (Edge, or Firefox once listed), which the link follows here.
-  // The icon follows the same attribute in CSS, so it is right from the first paint.
-  const [store, setStore] = useState<InstallStore>("chrome");
-  useEffect(() => {
-    const picked = document.documentElement.dataset.installStore;
-    if (picked === "edge" || (picked === "firefox" && showFirefox)) setStore(picked);
-  }, [showFirefox]);
   const stores: InstallStore[] = showFirefox ? ["chrome", "edge", "firefox"] : ["chrome", "edge"];
+  const links = Object.fromEntries(
+    stores.map((store) => [store, { href: hrefs[store], label: ariaLabels[store], event: STORE_ANALYTICS_EVENTS[store] }]),
+  );
   return (
-    <TooltipProvider delayDuration={180} skipDelayDuration={100}>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <SettingsButton
-            as="a"
-            id={id}
-            variant="primary"
-            className="hero-actions-button"
-            href={hrefs[store]}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label={ariaLabels[store]}
-            data-analytics-event={STORE_ANALYTICS_EVENTS[store]}
-            data-analytics-category="conversion"
-            data-analytics-label={analyticsLabel}
-          >
-            {stores.map((iconStore) => (
-              <i
-                className={`${STORE_ICON_CLASSES[iconStore]} hero-install-store-icon`}
-                data-store={iconStore}
-                aria-hidden="true"
-                key={iconStore}
-              />
-            ))}
-            {label}
-            {HERO_BUTTERFLY_MARK}
-          </SettingsButton>
-        </TooltipTrigger>
-        <TooltipContent
-          side="bottom"
-          align="start"
-          sideOffset={10}
-          collisionPadding={12}
-        >
+    <>
+      <SettingsButton
+        as="a"
+        id={id}
+        variant="primary"
+        className="hero-actions-button"
+        href={hrefs.chrome}
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label={ariaLabels.chrome}
+        data-analytics-event={STORE_ANALYTICS_EVENTS.chrome}
+        data-analytics-category="conversion"
+        data-analytics-label={analyticsLabel}
+        data-install-links={JSON.stringify(links)}
+      >
+        {stores.map((store) => (
+          <i
+            className={`${STORE_ICON_CLASSES[store]} hero-install-store-icon`}
+            data-store={store}
+            aria-hidden="true"
+            key={store}
+          />
+        ))}
+        {label}
+        {HERO_BUTTERFLY_MARK}
+      </SettingsButton>
+      <template data-install-tip={id}>
+        <div className="lumno-tooltip-content" role="tooltip">
           <div className="hero-browser-tooltip-content">
             <ul className="hero-browser-tooltip-logos" aria-label={browserNames.join(", ")}>
               {browsersWithLogo.map((name) => (
@@ -149,8 +136,9 @@ export function HeroInstallTooltip({
             </ul>
             <p className="hero-browser-tooltip-label">{browsersLabel}</p>
           </div>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+          <span className="lumno-tooltip__arrow" />
+        </div>
+      </template>
+    </>
   );
 }

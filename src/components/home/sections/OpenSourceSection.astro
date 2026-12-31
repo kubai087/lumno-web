@@ -2,8 +2,8 @@
 import type { HOME_CONTENT, HomeTrustId } from "../../../lib/home-content";
 import { SettingsButton } from "../../extension-settings/SettingsKit";
 import githubIcon from "../../../assets/home-icons/github-line.svg?raw";
+import PrivacySafe from "../PrivacySafe.astro";
 import TitlePair from "../TitlePair.astro";
-import { PrivacyListArt, SourceTerminalArt, SyncFileArt } from "../OpenSourceArt";
 
 type Content = (typeof HOME_CONTENT)["en"]["openSource"];
 
@@ -14,168 +14,122 @@ interface Props {
 
 const { content, githubUrl } = Astro.props;
 
-const POINTS: HomeTrustId[] = ["local", "source", "optional"];
+const POINTS: HomeTrustId[] = ["account", "source", "permissions", "optional"];
 ---
 
+{/* The claim, what stands behind it and where to check it, with a safe at their middle. */}
 <section id="open-source" class="home-section open-source" aria-labelledby="open-source-title">
-  <header class="home-section__bar">
-    <h2 id="open-source-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
-    <SettingsButton
-      as="a"
-      variant="secondary"
-      className="hero-actions-button home-new-tab"
-      iconSvg={githubIcon}
-      href={githubUrl}
-      target="_blank"
-      rel="noreferrer noopener"
-      data-analytics-event="open_github_repo"
-      data-analytics-category="cta"
-      data-analytics-label="home_open_source_github"
-      data-reveal
-    >
-      {content.githubLabel}<i class="ri-external-link-line" aria-hidden="true"></i>
-    </SettingsButton>
-  </header>
-
-  {/*
-    Three cards: copy on top, an illustration in a white panel inset from the
-    top and sides and running off the bottom. Where three don't fit across,
-    they stay in one row and slide sideways; on phones they stand one below
-    another, each window only as tall as what it shows.
-  */}
-  <ul class="open-source__cards" data-reveal="row">
-    {POINTS.map((id) => (
-      <li class="os-card home-card" data-os-card data-point={id}>
-        <h3>{content.points[id]}</h3>
-        <div class="os-card__art" aria-hidden="true">
-          <div class="os-card__panel">
-            {id === "local" && (
-              <PrivacyListArt
-                client:visible
-                title={content.art.privacy.title}
-                status={content.art.privacy.status}
-                items={content.art.privacy.items}
-              />
-            )}
-            {id === "source" && <SourceTerminalArt client:visible />}
-            {id === "optional" && <SyncFileArt client:visible channels={content.art.sync} />}
-          </div>
-        </div>
-      </li>
-    ))}
-  </ul>
-
+  <div class="open-source__body">
+    <div class="open-source__claim">
+      <h2 id="open-source-title" class="home-h2" data-reveal="text"><i class="ri-lock-line open-source__lock" aria-hidden="true"></i><TitlePair title={content.title} /></h2>
+      <ul class="open-source__points" data-reveal="text">
+        {POINTS.map((id) => (
+          <li><span class="open-source__check" aria-hidden="true"><i class="ri-check-line"></i></span>{content.points[id]}</li>
+        ))}
+      </ul>
+      <SettingsButton
+        as="a"
+        variant="primary"
+        className="hero-actions-button home-new-tab open-source__link"
+        iconSvg={githubIcon}
+        href={githubUrl}
+        target="_blank"
+        rel="noreferrer noopener"
+        data-analytics-event="open_github_repo"
+        data-analytics-category="cta"
+        data-analytics-label="home_open_source_github"
+      >
+        {content.githubLabel}<i class="ri-external-link-line" aria-hidden="true"></i>
+      </SettingsButton>
+    </div>
+    <div class="open-source__art" data-reveal="panel">
+      <PrivacySafe />
+    </div>
+  </div>
 </section>
 
 <style>
-  .open-source__cards {
+  /* On the title's first line, level with its letters and in their ink. It floats, so a two-line title keeps its own spacing. */
+  .open-source__lock {
+    float: left;
+    margin: 0.135em 0.2em 0 -0.1em;
+    font-size: 1em;
+    line-height: 1;
+  }
+
+  /* As tall as the capitals. */
+  :global([data-script="alphabetic"]) .open-source__lock {
+    margin: 0.332em 0.28em 0 -0.1em;
+    font-size: 0.8em;
+  }
+
+  .open-source__lock::before {
+    display: block;
+    background: var(--home-title-ink);
+  }
+
+  /* The title's first clause flows around the lock, so a long one doesn't drop below it whole. */
+  .open-source__claim :global(.home-title-clause:first-child:not(:last-child)) {
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .open-source__body {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--home-grid-gap);
-    margin: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--home-space-12);
+  }
+
+  .open-source__claim {
+    min-width: 0;
+  }
+
+  .open-source__claim :global(.open-source__link) {
+    margin-top: var(--home-part-actions-gap);
+  }
+
+  .open-source__points {
+    display: grid;
+    align-content: start;
+    gap: var(--home-space-4);
+    margin: var(--home-head-gap) 0 0;
     padding: 0;
+    color: var(--home-ink);
+    font-size: var(--type-body);
+    font-weight: var(--type-medium);
+    line-height: 28px;
     list-style: none;
   }
 
-  /* Fill and radius come from .home-card (styles/home.css). */
-  .os-card {
-    --pad: var(--home-card-pad);
-    position: relative;
-    isolation: isolate;
+  .open-source__points li {
     display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
+    align-items: flex-start;
+    gap: var(--home-space-3);
   }
 
-  .os-card h3 {
-    margin: 0;
-    padding: var(--pad) var(--pad) 0;
-    color: var(--home-ink);
-    font-size: var(--home-title-md);
-    font-weight: 600;
-    line-height: var(--home-title-leading);
-    letter-spacing: var(--home-title-tracking);
+  .open-source__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--home-fill);
+    font-size: 16px;
+    line-height: 1;
   }
 
-  /* CJK copy breaks at punctuation, never inside a word (same rule as home.css). */
-  :global([data-script="cjk"]) .os-card h3 {
+  :global([data-script="cjk"]) .open-source__points li {
     word-break: var(--cjk-word-break);
     overflow-wrap: anywhere;
   }
 
-  .os-card__art {
-    position: relative;
-    flex: none;
-    height: 264px;
-    margin-top: auto;
-    padding-top: var(--home-art-gap);
-  }
-
-  /* The same window as the new tab feature cards: art-gap under the copy, its sides on the copy's edges. */
-  .os-card__panel {
-    position: absolute;
-    inset: var(--home-art-gap) var(--pad) 0;
-    overflow: hidden;
-    border-radius: var(--home-radius-md) var(--home-radius-md) 0 0;
-    background: var(--ui-surface);
-    container-type: inline-size;
-    box-shadow: var(--home-shadow-window);
-  }
-
-  /*
-   * Too narrow for three across: one row that slides, out to the edges of the
-   * window. The vertical padding is room for the cards' entrance.
-   */
-  @media (max-width: 1120px) {
-    .open-source__cards {
-      display: flex;
-      margin: -24px calc(var(--home-gutter) * -1) -40px;
-      padding: 24px var(--home-gutter) 40px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-padding-inline: var(--home-gutter);
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-
-    .open-source__cards::-webkit-scrollbar {
-      display: none;
-    }
-
-    .os-card {
-      flex: none;
-      width: 400px;
-      scroll-snap-align: start;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .open-source__cards {
-      display: grid;
+  @media (max-width: 760px) {
+    .open-source__body {
       grid-template-columns: minmax(0, 1fr);
-      margin: 0;
-      padding: 0;
-      overflow: visible;
-    }
-
-    .os-card {
-      --art-rows: 218;
-      width: auto;
-      scroll-snap-align: none; /* No row to rest in here. */
-    }
-
-    .os-card[data-point="source"] {
-      --art-rows: 178;
-    }
-
-    .os-card[data-point="optional"] {
-      --art-rows: 199;
-    }
-
-    /* --art-rows is the drawing's own height. */
-    .os-card__art {
-      height: calc(var(--home-art-gap) + var(--art-rows) * 1px * var(--home-ui-scale));
+      gap: var(--home-head-gap);
     }
   }
 </style>

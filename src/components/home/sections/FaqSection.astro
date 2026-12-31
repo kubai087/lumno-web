@@ -69,11 +69,14 @@ function parseAnswer(answer: string): AnswerPart[] {
               label={group.label}
               ariaLabel={group.ariaLabel}
               iconSvg={wechatIcon}
-              variant="hero"
+              variant="primary"
               analyticsLabel="home_faq_author"
             />
-            <a
-              class="faq__ask-link"
+            <SettingsButton
+              as="a"
+              variant="secondary"
+              className="hero-actions-button home-new-tab"
+              iconSvg={githubIcon}
               href={askHref}
               target="_blank"
               rel="noreferrer noopener"
@@ -81,13 +84,13 @@ function parseAnswer(answer: string): AnswerPart[] {
               data-analytics-category="cta"
               data-analytics-label="home_faq_ask"
             >
-              {askLabel}
-            </a>
+              {askLabel}<i class="ri-external-link-line" aria-hidden="true"></i>
+            </SettingsButton>
           </>
         ) : (
           <SettingsButton
             as="a"
-            variant="secondary"
+            variant="primary"
             className="hero-actions-button home-new-tab"
             iconSvg={githubIcon}
             href={askHref}
@@ -118,9 +121,11 @@ function parseAnswer(answer: string): AnswerPart[] {
                     part.kind === "code" ? (
                       <code>{part.value}</code>
                     ) : part.kind === "keys" ? (
-                      <span class="faq__keys">
-                        {part.value.map((key) => <kbd class="home-kbd">{key}</kbd>)}
-                      </span>
+                      <>
+                        <span class="faq__keys">
+                          {part.value.map((key) => <kbd class="home-kbd">{key}</kbd>)}
+                        </span>{/* Holds the punctuation after the keys on their line. */}{"\u2060"}
+                      </>
                     ) : (
                       <BreakableText text={part.value} locale={locale} />
                     ),
@@ -135,7 +140,7 @@ function parseAnswer(answer: string): AnswerPart[] {
                         data-analytics-event="open_help_center"
                         data-analytics-category="cta"
                         data-analytics-label={`home_faq_${item.guide.slug}`}
-                      ><GuideMark locale={locale}>{item.guide.label}</GuideMark></a>
+                      ><GuideMark>{item.guide.label}</GuideMark></a>
                     </>
                   )}
                 </p>
@@ -176,7 +181,7 @@ function parseAnswer(answer: string): AnswerPart[] {
             data-analytics-event="open_help_center"
             data-analytics-category="cta"
             data-analytics-label="home_faq_more"
-          ><GuideMark locale={locale}>{more.link}</GuideMark></a>
+          ><GuideMark>{more.link}</GuideMark></a>
         </p>
       </div>
     </div>
@@ -198,7 +203,7 @@ function parseAnswer(answer: string): AnswerPart[] {
   }
 
   .faq__head .home-h2 {
-    margin-bottom: var(--home-space-6);
+    margin-bottom: var(--home-actions-gap);
   }
 
   .faq__actions {
@@ -206,21 +211,6 @@ function parseAnswer(answer: string): AnswerPart[] {
     flex-wrap: wrap;
     align-items: center;
     gap: var(--home-space-3);
-  }
-
-  /* Beside the group button, GitHub stays a quiet text link. */
-  .faq__ask-link {
-    padding: 0 var(--home-space-2);
-    color: var(--text-sub);
-    font-size: 14px;
-    text-decoration: none;
-    transition: color 160ms ease;
-  }
-
-  .faq__ask-link:hover {
-    color: var(--text-main);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   /*
@@ -252,6 +242,7 @@ function parseAnswer(answer: string): AnswerPart[] {
   .faq__list:not([data-enhanced]) .faq__item[open],
   .faq__item[data-expanded="true"] {
     background: var(--home-paper);
+    box-shadow: inset 0 0 0 var(--home-outline-width) var(--home-card-edge);
   }
 
   .faq__list:not([data-enhanced]) .faq__item[open]::before,
@@ -290,9 +281,9 @@ function parseAnswer(answer: string): AnswerPart[] {
     gap: var(--home-space-6);
     padding: 20px var(--faq-pad);
     color: var(--home-ink);
-    font-size: var(--home-row-title);
-    font-weight: 500;
-    line-height: 1.5;
+    font-size: var(--type-body);
+    font-weight: var(--type-medium);
+    line-height: var(--type-leading-label);
     cursor: pointer;
     list-style: none;
     -webkit-tap-highlight-color: transparent;
@@ -320,7 +311,7 @@ function parseAnswer(answer: string): AnswerPart[] {
   :global([data-script="cjk"]) .faq__question {
     word-break: var(--cjk-word-break);
     overflow-wrap: anywhere;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--type-tracking-body);
   }
 
   /* A plus whose upright bar turns flat to become a minus. */
@@ -389,18 +380,27 @@ function parseAnswer(answer: string): AnswerPart[] {
 
   .faq__answer p {
     margin: 0;
-    padding: 0 calc(var(--faq-pad) + 54px) 26px var(--faq-pad);
+    padding: 0 var(--faq-pad) 26px;
     color: var(--text-sub);
-    font-size: var(--home-body);
-    line-height: var(--home-body-leading);
+    font-size: var(--type-body);
+    line-height: var(--type-leading-body);
     text-wrap: pretty;
   }
 
   :global([data-script="cjk"]) .faq__answer p {
-    letter-spacing: 0.01em;
+    letter-spacing: var(--type-tracking-body);
     line-break: strict;
     word-break: var(--cjk-word-break);
     overflow-wrap: anywhere;
+  }
+
+  /* Whole sentences: Chinese fills the line instead of waiting for the next comma. */
+  :global([data-script="cjk"]:lang(zh)) .faq__answer p {
+    word-break: normal;
+  }
+
+  .faq__answer a {
+    word-break: keep-all;
   }
 
   .faq__answer code {
@@ -430,8 +430,8 @@ function parseAnswer(answer: string): AnswerPart[] {
     column-gap: 0.3em;
     margin: 0;
     color: var(--text-sub);
-    font-size: var(--home-body);
-    line-height: var(--home-body-leading);
+    font-size: var(--type-body);
+    line-height: var(--type-leading-body);
   }
 
   .faq__foot::before {
@@ -447,8 +447,14 @@ function parseAnswer(answer: string): AnswerPart[] {
   .faq__more a,
   .faq__guide {
     color: var(--home-ink);
-    font-weight: 500;
+    font-weight: var(--type-medium);
     text-decoration: none;
+  }
+
+  /* Inside a sentence the dash stays, or nothing would tell the link from the words around it. */
+  .faq__guide :global(.guide-mark),
+  .faq__more :global(.guide-mark) {
+    text-decoration-color: rgba(var(--ui-tint), 0.28);
   }
 
   .faq__keys {
@@ -462,7 +468,7 @@ function parseAnswer(answer: string): AnswerPart[] {
     min-width: 22px;
     height: 22px;
     padding: 0 5px;
-    font-size: 12px;
+    font-size: var(--type-caption);
   }
 
   @media (max-width: 900px) {
@@ -484,10 +490,6 @@ function parseAnswer(answer: string): AnswerPart[] {
     summary {
       gap: var(--home-space-3);
       padding-block: 16px;
-    }
-
-    .faq__answer p {
-      padding-right: var(--faq-pad);
     }
 
     .faq__answer code {

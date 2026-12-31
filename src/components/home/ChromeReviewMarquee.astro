@@ -1,6 +1,7 @@
 ---
 import BreakableText from "./BreakableText.astro";
 import SourceLink from "./SourceLink.astro";
+import SectionMore from "./SectionMore.astro";
 import TitlePair from "./TitlePair.astro";
 import type { ChromeStoreReview } from "../../lib/chrome-store-reviews";
 import type { SupportedLocale } from "../../lib/locales";
@@ -42,7 +43,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
   aria-labelledby="reviews-title"
   data-chrome-review-marquee
 >
-  <header class="home-section__head chrome-review-marquee__header">
+  <header class="home-section__head home-rule chrome-review-marquee__header">
     {/* Eyebrow like the feature sections': where the reviews live, then the rating as a chip. */}
     <SourceLink
       href={storeUrl}
@@ -54,6 +55,13 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
       analyticsLabel="home_reviews_store"
     />
     <h2 id="reviews-title" class="home-h2" data-reveal="text"><TitlePair title={title} /></h2>
+    <SectionMore
+      titleId="reviews-title"
+      label={storeLinkLabel}
+      href={storeUrl}
+      analyticsEvent="open_chrome_web_store_reviews"
+      analyticsLabel="home_reviews_all"
+    />
   </header>
 
   <div class="chrome-review-marquee__frame" data-reveal>
@@ -208,7 +216,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     z-index: var(--home-z-content);
     width: 100%;
     margin-top: 0;
-    padding: var(--home-section-space) 0;
+    padding: 0 0 var(--home-section-space);
   }
 
   .chrome-review-marquee__frame {
@@ -221,6 +229,7 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     width: var(--home-column);
     max-width: none;
     margin-inline: auto;
+    padding-top: var(--home-rule-gap);
   }
 
   .chrome-review-marquee__header :global(.source-link) {
@@ -281,14 +290,6 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     justify-content: space-between;
     gap: var(--home-space-5);
     border-radius: var(--home-radius-lg);
-    background: none;
-    box-shadow: inset 0 0 0 1px var(--home-hairline);
-  }
-
-  /* A fill in place of the outlines, which add up on dark paper. */
-  :global(html.dark) .chrome-review-card {
-    background: var(--home-paper);
-    box-shadow: none;
   }
 
   .chrome-review-card__quote {
@@ -296,8 +297,8 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     display: -webkit-box;
     overflow: hidden;
     color: var(--text-main);
-    font-size: 16px;
-    font-weight: 400;
+    font-size: var(--type-body);
+    font-weight: var(--type-regular);
     line-height: 1.55;
     text-wrap: pretty;
     -webkit-box-orient: vertical;
@@ -333,8 +334,8 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
   .chrome-review-card__avatar::before {
     content: attr(data-initial);
     color: var(--home-olive);
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--type-label);
+    font-weight: var(--type-strong);
   }
 
   .chrome-review-card__avatar img {
@@ -354,9 +355,9 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     display: block;
     overflow: hidden;
     color: var(--text-main);
-    font-size: 12px;
-    line-height: 1.35;
-    font-weight: 500;
+    font-size: var(--type-caption);
+    line-height: var(--type-leading-label);
+    font-weight: var(--type-medium);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -407,6 +408,10 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
       box-shadow: none;
     }
 
+    .chrome-review-card::after {
+      content: none;
+    }
+
     .chrome-review-marquee__lane:first-child .chrome-review-card:first-child {
       padding-top: 0;
       border-top: 0;
@@ -426,15 +431,13 @@ const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
 
     .chrome-review-card__identity strong {
       color: var(--text-sub);
-      font-size: 13px;
+      font-size: var(--type-label);
     }
 
     .chrome-review-card__quote {
       grid-area: 2 / 2;
       display: block;
       overflow: visible;
-      font-size: 15px;
-      line-height: 1.6;
     }
   }
 

@@ -242,8 +242,8 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     background: var(--release-popover-bg);
     box-shadow: var(--release-popover-pill-shadow);
     color: var(--release-popover-text);
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--type-caption);
+    font-weight: var(--type-medium);
     line-height: 1.45;
     white-space: nowrap;
     cursor: pointer;
@@ -270,7 +270,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     align-items: center;
     gap: 6px;
     color: var(--release-popover-strong);
-    font-weight: 500;
+    font-weight: var(--type-medium);
   }
 
   .release-popover-version-icon {
@@ -280,7 +280,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
 
   .release-popover-cta strong {
     color: var(--release-popover-strong);
-    font-weight: 500;
+    font-weight: var(--type-medium);
   }
 
   /* The update notice's slow light sweep, across the whole pill until this release is opened. */
@@ -329,8 +329,8 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
   .release-popover-panel time {
     margin-left: 4px;
     color: var(--release-popover-text);
-    font-size: 13px;
-    font-weight: 400;
+    font-size: var(--type-caption);
+    font-weight: var(--type-regular);
   }
 
   .release-popover-body {
@@ -339,21 +339,21 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
 
   .release-popover-summary {
     margin: 4px 0 0;
-    font-size: 14px;
-    line-height: 1.65;
+    font-size: var(--type-label);
+    line-height: var(--type-leading-body);
   }
 
   .release-popover-section h3 {
     margin: 20px 0 8px;
     color: var(--text-main);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--type-label);
+    font-weight: var(--type-strong);
     line-height: 1.4;
   }
 
   .release-popover-section strong {
     color: var(--text-main);
-    font-weight: 600;
+    font-weight: var(--type-strong);
   }
 
   .release-popover-section ul {
@@ -367,8 +367,8 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
   .release-popover-section li {
     position: relative;
     padding-left: 14px;
-    font-size: 14px;
-    line-height: 1.65;
+    font-size: var(--type-label);
+    line-height: var(--type-leading-body);
   }
 
   /* A small dot centred on each item's first line (half its line-height), so long notes read as separate points. */
@@ -401,7 +401,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
   [data-script="cjk"] .release-popover-section li,
   [data-script="cjk"] .release-popover-summary {
     line-break: strict;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--type-tracking-body);
   }
 
   .release-popover-foot {
@@ -424,8 +424,8 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     box-sizing: border-box;
     border-radius: 6px;
     color: var(--release-popover-text);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: var(--type-label);
+    font-weight: var(--type-medium);
     line-height: 1.25;
     text-decoration: none;
     white-space: nowrap;
@@ -451,7 +451,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     margin-left: auto;
     min-height: 40px;
     padding: 8px 16px;
-    font-size: 13px;
+    font-size: var(--type-label);
     white-space: nowrap;
   }
 

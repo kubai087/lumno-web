@@ -1,0 +1,24 @@
+---
+import type { HomeNewTabScene } from "../../../lib/home-content";
+import SceneBookmark from "./SceneBookmark.astro";
+import { ROOT_LINKS } from "./scene-data";
+
+/** The page's bookmarks section as it is at rest: its heading and one row of cards. */
+interface Props {
+  scene: HomeNewTabScene;
+}
+
+const { scene } = Astro.props;
+const TOOLS = ["ri-arrow-left-s-line", "ri-arrow-right-s-line", "ri-bookmark-line", "ri-more-line"];
+---
+
+<div class="nts-bookmarks">
+  <div class="nts-head">
+    <span>{scene.bookmarksHeading}</span>
+    <span class="nts-head__tools">{TOOLS.map((icon) => <i class={icon}></i>)}</span>
+  </div>
+  <div class="nts-grid">
+    {scene.folders.slice(0, 2).map((name) => <SceneBookmark name={name} />)}
+    <SceneBookmark name={ROOT_LINKS[0].name} link={ROOT_LINKS[0]} />
+  </div>
+</div>

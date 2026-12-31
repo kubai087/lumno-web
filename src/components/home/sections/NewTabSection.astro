@@ -32,25 +32,20 @@ const START_FILTER = "blocks";
 {/*
   Same card language as the command bar section: a near-neutral grey card
   that is the same strength all round, the picture on top and the copy underneath.
-  Switches use the extension's settings tabs (extension-settings/settings-kit.css).
 */}
 <div class="nt-features">
-  {/* Part one: wallpapers, shown by the filter lab. */}
+  {/* Part one: everything on the page, as a carousel of animated cards (components/home/newtab). */}
+  <NewTabCarousel content={content} locale={locale} />
+
+  {/* Part two: wallpapers, shown by the filter lab. */}
   <div class="nt-part">
-    <NewTabPartHead title={content.wallpaperPart.title}>
-      {/* The filter on show. All lines share one place, so the heading keeps its height. */}
-      <div slot="lead" class="home-part-head__lead nt-captions" data-nt-captions data-reveal="text">
-        <svg class="nt-captions__mark" viewBox="0 0 8 14" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6.5 7l-5 5.5" /></svg>
-        {FILTERS.map((id) => (
-          <p class="nt-caption" data-nt-caption data-active={String(id === START_FILTER)}><b>{content.filters.items[id].name}</b>{content.filters.items[id].note}</p>
-        ))}
-        <svg class="nt-captions__mark nt-captions__mark--end" viewBox="0 0 8 14" aria-hidden="true" focusable="false"><path d="M6.5 1.5 1.5 7l5 5.5" /></svg>
-      </div>
-      <div class="lumno-settings-kit lumno-settings-tabs home-switch nt-tabs" data-nt-tabs data-reveal="text" role="tablist" aria-label={content.filters.tablistLabel}>
+    <NewTabPartHead title={content.wallpaperPart.title} />
+    <div class="nt-bar" data-reveal="text">
+      <div class="nt-tabs home-tab-line" data-nt-tabs role="tablist" aria-label={content.filters.tablistLabel}>
         {FILTERS.map((id) => (
           <button
             type="button"
-            class="lumno-settings-tab"
+            class="nt-tab"
             role="tab"
             id={`nt-filter-tab-${id}`}
             aria-selected={id === START_FILTER ? "true" : "false"}
@@ -63,7 +58,13 @@ const START_FILTER = "blocks";
           </button>
         ))}
       </div>
-    </NewTabPartHead>
+      {/* What the filter on show does. All lines share one place, so the row keeps its height. */}
+      <div class="nt-captions">
+        {FILTERS.map((id) => (
+          <p class="nt-caption" data-nt-caption data-active={String(id === START_FILTER)}>{content.filters.items[id].note}</p>
+        ))}
+      </div>
+    </div>
   </div>
 
   <article class="nt-showcase" data-reveal="panel" data-nt-switcher data-autoplay="2600" data-start={FILTERS.indexOf(START_FILTER)}>
@@ -122,9 +123,6 @@ const START_FILTER = "blocks";
       </div>
     </div>
   </article>
-
-  {/* Part two: everything on the page, as a carousel of animated cards (components/home/newtab). */}
-  <NewTabCarousel content={content} locale={locale} />
 </div>
 
 <style>
@@ -143,9 +141,9 @@ const START_FILTER = "blocks";
   }
 
   /* ---------- Showcase: the filter lab, frameless ----------
-     The carousel's cards below are paper cards; this one is not a card at all, just
-     the screen on the page with its switch in the heading, so it reads as the lead
-     picture of the part rather than one more card. */
+     The carousel's cards above are paper cards; this one is not a card at all, just
+     the screen on the page with its tabs under the heading, so it reads as the
+     picture of its part rather than one more card. */
 
   .nt-showcase {
     grid-column: 1 / -1;
@@ -156,107 +154,165 @@ const START_FILTER = "blocks";
 
   .nt-part {
     grid-column: 1 / -1;
-    /* Clear air under the parallax windows that settle just above. */
-    margin-top: var(--home-head-gap);
+    /* The grid's own gap is part of the distance. */
+    margin-top: calc(var(--home-part-space) - var(--home-grid-gap));
   }
 
-  /* The heading's own gap parts it from the picture, without the grid's on top. Tabs that don't fit beside it go under it. */
   .nt-part :global(.home-part-head) {
-    flex-wrap: wrap;
+    margin-bottom: var(--home-part-lead-gap);
+  }
+
+  /* ---------- The filters: their names on a hairline, what the one on show does at the other end ---------- */
+
+  .nt-bar {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    column-gap: var(--home-space-8);
+    align-items: center;
+    /* The heading's own gap parts it from the picture, without the grid's on top. */
     margin-bottom: calc(var(--home-part-head-gap) - var(--home-grid-gap));
   }
 
-  /* ---------- Switch: Lumno settings tabs ---------- */
-
-  .nt-tabs {
-    flex: none;
-    max-width: 100%;
-    /* The names stand on one line with the filter's description beside them. */
-    margin-bottom: -6px;
+  .nt-bar::before {
+    content: "";
+    grid-area: 1 / 1 / 2 / -1;
+    align-self: end;
+    height: 1px;
+    background: var(--home-hairline);
   }
 
-  /* Beside the heading, the tabs are as tall as the carousel's arrows further down. */
-  @media (min-width: 901px) {
-    .nt-tabs .lumno-settings-tab {
-      min-height: 40px;
-      padding-inline: 14px;
-      font-size: 14px;
+  .nt-tabs {
+    position: relative;
+    grid-area: 1 / 1;
+    display: flex;
+    gap: var(--home-space-8);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    /* Room for the fill beside the first and last names. */
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+
+  .nt-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nt-tabs::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+
+  .nt-tab {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    min-height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ui-600);
+    font: inherit;
+    font-size: var(--type-body);
+    font-weight: var(--type-medium);
+    line-height: var(--type-leading-label);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 200ms ease;
+  }
+
+  .nt-tab[data-active="true"] {
+    color: var(--home-ink);
+  }
+
+  /* Under the pointer a name stands on a button of its own. */
+  .nt-tab::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 6px -12px 8px;
+    border-radius: 10px;
+    background: var(--home-paper-deep);
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  @media (hover: hover) {
+    .nt-tab:hover {
+      color: var(--home-ink);
+    }
+
+    .nt-tab:not([data-active="true"]):hover::before {
+      opacity: 1;
     }
   }
 
-  /* The filter's name and what it does. A change rolls: the old line out at the top, the new one in from below. */
-  .nt-captions {
-    position: relative;
-    display: grid;
-    overflow: hidden;
-    /* One step under the title. */
-    margin-top: var(--home-space-2);
-    font-size: clamp(17px, 1.6vw, 20px);
+  .nt-tab:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+    border-radius: var(--home-radius-xs);
   }
 
+  .nt-captions {
+    grid-area: 1 / 2;
+    display: grid;
+    justify-items: end;
+    color: var(--text-sub);
+    font-size: var(--type-label);
+    line-height: var(--type-leading-brief);
+  }
+
+  /* Each waits on the side its tab is on and moves in from there. */
   .nt-caption {
-    position: relative;
     grid-area: 1 / 1;
-    justify-self: start;
     margin: 0;
-    padding: 0 1em;
-    text-wrap: wrap;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(100%);
+    transform: translateX(-28px);
+    transition:
+      opacity 140ms ease,
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s 140ms;
   }
 
-  /*
-   * "> … <" round the filter on show. The first mark stays at the line's start;
-   * the script keeps the other at the end of the words (--end) as they change.
-   */
-  .nt-captions__mark {
-    position: absolute;
-    top: calc((1lh - 0.7em) / 2);
-    left: 0;
-    width: 0.4em;
-    height: 0.7em;
-    fill: none;
-    stroke: var(--ui-400);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .nt-captions__mark--end {
-    opacity: 0;
-    transform: translateX(var(--end, 0));
-  }
-
-  .nt-captions[data-measured] .nt-captions__mark--end {
-    opacity: 1;
-  }
-
-  .nt-captions[data-moves] .nt-captions__mark--end {
-    transition: transform 520ms var(--home-ease-enter) 80ms;
-  }
-
-  .nt-caption b {
-    margin-right: 0.5em;
-    color: var(--home-ink);
-    font-weight: 500;
+  .nt-caption[data-active="true"] ~ .nt-caption {
+    transform: translateX(28px);
   }
 
   .nt-caption[data-active="true"] {
     opacity: 1;
     visibility: visible;
     transform: none;
-    transition:
-      opacity 320ms ease 80ms,
-      transform 520ms var(--home-ease-enter) 80ms;
+    transition-duration: 240ms, 360ms, 0s;
+    transition-delay: 80ms, 0ms, 0s;
   }
 
-  .nt-caption[data-active="leaving"] {
-    transform: translateY(-100%);
-    transition:
-      opacity 220ms ease,
-      transform 420ms var(--home-ease-enter),
-      visibility 0s 420ms;
+  /* Not enough room for both on one line: what it does goes under the names. */
+  @media (max-width: 960px) {
+    .nt-bar {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--home-space-3);
+    }
+
+    .nt-captions {
+      grid-area: 2 / 1;
+      justify-items: start;
+      font-size: var(--type-body);
+    }
+  }
+
+  @media (max-width: 599px) {
+    .nt-tabs {
+      gap: var(--home-space-5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nt-caption {
+      transition: none;
+    }
   }
 
   /* ---------- Stage: crops of real new tab renders ---------- */
@@ -285,11 +341,17 @@ const START_FILTER = "blocks";
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 520ms ease;
+  }
+
+  /* The last picture stays whole while the new one comes in over it, so the original below never shows through. */
+  .nt-slide[data-under="true"] {
+    opacity: 1;
   }
 
   .nt-slide[data-active="true"] {
+    z-index: 1;
     opacity: 1;
+    transition: opacity 360ms ease;
   }
 
   /* Not asked for yet: without a box, the lazy picture stays unfetched. */
@@ -363,7 +425,7 @@ const START_FILTER = "blocks";
 
   .nt-screen--lab:active .nt-compare__knob,
   .nt-compare__divider:hover .nt-compare__knob {
-    background: var(--home-paper);
+    background: var(--home-fill);
   }
 
   .nt-compare__divider:focus-visible .nt-compare__knob {
@@ -390,8 +452,7 @@ const START_FILTER = "blocks";
 
   @media (prefers-reduced-motion: reduce) {
     .nt-slide,
-    .nt-caption,
-    .nt-captions[data-moves] .nt-captions__mark--end {
+    .nt-caption {
       transition: none;
     }
   }
@@ -399,7 +460,7 @@ const START_FILTER = "blocks";
 
 <script>
   import { whenArrived } from "../../../scripts/reveal-arrival";
-  import { attachTabsIndicator } from "../../extension-settings/tabs-indicator";
+  import { placeTabLine } from "../../../scripts/tab-line";
 
   /*
    * Tabbed screens: a tab picks the slide at the same index. While on screen they
@@ -410,10 +471,9 @@ const START_FILTER = "blocks";
   document.querySelectorAll<HTMLElement>("[data-nt-switcher]").forEach((root) => {
     // The tabs and the line about the filter are in the heading, outside the root.
     const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-nt-tab]"));
-    document.querySelectorAll<HTMLElement>("[data-nt-tabs]").forEach(attachTabsIndicator);
+    const bar = document.querySelector<HTMLElement>("[data-nt-tabs]");
     const slides = Array.from(root.querySelectorAll<HTMLImageElement>("[data-nt-slide]"));
     const captions = Array.from(document.querySelectorAll<HTMLElement>("[data-nt-caption]"));
-    const line = document.querySelector<HTMLElement>("[data-nt-captions]");
     const interval = Number(root.dataset.autoplay) || 0;
     let current = Number(root.dataset.start) || 0;
     let timer = 0;
@@ -446,7 +506,17 @@ const START_FILTER = "blocks";
       for (let step = 1; step < slides.length; step += 1) await load(wrap(current + step));
     };
 
+    let shown = current;
     const showSlide = () => {
+      if (shown === current) return;
+      const next = slides[current];
+      slides.forEach((slide, slideIndex) => {
+        slide.dataset.under = String(slideIndex === shown);
+      });
+      shown = current;
+      // Drawn together with the frame it belongs to, and from nothing even when it was the one below.
+      next.decoding = "sync";
+      void next.offsetWidth;
       slides.forEach((slide, slideIndex) => {
         const active = slideIndex === current;
         slide.dataset.active = String(active);
@@ -458,18 +528,14 @@ const START_FILTER = "blocks";
       });
     };
 
-    // The closing mark stands at the end of the words on show, also when they wrap or the font arrives.
-    const endMark = line?.querySelector(".nt-captions__mark--end");
-    const placeMark = () => {
-      if (!line || !endMark) return;
-      line.style.setProperty("--end", `${captions[current].offsetWidth - endMark.getBoundingClientRect().width}px`);
-      line.dataset.measured = "";
+    // The names change width when their font arrives.
+    const markTab = () => {
+      if (bar) placeTabLine(bar, [tabs[current]]);
     };
-    const sizes = new ResizeObserver(placeMark);
-    captions.forEach((caption) => sizes.observe(caption));
+    const sizes = new ResizeObserver(markTab);
+    tabs.forEach((tab) => sizes.observe(tab));
 
     const select = (index: number, focus = false) => {
-      const previous = current;
       current = wrap(index);
       tabs.forEach((tab, tabIndex) => {
         const active = tabIndex === current;
@@ -478,17 +544,14 @@ const START_FILTER = "blocks";
         tab.tabIndex = active ? 0 : -1;
       });
       captions.forEach((caption, captionIndex) => {
-        if (captionIndex === current) caption.dataset.active = "true";
-        else caption.dataset.active = captionIndex === previous ? "leaving" : "false";
+        caption.dataset.active = String(captionIndex === current);
       });
-      if (line) line.dataset.moves = "";
-      placeMark();
+      markTab();
       // The last picture stays until the new one can take its place.
       const picked = current;
       if (ready.has(picked)) showSlide();
       else load(picked).then(() => current === picked && showSlide());
       // Keep the active tab visible when the tab bar scrolls sideways (phones).
-      const bar = tabs[current].parentElement;
       if (bar && bar.scrollWidth > bar.clientWidth) {
         const tabRect = tabs[current].getBoundingClientRect();
         const barRect = bar.getBoundingClientRect();

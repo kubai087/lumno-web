@@ -38,7 +38,8 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 .ai-intent-demo__stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1203 / 753;
+  /* The scenario switcher stands in the space under the window. */
+  padding: 40px 48px 84px;
   isolation: isolate;
   overflow: hidden;
   border-radius: var(--home-radius-inner);
@@ -50,6 +51,19 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
   pointer-events: none;
 }
 
+/* The window covers most of the picture, so it takes a longer way for its drift to show. */
+@media (prefers-reduced-motion: no-preference) {
+  .ai-intent-demo__stage > .ai-intent-demo__ground {
+    --drift: 112px;
+  }
+}
+
+@media (max-width: 620px) and (prefers-reduced-motion: no-preference) {
+  .ai-intent-demo__stage > .ai-intent-demo__ground {
+    --drift: 72px;
+  }
+}
+
 .ai-intent-demo__wallpaper {
   position: absolute;
   inset: 0;
@@ -58,13 +72,14 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
   object-fit: cover;
 }
 
-/* Chrome and page read as one object: a translucent shell holding an inset paper card. */
+/* Chrome and page read as one object: a translucent shell holding an inset paper card, as tall as the article. */
 .ai-intent-demo__window {
-  position: absolute;
-  /* The scenario switcher stands under it. */
-  inset: 40px 48px 84px;
+  position: relative;
   display: flex;
   flex-direction: column;
+  /* The size of a page being read; a wide picture shows at its sides. */
+  max-width: 860px;
+  margin-inline: auto;
   padding: 0 6px 6px;
   border-radius: 18px;
   background: rgba(var(--ui-surface-rgb), 0.62);
@@ -72,6 +87,7 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
   backdrop-filter: blur(22px) saturate(140%);
   box-shadow:
     inset 0 0 0 1px rgba(var(--ui-gloss), min(0.72, var(--ring-max))),
+    0 0 0 var(--home-outline-width, 1px) var(--home-card-edge, transparent),
     0 1px 2px rgba(var(--home-edge, 32, 38, 46), 0.06),
     0 3px 8px -2px rgba(var(--home-edge, 32, 38, 46), 0.12);
 }
@@ -214,7 +230,15 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 /* Cross-fade with the arriving spinner so the hand-off reads as one object. */
 .ai-intent-demo__tab--ai[data-state="opening"] > * {
   opacity: 0;
+}
+
+.ai-intent-demo__tab--ai[data-state="opening"] > .ai-intent-demo__tab-icon {
   animation: ai-intent-demo-fade-in 180ms ease 600ms both;
+}
+
+/* The dot is wider than the icon, so the name waits until it is gone. */
+.ai-intent-demo__tab--ai[data-state="loading"] > span:last-child {
+  animation: ai-intent-demo-fade-in 200ms ease 160ms both;
 }
 
 .ai-intent-demo__tab--ai[data-state="landed"] {
@@ -271,10 +295,9 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 /* ---------- Page ---------- */
 
 .ai-intent-demo__page {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  padding: clamp(22px, 3vw, 38px) clamp(24px, 3.8vw, 50px);
+  flex: none;
+  /* One reading column in the middle, with room under the last line for the selection toolbar. */
+  padding: 48px max(32px, (100% - 648px) / 2) 72px;
   border-radius: 12px;
   background: var(--demo-page, #fffffd);
   box-shadow: 0 0 0 1px rgba(var(--ui-tint), min(0.05, var(--ring-max))), 0 1px 3px rgba(var(--ui-shade), 0.05);
@@ -784,27 +807,20 @@ html.dark .ai-intent-demo__wallpaper:has(+ .ai-intent-demo__wallpaper) {
 }
 
 /*
- * Phones: the stage hugs the window instead of holding a ratio. A 3/4 frame
- * left a tall blank page under the article; here the window sits in normal
- * flow 16px in from the wallpaper's edges (the hero's panel inset) and the
- * page keeps just enough room under the last line for the selection toolbar.
+ * Phones: the window sits 16px in from the wallpaper's edges (the hero's panel inset).
  * The window is drawn at its sizes on a wide screen and zoomed as a whole to
  * the page's one scale; zoom, unlike a transform, takes its height along.
  */
 @media (max-width: 760px) {
   .ai-intent-demo__stage {
-    aspect-ratio: auto;
     padding: 16px 16px 76px;
   }
 
   .ai-intent-demo__window {
-    position: relative;
-    inset: auto;
     zoom: var(--home-ui-scale);
   }
 
   .ai-intent-demo__page {
-    flex: none;
     padding: 28px 26px 64px;
   }
 

@@ -56,25 +56,26 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
 ---
 
 <section id="arc" class="home-section arc" aria-labelledby="arc-title">
-  <header class="home-section__bar">
+  <header class="home-section__head">
     <h2 id="arc-title" class="home-h2" data-reveal="text">{beforeArc && <span class="home-title-clause">{beforeArc}</span>}<span class="arc__logo"><span class="sr-only">Arc</span><Fragment set:html={arcLogo} /></span>{afterArc && <span class="home-title-clause">{afterArc}</span>}</h2>
-    <SettingsButton
-      as="a"
-      variant="secondary"
-      className="hero-actions-button home-new-tab"
-      iconClass="ri-external-link-line"
-      iconPosition="end"
-      href={guide("arc-command-bar")}
-      target="_blank"
-      rel="noopener"
-      data-analytics-event="open_arc_guide"
-      data-analytics-category="cta"
-      data-analytics-label="home_arc_guide"
-      data-reveal
-    >
-      {content.guideLabel}
-    </SettingsButton>
   </header>
+
+  <SettingsButton
+    as="a"
+    variant="secondary"
+    className="hero-actions-button home-new-tab arc__guide"
+    iconClass="ri-external-link-line"
+    iconPosition="end"
+    href={guide("arc-command-bar")}
+    target="_blank"
+    rel="noopener"
+    data-analytics-event="open_arc_guide"
+    data-analytics-category="cta"
+    data-analytics-label="home_arc_guide"
+    data-reveal
+  >
+    {content.guideLabel}
+  </SettingsButton>
 
   <div class="arc__panel home-card" data-arc data-reveal="panel">
     {/* The browsers ride an arc over Lumno; the one at the top is the one named below. */}
@@ -108,7 +109,7 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
         {ROWS.map(({ id, slug, anchor, lumno }) => (
           <tr>
             <th scope="row">
-              <a href={guide(slug, anchor)} target="_blank" rel="noopener"><GuideMark locale={locale}>{rows[id]}</GuideMark></a>
+              <a href={guide(slug, anchor)} target="_blank" rel="noopener"><GuideMark>{rows[id]}</GuideMark></a>
             </th>
             {[true, lumno].map((has) => (
               <td>
@@ -144,12 +145,27 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
     shape-rendering: geometricPrecision;
   }
 
-  .arc__panel {
+  .arc {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--home-space-8);
+  }
+
+  /* Level with the title, at the panel's right edge. */
+  .arc :global(.arc__guide) {
+    align-self: center;
+    margin-bottom: var(--home-head-gap);
+  }
+
+  .arc__panel {
+    grid-column: 1 / -1;
+    display: grid;
+    /* The picture takes a little more than the table, which ends at the panel's own padding. */
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
     align-items: center;
     gap: var(--home-space-12);
-    padding: var(--home-space-10) var(--home-space-12);
+    /* The last row brings some room of its own. */
+    padding: var(--home-space-12) var(--home-space-12) var(--home-space-10);
   }
 
   /* ---------- Any browser + Lumno ---------- */
@@ -158,14 +174,14 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
     container-type: inline-size;
     display: grid;
     justify-items: center;
-    /* A little above the middle: the ring leaves more air over it than the name does below. */
-    margin-top: calc(var(--home-space-16) * -1);
+    /* The air over the top browser, so what shows of the picture stands in the middle. */
+    margin-top: calc(var(--home-space-6) * -1);
     text-align: center;
   }
 
   .arc__sky {
-    --radius: min(216px, 41cqw);
-    --logo: min(52px, 13cqw);
+    --radius: min(280px, 41cqw);
+    --logo: min(64px, 8px + 10.5cqw);
     position: relative;
     width: 100%;
     height: calc(var(--radius) + var(--logo));
@@ -264,7 +280,7 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
   }
 
   .arc__lumno {
-    --size: min(104px, 27cqw);
+    --size: min(128px, 36px + 15cqw);
     position: relative;
     display: block;
     width: var(--size);
@@ -288,19 +304,16 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
   .arc__pair {
     margin: var(--home-space-6) 0 calc(var(--lift) * -1);
     color: var(--home-ink);
-    font-size: var(--home-title-lg);
-    font-weight: 600;
-    line-height: var(--home-title-leading);
-    letter-spacing: var(--home-title-tracking);
+    font-size: var(--type-part);
+    font-weight: var(--type-strong);
+    line-height: var(--type-leading-title);
+    letter-spacing: var(--type-tracking-title);
   }
 
   /* ---------- What carries over ---------- */
 
-  /* Kept narrow, so the eye can follow a row from its title to the checks. */
   .arc__table {
     width: 100%;
-    max-width: 460px;
-    margin-inline: auto;
     border-collapse: separate;
     border-spacing: 0;
     text-align: left;
@@ -356,8 +369,8 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
 
   .arc__table .arc__compare {
     color: var(--text-sub);
-    font-size: 14px;
-    font-weight: 400;
+    font-size: var(--type-label);
+    font-weight: var(--type-regular);
     text-align: start;
   }
 
@@ -377,9 +390,9 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
 
   .arc__table tbody th {
     padding-right: var(--home-space-5);
-    font-size: var(--home-row-title);
-    font-weight: 500;
-    line-height: 1.4;
+    font-size: var(--type-body);
+    font-weight: var(--type-medium);
+    line-height: var(--type-leading-label);
   }
 
   .arc__table a {
@@ -406,7 +419,7 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
     vertical-align: middle;
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1023px) {
     .arc__panel {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--home-space-10);
@@ -415,6 +428,20 @@ const [beforeArc, afterArc] = content.title.split("Arc").map((part) => part.trim
 
     .arc__show {
       margin-top: 0;
+    }
+  }
+
+  /* No room beside the title: the button follows the panel. */
+  @media (max-width: 760px) {
+    .arc :global(.arc__guide) {
+      grid-column: 1 / -1;
+      order: 1;
+      justify-self: start;
+      margin-block: var(--home-part-actions-gap) 0;
+    }
+
+    .home-section__head {
+      grid-column: 1 / -1;
     }
   }
 

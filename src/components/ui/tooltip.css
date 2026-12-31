@@ -1,8 +1,8 @@
 /*
  * Tooltips, in the extension's look (lumno-extension src/shared/ui/tooltip.css)
  * with an arrow to what they name. Tooltip.astro places one over its parent with
- * CSS alone, and the parent's own styles say when it shows; tooltip.tsx is the
- * Radix one, for content.
+ * CSS alone, and the parent's own styles say when it shows; scripts/install-links.ts
+ * places the install buttons' one over the whole page.
  */
 .lumno-tooltip,
 .lumno-tooltip-content {
@@ -85,25 +85,38 @@
   translate: -50% 0;
 }
 
-/* ---------- Radix ---------- */
+/* ---------- Over the page ---------- */
 
 .lumno-tooltip-content {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
   z-index: 10000;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   overflow-wrap: anywhere;
   white-space: normal;
-  transform-origin: var(--radix-tooltip-content-transform-origin);
 }
 
 .lumno-tooltip-content[data-side="bottom"] {
   --lumno-tooltip-arrow: var(--lumno-tooltip-bg-top);
 }
 
-.lumno-tooltip-content[data-state="delayed-open"],
-.lumno-tooltip-content[data-state="instant-open"] {
+.lumno-tooltip-content > .lumno-tooltip__arrow {
+  position: absolute;
+  top: 100%;
+  left: var(--tip-arrow, 50%);
+  translate: -50% 0;
+}
+
+.lumno-tooltip-content[data-side="bottom"] > .lumno-tooltip__arrow {
+  top: auto;
+  bottom: 100%;
+  rotate: 180deg;
+}
+
+.lumno-tooltip-content[data-state="open"] {
   animation: lumno-tooltip-in 120ms ease both;
 }
 

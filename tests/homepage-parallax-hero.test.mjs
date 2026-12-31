@@ -47,7 +47,7 @@ test("homepage second section opens with the tilted screenshot wall", () => {
   assert.match(componentSource, /shots\.slice\(0, 5\), driftsRight: true/);
   assert.match(componentSource, /shots\.slice\(5, 10\), driftsRight: false/);
   assert.match(componentSource, /shots\.slice\(10, 15\), driftsRight: true/);
-  assert.match(componentSource, /index % 3 === 0\), driftsRight: false, className: "mb-0 md:hidden"/);
+  assert.match(componentSource, /index % 3 === 0\), driftsRight: false, className: "md:hidden"/);
   assert.match(componentSource, /const ROW_REPEATS = 3;/);
   assert.match(componentSource, /aria-hidden=\{hidden \|\| undefined\}/);
   assert.match(componentSource, /hero-parallax__row--reverse flex-row-reverse/);
@@ -72,7 +72,7 @@ test("homepage second section opens with the tilted screenshot wall", () => {
   assert.match(componentSource, /style=\{stageStyle\(RESTING\)\}/);
   assert.match(componentSource, /motion-reduce:\[transform:translateY\(-300px\)\]/);
   assert.match(componentSource, /motion-reduce:\[transform:none\]/);
-  assert.match(componentSource, /useStageMotion\(wallRef, stageRef, !reduceMotion\)/);
+  assert.match(componentSource, /if \(!wall \|\| !stage \|\| window\.matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\) return;/);
   // The tilt plays once per page view: after the stage first flattens, it stays flat.
   assert.match(componentSource, /if \(progress >= TILT_SPAN\) hasFlattened = true;/);
   assert.match(componentSource, /const flatness = hasFlattened \? 1 : progress \/ TILT_SPAN;/);
@@ -84,15 +84,12 @@ test("homepage second section opens with the tilted screenshot wall", () => {
   assert.match(componentSource, /data-hero-parallax-stage/);
   assert.match(componentSource, /data-hero-parallax-card/);
 
-  // The copy reveals once it is in view or already passed, so it can never stay hidden.
-  assert.match(componentSource, /\{ threshold: 0\.4 \}/);
-  assert.match(componentSource, /element\.getBoundingClientRect\(\)\.top < window\.innerHeight \* 0\.6/);
-  assert.match(componentSource, /hasAttribute\("data-crawler"\)/);
-  assert.match(componentSource, /const copyRevealed = useRevealOnce\(copyRef\) \|\| reduceMotion;/);
+  // The copy comes in with the page's own entrance (scripts/home-reveal.ts), line by line.
+  assert.equal(componentSource.match(/data-reveal="text"\s*suppressHydrationWarning/g).length, 4);
   assert.match(componentSource, /data-hero-parallax-copy/);
-  assert.match(componentSource, /hidden: \{ opacity: 0, y: 22 \}/);
-  assert.match(componentSource, /opacity: \{ duration: 0\.72, delay, ease: "easeOut" \}/);
-  assert.match(componentSource, /transition=\{copyTransition\(0\.13\)\}/);
+  // Only a tap on a phone needs the drawer, so it isn't part of the wall's own script.
+  assert.match(componentSource, /const loadDrawer = \(\) => import\("\.\/shot-drawer"\);/);
+  assert.doesNotMatch(componentSource, /from "\.\/drawer"/);
   assert.match(componentSource, /hero-parallax__title/);
   assert.match(componentSource, /hero-parallax__description/);
   assert.match(componentSource, /hero-parallax__header relative -top-20/);

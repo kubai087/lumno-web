@@ -1,21 +1,31 @@
 ---
+import type { HomeNewTabScene } from "../../../lib/home-content";
 import type { SupportedLocale } from "../../../lib/locales";
+import SceneSearch from "./SceneSearch.astro";
 import SceneCursor from "./SceneCursor.astro";
 import { PANEL_COPY } from "./panel-copy";
-import { MORE_WALLPAPERS, PANEL_WALLPAPERS, wallpaperThumb } from "./scene-data";
+import { PANEL_WALLPAPERS, wallpaper, wallpaperThumb } from "./scene-data";
 
 interface Props {
   locale: SupportedLocale;
+  scene: HomeNewTabScene;
   alt: string;
 }
 
-const { locale, alt } = Astro.props;
+const { locale, scene, alt } = Astro.props;
 const copy = PANEL_COPY[locale];
-const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
 ---
 
-{/* The appearance panel: the pointer picks the next built-in wallpaper. */}
+{/* The appearance panel open under the search box: the pointer picks the next built-in wallpaper, and the page takes it. */}
 <div class="nts-scene wp" data-wallpaper-scene role="img" aria-label={alt}>
+  {PANEL_WALLPAPERS.map((names, index) => (
+    <span class="wp-ground" data-ground data-shown={String(index === 0)} aria-hidden="true">
+      {names.map((name) => <img src={wallpaper(name)} alt="" width="1280" height="720" loading="lazy" decoding="async" />)}
+    </span>
+  ))}
+  <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock" data-live-clock>09:41</p></div>
+  <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
+
   {/* newtab.css .x-nt-wallpaper-panel: 424px wide, 20px padding, 18px radius, hairline, soft drop. */}
   <div class="wp-panel" aria-hidden="true">
     <div class="wp-row">
@@ -26,8 +36,8 @@ const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
       {copy.sources.map((source, index) => <span class="wp-tab" data-active={String(index === 0)}>{source}</span>)}
     </div>
     <div class="wp-grid">
-      {thumbs.map((names, index) => (
-        <span class="wp-tile" data-thumb={index < PANEL_WALLPAPERS.length ? "" : undefined} data-selected={String(index === 0)}>
+      {PANEL_WALLPAPERS.map((names, index) => (
+        <span class="wp-tile" data-thumb data-selected={String(index === 0)}>
           {names.map((name) => <img src={wallpaperThumb(name)} alt="" width="512" height="288" loading="lazy" decoding="async" />)}
           <span class="wp-check"><i class="ri-check-line"></i></span>
         </span>
@@ -39,12 +49,33 @@ const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
 </div>
 
 <style>
+  /* A little taller than the page, so its scenery shows below the panel. */
+  .wp-ground {
+    position: absolute;
+    inset: 0 0 -17%;
+    opacity: 0;
+    transition: opacity 600ms ease;
+  }
+
+  .wp-ground[data-shown="true"] {
+    opacity: 1;
+  }
+
+  .wp-ground img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
   .wp-panel {
     position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
+    top: calc(var(--page-top) + 152px);
+    left: var(--page-side);
+    z-index: 2;
     display: flex;
+    width: 424px;
     flex-direction: column;
     gap: 16px;
     box-sizing: border-box;
@@ -137,8 +168,8 @@ const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
   }
 
   /* The day picture, then the same one at night. */
-  :global(html:not(.dark)) .wp-tile img + img,
-  :global(html.dark) .wp-tile img:has(+ img) {
+  :global(html:not(.dark)) :is(.wp-tile, .wp-ground) img + img,
+  :global(html.dark) :is(.wp-tile, .wp-ground) img:has(+ img) {
     display: none;
   }
 
@@ -184,6 +215,12 @@ const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
   .wp-tile[data-selected="true"] .wp-check {
     opacity: 1;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wp-ground {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
@@ -191,6 +228,7 @@ const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
 
   document.querySelectorAll<HTMLElement>("[data-wallpaper-scene]").forEach((root) => {
     const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-thumb]"));
+    const grounds = Array.from(root.querySelectorAll<HTMLElement>("[data-ground]"));
     const cursor = root.querySelector<HTMLElement>("[data-cursor]")!;
     let current = 0;
 
@@ -206,6 +244,7 @@ const thumbs = [...PANEL_WALLPAPERS, ...MORE_WALLPAPERS];
           tile.dataset.pressed = "false";
           current = next;
           setActive(tiles, next, "selected");
+          setActive(grounds, next, "shown");
         });
         return 1500;
       },

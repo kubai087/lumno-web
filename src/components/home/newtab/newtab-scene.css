@@ -47,15 +47,27 @@
   --nts-mono-blend: screen;
 }
 
+/*
+ * The whole new tab page, wider than its card: the frame around it
+ * (NewTabFeatureCard) says which part shows. Its content stands in a column in
+ * the middle, as wide as the search box.
+ */
 .nts-scene {
+  --page-w: 820px;
+  --page-col: 640px;
+  --page-side: calc((var(--page-w) - var(--page-col)) / 2);
+  --page-top: 36px;
   --nts-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nts-ease-menu: cubic-bezier(0.22, 1, 0.36, 1);
   --nts-ease-emphasized: cubic-bezier(0.2, 0.9, 0.2, 1);
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(100% / var(--art-scale, 1));
+  box-sizing: border-box;
+  width: var(--page-w);
   height: calc(100% / var(--art-scale, 1));
+  overflow: hidden;
+  background: var(--ui-surface);
   transform: scale(var(--art-scale, 1));
   transform-origin: 0 0;
   isolation: isolate;
@@ -84,21 +96,21 @@
 
 .nts-line {
   position: absolute;
-  right: 0;
-  left: 0;
+  right: var(--page-side);
+  left: var(--page-side);
   display: flex;
   justify-content: center;
 }
 
 .nts-line--clock {
-  top: 6px;
+  top: calc(var(--page-top) + 6px);
   height: 54px;
   align-items: center;
   transition: opacity 320ms ease;
 }
 
 .nts-line--search {
-  top: 76px;
+  top: calc(var(--page-top) + 76px);
   z-index: 1;
 }
 
@@ -107,7 +119,37 @@
 }
 
 .nts-line--row {
-  top: 152px;
+  top: calc(var(--page-top) + 152px);
+}
+
+/* A section further down the page, where the row above it leaves off (--below). */
+.nts-line--section {
+  top: calc(var(--page-top) + 152px + var(--below, 0px));
+  display: block;
+}
+
+/* Bookmark cards, in as many columns as the page has room for. */
+.nts-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--page-cards, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nts-bookmarks .nts-head {
+  margin-bottom: 10px;
+}
+
+/* Phones: the same page in a narrower window. */
+@media (max-width: 760px) {
+  .nts-scene {
+    --page-w: 524px;
+    --page-col: 444px;
+    --page-cards: 2;
+  }
+
+  .nts-bookmarks .nts-card:nth-child(n + 3) {
+    display: none;
+  }
 }
 
 /* A section's heading: its name, then the pager, the layout switch and more. */

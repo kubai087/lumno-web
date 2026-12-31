@@ -4,8 +4,10 @@ import globe from "kubai-icons/line/icons/globe";
 import layers from "kubai-icons/line/icons/layers";
 import searchAi from "kubai-icons/line/icons/search-ai";
 import { LUMNO_SITE_SEARCH_ICON_ROOT } from "../../../lib/lumno-search-providers";
-import type { HOME_CONTENT, HomeScopeId, HomeUtilityId } from "../../../lib/home-content";
+import type { HOME_CONTENT, HomeScopeId, HomeTabFeatureId } from "../../../lib/home-content";
 import TitlePair from "../TitlePair.astro";
+import SectionMore from "../SectionMore.astro";
+import { getGuidePath } from "../../../lib/guides";
 import Painting from "../Painting.astro";
 import { wallpaper } from "../newtab/scene-data";
 import UtilityCells from "../UtilityCells.astro";
@@ -18,15 +20,16 @@ type Content = (typeof HOME_CONTENT)["en"]["commandBar"];
 interface Props {
   content: Content;
   utilities: (typeof HOME_CONTENT)["en"]["utilities"];
+  learnMore: string;
   /** Labels of the arrows that move the row of tab features on phones. */
   arrows: { previous: string; next: string };
   locale: SupportedLocale;
 }
 
-const { content, utilities, arrows, locale } = Astro.props;
+const { content, utilities, learnMore, arrows, locale } = Astro.props;
 
 /** The tab features, in reading order. */
-const TAB_FEATURES: HomeUtilityId[] = ["tabSwitcher", "openTabs", "splitView", "pinned"];
+const TAB_FEATURES: HomeTabFeatureId[] = ["tabSwitcher", "openTabs", "splitView", "pinned"];
 const placeholders = SEARCH_PLACEHOLDERS[locale];
 
 /*
@@ -253,6 +256,13 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   <header class="home-section__head">
     <p class="home-eyebrow" data-reveal="text">{content.eyebrow}</p>
     <h2 id="command-bar-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
+    <SectionMore
+      titleId="command-bar-title"
+      label={learnMore}
+      href={`${getGuidePath(locale, "what-is-lumno")}#command-bar`}
+      analyticsEvent="open_guide"
+      analyticsLabel="home_command_bar_guide"
+    />
   </header>
 
   <div class="bento">
@@ -315,7 +325,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       </div>
     </article>
 
-    {/* ---------- Where a search goes: the scope panel, on the card itself ---------- */}
+    {/* ---------- Where a search goes: the scope panel ---------- */}
     <article class="bento-cell bento-cell--scopes home-card" data-reveal="panel">
       <div class="bento-copy">
         <div class="bento-tags">
@@ -324,57 +334,60 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         <h3><TitlePair title={scopes.title} /></h3>
         <p class="bento-text">{scopes.description}</p>
       </div>
-      <div class="stage home-art" data-bento-demo="scopes" aria-hidden="true">
-        <div class="ov-fit" data-scene={RESTING}>
-          <div class="ov" data-view="menu">
-            <div class="ov-input">
-              <i class="ri-search-line ov-input__icon"></i>
-              {SCOPE_ORDER.map((id) => {
-                const { icon, options, pick } = groups[id];
-                const { key, name } = options[pick];
-                return (
-                  <span class="ov-chip" data-in={id} style={scopeStyle(key)}>
-                    {key ? <img src={glyph(key)} width="20" height="20" alt="" loading="lazy" decoding="async" /> : <i class={icon}></i>}
-                    <span>{name}</span>
-                    <i class="ri-arrow-down-s-line"></i>
-                  </span>
-                );
-              })}
-              <span class="ov-field"><span class="ov-query" data-query data-text={scopes.query}>{scopes.query}</span><span class="ov-caret"></span><span class="ov-placeholder" data-when="input">{placeholders.bar}</span><span class="ov-placeholder" data-when="menu">{placeholders.panel}</span></span>
-              <i class="ri-brush-2-line ov-input__tool ov-input__tool--second"></i>
-              <i class="ri-settings-line ov-input__tool"></i>
-            </div>
-          </div>
-          <div class="ov-menu">
-            <div class="ov-menu__grid">
-              {SCOPE_ORDER.map((id) => (
-                <>
-                  <p class="ov-menu__group">{scopes.items[id].title}</p>
-                  {groups[id].options.map(({ key, name }, index) => (
-                    <span
-                      class="ov-menu__item"
-                      data-extra={index > 5 ? "" : undefined}
-                      data-pick={index === groups[id].pick ? id : undefined}
-                      data-checked={id === RESTING && index === groups[id].pick ? "true" : "false"}
-                      style={`${index === 0 ? "grid-column-start:1;" : ""}${scopeStyle(key)}`}
-                    >
-                      <span class="ov-menu__tile">
-                        {key ? <img src={tile(key)} width="36" height="36" alt="" loading="lazy" decoding="async" /> : <i class={groups[id].icon}></i>}
-                      </span>
-                      <span class="ov-menu__label">{name}</span>
+      <div class="bento-media">
+        <Painting src={wallpaper("impressionist-orchard-white")} night={wallpaper("dark-impressionist-orchard")} />
+        <div class="stage home-art" data-bento-demo="scopes" aria-hidden="true">
+          <div class="ov-fit" data-scene={RESTING}>
+            <div class="ov" data-view="menu">
+              <div class="ov-input">
+                <i class="ri-search-line ov-input__icon"></i>
+                {SCOPE_ORDER.map((id) => {
+                  const { icon, options, pick } = groups[id];
+                  const { key, name } = options[pick];
+                  return (
+                    <span class="ov-chip" data-in={id} style={scopeStyle(key)}>
+                      {key ? <img src={glyph(key)} width="20" height="20" alt="" loading="lazy" decoding="async" /> : <i class={icon}></i>}
+                      <span>{name}</span>
+                      <i class="ri-arrow-down-s-line"></i>
                     </span>
-                  ))}
-                </>
-              ))}
+                  );
+                })}
+                <span class="ov-field"><span class="ov-query" data-query data-text={scopes.query}>{scopes.query}</span><span class="ov-caret"></span><span class="ov-placeholder" data-when="input">{placeholders.bar}</span><span class="ov-placeholder" data-when="menu">{placeholders.panel}</span></span>
+                <i class="ri-brush-2-line ov-input__tool ov-input__tool--second"></i>
+                <i class="ri-settings-line ov-input__tool"></i>
+              </div>
             </div>
-            <div class="ov-menu__footer">
-              <span><kbd class="ov-menu__key ov-menu__key--wide">←↑↓→</kbd>{scopes.navigateLabel}</span>
-              <span><kbd class="ov-menu__key" data-select-key>Enter</kbd>{scopes.selectLabel}</span>
+            <div class="ov-menu">
+              <div class="ov-menu__grid">
+                {SCOPE_ORDER.map((id) => (
+                  <>
+                    <p class="ov-menu__group">{scopes.items[id].title}</p>
+                    {groups[id].options.map(({ key, name }, index) => (
+                      <span
+                        class="ov-menu__item"
+                        data-extra={index > 5 ? "" : undefined}
+                        data-pick={index === groups[id].pick ? id : undefined}
+                        data-checked={id === RESTING && index === groups[id].pick ? "true" : "false"}
+                        style={`${index === 0 ? "grid-column-start:1;" : ""}${scopeStyle(key)}`}
+                      >
+                        <span class="ov-menu__tile">
+                          {key ? <img src={tile(key)} width="36" height="36" alt="" loading="lazy" decoding="async" /> : <i class={groups[id].icon}></i>}
+                        </span>
+                        <span class="ov-menu__label">{name}</span>
+                      </span>
+                    ))}
+                  </>
+                ))}
+              </div>
+              <div class="ov-menu__footer">
+                <span><kbd class="ov-menu__key ov-menu__key--wide">←↑↓→</kbd>{scopes.navigateLabel}</span>
+                <span><kbd class="ov-menu__key" data-select-key>Enter</kbd>{scopes.selectLabel}</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <ul class="scope-list">
+      <ul class="scope-list home-tab-line">
         {SCOPE_ORDER.map((id) => (
           <li data-scope={id} data-current={id === RESTING ? "true" : "false"}>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" data-scope-icon set:html={lineIconMarkup(SCOPE_ICONS[id], { strokeWidth: 2 })} />
@@ -396,16 +409,21 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         <p class="home-part-head__lead" data-reveal="text"><TitlePair title={content.tabsPart.lead} /></p>
       </div>
     </header>
-    <UtilityCells ids={TAB_FEATURES} content={utilities} words={{ ...content.tabWords, switchTo: search.switchLabel }} locale={locale} heading="h4" arrows={arrows} follow />
+    <UtilityCells ids={TAB_FEATURES} content={utilities} words={{ ...content.tabWords, switchTo: search.switchLabel }} locale={locale} heading="h4" arrows={arrows} />
   </div>
 </section>
 
 <style>
   /*
-   * Two wide cards that mirror each other: the lead's panel stands on a painting
-   * inset in the card, right of its copy; the scope panel stands on the card
-   * itself, left of its own.
+   * Two wide cards of one shape: the copy, and at its right a painting inset in
+   * the card with the panel on it. Both take the same split and the same space
+   * around the panel, so everything in them stands on the same lines.
    */
+  /* The line of facts above belongs to the hero. */
+  .command-bar {
+    margin-top: var(--home-head-gap);
+  }
+
   .bento {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -419,19 +437,10 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     container-type: inline-size;
     display: flex;
     flex-direction: column-reverse;
-    justify-content: space-between;
-    gap: var(--home-card-pad);
-    padding: var(--home-card-pad);
-  }
-
-  .bento-cell--wide {
-    --media-pad: 48px;
-    gap: 0;
     padding: var(--home-card-inset);
-  }
-
-  .bento-cell--wide .bento-copy {
-    padding: calc(var(--home-card-pad) - var(--home-card-inset));
+    --media-pad: clamp(28px, 3.4vw, 48px);
+    /* From the inset to the lines of the copy. */
+    --copy-pad: calc(var(--home-card-pad) - var(--home-card-inset));
   }
 
   .bento-media {
@@ -441,7 +450,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   }
 
   .bento-cell h3 {
-    font-size: var(--home-part-size);
+    font-size: var(--type-part);
   }
 
   /* A part of its own: as much air above it as above the section. */
@@ -451,6 +460,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
 
   .bento-copy {
     min-width: 0;
+    padding: var(--copy-pad);
   }
 
   .bento-tags {
@@ -458,7 +468,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     flex-wrap: wrap;
     align-items: center;
     gap: var(--home-space-2) var(--home-space-3);
-    margin: 0 0 var(--home-space-3);
+    margin: 0 0 var(--home-mark-gap);
   }
 
   /* The keys go down as the card's demo uses them. */
@@ -477,9 +487,9 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   :where(.bento-copy) > div > h3 {
     margin: 0;
     color: var(--home-ink);
-    font-weight: 600;
-    line-height: var(--home-title-leading);
-    letter-spacing: var(--home-title-tracking);
+    font-weight: var(--type-strong);
+    line-height: var(--type-leading-title);
+    letter-spacing: var(--type-tracking-title);
     text-wrap: balance;
   }
 
@@ -489,10 +499,10 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   }
 
   .bento-text {
-    margin: var(--home-title-gap) 0 0;
+    margin: var(--home-part-lead-gap) 0 0;
     color: var(--text-sub);
-    font-size: var(--home-body);
-    line-height: var(--home-body-leading);
+    font-size: var(--type-body);
+    line-height: var(--type-leading-brief);
     text-wrap: balance;
   }
 
@@ -518,13 +528,15 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   .scope-list svg {
     width: 22px;
     /* One line of the title beside it. */
-    height: calc(var(--home-title-sm) * var(--home-title-leading));
+    height: calc(var(--type-body) * var(--type-leading-title));
     overflow: visible;
     color: var(--ui-400);
     transition: color 200ms ease;
   }
 
   .scope-list .home-cell__title {
+    font-size: var(--type-body);
+    font-weight: var(--type-medium);
     color: var(--ui-500);
     transition: color 200ms ease;
   }
@@ -1131,46 +1143,55 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     }
   }
 
-  /* The lead: the painting takes the greater part, the copy stands at its middle. */
-  @media (min-width: 701px) {
+  /* The painting takes the greater part; the keys stand in the card's corner and the words at the painting's middle. */
+  @media (min-width: 961px) {
+    .bento-cell {
+      --keys-h: 30px;
+    }
+
+    .bento-tags {
+      position: absolute;
+      top: var(--home-card-pad);
+      left: var(--home-card-pad);
+      margin: 0;
+    }
+
+    .bento-media {
+      width: 60cqw;
+    }
+
+    .bento-cell .stage {
+      --art-w: calc(60cqw - 2 * var(--media-pad));
+    }
+
     .bento-cell--wide {
       flex-direction: row-reverse;
       align-items: center;
     }
 
-    .bento-cell--wide .stage {
-      --art-w: calc(64cqw - 2 * var(--media-pad));
-      width: var(--art-w);
-    }
-
     .bento-cell--wide .bento-copy {
       flex: 1;
+      padding-block: calc(2 * var(--copy-pad) + var(--keys-h));
     }
-  }
 
-  /* With room for both, the copy and the list stand beside the scope panel. */
-  @media (min-width: 961px) {
     .bento-cell--scopes {
       display: grid;
-      grid-template-columns: 54% minmax(0, 1fr);
-      grid-template-rows: 1fr auto auto 1fr;
-      gap: 0 var(--home-space-12);
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: minmax(calc(var(--copy-pad) + var(--keys-h)), 1fr) auto auto 1fr;
     }
 
-    .bento-cell--scopes .stage {
-      --art-w: 54cqw;
-      grid-row: 1 / -1;
-      align-self: center;
+    .bento-cell--scopes .bento-media {
+      grid-area: 1 / 2 / -1 / 3;
     }
 
-    /* The words stand together in the middle of the panel's height. */
     .bento-cell--scopes .bento-copy {
-      grid-area: 2 / 2;
+      grid-area: 2 / 1;
+      padding-bottom: 0;
     }
 
     .scope-list {
-      grid-area: 3 / 2;
-      margin-top: var(--home-space-5);
+      grid-area: 3 / 1;
+      margin: var(--home-space-5) var(--copy-pad) 0;
     }
 
     .scope-list li:last-child {
@@ -1178,52 +1199,22 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     }
   }
 
-  @media (min-width: 701px) and (max-width: 900px) {
-    .bento-cell--wide {
-      --media-pad: 28px;
-    }
-  }
-
-  /* Tablets upright: the three places side by side under the panel. */
-  @media (min-width: 740px) and (max-width: 960px) {
-    .scope-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--home-space-5);
-    }
-
-    .scope-list li {
-      column-gap: var(--home-space-3);
-      align-content: start;
-      padding: 0;
-    }
-
-    .scope-list li + li {
-      border-top: 0;
-    }
-
-    /* The text takes the column's whole width, from under the icon. */
-    .scope-list li > div {
-      display: contents;
-    }
-
-    .scope-list .home-cell__title {
-      align-self: center;
-    }
-
-    .scope-list .home-cell__text {
-      grid-column: 1 / -1;
-    }
-  }
-
   /*
-   * Phones: the three places as a row of tabs on a hairline, over the text of the
-   * one the panel is showing. A tab is two cells, its icon and its name, and the
-   * line under both marks the current one. The texts lie in one cell, so the card
-   * keeps the height of the longest; they fade rather than hide, which leaves all
-   * three to screen readers.
+   * Under the panel, the three places are a row of tabs on a hairline, over the
+   * text of the one the panel is showing. A tab is two cells, its icon and its
+   * name. One line marks the current tab and slides to the next (.home-tab-line). The texts lie in one cell, so the card keeps the height of
+   * the longest; each waits on the side its tab is on and moves in from there.
+   * They fade rather than hide, which leaves all three to screen readers.
    */
-  @media (max-width: 739px) {
+  @media (min-width: 961px) {
+    .scope-list::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
     .scope-list {
+      margin: var(--home-space-3) var(--copy-pad) var(--copy-pad);
       grid-template-columns: repeat(3, auto auto) 1fr;
       row-gap: var(--home-space-3);
     }
@@ -1236,6 +1227,12 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       background: var(--home-hairline);
     }
 
+    .scope-list::after {
+      grid-area: 1 / 1 / 2 / -1;
+      align-self: end;
+      justify-self: start;
+    }
+
     .scope-list :is(li, li > div) {
       display: contents;
     }
@@ -1244,12 +1241,10 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       grid-row: 1;
       border-bottom: 2px solid transparent;
       cursor: pointer;
-      transition:
-        border-color 200ms ease,
-        color 200ms ease;
     }
 
-    .scope-list li[data-current="true"] :is(svg, .home-cell__title) {
+    /* Until the line is measured, and without the script. */
+    .scope-list:not([data-measured]) li[data-current="true"] :is(svg, .home-cell__title) {
       border-bottom-color: currentColor;
     }
 
@@ -1275,8 +1270,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       margin-right: var(--home-space-5);
       padding-block: var(--home-space-2);
       color: var(--ui-600);
-      font-size: 14px;
-      font-weight: 500;
+      font-size: var(--type-label);
       line-height: 1.3;
       hyphens: auto;
       hyphenate-limit-chars: 10 4 4;
@@ -1296,19 +1290,42 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
       color: var(--ui-700);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 200ms ease;
+      transform: translateX(-28px);
+      transition:
+        opacity 140ms ease,
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scope-list li[data-current="true"] ~ li .home-cell__text {
+      transform: translateX(28px);
     }
 
     .scope-list li[data-current="true"] .home-cell__text {
       opacity: 1;
+      transform: none;
+      transition-duration: 240ms, 360ms;
+      transition-delay: 80ms, 0ms;
+    }
+  }
+
+  @media (min-width: 600px) and (max-width: 960px) {
+    .scope-list .home-cell__title {
+      margin-right: var(--home-space-8);
+    }
+  }
+
+  @media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+    .scope-list .home-cell__text {
+      transition: none;
     }
   }
 
   /* Without the script nothing switches the texts, so they stand under one another. */
-  @media (max-width: 739px) and (scripting: none) {
-    .scope-list .home-cell__text {
+  @media (max-width: 960px) and (scripting: none) {
+    .scope-list li:is([data-current]) .home-cell__text {
       grid-row: auto;
       opacity: 1;
+      transform: none !important;
     }
   }
 
@@ -1326,7 +1343,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
 
     .scope-list .home-cell__title {
       margin-right: var(--home-space-4);
-      font-size: 13px;
+      font-size: var(--type-caption);
     }
   }
 
@@ -1336,12 +1353,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
    */
   @media (max-width: 700px) {
     .bento-cell {
-      gap: var(--home-space-5);
-    }
-
-    .bento-cell--wide {
       --media-pad: 16px;
-      gap: 0;
     }
   }
 
@@ -1369,6 +1381,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
    */
   import { isPhone } from "../../../scripts/home-phone";
   import { whenArrived } from "../../../scripts/reveal-arrival";
+  import { placeTabLine } from "../../../scripts/tab-line";
 
   type Stage = HTMLElement;
 
@@ -1444,6 +1457,21 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     scopeItems(stage).forEach((item) => {
       item.dataset.current = item.dataset.scope === id ? "true" : "false";
     });
+    markScope(stage);
+  }
+
+  /** The line runs from the start of the current tab's icon to the end of its name. */
+  function markScope(stage: Stage) {
+    const current = scopeItems(stage).find((item) => item.dataset.current === "true");
+    if (current?.parentElement) placeTabLine(current.parentElement, all(current, "[data-scope-icon], .home-cell__title"));
+  }
+
+  /** The names change width with the window and when their font arrives. */
+  function watchTabLine() {
+    const cell = document.querySelector<HTMLElement>(".bento-cell--scopes");
+    if (!cell) return;
+    const observer = new ResizeObserver(() => markScope(one(cell, "[data-bento-demo]")));
+    all(cell, ".scope-list, .scope-list .home-cell__title").forEach((part) => observer.observe(part));
   }
 
   const scopeItems = (stage: Stage) => all(stage.closest(".bento-cell") ?? stage, "[data-scope]");
@@ -1717,6 +1745,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     );
   }
 
+  watchTabLine();
   start();
   moveScopeIcons();
 </script>

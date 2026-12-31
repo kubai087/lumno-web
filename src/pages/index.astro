@@ -2,6 +2,7 @@
 import heroArtPlaceholder from "../assets/hero-art-placeholder.png?inline";
 import heroArtPlaceholderNight from "../assets/hero-art-placeholder-night.png?inline";
 import ThemeInit from "../components/ThemeInit.astro";
+import GroundChange from "../components/site/GroundChange.astro";
 import parallaxPreviews from "../assets/parallax-previews.json";
 import LocaleNormalizer from "../components/LocaleNormalizer.astro";
 import SeoHead from "../components/SeoHead.astro";
@@ -108,6 +109,17 @@ const heroTitleSegments = heroTitleCommaIndex >= 0
 const heroSerifAccentHasMarks = Boolean(content.heroTitleSerif && /\p{M}/u.test(content.heroTitleSerif.accent.normalize("NFD")));
 // Each render also ships at 480w and 960w, plus an inline 32px preview (scripts/build-newtab-image-variants.mjs).
 const parallaxLocale = getScreenshotLocale(uiLocale) as keyof typeof parallaxPreviews;
+/** Renders with a clock, by number: they leave its place empty for the visitor's own time (hero-parallax.tsx). */
+const PARALLAX_CLOCKS: Record<number, { y: number; ink: string }> = {
+  1: { y: 228, ink: "rgb(188 184 180)" },
+  2: { y: 99, ink: "rgb(88 96 104)" },
+  3: { y: 162, ink: "rgb(155 160 162)" },
+  4: { y: 162, ink: "rgb(40 46 57)" },
+  5: { y: 162, ink: "rgb(169 169 170)" },
+  8: { y: 194, ink: "rgb(117 111 109)" },
+  10: { y: 162, ink: "rgb(86 85 87)" },
+  14: { y: 162, ink: "rgb(195 179 167)" },
+};
 const newTabParallaxShots = Array.from({ length: FEATURE_PARALLAX_COUNT }, (_, index) => {
   const base = `/assets/feature-newtab/${parallaxLocale}/parallax-${String(index + 1).padStart(2, "0")}`;
   return {
@@ -115,6 +127,7 @@ const newTabParallaxShots = Array.from({ length: FEATURE_PARALLAX_COUNT }, (_, i
     thumbnail: `${base}.webp`,
     srcSet: `${base}-480.webp 480w, ${base}-960.webp 960w, ${base}.webp 1280w`,
     preview: parallaxPreviews[parallaxLocale][index],
+    clock: PARALLAX_CLOCKS[index + 1],
   };
 });
 const showcaseReviews = localizeShowcaseReviews(selectShowcaseReviews(chromeStoreReviews.reviews), uiLocale);
@@ -212,6 +225,7 @@ import LanguageHint from "../components/LanguageHint.astro";
   <head>
     <meta charset="UTF-8" />
     <ThemeInit />
+    <GroundChange />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <LocaleNormalizer />
     {
@@ -478,7 +492,6 @@ import LanguageHint from "../components/LanguageHint.astro";
               browsersLabel={content.openSource.browsersLabel}
               browserNames={content.openSource.browserNames}
               showFirefox={firefoxListed}
-              client:idle
             />
             {community.kind === "group" ? (
               <CommunityTrigger
@@ -553,7 +566,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         press={content.reviews.press}
       />
 
-      <CommandBarSection content={content.commandBar} utilities={content.utilities} arrows={content.newTab.toolsPart} locale={uiLocale} />
+      <CommandBarSection content={content.commandBar} utilities={content.utilities} learnMore={content.pageTools.learnMore} arrows={content.newTab.toolsPart} locale={uiLocale} />
 
       <section id="new-tab" class="feature-intro" aria-labelledby="new-tab-title">
         {/* Hydrates on idle, not on approach: on a slow connection the island's code otherwise
@@ -564,6 +577,7 @@ import LanguageHint from "../components/LanguageHint.astro";
           title={content.newTab.title}
           description={content.newTab.description}
           headingId="new-tab-title"
+          more={{ label: content.pageTools.learnMore, href: `${getGuidePath(uiLocale, "what-is-lumno")}#new-tab` }}
           openLabel={content.newTab.screenshotOpenLabel}
           closeLabel={content.newTab.screenshotCloseLabel}
           client:idle
@@ -575,7 +589,6 @@ import LanguageHint from "../components/LanguageHint.astro";
         content={content.pageTools}
         aiIntent={content.aiIntent}
         utilities={content.utilities}
-        arrows={content.newTab.toolsPart}
         locale={uiLocale}
       />
 
@@ -624,7 +637,6 @@ import LanguageHint from "../components/LanguageHint.astro";
           browsersLabel={content.openSource.browsersLabel}
           browserNames={content.openSource.browserNames}
           showFirefox={firefoxListed}
-          client:visible
         />
       </FinalCta>
     </main>
@@ -644,6 +656,8 @@ import LanguageHint from "../components/LanguageHint.astro";
       import "../scripts/hero-drift";
       import "../scripts/picture-drift";
       import "../scripts/key-echo";
+      import "../scripts/live-clock";
+      import "../scripts/install-links";
       import { warmUpEffects } from "../scripts/effect-warmup";
 
       warmUpEffects();
@@ -765,8 +779,8 @@ import LanguageHint from "../components/LanguageHint.astro";
         background: var(--control-face);
         box-shadow: var(--home-shadow-control);
         color: var(--home-ink-soft);
-        font-size: 13px;
-        font-weight: 500;
+        font-size: var(--type-caption);
+        font-weight: var(--type-medium);
         line-height: 20px;
         text-decoration: none;
         white-space: nowrap;
@@ -835,15 +849,10 @@ import LanguageHint from "../components/LanguageHint.astro";
       .hero-copy h1 {
         margin: 0 auto;
         max-width: 760px;
-        font-size: clamp(36px, 3.6vw, 48px);
+        font-size: var(--type-display);
         line-height: 1.2;
-        letter-spacing: -0.045em;
-        font-weight: 600;
-      }
-
-      /* Same tracking as .home-h2 on CJK pages: the Latin value crowds Han characters. */
-      [data-script="cjk"] .hero-copy h1 {
-        letter-spacing: -0.01em;
+        letter-spacing: var(--type-tracking-heading);
+        font-weight: var(--type-strong);
       }
 
       /* The Japanese first line is nine full-width characters: step down so it fits the narrowest phones. */
@@ -856,7 +865,7 @@ import LanguageHint from "../components/LanguageHint.astro";
       .hero-title-line {
         display: block;
         padding-block: 0.1em;
-        font-weight: 600;
+        font-weight: var(--type-strong);
       }
 
       .hero-title-has-break .hero-title-line {
@@ -911,7 +920,9 @@ import LanguageHint from "../components/LanguageHint.astro";
         max-width: none;
         margin-inline: calc((100% - var(--hero-serif-width)) / 2);
         font-family: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-        font-size: clamp(44px, 4.4vw, 62px);
+        /* EB Garamond is drawn smaller than Open Sans at the same size. */
+        --type-display: clamp(44px, 4.4vw, 62px);
+        font-size: var(--type-display);
         line-height: 1.02;
         letter-spacing: -0.025em;
       }
@@ -923,7 +934,7 @@ import LanguageHint from "../components/LanguageHint.astro";
       }
 
       .hero-title-serif-lead {
-        font-weight: 500;
+        font-weight: var(--type-medium);
       }
 
       /*
@@ -945,7 +956,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         font-family: "Cormorant Garamond", "EB Garamond", "Iowan Old Style", Georgia, serif;
         font-size: 1.18em;
         font-style: italic;
-        font-weight: 600;
+        font-weight: var(--type-strong);
         line-height: 1;
         letter-spacing: -0.005em;
         word-spacing: var(--accent-word-spacing);
@@ -964,6 +975,12 @@ import LanguageHint from "../components/LanguageHint.astro";
         margin-right: -0.08em;
       }
 
+      /* Sized by the type, so it stands as tall beside Latin capitals as it does beside Chinese, centred on them. */
+      .hero-title-serif .hero-title-app-icon {
+        --hero-icon-box: 0.8em;
+        margin-left: 0.2em;
+      }
+
       .hero-title-app-icon svg {
         position: absolute;
         width: calc(var(--hero-icon-box) * 63 / 48);
@@ -978,8 +995,8 @@ import LanguageHint from "../components/LanguageHint.astro";
         max-width: 660px;
         margin: var(--home-lead-gap) auto 0;
         color: var(--text-sub);
-        font-size: clamp(16px, 1.35vw, 18px);
-        line-height: 1.72;
+        font-size: var(--type-lead);
+        line-height: var(--type-leading-body);
         text-wrap: balance;
       }
 
@@ -1155,9 +1172,9 @@ import LanguageHint from "../components/LanguageHint.astro";
       .lumno-settings-button.hero-actions-button {
         min-height: 44px;
         padding: 8px 16px;
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 1.4;
+        font-size: var(--type-label);
+        font-weight: var(--type-medium);
+        line-height: var(--type-leading-label);
         white-space: nowrap;
       }
 
@@ -1170,8 +1187,22 @@ import LanguageHint from "../components/LanguageHint.astro";
         --hero-parallax-row-loop-offset: -175rem;
       }
 
+      /* The header stands 80px up; with these it starts at the top of the section, like the others. */
+      .hero-parallax {
+        padding-top: 80px;
+      }
+
       .hero-parallax__header {
         isolation: isolate;
+        padding-top: var(--home-rule-gap);
+      }
+
+      /* The section's line, over the veil. */
+      .hero-parallax__header::after {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        content: "";
       }
 
       /* Veil behind the copy so cards sliding up never sit under the text. */
@@ -1194,6 +1225,25 @@ import LanguageHint from "../components/LanguageHint.astro";
         );
       }
 
+      /* newtab.css clock at the renders' scale: 51.5px on a page 1280px wide. */
+      .hero-parallax__clock {
+        position: absolute;
+        left: 50%;
+        translate: -50% -50%;
+        font: 320 4.0234cqw/0.86 "Open Sans Clock", "Open Sans", sans-serif;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.055em;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      /* A size container has no width of its own; on a phone on its side, the height decides. */
+      .hero-parallax__opened {
+        position: relative;
+        width: min(100%, (100vh - 160px) * 1.6);
+        container-type: inline-size;
+      }
+
       .hero-parallax__row--reverse {
         margin-left: var(--hero-parallax-row-loop-offset);
       }
@@ -1213,8 +1263,8 @@ import LanguageHint from "../components/LanguageHint.astro";
         max-width: 780px;
         margin: var(--home-lead-gap) 0 0;
         color: var(--text-sub);
-        font-size: clamp(16px, 1.3vw, 18px);
-        line-height: 1.72;
+        font-size: var(--type-lead);
+        line-height: var(--type-leading-body);
         text-wrap: var(--home-copy-wrap);
       }
 
@@ -1274,7 +1324,6 @@ import LanguageHint from "../components/LanguageHint.astro";
         .hero-copy h1 {
           max-width: 620px;
           font-size: clamp(34px, 10vw, 44px);
-          letter-spacing: -0.048em;
         }
 
         /*
@@ -1358,14 +1407,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         }
 
         .hero-copy > p {
-          max-width: 330px;
-          font-size: 15px;
-          line-height: 1.7;
-        }
-
-        .hero-parallax__description {
-          font-size: 15px;
-          line-height: 1.7;
+          max-width: 350px;
         }
 
         .hero-description .home-copy-line + .home-copy-line {
@@ -1375,7 +1417,6 @@ import LanguageHint from "../components/LanguageHint.astro";
         .lumno-settings-button.hero-actions-button {
           min-height: 42px;
           padding: 7px 14px;
-          font-size: 13px;
         }
       }
 
@@ -1417,16 +1458,15 @@ import LanguageHint from "../components/LanguageHint.astro";
 
         .hero-open-source {
           padding-inline: 8px 9px;
-          font-size: 12.5px;
         }
 
         .lumno-settings-button.hero-actions-button:not(.hero-community-button[href]) {
           padding-inline: 8px;
-          font-size: 12px;
+          font-size: var(--type-caption);
         }
 
         .lumno-settings-button.hero-actions-button:not(.hero-community-button[href]):lang(ru) {
-          font-size: 11.5px;
+          font-size: var(--type-caption);
           letter-spacing: -0.01em;
         }
       }
@@ -1448,11 +1488,11 @@ import LanguageHint from "../components/LanguageHint.astro";
         }
 
         .hero-copy h1 {
-          font-size: min(clamp(36px, 3.6vw, 48px), calc(34px + var(--hero-room) * 0.054));
+          font-size: min(var(--type-display), calc(34px + var(--hero-room) * 0.054));
         }
 
         .hero-copy h1.hero-title-serif {
-          font-size: min(clamp(44px, 4.4vw, 62px), calc(42px + var(--hero-room) * 0.077));
+          font-size: min(var(--type-display), calc(42px + var(--hero-room) * 0.077));
         }
 
         .hero-title-app-icon {
@@ -1463,14 +1503,14 @@ import LanguageHint from "../components/LanguageHint.astro";
           /* Wide enough for every language's two sentences to take a line each. */
           max-width: 720px;
           margin-top: min(var(--home-lead-gap), calc(6px + var(--hero-room) / 18));
-          font-size: min(clamp(16px, 1.35vw, 18px), calc(15px + var(--hero-room) / 86));
+          font-size: min(var(--type-lead), calc(15px + var(--hero-room) / 86));
           line-height: calc(1.5em + var(--hero-room) / 65);
         }
 
         /* The longest first sentence. */
         .hero-copy > p:lang(fr) {
           max-width: 760px;
-          font-size: min(16px, calc(15px + var(--hero-room) / 86));
+          font-size: min(var(--type-body), calc(15px + var(--hero-room) / 86));
         }
 
         .hero-actions {

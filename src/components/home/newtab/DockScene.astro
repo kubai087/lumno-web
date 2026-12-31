@@ -1,6 +1,7 @@
 ---
 import SceneWordmark from "./SceneWordmark.astro";
 import type { HomeNewTabScene } from "../../../lib/home-content";
+import SceneBookmarks from "./SceneBookmarks.astro";
 import SceneCursor from "./SceneCursor.astro";
 import SceneSearch from "./SceneSearch.astro";
 import SceneShortcuts from "./SceneShortcuts.astro";
@@ -15,9 +16,10 @@ const { scene, alt } = Astro.props;
 
 {/* A pointer sweeps the shortcut row; a real mouse over the card takes over. */}
 <div class="nts-scene dock" data-dock-scene role="img" aria-label={alt}>
-  <div class="nts-line nts-line--clock" aria-hidden="true"><SceneWordmark width={126} height={30} /></div>
+  <div class="nts-line nts-line--clock" aria-hidden="true"><SceneWordmark width={112} height={26} /></div>
   <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
   <div class="nts-line nts-line--row dock-row" data-dock-row aria-hidden="true"><SceneShortcuts /></div>
+  <div class="nts-line nts-line--section" style="--below: 100px" aria-hidden="true"><SceneBookmarks scene={scene} /></div>
   <span class="nts-tooltip dock-tip" data-tip aria-hidden="true">ChatGPT</span>
   <SceneCursor />
 </div>
@@ -67,7 +69,7 @@ const { scene, alt } = Astro.props;
 
   /* No script: pin it under ChatGPT, the tile in the resting frame. */
   .dock:not([data-live]) .dock-tip {
-    top: 222px;
+    top: calc(var(--page-top) + 222px);
     left: calc(50% + 68px);
     opacity: 1;
     transform: translateX(-50%);

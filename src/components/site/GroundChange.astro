@@ -1,0 +1,37 @@
+---
+/*
+ * The homepage stands on warm paper and the reading pages on white (theme.css).
+ * Between two pages on different grounds, the new one comes in over the old
+ * (SiteHeader.astro); where the browser has no transitions between pages, its
+ * ground eases over from the old colour. Place it in <head>, after ThemeInit.
+ */
+---
+
+<script is:inline>
+  (() => {
+    const KEY = "lumno-page-ground";
+    const root = document.documentElement;
+    const ground = root.dataset.ground || "paper";
+
+    const arrive = (transition) => {
+      delete root.dataset.groundFrom;
+      let from = "";
+      try {
+        from = sessionStorage.getItem(KEY) || "";
+        sessionStorage.setItem(KEY, ground);
+      } catch (_error) {
+        // Storage is blocked: the page shows at once.
+      }
+      if (!from || from === ground) return;
+      if (transition && transition.types) transition.types.add("ground");
+      else root.dataset.groundFrom = from;
+    };
+
+    if ("onpagereveal" in window) {
+      window.addEventListener("pagereveal", (event) => arrive(event.viewTransition));
+    } else {
+      arrive(null);
+      window.addEventListener("pageshow", (event) => event.persisted && arrive(null));
+    }
+  })();
+</script>

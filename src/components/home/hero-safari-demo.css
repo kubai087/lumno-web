@@ -85,6 +85,23 @@ html[data-home-intro-skip] .hero-safari-demo[data-home-intro="pending"] .hero-sa
   will-change: auto;
 }
 
+/* Without scripts nothing plays: the artwork simply stands in its frame. */
+@media (scripting: none) {
+  .hero-safari-demo[data-home-intro="pending"] .hero-safari-visual {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: var(--home-radius-xl, 28px);
+    transform: none;
+    visibility: visible;
+  }
+
+  .hero-safari-demo[data-home-intro="pending"] .hero-safari-mask-content {
+    transform: none;
+  }
+}
+
 html[data-home-intro-skip] .hero-safari-demo[data-home-intro="pending"] .hero-safari-visual::after {
   opacity: 1;
 }
@@ -326,6 +343,43 @@ html.dark .hero-safari-dither {
   to {
     opacity: 1;
     translate: 0 0;
+  }
+}
+
+/*
+ * The chosen tab's face fills from the left while its scene plays, and is a whole
+ * face once the scene is over. Two names for one animation: changing the name
+ * (data-turn) starts it again when a scene follows or is chosen a second time.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-safari-demo[data-home-intro="complete"] .hero-demo-page-switcher > .lumno-tabs-indicator {
+    overflow: hidden;
+    background: color-mix(in srgb, var(--lumno-tab-active-bg) 45%, var(--lumno-tab-bg));
+  }
+
+  .hero-safari-demo[data-home-intro="complete"] .hero-demo-page-switcher > .lumno-tabs-indicator::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--lumno-tab-active-bg);
+    transform-origin: left;
+    animation: hero-demo-tab-fill-a var(--scene-ms) linear both;
+  }
+
+  .hero-safari-demo[data-home-intro="complete"] .hero-demo-page-switcher[data-turn="1"] > .lumno-tabs-indicator::before {
+    animation-name: hero-demo-tab-fill-b;
+  }
+}
+
+@keyframes hero-demo-tab-fill-a {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hero-demo-tab-fill-b {
+  from {
+    transform: scaleX(0);
   }
 }
 

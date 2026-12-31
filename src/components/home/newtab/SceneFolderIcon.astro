@@ -11,22 +11,32 @@
 <span class="nts-folder" data-folder-icon />
 
 <script>
-  import { folderSvg, playFolderOpen, setFolderOpen } from "./folder-icon";
   import { prefersReducedMotion } from "./scene-runtime";
 
   const OWNER = ".nts-card, .nts-menu__item, .bm-bar__item";
   const isOpen = (owner: HTMLElement) => owner.dataset.hover === "true" || owner.dataset.active === "true";
-
   const icons = document.querySelectorAll<HTMLElement>("[data-folder-icon]");
-  icons.forEach((icon, index) => {
-    icon.innerHTML = folderSvg(`folder-${index + 1}`);
-    const owner = icon.parentElement?.closest<HTMLElement>(OWNER);
-    if (!owner) return;
-    setFolderOpen(icon, isOpen(owner));
-    new MutationObserver(() => {
-      // No motion while its card is still waiting to come in.
-      if (prefersReducedMotion() || icon.closest("[data-reveal]:not([data-revealed])")) setFolderOpen(icon, isOpen(owner));
-      else playFolderOpen(icon, isOpen(owner));
-    }).observe(owner, { attributes: true, attributeFilter: ["data-hover", "data-active"] });
-  });
+
+  const drawIcons = async () => {
+    const { folderSvg, playFolderOpen, setFolderOpen } = await import("./folder-icon");
+    icons.forEach((icon, index) => {
+      icon.innerHTML = folderSvg(`folder-${index + 1}`);
+      const owner = icon.parentElement?.closest<HTMLElement>(OWNER);
+      if (!owner) return;
+      setFolderOpen(icon, isOpen(owner));
+      new MutationObserver(() => {
+        // No motion while its card is still waiting to come in.
+        if (prefersReducedMotion() || icon.closest("[data-reveal]:not([data-revealed])")) setFolderOpen(icon, isOpen(owner));
+        else playFolderOpen(icon, isOpen(owner));
+      }).observe(owner, { attributes: true, attributeFilter: ["data-hover", "data-active"] });
+    });
+  };
+
+  // The drawing is large: it comes once the first of them is a screen or two away.
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    void drawIcons();
+  }, { rootMargin: "200% 0px" });
+  icons.forEach((icon) => observer.observe(icon));
 </script>

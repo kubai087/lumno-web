@@ -45,6 +45,8 @@ interface Props {
   locale: SupportedLocale;
   /** The help center opens beside the page, except from inside it. */
   helpInNewTab: boolean;
+  /** The bar has its community entry from the start, not only once it is the glass pill. */
+  communityShown: boolean;
   communityLabel: string;
   /** Every community entry opens this panel (lib/community-panel.ts). */
   communityPanel: CommunityPanel;
@@ -61,6 +63,7 @@ export default function HomeNavGhostLinks({
   helpHref,
   helpLabel,
   helpInNewTab,
+  communityShown,
   locale,
   communityLabel,
   communityPanel,
@@ -184,8 +187,8 @@ export default function HomeNavGhostLinks({
             <div
               className="top-nav-community-slot"
               data-nav-primary-only=""
-              data-visible="false"
-              aria-hidden="true"
+              data-visible={String(communityShown)}
+              aria-hidden={!communityShown}
               key={link.analyticsLabel}
             >
               <div className="top-nav-community-item">
@@ -195,7 +198,7 @@ export default function HomeNavGhostLinks({
                   aria-label={link.label}
                   title={link.label}
                   aria-haspopup="dialog"
-                  disabled
+                  disabled={!communityShown}
                   data-analytics-event={link.analyticsEvent}
                   data-analytics-category={link.analyticsCategory}
                   data-analytics-label={link.analyticsLabel}

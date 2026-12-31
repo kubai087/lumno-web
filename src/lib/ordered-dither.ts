@@ -10,8 +10,9 @@
  * A channel's output depends only on its value and its Bayer cell, so the
  * whole treatment is one 16 × 256 lookup table built once per setting.
  *
- * Night paintings are snapped by their light instead (NightTone): three channels
- * stepping apart from each other would scatter coloured specks over a dark sky.
+ * Night paintings and those on cards are snapped by their light instead (`byLight`):
+ * three channels stepping apart from each other would scatter coloured specks over
+ * a sky that isn't near white.
  */
 
 /** The 4×4 Bayer index matrix, row by row. */
@@ -31,6 +32,8 @@ export interface DitherTone {
   grain: number;
   /** Steps each channel is snapped to: fewer is coarser. */
   levels?: number;
+  /** Snap a pixel's light and let its channels follow, instead of each channel by itself. */
+  byLight?: boolean;
 }
 
 /**
@@ -55,11 +58,11 @@ export const NIGHT_TONE: NightTone = { levels: 10, curve: 0.6 };
 export const NIGHT_CARD_TONE: NightTone = { levels: 12, curve: 0.6 };
 
 /**
- * For the paintings on cards: finer steps than the hero painting's, since a card's
- * sky lies under its copy. Brightness and contrast stay neutral, so the picture
- * keeps its own colours and its pale skies don't burn out.
+ * For the paintings on cards: the hero painting's steps and grain. Brightness and
+ * contrast stay neutral, so the picture keeps its own colours and its pale skies
+ * don't burn out.
  */
-export const DAY_TONE: DitherTone = { brightness: 0, contrast: 1, grain: 0.2, levels: 28 };
+export const DAY_TONE: DitherTone = { brightness: 0, contrast: 1, grain: 0.78, byLight: true };
 
 export interface DitherTable {
   table: Uint8ClampedArray;
@@ -68,7 +71,7 @@ export interface DitherTable {
 }
 
 /** Output channel for every (Bayer cell, input channel) pair, at `cell * 256 + value`. */
-export function buildDitherTable({ brightness, contrast, grain, levels = 8 }: DitherTone): DitherTable {
+export function buildDitherTable({ brightness, contrast, grain, levels = 8, byLight = false }: DitherTone): DitherTable {
   const table = new Uint8ClampedArray(16 * 256);
   const levelStep = 255 / (levels - 1);
   for (let cell = 0; cell < 16; cell += 1) {
@@ -80,7 +83,7 @@ export function buildDitherTable({ brightness, contrast, grain, levels = 8 }: Di
       table[cell * 256 + value] = Math.round(nudged / levelStep) * levelStep;
     }
   }
-  return { table, byLight: false };
+  return { table, byLight };
 }
 
 /** Output light for every (Bayer cell, input light) pair. The Bayer pattern spreads over one whole step. */

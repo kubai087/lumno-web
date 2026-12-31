@@ -29,14 +29,13 @@ const SHORTCUTS: Shortcut[] = [
 
 interface NewTabMockProps {
   placeholder: string;
-  time?: string;
 }
 
-export function NewTabMock({ placeholder, time = "09:41" }: NewTabMockProps) {
+export function NewTabMock({ placeholder }: NewTabMockProps) {
   return (
     <div className="nt-mock home-art" aria-hidden="true">
-      <time className="nt-mock__time" dateTime={time}>
-        {time}
+      <time className="nt-mock__time" dateTime="09:41" data-live-clock="" suppressHydrationWarning>
+        09:41
       </time>
       <div className="nt-mock__search">
         <i className="ri-search-line nt-mock__search-icon" />

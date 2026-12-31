@@ -1,42 +1,38 @@
 ---
-import { VIDEO_TINTS } from "./page-tints";
 import "./site-pages.css";
 
 /*
- * A site's page as a tab's thumbnail shows it: a 16:9 window with only the few
+ * A site's page as a tab's thumbnail shows it: a 16:9 window with only the
  * blocks that tell the site apart, clear of the thumbnail's round corners.
+ * Every bar stands for a line the real page has: a title at about 60% of its
+ * column, a paragraph full to its last line, which ends at 40%.
  */
 interface Props {
-  page: "github" | "youtube" | "figma";
+  page: "github" | "youtube" | "figma" | "medium" | "dribbble";
 }
 
 const { page } = Astro.props;
 
 const FILES = [52, 78, 40, 64];
-
-const VIDEOS = VIDEO_TINTS.map((tint, index) => ({
-  tint,
-  x: 24 + (index % 2) * 142,
-  y: 44 + Math.floor(index / 2) * 96,
-}));
+const VIDEOS = [0, 1, 2, 3].map((index) => ({ x: 24 + (index % 2) * 142, y: 46 + Math.floor(index / 2) * 112 }));
+const LAYERS = [[24, 40], [24, 34], [34, 36], [34, 28], [24, 44]];
+const SHOTS = [0, 1, 2, 3, 4, 5].map((index) => ({ x: 24 + (index % 3) * 94, y: 50 + Math.floor(index / 3) * 92 }));
 ---
 
-<svg class="page-thumb" data-site={page} viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+<svg class="page-thumb site-page" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
   {page === "github" && (
     <>
-      <rect width="320" height="180" style="fill: var(--site-page)" />
-      {/* The repository's name, and its files under the button the page is known by. */}
-      <rect width="320" height="34" style="fill: var(--site-head)" />
-      <path d="M0 34.5H320" style="stroke: var(--site-line)" />
-      <circle cx="34" cy="17" r="8" style="fill: var(--site-mark)" />
-      <rect x="50" y="13.5" width="66" height="7" rx="3.5" style="fill: var(--site-name)" />
-      <rect x="248" y="46" width="48" height="16" rx="5" style="fill: var(--site-action)" />
-      <path d="M24.5 180V79a7 7 0 0 1 7-7H288.500a7 7 0 0 1 7 7V180" fill="none" style="stroke: var(--site-line)" />
+      {/* The repository's name and button, over its files. */}
+      <circle cx="33" cy="28" r="9" />
+      <rect x="50" y="23" width="92" height="10" rx="3" />
+      <rect x="248" y="19" width="48" height="18" rx="5" />
+      <path class="page-thumb__line" d="M24.500 180V61a7 7 0 0 1 7-7H288.500a7 7 0 0 1 7 7V180" />
       {FILES.map((width, index) => (
-        <g transform={`translate(0 ${72 + index * 28})`}>
-          <path d="M38 8h6l2.5 2.500h8v10H38Z" style="fill: var(--site-folder)" />
-          <rect x="66" y="10.5" width={width} height="7" rx="3.5" style="fill: var(--site-text)" />
-          <path d="M25 28H295" style="stroke: var(--site-row-line)" />
+        <g transform={`translate(0 ${54 + index * 34})`}>
+          <rect x="38" y="11" width="13" height="12" rx="3" />
+          <rect x="62" y="12.500" width={width} height="9" rx="3" />
+          <rect x="250" y="12.500" width="32" height="9" rx="3" />
+          <path class="page-thumb__line" d="M25 34H295" />
         </g>
       ))}
     </>
@@ -44,15 +40,15 @@ const VIDEOS = VIDEO_TINTS.map((tint, index) => ({
 
   {page === "youtube" && (
     <>
-      <rect width="320" height="180" style="fill: var(--site-page)" />
-      {/* The logo, the search field and the videos. */}
-      <rect x="26" y="12" width="25" height="18" rx="5.5" fill="#f00" />
-      <path d="M35.5 16.500V25.500L43.5 21Z" fill="#fff" />
-      <rect x="95" y="12.5" width="130" height="17" rx="8.5" style="fill: var(--site-field)" />
-      {VIDEOS.map(({ tint, x, y }, index) => (
+      {/* The search field, and the videos with their channel and title. */}
+      <rect x="24" y="16" width="26" height="16" rx="5" />
+      <rect x="95" y="15" width="130" height="18" rx="9" />
+      <circle cx="287" cy="24" r="9" />
+      {VIDEOS.map(({ x, y }) => (
         <>
-          <rect x={x} y={y} width="130" height="73" rx="8" style={`--tint: ${tint}; fill: color-mix(in srgb, var(--tint) var(--site-video-strength), var(--site-page))`} />
-          <rect x={x} y={y + 80} width={index % 2 ? 72 : 92} height="7" rx="3.5" style="fill: var(--site-text)" />
+          <rect x={x} y={y} width="130" height="73" rx="7" />
+          <circle cx={x + 8} cy={y + 89} r="8" />
+          <rect x={x + 23} y={y + 84.500} width="88" height="9" rx="3" />
         </>
       ))}
     </>
@@ -60,20 +56,38 @@ const VIDEOS = VIDEO_TINTS.map((tint, index) => ({
 
   {page === "figma" && (
     <>
-      <rect width="320" height="180" style="fill: var(--site-page)" />
-      {/* The layers, and the frame picked on the canvas. */}
-      <rect width="84" height="180" style="fill: var(--site-side)" />
-      <path d="M84.5 0V180" style="stroke: var(--site-line)" />
-      <rect y="62" width="84" height="24" style="fill: var(--site-picked)" />
-      {[[24, 40], [24, 34], [34, 36], [34, 28]].map(([x, width], index) => (
-        <rect x={x} y={46.5 + index * 24} width={width} height="7" rx="3.5" style={`fill: ${index === 1 ? "#0d99ff" : "var(--site-text)"}`} />
-      ))}
-      <rect x="122" y="42" width="160" height="96" fill="#fff" />
-      <rect x="146" y="64" width="52" height="52" rx="12" fill="#d9c8fb" />
-      <circle cx="232" cy="90" r="26" fill="#ffc9b8" />
-      <rect x="122" y="42" width="160" height="96" fill="none" stroke="#0d99ff" stroke-width="2.5" />
-      {[[122, 42], [282, 42], [122, 138], [282, 138]].map(([x, y]) => (
-        <rect x={x - 4} y={y - 4} width="8" height="8" fill="#fff" stroke="#0d99ff" stroke-width="2" />
+      {/* The layers, and the frame on the canvas. */}
+      <path class="page-thumb__line" d="M84.500 0V180" />
+      {LAYERS.map(([x, width], index) => <rect x={x} y={32 + index * 25} width={width} height="9" rx="3" />)}
+      <rect class="page-thumb__line" x="118.500" y="36.500" width="168" height="108" rx="4" />
+      <rect x="140" y="62" width="56" height="56" rx="12" />
+      <circle cx="237" cy="90" r="28" />
+    </>
+  )}
+
+  {page === "medium" && (
+    <>
+      {/* One column of reading: the headline, its author, the picture and the text. */}
+      <rect x="70" y="22" width="180" height="13" rx="3" />
+      <rect x="70" y="42" width="108" height="13" rx="3" />
+      <circle cx="79" cy="76" r="9" />
+      <rect x="96" y="71.500" width="64" height="9" rx="3" />
+      <rect x="70" y="98" width="180" height="82" rx="6" />
+    </>
+  )}
+
+  {page === "dribbble" && (
+    <>
+      {/* The logo, the button and the wall of shots with their authors. */}
+      <circle cx="33" cy="25" r="9" />
+      <rect x="50" y="20.500" width="52" height="9" rx="3" />
+      <rect x="250" y="16" width="46" height="18" rx="9" />
+      {SHOTS.map(({ x, y }) => (
+        <>
+          <rect x={x} y={y} width="84" height="62" rx="7" />
+          <circle cx={x + 6} cy={y + 75} r="6" />
+          <rect x={x + 18} y={y + 71} width="42" height="8" rx="3" />
+        </>
       ))}
     </>
   )}
@@ -84,5 +98,12 @@ const VIDEOS = VIDEO_TINTS.map((tint, index) => ({
     display: block;
     width: 100%;
     height: 100%;
+    fill: var(--site-ink);
+  }
+
+  .page-thumb__line {
+    fill: none;
+    stroke: var(--site-line);
+    stroke-width: 1.5;
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import type { HomeNewTabScene } from "../../../lib/home-content";
+import SceneBookmarks from "./SceneBookmarks.astro";
 import SceneCursor from "./SceneCursor.astro";
 import SceneSearch from "./SceneSearch.astro";
 
@@ -22,7 +23,7 @@ const MODES = [
   which is also the resting frame.
 */}
 <div class="nts-scene dk" data-dark-scene role="img" aria-label={alt}>
-  <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock" data-clock>23:30</p></div>
+  <div class="nts-line nts-line--clock" aria-hidden="true"><p class="nts-clock" data-live-clock>09:41</p></div>
   <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
 
   <div class="nts-tabs nts-tabs--float dk-tabs" aria-hidden="true" data-tabs>
@@ -32,13 +33,20 @@ const MODES = [
     ))}
   </div>
 
+  <div class="nts-line nts-line--section" style="--below: 58px" aria-hidden="true"><SceneBookmarks scene={scene} /></div>
+
   <SceneCursor />
 </div>
 
 <style>
+  /* The page turns with the card around it. */
+  .dk {
+    transition: background-color 900ms ease;
+  }
+
   .dk-tabs {
     position: absolute;
-    top: 152px;
+    top: calc(var(--page-top) + 152px);
     left: 50%;
     z-index: 2;
     translate: -50% 0;
@@ -51,14 +59,12 @@ const MODES = [
   document.querySelectorAll<HTMLElement>("[data-dark-scene]").forEach((root) => {
     if (prefersReducedMotion()) return;
     const card = root.closest<HTMLElement>("article")!;
-    const clock = root.querySelector<HTMLElement>("[data-clock]")!;
     const tabsEl = root.querySelector<HTMLElement>("[data-tabs]")!;
     const tabs = Array.from(root.querySelectorAll<HTMLElement>("[data-tab]"));
     const cursor = root.querySelector<HTMLElement>("[data-cursor]")!;
 
     const show = (theme: "light" | "dark") => {
       card.dataset.theme = theme;
-      clock.textContent = theme === "dark" ? "23:30" : "09:41";
     };
 
     selectTab(tabsEl, tabs.findIndex((tab) => tab.dataset.active === "true"), false);

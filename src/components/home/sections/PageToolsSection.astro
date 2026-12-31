@@ -1,9 +1,11 @@
 ---
 import type { HOME_CONTENT } from "../../../lib/home-content";
 import type { SupportedLocale } from "../../../lib/locales";
+import { getGuidePath } from "../../../lib/guides";
 import { AiIntentDemo } from "../AiIntentDemo";
 import TitlePair from "../TitlePair.astro";
-import UtilityCells from "../UtilityCells.astro";
+import SectionMore from "../SectionMore.astro";
+import PageToolColumns from "../PageToolColumns.astro";
 
 type Content = (typeof HOME_CONTENT)["en"];
 
@@ -11,67 +13,64 @@ interface Props {
   content: Content["pageTools"];
   aiIntent: Content["aiIntent"];
   utilities: Content["utilities"];
-  /** Labels of the arrows that move the row of tools on phones. */
-  arrows: { previous: string; next: string };
   locale: SupportedLocale;
 }
 
-const { content, aiIntent, utilities, arrows, locale } = Astro.props;
+const { content, aiIntent, utilities, locale } = Astro.props;
 ---
 
 {/*
   What Lumno does on the page itself, without the command bar or the new tab:
-  asking AI about a selection leads, then two features for reading and two for
-  watching.
+  four small tools side by side for a quick look, two for reading and two for
+  watching, then asking AI about a selection, with room for its demo.
 */}
 <section id="page-tools" class="home-section page-tools" aria-labelledby="page-tools-title">
   <header class="home-section__head">
     <p class="home-eyebrow" data-reveal="text">{content.eyebrow}</p>
     <h2 id="page-tools-title" class="home-h2" data-reveal="text"><TitlePair title={content.title} /></h2>
+    <SectionMore
+      titleId="page-tools-title"
+      label={content.learnMore}
+      href={`${getGuidePath(locale, "what-is-lumno")}#more`}
+      analyticsEvent="open_guide"
+      analyticsLabel="home_page_tools_guide"
+    />
   </header>
 
-  <article id="ai-intent" class="ai-intent home-card" data-reveal="panel">
+  <PageToolColumns content={utilities} learnMore={content.learnMore} locale={locale} />
+
+  <article id="ai-intent" class="ai-intent" data-reveal="panel">
     <div class="ai-intent-copy">
-      <h3><TitlePair title={aiIntent.title} /></h3>
+      <h3 id="ai-intent-title"><TitlePair title={aiIntent.title} /></h3>
       <p>{aiIntent.description}</p>
     </div>
     <div class="ai-intent-demo-slot">
       <AiIntentDemo locale={locale} client:visible />
     </div>
   </article>
-
-  <UtilityCells ids={["clip", "linkPreview", "autoPip", "progress"]} content={utilities} locale={locale} arrows={arrows} />
 </section>
 
 <style>
-  /* The lead card, laid out as the command bar's: copy on the left, the demo inset on the right. */
+  /* Without a card: the claim over the demo. */
   .ai-intent {
-    display: grid;
-    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
-    align-items: center;
-    margin-bottom: var(--home-grid-gap);
-    padding: var(--home-card-inset);
-  }
-
-  .ai-intent-copy {
-    padding: calc(var(--home-card-pad) - var(--home-card-inset));
+    margin-top: var(--home-part-space);
   }
 
   .ai-intent-copy h3 {
     margin: 0;
     color: var(--home-ink);
-    font-size: var(--home-part-size);
-    font-weight: 600;
-    line-height: var(--home-title-leading);
-    letter-spacing: var(--home-title-tracking);
+    font-size: var(--type-part);
+    font-weight: var(--type-strong);
+    line-height: var(--type-leading-title);
+    letter-spacing: var(--type-tracking-title);
     text-wrap: balance;
   }
 
   .ai-intent-copy p {
-    margin: var(--home-title-gap) 0 0;
+    margin: var(--home-part-lead-gap) 0 0;
     color: var(--text-sub);
-    font-size: var(--home-body);
-    line-height: var(--home-body-leading);
+    font-size: var(--type-body);
+    line-height: var(--type-leading-brief);
     text-wrap: balance;
   }
 
@@ -83,11 +82,6 @@ const { content, aiIntent, utilities, arrows, locale } = Astro.props;
   .ai-intent-demo-slot {
     width: 100%;
     min-width: 0;
-  }
-
-  @media (max-width: 1080px) {
-    .ai-intent {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    margin-top: var(--home-part-head-gap);
   }
 </style>

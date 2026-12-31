@@ -51,7 +51,8 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
     --edge: var(--home-edge);
     grid-column: 1 / -1;
     min-width: 0;
-    margin-top: var(--home-part-space);
+    /* Clear air under the parallax windows that settle just above. */
+    margin-top: var(--home-head-gap);
   }
 
   /* The heading's side padding insets text optically; the buttons sit on the column's edge. */

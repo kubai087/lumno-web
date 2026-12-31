@@ -94,6 +94,7 @@ const {
       helpHref={helpHref}
       helpLabel={helpLabel}
       helpInNewTab={!inHelpCenter}
+      communityShown={keepInstall}
       communityLabel={content.community.label}
       communityPanel={getCommunityPanel(locale)}
       contactLabel={content.community.contactLabel}
@@ -359,7 +360,8 @@ const {
 
 <style is:global>
   /*
-   * Moving between pages: the new page appears at once (no fade), and only the
+   * Moving between pages: the new page appears at once (no fade), or comes in over
+   * the old one where the two stand on different grounds (GroundChange.astro). The
    * bar morphs from where it was (the glass pill, or scrolled out of view) to
    * where it rests on the new page, so the switch reads as one motion even
    * from halfway down the old page.
@@ -382,15 +384,59 @@ const {
     animation: none;
   }
 
+  /* The old page stays whole below, so the change never dips to the blank canvas. */
+  :root:active-view-transition-type(ground)::view-transition-new(root) {
+    animation: page-over 320ms ease;
+  }
+
+  @keyframes page-over {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-ground-from]:not(.dark),
+    :root[data-ground-from]:not(.dark) body {
+      animation: ground-over 320ms ease;
+    }
+  }
+
+  :root[data-ground-from="white"] {
+    --ground-from: #ffffff;
+  }
+
+  :root[data-ground-from="paper"] {
+    --ground-from: #fbfaf8;
+  }
+
+  @keyframes ground-over {
+    from {
+      background-color: var(--ground-from);
+    }
+  }
+
+  /* Under both pages, should the browser have no picture of the old one. */
+  ::view-transition {
+    background: var(--bg);
+  }
+
   ::view-transition-group(site-nav) {
     animation-duration: 320ms;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  ::view-transition-old(site-nav),
+  /*
+   * The new bar shows whole from the first frame and only its box moves: the
+   * bar says the same on every page, and a cross-fade would dim it on the way.
+   */
+  ::view-transition-old(site-nav) {
+    display: none;
+  }
+
   ::view-transition-new(site-nav) {
     height: 100%;
-    animation-duration: 200ms;
+    animation: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -413,6 +459,8 @@ const {
     margin-inline: auto;
     min-height: 58px;
     padding: 6px 8px;
+    /* The same letters on every page, also on those without site.css. */
+    -webkit-font-smoothing: antialiased;
     display: flex;
     align-items: center;
     justify-content: space-between;

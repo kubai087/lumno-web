@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import islandModulePreload from "./src/integrations/island-modulepreload.mjs";
+import minifyInlineScripts from "./src/integrations/minify-inline-scripts.mjs";
 import quietRedirects from "./src/integrations/quiet-redirects.mjs";
 
 // URL prefixes of every language but Simplified Chinese (src/lib/locales.ts).
@@ -41,7 +42,7 @@ export default defineConfig({
       LOCALE_SEGMENTS.map((segment) => [`/${segment}/features`, `/${segment}/`]),
     ),
   },
-  integrations: [react(), islandModulePreload(), quietRedirects()],
+  integrations: [react(), islandModulePreload(), minifyInlineScripts(), quietRedirects()],
   vite: {
     plugins: [tailwindcss()],
   },

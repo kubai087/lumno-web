@@ -1,39 +1,28 @@
 ---
-import type { HOME_CONTENT, HomeUtilityId } from "../../lib/home-content";
+import type { HOME_CONTENT, HomeTabFeatureId } from "../../lib/home-content";
 import { getGuidePath, type GuideSlug } from "../../lib/guides";
 import type { SupportedLocale } from "../../lib/locales";
 import { TAB_SWITCHER_KEYS, keyLabel, type PlatformKey } from "../../lib/shortcut-keys";
 import GuideMark from "./GuideMark.astro";
-import ToolArt, { type ToolArtId } from "./ToolArt.astro";
 import UtilityArt, { type UtilityWords } from "./UtilityArt.astro";
 
 interface Props {
   /** Four features, in reading order. */
-  ids: HomeUtilityId[];
+  ids: HomeTabFeatureId[];
   content: (typeof HOME_CONTENT)["en"]["utilities"];
   /** The extension's own words in the drawings that show the command bar. */
   words?: UtilityWords;
   locale: SupportedLocale;
   /** One level under the heading the row stands below. */
   heading?: "h3" | "h4";
-  /** Labels of the arrows under the sliding row on phones; without them the row has none. */
+  /** On phones: with these labels the cards slide in one row, with arrows under it; without them they stand in a column. */
   arrows?: { previous: string; next: string };
-  /** On phones, the row moves on by itself while the page scrolls down past it (scripts/card-row.ts). */
-  follow?: boolean;
 }
 
-const { ids, content, words, locale, heading: Heading = "h3", arrows, follow } = Astro.props;
-
-/** Page tools are sketches beside their text; the tab features stand in a browser window under it. */
-const SKETCHES: HomeUtilityId[] = ["clip", "linkPreview", "autoPip", "progress"];
-const isSketch = (id: HomeUtilityId): id is ToolArtId => SKETCHES.includes(id);
+const { ids, content, words, locale, heading: Heading = "h3", arrows } = Astro.props;
 
 // The help center section that explains each one; the card links there.
-const GUIDES: Record<HomeUtilityId, { slug: GuideSlug; anchor?: string }> = {
-  clip: { slug: "web-clip" },
-  linkPreview: { slug: "link-preview" },
-  autoPip: { slug: "auto-pip" },
-  progress: { slug: "newtab-frequent-sites", anchor: "progress" },
+const GUIDES: Record<HomeTabFeatureId, { slug: GuideSlug; anchor?: string }> = {
   tabSwitcher: { slug: "tab-switcher" },
   pinned: { slug: "arc-command-bar", anchor: "mapping" },
   openTabs: { slug: "search-tabs-bookmarks-history", anchor: "open-tabs" },
@@ -41,26 +30,26 @@ const GUIDES: Record<HomeUtilityId, { slug: GuideSlug; anchor?: string }> = {
 };
 
 /** The keys that start a feature, beside its title. */
-const KEYS: Partial<Record<HomeUtilityId, PlatformKey[]>> = {
+const KEYS: Partial<Record<HomeTabFeatureId, PlatformKey[]>> = {
   tabSwitcher: TAB_SWITCHER_KEYS,
   openTabs: [{ mac: "Tab", other: "Tab" }],
   splitView: [{ mac: "⌥", other: "Alt" }, { mac: "↩", other: "Enter" }],
 };
-const guideHref = (id: HomeUtilityId) => {
+const guideHref = (id: HomeTabFeatureId) => {
   const { slug, anchor } = GUIDES[id];
   return `${getGuidePath(locale, slug)}${anchor ? `#${anchor}` : ""}`;
 };
 ---
 
 {/* Small features that close a section: title, one line, and the feature at work. */}
-<ul class="home-cells utilities__grid">
+<ul class="home-cells utilities__grid" data-slides={arrows ? "" : undefined}>
   {ids.map((id) => (
-    <li data-reveal class="home-card" data-sketch={isSketch(id) ? "" : undefined}>
+    <li data-reveal class="home-card">
       <div class="utilities__cell">
         <div class="utilities__copy">
           <div class="utilities__head">
             <Heading class="home-cell__title">
-              <a class="utilities__link" href={guideHref(id)} target="_blank" rel="noopener"><GuideMark locale={locale}>{content[id].title}</GuideMark></a>
+              <a class="utilities__link" href={guideHref(id)} target="_blank" rel="noopener"><GuideMark>{content[id].title}</GuideMark></a>
             </Heading>
             {KEYS[id] && (
               <span class="home-keys utilities__keys" data-keys={id} aria-hidden="true">
@@ -70,14 +59,14 @@ const guideHref = (id: HomeUtilityId) => {
           </div>
           <p class="home-cell__text">{content[id].description}</p>
         </div>
-        {isSketch(id) ? <ToolArt id={id} /> : <UtilityArt id={id} words={words} locale={locale} />}
+        <UtilityArt id={id} words={words} locale={locale} />
       </div>
     </li>
   ))}
 </ul>
 
 {arrows && (
-  <div class="utilities__nav" data-utilities-nav data-follow={follow ? "" : undefined}>
+  <div class="utilities__nav" data-utilities-nav>
     <button type="button" class="home-arrow" aria-label={arrows.previous} disabled>
       <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
     </button>
@@ -89,15 +78,14 @@ const guideHref = (id: HomeUtilityId) => {
 
 <script>
   import { whenArrived } from "../../scripts/reveal-arrival";
-  import { followPage, setupCardRow } from "../../scripts/card-row";
+  import { setupCardRow } from "../../scripts/card-row";
   import { HOVER_INTENT } from "./newtab/scene-runtime";
 
   document.querySelectorAll<HTMLElement>("[data-utilities-nav]").forEach((nav) => {
     const row = nav.previousElementSibling as HTMLElement;
     const [previous, next] = Array.from(nav.querySelectorAll("button"));
     const cards = Array.from(row.children) as HTMLElement[];
-    const scrollToCard = setupCardRow({ viewport: row, cards, previous, next });
-    if ("follow" in nav.dataset) followPage({ viewport: row, cards, buttons: [previous, next], scrollToCard });
+    setupCardRow({ viewport: row, cards, previous, next });
   });
 
   /*
@@ -137,7 +125,6 @@ const guideHref = (id: HomeUtilityId) => {
       const art = artOf(cell);
       if (art) {
         delete art.dataset.armed;
-        // Some art is an SVG, which has no offsetWidth to force the pass with.
         art.getBoundingClientRect();
         art.dataset.armed = "";
         art.dataset.played = "";
@@ -245,6 +232,15 @@ const guideHref = (id: HomeUtilityId) => {
     container: utility / inline-size;
   }
 
+  /* The scenes are white windows: a tinted card shows where they begin and end, and needs no outline itself. */
+  :global(html:not(.dark)) .utilities__grid > li {
+    background: var(--home-fill);
+  }
+
+  :global(html:not(.dark)) .utilities__grid > li::after {
+    content: none;
+  }
+
   .utilities__cell {
     position: relative;
     display: flex;
@@ -261,7 +257,7 @@ const guideHref = (id: HomeUtilityId) => {
   }
 
   .utilities__grid > li {
-    /* The window runs off the foot, and its shadow with it; the title's tooltip may rise over the top. */
+    /* The drawings run off the foot, and their shadows with them. */
     clip-path: inset(-80px 0 0 round 0 0 var(--home-radius-xl) var(--home-radius-xl));
     padding-bottom: 0;
   }
@@ -271,44 +267,17 @@ const guideHref = (id: HomeUtilityId) => {
     gap: var(--home-space-6);
   }
 
-  /* A sketch stands free inside the card: beside the text, or under it where the card is narrow. */
-  .utilities__grid > li[data-sketch] {
-    clip-path: none;
-    padding-bottom: var(--home-card-pad);
-  }
-
-  [data-sketch] .utilities__cell > :global(.tool-art) {
-    align-self: center;
-  }
-
-  @container utility (min-width: 400px) {
-    [data-sketch] .utilities__cell {
-      flex-direction: row;
-      align-items: center;
-    }
-
-    [data-sketch] .utilities__copy {
-      flex: 1;
-      min-width: 0;
-    }
-
-    [data-sketch] .utilities__cell > :global(.tool-art) {
-      width: clamp(160px, 34cqw, 212px);
-    }
-  }
-
   .utilities__head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: var(--home-space-2) var(--home-space-3);
+    gap: var(--home-space-3);
   }
 
   /* The keys that start the feature; they go down as the scene uses them. */
   .utilities__keys {
     /* As tall as the title's line, so the text under every title stays level. */
-    margin-block: -2.5px;
+    margin-block: -0.5px;
   }
 
   @media (max-width: 760px) {
@@ -358,7 +327,7 @@ const guideHref = (id: HomeUtilityId) => {
    * on both sides. The vertical padding is room for the cards' entrance.
    */
   @media (max-width: 700px) {
-    .utilities__grid {
+    .utilities__grid[data-slides] {
       display: flex;
       margin: -24px calc(var(--home-gutter) * -1) -40px;
       padding: 24px var(--home-gutter) 40px;
@@ -369,11 +338,11 @@ const guideHref = (id: HomeUtilityId) => {
       scrollbar-width: none;
     }
 
-    .utilities__grid::-webkit-scrollbar {
+    .utilities__grid[data-slides]::-webkit-scrollbar {
       display: none;
     }
 
-    .utilities__grid > li {
+    .utilities__grid[data-slides] > li {
       flex: none;
       width: min(340px, calc(100vw - 48px));
       scroll-snap-align: center;

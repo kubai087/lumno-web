@@ -27,18 +27,18 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
 ---
 
 {/*
-  One feature on a plain card: the copy, then the extension's UI at its real
-  sizes under it (scaled as one drawing, .home-art). The drawing plays once when
-  first seen; resting the pointer on the card replays it. The dark mode card
+  One feature on a plain card: the copy, then a part of the extension's new tab
+  page. The page is laid out whole at its real sizes (scaled as one drawing,
+  .home-art): its top left corner stands on the copy's line, and the rest runs off the card. It plays once when first seen; resting the pointer on the card replays it. The dark mode card
   turns dark as a whole.
 */}
 <article class="ntf home-card" aria-labelledby={`ntf-title-${id}`} data-theme={id === "dark" ? "dark" : undefined}>
   <div class="ntf-panel">
     <h4 id={`ntf-title-${id}`}>{copy.title}</h4>
     <p class="ntf-text">{copy.description}</p>
-    <div class="ntf-art home-art" data-tabbed={id === "bookmarks" ? "" : undefined}>
+    <div class="ntf-art home-art">
       <div class="ntf-page">
-        {id === "wallpapers" && <WallpaperScene locale={locale} alt={copy.alt} />}
+        {id === "wallpapers" && <WallpaperScene locale={locale} scene={scene} alt={copy.alt} />}
         {id === "dark" && <DarkScene scene={scene} alt={copy.alt} />}
         {id === "clock" && <ClockScene scene={scene} alt={copy.alt} />}
         {id === "bookmarks" && <BookmarksScene scene={scene} alt={copy.alt} />}
@@ -76,6 +76,15 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     transition: background-color 900ms ease;
   }
 
+  /* As the tab cards (UtilityCells.astro): white pages on a tinted card without an outline. */
+  :global(html:not(.dark)) .ntf:not([data-theme="dark"]) {
+    background: var(--home-fill);
+  }
+
+  :global(html:not(.dark)) .ntf::after {
+    content: none;
+  }
+
   .ntf-panel {
     position: relative;
     isolation: isolate;
@@ -92,10 +101,10 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     margin: 0;
     padding: var(--pad) var(--pad) 0;
     color: var(--home-ink);
-    font-size: var(--home-title-md);
-    font-weight: 600;
-    line-height: var(--home-title-leading);
-    letter-spacing: var(--home-title-tracking);
+    font-size: var(--type-title);
+    font-weight: var(--type-strong);
+    line-height: var(--type-leading-title);
+    letter-spacing: var(--type-tracking-title);
     text-wrap: balance;
     transition: color 900ms ease;
   }
@@ -105,8 +114,8 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     margin: var(--home-title-gap) 0 0;
     padding: 0 var(--pad);
     color: var(--text-sub);
-    font-size: var(--home-body);
-    line-height: var(--home-body-leading);
+    font-size: var(--type-body);
+    line-height: var(--type-leading-brief);
     text-wrap: balance;
     transition: color 900ms ease;
   }
@@ -138,37 +147,35 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
   .ntf-tabs .lumno-settings-tab {
     min-height: 28px;
     padding: 0 12px;
-    font-size: 12.5px;
+    font-size: var(--type-label);
   }
 
-  @container (max-width: 300px) {
+  @container (max-width: 340px) {
     .ntf-tabs {
       gap: 0;
     }
 
     .ntf-tabs .lumno-settings-tab {
       padding: 0 8px;
-      font-size: 12px;
+      font-size: var(--type-caption);
+    }
+  }
+
+  @container (max-width: 280px) {
+    .ntf-tabs .lumno-settings-tab {
+      padding: 0 5px;
     }
   }
 
   /* The art sits at the bottom of every card, so cards of any copy length line up. */
   .ntf-art {
     --art-w: calc(100cqw - 2 * var(--pad));
-    --art-min: 480px;
-    --art-max: 0.8;
+    --art-min: 560px;
+    --art-max: 0.68;
     position: relative;
     flex: none;
-    height: calc(var(--home-art-gap) + 372px * var(--art-fit));
+    height: calc(var(--home-art-gap) + 350px * var(--art-fit));
     margin-top: auto;
-  }
-
-  /* Deep enough for the longest layout with the tabs clear below it. */
-  .ntf-art[data-tabbed] {
-    height: max(
-      calc(var(--home-art-gap) + 372px * var(--art-fit)),
-      calc(var(--home-art-gap) + 368px * var(--art-scale) + 28px + 2 * var(--home-space-5))
-    );
   }
 
   /* Phones: a narrower page (--home-ui-scale), with as many shortcuts as it has room for. */
@@ -178,9 +185,12 @@ const RESTING_VIEW = BOOKMARK_VIEWS.length - 1;
     }
   }
 
-  /* On the copy's edges, and as deep as the card. */
+  /* Off the card's right side and foot. */
   .ntf-page {
     position: absolute;
-    inset: var(--home-art-gap) var(--pad) 0;
+    inset: var(--home-art-gap) 0 0 var(--pad);
+    overflow: hidden;
+    border-radius: 16px 0 0;
+    box-shadow: var(--home-shadow-window);
   }
 </style>

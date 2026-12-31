@@ -1,14 +1,2 @@
----
-import { GUIDE_HINT } from "../../lib/home-content";
-import type { SupportedLocale } from "../../lib/locales";
-import Tooltip from "../ui/Tooltip.astro";
-
-interface Props {
-  locale: SupportedLocale;
-}
-
-const { locale } = Astro.props;
----
-
-{/* The words of a link to a help page (styles/home.css .guide-mark). */}
-<span class="guide-mark"><slot /><Tooltip text={GUIDE_HINT[locale]} hidden /></span>
+{/* The words of a link to a help page, which opens a tab of its own (styles/home.css .guide-mark). */}
+<span class="guide-mark"><slot /><i class="guide-mark__icon ri-external-link-line" aria-hidden="true"></i></span>

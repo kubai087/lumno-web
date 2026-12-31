@@ -1,23 +1,23 @@
 ---
-import { HOME_CONTENT, type HomeUtilityId } from "../../lib/home-content";
+import { HOME_CONTENT, type HomeTabFeatureId } from "../../lib/home-content";
 import type { SupportedLocale } from "../../lib/locales";
 import { SEARCH_PLACEHOLDERS } from "../../lib/search-placeholders";
 import SceneFavicon from "./newtab/SceneFavicon.astro";
 import SceneFolderIcon from "./newtab/SceneFolderIcon.astro";
 import SceneSearch from "./newtab/SceneSearch.astro";
-import SceneWordmark from "./newtab/SceneWordmark.astro";
 import SceneShortcuts from "./newtab/SceneShortcuts.astro";
+import SceneWordmark from "./newtab/SceneWordmark.astro";
 import "./newtab/newtab-scene.css";
 import "./site-pages.css";
 import PageThumb from "./PageThumb.astro";
-import type { ToolArtId } from "./ToolArt.astro";
-import { VIDEO_TINTS } from "./page-tints";
 
 /*
- * Art for a tab feature's cell: the feature at work in one browser window that
- * stands on the card's foot. The window is about 675px wide, and tabs, command
- * bar, switcher and pages keep their real sizes in it, so the four cards beside
- * each other stand at one scale (.home-art).
+ * Art for a tab feature's cell. The four differ in outline, so each is known at
+ * a glance: a strip that crosses the card from edge to edge, a list that runs
+ * off its foot, two pages side by side, and a browser window. Each keeps the
+ * extension's own proportions. --zoom sizes it: names and titles are 14px in the
+ * first three, and the window is a little smaller than life, so that its page
+ * isn't oversized beside them.
  *
  * Each scene leads with what the reader does (a key, a click) and then shows
  * what comes of it. Every element's resting style is the last frame, so
@@ -25,7 +25,7 @@ import { VIDEO_TINTS } from "./page-tints";
  * holds a scene on its first frame ([data-armed]), then plays it ([data-played]).
  */
 interface Props {
-  id: Exclude<HomeUtilityId, ToolArtId>;
+  id: HomeTabFeatureId;
   words?: UtilityWords;
   locale: SupportedLocale;
 }
@@ -46,6 +46,8 @@ const SWITCHER_TABS = [
   { icon: "github", name: "GitHub", host: "github.com", accent: "36, 41, 46" },
   { icon: "youtube", name: "YouTube", host: "youtube.com", accent: "255, 0, 0" },
   { icon: "figma", name: "Figma", host: "figma.com", accent: "162, 89, 255" },
+  { icon: "medium", name: "Medium", host: "medium.com", accent: "36, 41, 46" },
+  { icon: "dribbble", name: "Dribbble", host: "dribbble.com", accent: "234, 76, 137" },
 ] as const;
 
 /** A picked row's ground and its tag's in each theme, as the extension's favicon theme makes them from the site's colour. */
@@ -58,10 +60,14 @@ const OPEN_TABS = [
   { icon: "github", title: "kubai087/lumno", look: NEUTRAL_ROW },
   { icon: "figma", title: "Homepage v3", look: FIGMA_ROW },
   { icon: "medium", title: "The shape of quiet interfaces", look: NEUTRAL_ROW },
+  { icon: "youtube", title: "Designing for focus", look: NEUTRAL_ROW },
+  { icon: "dribbble", title: "Popular shots", look: NEUTRAL_ROW },
 ];
 
 /** The files on the GitHub page: the width of each name. */
-const FILES = [52, 78, 40, 64, 48, 70];
+const FILES = [68, 101, 52, 83, 62, 91];
+/** The videos on the YouTube page: how far each title runs into its second line. */
+const VIDEOS = [60, 40, 48, 66];
 
 const PINNED = ["github", "figma", "youtube", "dribbble"];
 ---
@@ -69,24 +75,16 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
 <div class:list={["util-art home-art", `util-art--${id}`]} aria-hidden="true">
   <div class="util-art__stage">
     {id === "tabSwitcher" && (
-      <div class="ua-window">
-        <div class="ua-tabs">
-          <span class="ua-lights"><i /><i /><i /></span>
-          {SWITCHER_TABS.map(({ icon, name }, i) => (
-            <span class:list={["ua-tab", { "ua-tab--active": i === 0 }]}><SceneFavicon icon={icon} />{name}</span>
-          ))}
-        </div>
-        <div class="ua-sw">
-          {SWITCHER_TABS.map(({ icon, name, host, accent }) => (
-            <span class="ua-sw__card" style={`--accent: ${accent}`}>
-              <span class="ua-sw__thumb"><PageThumb page={icon} /></span>
-              <span class="ua-sw__meta">
-                <span class="ua-sw__name"><SceneFavicon icon={icon} />{name}</span>
-                <span class="ua-sw__host">{host}</span>
-              </span>
+      <div class="ua-sw">
+        {SWITCHER_TABS.map(({ icon, name, host, accent }) => (
+          <span class="ua-sw__card" style={`--accent: ${accent}`}>
+            <span class="ua-sw__thumb"><PageThumb page={icon} /></span>
+            <span class="ua-sw__meta">
+              <span class="ua-sw__name"><SceneFavicon icon={icon} />{name}</span>
+              <span class="ua-sw__host">{host}</span>
             </span>
-          ))}
-        </div>
+          </span>
+        ))}
       </div>
     )}
 
@@ -116,55 +114,41 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     )}
 
     {id === "openTabs" && (
-      <div class="ua-window">
-        <div class="ua-tabs">
-          <span class="ua-lights"><i /><i /><i /></span>
-          <span class="ua-tab ua-tab--active"><i class="ua-pins__mark" />Lumno</span>
-          {OPEN_TABS.map(({ icon }) => <span class="ua-tab"><SceneFavicon icon={icon} /></span>)}
-        </div>
-        <div class="ua-bar">
-          <span class="ua-bar__input">
-            <i class="ri-search-line" />
-            {/* Before Tab, the empty field; after it, the scope's tag and its own hint. */}
-            <span class="ua-bar__field ua-bar__field--idle"><span class="ua-bar__caret" /><span class="ua-bar__hint">{placeholders.bar}</span></span>
-            <span class="ua-bar__field ua-bar__field--scoped">
-              <span class="ua-bar__scope"><i class="ri-window-line" /><b>{words?.openTabs}</b><i class="ri-arrow-down-s-line" /></span>
-              <span class="ua-bar__caret" /><span class="ua-bar__hint">{placeholders.scoped}</span>
+      <div class="ua-bar ua-list">
+        <span class="ua-bar__input">
+          <i class="ri-search-line" />
+          {/* Before Tab, the empty field; after it, the scope's tag and its own hint. */}
+          <span class="ua-bar__field ua-bar__field--idle"><span class="ua-bar__caret" /><span class="ua-bar__hint">{placeholders.bar}</span></span>
+          <span class="ua-bar__field ua-bar__field--scoped">
+            <span class="ua-bar__scope"><i class="ri-window-line" /><b>{words?.openTabs}</b><i class="ri-arrow-down-s-line" /></span>
+            <span class="ua-bar__caret" /><span class="ua-bar__hint">{placeholders.scoped}</span>
+          </span>
+        </span>
+        <span class="ua-bar__rows">
+          {OPEN_TABS.map(({ icon, title, look }, i) => (
+            <span class:list={["ua-bar__row", { "ua-bar__row--active": i === 1 }]} data-row={i} style={look}>
+              <SceneFavicon icon={icon} /><span class="ua-bar__title">{title}</span><span class="ua-bar__action">{words?.switchTo}</span>
             </span>
-          </span>
-          <span class="ua-bar__rows">
-            {OPEN_TABS.map(({ icon, title, look }, i) => (
-              <span class:list={["ua-bar__row", { "ua-bar__row--active": i === 1 }]} data-row={i} style={look}>
-                <SceneFavicon icon={icon} /><span class="ua-bar__title">{title}</span><span class="ua-bar__action">{words?.switchTo}</span>
-              </span>
-            ))}
-          </span>
-        </div>
+          ))}
+        </span>
       </div>
     )}
 
     {id === "splitView" && (
-      <div class="ua-window ua-split">
-        <div class="ua-tabs">
-          <span class="ua-lights"><i /><i /><i /></span>
-          <span class="ua-tab ua-tab--active"><SceneFavicon icon="github" />GitHub</span>
-          <span class="ua-tab ua-tab--active ua-split__tab"><SceneFavicon icon="youtube" />YouTube</span>
-        </div>
-        <div class="ua-split__views">
-          <span class="ua-split__view ua-split__view--here" data-site="github">
-            <span class="ua-repo__head"><i /><b /></span>
-            <span class="ua-repo__button" />
-            <span class="ua-repo__files">
-              {FILES.map((w) => <span><svg viewBox="0 0 17 11" focusable="false"><path d="M0 0h6l2.5 2.5H17V11H0Z" /></svg><b style={`--w: ${w}px`} /></span>)}
-            </span>
+      <div class="ua-split">
+        <span class="ua-split__view ua-split__view--here site-page">
+          <span class="ua-site"><SceneFavicon icon="github" />GitHub<i /></span>
+          <span class="ua-repo__title"><b /><i /></span>
+          <span class="ua-repo__files">
+            {FILES.map((w) => <span><i /><b style={`--w: ${w}px`} /><b /></span>)}
           </span>
-          <span class="ua-split__view ua-split__view--beside" data-site="youtube">
-            <span class="ua-videos__head"><SceneFavicon icon="youtube" /><b /></span>
-            <span class="ua-videos__grid">
-              {VIDEO_TINTS.map((tint) => <span><i style={`--tint: ${tint}`} /><b /></span>)}
-            </span>
+        </span>
+        <span class="ua-split__view ua-split__view--beside site-page">
+          <span class="ua-site"><SceneFavicon icon="youtube" />YouTube<i /></span>
+          <span class="ua-videos">
+            {VIDEOS.map((w) => <span><i /><i /><b /><b style={`--w: ${w}%`} /></span>)}
           </span>
-        </div>
+        </span>
         <div class="ua-bar ua-split__bar">
           <span class="ua-bar__input"><i class="ri-search-line" />youtube</span>
           <span class="ua-bar__rows">
@@ -182,14 +166,13 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
   /* ---------- Frame ---------- */
 
   .util-art {
-    --ua-accent: var(--ui-accent);
     /* The extension's own text colour on its tags. */
     --ua-ink: #111827;
     --ua-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ua-float:
-      0 0 0 0.5px rgba(var(--ui-tint), min(0.14, var(--line-max))),
-      0 1px 2px rgba(var(--ui-shade), 0.08),
-      0 8px 20px -6px rgba(var(--ui-shade), 0.2);
+      0 0 0 1px rgba(var(--home-edge), min(0.06, var(--line-max))),
+      0 2px 12px rgba(var(--ui-shade), 0.05),
+      0 12px 48px rgba(var(--ui-shade), 0.1);
     --ua-h: 326px;
     --art-min: 560px;
     --art-max: 0.9;
@@ -215,28 +198,6 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1;
     -webkit-font-smoothing: antialiased;
-  }
-
-  /* ---------- Shared: the window ---------- */
-
-  /* The whole frame is the window's inside. */
-  /* The window, as wide as the card's copy and running off its foot. */
-  .ua-window {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: 16px 16px 0 0;
-    background: var(--ui-surface);
-    box-shadow: var(--ua-float);
-  }
-
-  /* On the dark card the window's fill is edge enough. */
-  :global(html.dark) .ua-window {
-    box-shadow: none;
-  }
-
-  .ua-window > .ua-tabs {
-    background: var(--ui-100);
   }
 
   /* Chrome's tab strip on a Mac. */
@@ -299,16 +260,143 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     height: 100%;
   }
 
-  /* ---------- Shared: the new tab ---------- */
+  /* ---------- Tab switcher: ⌥ Q brings up the recent tabs, Q steps through them ---------- */
 
-  /* A plain new tab page at the extension's own sizes. */
+  /*
+   * The extension's panel in its own proportions: 6px round the cards and between
+   * them, concentric corners, 16:9 thumbnails. The picked card stands in the
+   * middle, and the strip runs off both sides of the card.
+   */
+  .ua-sw {
+    --zoom: 1.217;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--ui-surface), var(--ui-50));
+    box-shadow: var(--ua-float);
+    translate: -50% calc(-50% - 10px);
+    scale: var(--zoom);
+  }
+
+  .ua-sw__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-sizing: border-box;
+    width: 164px;
+    padding: 5px;
+  }
+
+  /* The picked card; the one before it has been passed. */
+  .ua-sw__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, rgb(var(--accent)) 32%, rgba(var(--ui-tint), 0.08));
+    border-radius: 16px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, rgb(var(--accent)) 16%, rgba(var(--ui-surface-rgb), 0.88)),
+      color-mix(in srgb, rgb(var(--accent)) 8%, rgba(var(--ui-surface-rgb), 0.78))
+    );
+    opacity: 0;
+  }
+
+  .ua-sw__card:nth-child(3)::before {
+    opacity: 1;
+  }
+
+  .ua-sw__thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 11px;
+  }
+
+  .ua-sw__thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 0.5px solid rgba(var(--ui-tint), min(0.16, var(--ring-max)));
+    border-radius: inherit;
+  }
+
+  .ua-sw__meta {
+    position: relative;
+    display: grid;
+    gap: 1px;
+    padding: 0 4px 2px;
+    line-height: 1.32;
+  }
+
+  .ua-sw__name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ui-800);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .ua-sw :global(.nts-fav) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ua-sw__host {
+    color: rgba(var(--ui-tint), 0.58);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* ---------- Pinned tabs: the browser opens again, and they are back in their places ---------- */
+
+  /*
+   * The top left corner of a browser window with the extension's new tab page:
+   * the page is laid out whole in its own proportions, and the card shows
+   * --shown of its width before the window runs off its right side.
+   */
+  .ua-window {
+    --zoom: 0.9;
+    --shown: 0.62;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc((100% + var(--home-card-pad) / var(--art-scale)) / var(--zoom));
+    height: calc(100% / var(--zoom));
+    overflow: hidden;
+    border-radius: 16px 0 0;
+    background: var(--ui-surface);
+    box-shadow: var(--ua-float);
+    transform: scale(var(--zoom));
+    transform-origin: 0 0;
+  }
+
+  /* On the dark card a surface's fill is edge enough. */
+  :global(html.dark) :is(.ua-window, .ua-list) {
+    box-shadow: none;
+  }
+
+  .ua-window > .ua-tabs {
+    background: var(--ui-100);
+  }
+
+  /* The page: its wordmark and search box in the middle of the window. */
   .ua-page {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     box-sizing: border-box;
-    padding: 74px 48px 0;
+    width: calc(100% / var(--shown));
+    height: calc(100% - 42px);
+    padding-top: 92px;
     background: var(--ui-surface);
   }
 
@@ -360,126 +448,17 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     transform: translateY(1px);
   }
 
+  /* The extension's own: 28px under the wordmark, and a box 90% of the window wide, up to 720px. */
   .ua-page :global(.ua-page__wordmark) {
-    margin-bottom: 26px;
+    flex: none;
+    margin-bottom: 28px;
   }
 
   .ua-page :global(.nts-search) {
-    width: 100%;
-    margin-bottom: 12px;
+    flex: none;
+    width: min(90%, 720px);
+    margin-bottom: 20px;
   }
-
-  /* ---------- Tab switcher: ⌥ Q brings up the recent tabs, Q steps through them ---------- */
-
-  /*
-   * The extension's panel at its own sizes: 6px round the cards and between them, concentric corners, 16:9 thumbnails.
-   */
-  .ua-sw {
-    position: absolute;
-    top: 108px;
-    left: 50%;
-    display: flex;
-    gap: 6px;
-    padding: 6px;
-    border-radius: 22px;
-    background: linear-gradient(180deg, var(--ui-surface), var(--ui-50));
-    box-shadow:
-      0 0 0 0.5px rgba(var(--ui-tint), min(0.14, var(--line-max))),
-      0 1px 2px rgba(var(--ui-shade), 0.08),
-      0 10px 24px -6px rgba(var(--ui-shade), 0.18);
-    translate: -50% 0;
-  }
-
-  .ua-sw__card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    box-sizing: border-box;
-    width: 164px;
-    padding: 5px;
-  }
-
-  /* The picked card; the one before it has been passed. */
-  .ua-sw__card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid color-mix(in srgb, rgb(var(--accent)) 32%, rgba(var(--ui-tint), 0.08));
-    border-radius: 16px;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, rgb(var(--accent)) 16%, rgba(var(--ui-surface-rgb), 0.88)),
-      color-mix(in srgb, rgb(var(--accent)) 8%, rgba(var(--ui-surface-rgb), 0.78))
-    );
-    opacity: 0;
-  }
-
-  .ua-sw__card:last-child::before {
-    opacity: 1;
-  }
-
-  .ua-sw__thumb {
-    position: relative;
-    display: block;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 11px;
-  }
-
-  .ua-sw__thumb::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 0.5px solid rgba(var(--ui-tint), min(0.16, var(--ring-max)));
-    border-radius: inherit;
-  }
-
-  .ua-sw__meta {
-    position: relative;
-    display: grid;
-    gap: 1px;
-    padding: 0 4px 2px;
-    line-height: 1.32;
-  }
-
-  .ua-sw__name {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--ui-800);
-    font-size: 11.5px;
-    font-weight: 500;
-  }
-
-  .ua-sw :global(.nts-fav) {
-    width: 16px;
-    height: 16px;
-  }
-
-  .ua-sw__host {
-    color: rgba(var(--ui-tint), 0.58);
-    font-size: 11px;
-    font-weight: 500;
-  }
-
-  /* Phones: the same window drawn narrower (--home-ui-scale). */
-  @media (max-width: 760px) {
-    .ua-sw__card {
-      width: 124px;
-    }
-
-    .ua-page {
-      padding-inline: 24px;
-    }
-
-    /* As many shortcuts as the page has room for. */
-    .ua-page :global(.nts-shortcut:nth-child(n + 6)) {
-      display: none;
-    }
-  }
-
-  /* ---------- Pinned tabs: the browser opens again, and they are back in their places ---------- */
 
   .ua-pins {
     display: flex;
@@ -502,7 +481,7 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     background: url("/assets/app-icon-64.png") center / contain no-repeat;
   }
 
-  /* ---------- The command bar over a page ---------- */
+  /* ---------- The command bar ---------- */
 
   .ua-bar {
     position: absolute;
@@ -512,6 +491,13 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     border-radius: 28px;
     background: var(--ui-surface);
     box-shadow: var(--ua-float);
+  }
+
+  /* Tab list: the bar on its own, its list running off the card's foot. */
+  .ua-list {
+    inset: 0;
+    overflow: hidden;
+    border-radius: 28px 28px 0 0;
   }
 
   .ua-bar__input {
@@ -662,149 +648,158 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
 
   /* ---------- Split view: the result opens beside the page ---------- */
 
-  .ua-split__views {
-    position: absolute;
-    inset: 42px 0 0;
-    background: var(--ui-100);
-  }
-
   .ua-split__view {
     position: absolute;
     top: 0;
     bottom: 0;
     overflow: hidden;
-    border-radius: 12px 12px 0 0;
-    background: var(--site-page);
-    box-shadow: 0 1px 2px rgba(var(--ui-shade), 0.1);
+    border-radius: 16px 16px 0 0;
+    box-shadow: var(--ua-float);
   }
 
+  /* Lines of text and blocks, in the page's one grey. */
   .ua-split__view :is(b, i) {
     display: block;
     flex: none;
+    background: var(--site-ink);
   }
 
   .ua-split__view b {
-    height: 8px;
-    border-radius: 4px;
+    height: 10px;
+    border-radius: 3px;
   }
 
   .ua-split__view--here {
-    right: calc(50% + 4px);
-    left: 8px;
+    right: calc(50% + 6px);
+    left: 0;
   }
 
   .ua-split__view--beside {
-    right: 8px;
-    left: calc(50% + 4px);
+    right: 0;
+    left: calc(50% + 6px);
   }
 
-  /* The same two pages as in the switcher's thumbnails (PageThumb), as wide as their half. */
-  .ua-repo__head {
+  /* The page's top: its site, and the visitor's picture. */
+  .ua-site {
     display: flex;
     align-items: center;
-    gap: 10px;
-    height: 44px;
+    gap: 8px;
+    height: 52px;
     padding: 0 20px;
     border-bottom: 1px solid var(--site-line);
-    background: var(--site-head);
+    color: var(--ui-800);
+    font-size: 14px;
+    font-weight: 500;
   }
 
-  .ua-repo__head i {
-    width: 20px;
-    height: 20px;
+  .ua-site :global(.nts-fav) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ua-site i {
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
     border-radius: 50%;
     --lumno-corner-shape: round;
-    background: var(--site-mark);
   }
 
-  .ua-repo__head b {
-    width: 84px;
-    background: var(--site-name);
+  /* The repository's name and its button, over the files: icon, name and date. */
+  .ua-repo__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 28px;
+    margin: 18px 20px 14px;
   }
 
-  .ua-repo__button {
-    display: block;
+  .ua-repo__title b {
+    width: 46%;
+    height: 14px;
+    border-radius: 4px;
+  }
+
+  .ua-repo__title i {
     width: 60px;
-    height: 24px;
-    margin: 16px 20px 12px auto;
-    border-radius: 6px;
-    background: var(--site-action);
+    height: 28px;
+    border-radius: 8px;
   }
 
   .ua-repo__files {
     display: block;
     margin: 0 20px;
     border: 1px solid var(--site-line);
-    border-radius: 8px;
+    border-radius: 10px;
   }
 
   .ua-repo__files > span {
     display: flex;
     align-items: center;
-    gap: 12px;
-    height: 38px;
-    padding: 0 16px;
+    gap: 10px;
+    height: 40px;
+    padding: 0 14px;
   }
 
   .ua-repo__files > span + span {
-    border-top: 1px solid var(--site-row-line);
+    border-top: 1px solid var(--site-line);
   }
 
-  .ua-repo__files svg {
-    flex: none;
-    width: 17px;
-    height: 11px;
-    fill: var(--site-folder);
+  .ua-repo__files i {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
   }
 
+  /* Where the page is narrow the name gives way, not the date. */
   .ua-repo__files b {
-    width: calc(var(--w) * 1.3);
-    background: var(--site-text);
+    flex: 0 1 var(--w);
   }
 
-  .ua-videos__head {
-    display: flex;
-    align-items: center;
-    height: 44px;
-    padding: 0 20px;
+  .ua-repo__files b:last-child {
+    flex: none;
+    width: 36px;
+    margin-left: auto;
   }
 
-  .ua-videos__head :global(.nts-fav) {
-    width: 26px;
-    height: 26px;
-  }
-
-  .ua-videos__head b {
-    width: 44%;
-    height: 22px;
-    margin: 0 auto;
-    border-radius: 11px;
-    background: var(--site-field);
-    translate: -13px 0;
-  }
-
-  .ua-videos__grid {
+  /* Each video: the picture, then the channel's face beside a title of two lines. */
+  .ua-videos {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px 14px;
-    padding: 8px 20px 0;
+    gap: 20px 14px;
+    padding: 18px 20px 0;
   }
 
-  .ua-videos__grid i {
+  .ua-videos > span {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 6px 8px;
+  }
+
+  .ua-videos i {
+    grid-row: 2 / 4;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    --lumno-corner-shape: round;
+  }
+
+  .ua-videos i:first-child {
+    grid-area: 1 / 1 / 2 / 3;
+    width: auto;
+    height: auto;
+    margin-bottom: 4px;
     aspect-ratio: 16 / 9;
     border-radius: 10px;
-    background: color-mix(in srgb, var(--tint) var(--site-video-strength), var(--site-page));
   }
 
-  .ua-videos__grid b {
-    width: 72%;
-    margin-top: 10px;
-    background: var(--site-text);
+  .ua-videos b {
+    width: var(--w, 100%);
   }
 
   /* Only on the way there: the result picked in the command bar. */
   .ua-split__bar {
-    top: 104px; /* Clear of the page's own header. */
+    top: 100px; /* Clear of the page's own header. */
     opacity: 0;
   }
 
@@ -825,15 +820,15 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
       --ua-state: running;
     }
 
-    .util-art[data-armed] .ua-sw {
-      animation: ua-rise 320ms var(--ua-ease) 240ms both var(--ua-state);
+    .util-art[data-armed] .ua-sw__card:first-child::before {
+      animation: ua-sw-pick 1ms linear 240ms both reverse var(--ua-state);
     }
 
     .util-art[data-armed] .ua-sw__card:nth-child(2)::before {
-      animation: ua-sw-pick 1ms linear 940ms both reverse var(--ua-state);
+      animation: ua-sw-pass 700ms step-end 240ms both var(--ua-state);
     }
 
-    .util-art[data-armed] .ua-sw__card:last-child::before {
+    .util-art[data-armed] .ua-sw__card:nth-child(3)::before {
       animation: ua-sw-pick 1ms linear 940ms both var(--ua-state);
     }
 
@@ -884,10 +879,6 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     .util-art[data-armed] .ua-split__view--beside {
       animation: ua-split-beside 520ms var(--ua-ease) 460ms both var(--ua-state);
     }
-
-    .util-art[data-armed] .ua-split__tab {
-      animation: ua-slide-in 280ms var(--ua-ease) 520ms both var(--ua-state);
-    }
   }
 
   @keyframes ua-bar-idle {
@@ -908,13 +899,6 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
     }
   }
 
-  @keyframes ua-rise {
-    from {
-      opacity: 0;
-      transform: translateY(10px) scale(0.97);
-    }
-  }
-
   @keyframes ua-slide-in {
     from {
       opacity: 0;
@@ -929,6 +913,21 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
 
     to {
       opacity: 1;
+    }
+  }
+
+  /* Picked from the first press to the second. */
+  @keyframes ua-sw-pass {
+    0% {
+      opacity: 0;
+    }
+
+    1% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
     }
   }
 
@@ -976,7 +975,7 @@ const PINNED = ["github", "figma", "youtube", "dribbble"];
 
   @keyframes ua-split-here {
     from {
-      right: 8px;
+      right: 0;
     }
   }
 

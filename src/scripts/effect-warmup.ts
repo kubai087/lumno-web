@@ -123,15 +123,6 @@ function enteringGlass(selector: string) {
   return copy;
 }
 
-/** Frosted glass that runs past the edge of its card while the card rises off the pixel grid. */
-function croppedGlass(selector: string) {
-  const copy = copyStyle(selector, { fullSize: true });
-  if (!copy) return null;
-  const card = wrap(copy, "width:240px;height:28px;overflow:hidden;border-radius:12px;transform:translate(0.3px,0.4px)");
-  copy.style.willChange = "transform";
-  return wrap(card);
-}
-
 /** In page order, so a visitor who scrolls early has the nearest effects ready. */
 const SAMPLES: Array<() => HTMLElement | null> = [
   floatingHeader,
@@ -145,12 +136,11 @@ const SAMPLES: Array<() => HTMLElement | null> = [
   () => movingOutline(".ai-intent-demo__arrow"),
   () => tiltedScreenshot(false),
   () => tiltedScreenshot(true),
-  () => copyStyle(".nt-mock__search"),
   () => enteringGlass(".nts-search"),
-  () => croppedGlass(".bm-bar"),
-  () => copyStyle(".chrome-review-card"),
   () => copyStyle(".nts-menu"),
   () => copyStyle(".nts-card"),
+  () => copyStyle(".nt-mock__search"),
+  () => copyStyle(".chrome-review-card"),
   blendedIcon,
   risingButton,
 ];

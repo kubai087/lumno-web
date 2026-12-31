@@ -50,19 +50,13 @@ export type HomeNewTabScene = {
 };
 
 /** Ids keep icons and visuals in markup while copy stays per-locale. */
-export type HomeUtilityId =
-  | "clip"
-  | "autoPip"
-  | "linkPreview"
-  | "tabSwitcher"
-  | "progress"
-  | "pinned"
-  | "openTabs"
-  | "splitView";
+export type HomePageToolId = "clip" | "linkPreview" | "autoPip" | "progress";
+export type HomeTabFeatureId = "tabSwitcher" | "pinned" | "openTabs" | "splitView";
+export type HomeUtilityId = HomePageToolId | HomeTabFeatureId;
 /** Where a search can go, in the order the demo walks through them. */
 export type HomeArcRowId = "commandBar" | "tabSwitcher" | "splitView" | "copyUrl" | "pinned" | "autoPip" | "sidebar";
 export type HomeScopeId = "site" | "ai" | "aggregate";
-export type HomeTrustId = "local" | "source" | "optional";
+export type HomeTrustId = "account" | "source" | "permissions" | "optional";
 
 /**
  * Where people talk to Lumno (lib/community-panel.ts). Chinese readers are led
@@ -208,7 +202,8 @@ type HomeContent = {
     toolsPart: { title: string; lead: string; previous: string; next: string };
   };
   /** The section for what Lumno does on the page being read or watched. */
-  pageTools: { eyebrow: string; title: string };
+  /** `learnMore` is the button from each tool to its help page. */
+  pageTools: { eyebrow: string; title: string; learnMore: string };
   /** Small feature cards; each one sits in the section it belongs to. */
   utilities: Record<HomeUtilityId, HomeCard>;
   reviews: {
@@ -226,19 +221,8 @@ type HomeContent = {
   };
   openSource: {
     title: string;
-    /* Card titles only: each card's illustration carries the detail. */
+    /* The checklist under the title, which is the claim. */
     points: Record<HomeTrustId, string>;
-    /* Labels inside the card illustrations. */
-    art: {
-      /* A data checklist with every item crossed out. */
-      privacy: {
-        title: string;
-        status: string;
-        items: Record<"history" | "bookmarks" | "searches" | "usage" | "location", string>;
-      };
-      /* A settings file and the three places it can go: tab label + where it ends up. */
-      sync: Record<"browser" | "webdav" | "file", string>;
-    };
     browsersLabel: string;
     browserNames: string[];
     githubLabel: string;
@@ -285,20 +269,6 @@ type HomeContent = {
 
 const BROWSER_NAMES = ["Chrome", "Edge", "Dia", "Brave", "Vivaldi", "Comet", "Atlas", "Helium", "ego lite", "Aside"];
 
-/** Shown when the pointer rests on a link to a help page. */
-export const GUIDE_HINT: Record<SupportedLocale, string> = {
-  "zh-CN": "了解详情",
-  "zh-TW": "了解詳情",
-  en: "Learn more",
-  ja: "詳しく見る",
-  ko: "자세히 보기",
-  de: "Mehr erfahren",
-  fr: "En savoir plus",
-  es: "Más información",
-  "pt-BR": "Saiba mais",
-  ru: "Подробнее",
-};
-
 export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
   "zh-CN": {
     navigationAria: "主导航",
@@ -338,7 +308,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "在 GitHub 查看 Lumno 的源代码（{count} 个星标）",
     },
     heroDescription:
-      "Lumno\u00A0是开源极简的网页命令栏\u200B与新标签页提效插件\n按下快捷键，直接搜标签页、书签和历史记录",
+      "Lumno\u00A0是开源的网页命令栏\u200B与新标签页提效插件\n按下快捷键，直接搜标签页、书签和历史记录",
     heroInstallLabel: "免费安装 Lumno",
     heroInstallAria: {
       chrome: "通过 Chrome 应用商店免费安装 Lumno",
@@ -485,7 +455,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "网页工具",
-      title: "提问、预览、看视频，使用浏览器从未如此优雅",
+      title: "使用浏览器从未如此优雅",
+      learnMore: "了解详情",
     },
     utilities: {
       clip: { title: "网页剪裁", description: "把网页的一部分放进悬浮窗，方便随时对照" },
@@ -513,23 +484,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["“", "”"],
     },
     openSource: {
-      title: "注重隐私安全",
+      title: "注重隐私安全，不收集任何使用数据",
       points: {
-        local: "不收集任何数据",
+        account: "无需注册账号",
         source: "基于 GPL-3.0 协议开源",
+        permissions: "只申请必要的权限",
         optional: "支持多种配置同步方式",
-      },
-      art: {
-        privacy: {
-          title: "Lumno 收集的数据",
-          status: "不收集",
-          items: { history: "浏览记录", bookmarks: "书签与标签页", searches: "搜索内容", usage: "使用统计", location: "位置信息" },
-        },
-        sync: {
-          browser: "浏览器同步",
-          webdav: "WebDAV",
-          file: "导出文件",
-        },
       },
       browsersLabel: "适用于 Chrome、Edge 等 Chromium 内核浏览器",
       browserNames: BROWSER_NAMES,
@@ -663,7 +623,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "在 GitHub 查看 Lumno 的原始碼（{count} 顆星）",
     },
     heroDescription:
-      "Lumno\u00A0是開源極簡的網頁命令列\u200B與新分頁效率擴充功能\n按下快速鍵，直接搜尋分頁、書籤和瀏覽紀錄",
+      "Lumno\u00A0是開源的網頁命令列\u200B與新分頁效率擴充功能\n按下快速鍵，直接搜尋分頁、書籤和瀏覽紀錄",
     heroInstallLabel: "免費安裝 Lumno",
     heroInstallAria: {
       chrome: "透過 Chrome 線上應用程式商店免費安裝 Lumno",
@@ -810,7 +770,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "網頁工具",
-      title: "提問、預覽、看影片，瀏覽網頁從未如此優雅",
+      title: "瀏覽網頁從未如此優雅",
+      learnMore: "了解詳情",
     },
     utilities: {
       clip: { title: "網頁剪裁", description: "把網頁的一部分放進浮動視窗，方便隨時對照" },
@@ -838,23 +799,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["「", "」"],
     },
     openSource: {
-      title: "注重隱私安全",
+      title: "注重隱私安全，不蒐集任何使用資料",
       points: {
-        local: "不蒐集任何資料",
+        account: "無需註冊帳號",
         source: "以 GPL-3.0 授權開源",
+        permissions: "只要求必要的權限",
         optional: "支援多種設定同步方式",
-      },
-      art: {
-        privacy: {
-          title: "Lumno 蒐集的資料",
-          status: "不蒐集",
-          items: { history: "瀏覽紀錄", bookmarks: "書籤與分頁", searches: "搜尋內容", usage: "使用統計", location: "位置資訊" },
-        },
-        sync: {
-          browser: "瀏覽器同步",
-          webdav: "WebDAV",
-          file: "匯出檔案",
-        },
       },
       browsersLabel: "適用於 Chrome、Edge 等 Chromium 核心瀏覽器",
       browserNames: BROWSER_NAMES,
@@ -984,7 +934,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "View Lumno's source code on GitHub ({count} stars)",
     },
     heroDescription:
-      "Lumno is a minimal, open-source command bar and a new tab that saves you time.\nPress one shortcut to search your tabs, bookmarks, and history.",
+      "Lumno is an open-source command bar and a new tab that saves you time.\nPress one shortcut to search your tabs, bookmarks, and history.",
     heroInstallLabel: "Install Lumno — it’s free",
     heroInstallAria: {
       chrome: "Install Lumno for free from the Chrome Web Store",
@@ -1130,7 +1080,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "On the page",
-      title: "Ask, preview, watch.\nBrowsing, refined.",
+      title: "Browsing, refined.",
+      learnMore: "Learn more",
     },
     utilities: {
       clip: { title: "Web Clip", description: "Keep part of a page in a floating window for reference. It stays live." },
@@ -1160,23 +1111,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["“", "”"],
     },
     openSource: {
-      title: "Built for privacy\nand security.",
+      title: "Private and secure.\nCollects no usage data.",
       points: {
-        local: "Collects no data",
+        account: "No account needed",
         source: "Open source under GPL-3.0",
+        permissions: "Asks only for the permissions it needs",
         optional: "Several ways to sync settings",
-      },
-      art: {
-        privacy: {
-          title: "Data Lumno collects",
-          status: "Not collected",
-          items: { history: "Browsing history", bookmarks: "Bookmarks & tabs", searches: "Searches", usage: "Usage stats", location: "Location" },
-        },
-        sync: {
-          browser: "Browser sync",
-          webdav: "WebDAV",
-          file: "Export file",
-        },
       },
       browsersLabel: "Works in Chrome, Edge, and other Chromium browsers",
       browserNames: BROWSER_NAMES,
@@ -1304,7 +1244,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "GitHub で Lumno のソースコードを見る（スター {count} 件）",
     },
     heroDescription:
-      "Lumno は、ミニマルなオープンソースのコマンドバーと、時短になる新しいタブです。\nショートカットひとつで、タブ、ブックマーク、履歴を検索できます。",
+      "Lumno は、オープンソースのコマンドバーと、時短になる新しいタブです。\nショートカットひとつで、タブ、ブックマーク、履歴を検索できます。",
     heroInstallLabel: "Lumno を無料でインストール",
     heroInstallAria: {
       chrome: "Chrome ウェブストアから Lumno を無料でインストール",
@@ -1450,7 +1390,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "ページ上のツール",
-      title: "質問もプレビューも、ブラウザがもっと心地よく",
+      title: "ブラウザがもっと心地よく",
+      learnMore: "詳しく見る",
     },
     utilities: {
       clip: { title: "Webクリップ", description: "ページの一部を小窓に表示し、見比べながら作業できます。" },
@@ -1477,23 +1418,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["「", "」"],
     },
     openSource: {
-      title: "プライバシーと安全を大切に",
+      title: "プライバシーと安全を大切に、利用データの収集なし",
       points: {
-        local: "データは一切収集しません",
+        account: "アカウント登録は不要",
         source: "GPL-3.0 のオープンソース",
+        permissions: "必要な権限だけを要求",
         optional: "設定の同期方法を選べる",
-      },
-      art: {
-        privacy: {
-          title: "Lumno が収集するデータ",
-          status: "収集しない",
-          items: { history: "閲覧履歴", bookmarks: "ブックマークとタブ", searches: "検索内容", usage: "利用統計", location: "位置情報" },
-        },
-        sync: {
-          browser: "ブラウザ同期",
-          webdav: "WebDAV",
-          file: "ファイルに書き出し",
-        },
       },
       browsersLabel: "Chrome、Edge をはじめ、ほとんどの Chromium 系ブラウザで使えます",
       browserNames: BROWSER_NAMES,
@@ -1621,7 +1551,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "GitHub에서 Lumno 소스 코드 보기 (스타 {count}개)",
     },
     heroDescription:
-      "Lumno는 미니멀한 오픈소스 커맨드 바와 작업 효율을 높이는 새 탭 확장 프로그램입니다.\n단축키 하나로 탭, 북마크, 방문 기록을 검색합니다.",
+      "Lumno는 오픈소스 커맨드 바와 작업 효율을 높이는 새 탭 확장 프로그램입니다.\n단축키 하나로 탭, 북마크, 방문 기록을 검색합니다.",
     heroInstallLabel: "Lumno 무료 설치",
     heroInstallAria: {
       chrome: "Chrome 웹 스토어에서 Lumno 무료 설치",
@@ -1767,7 +1697,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "페이지 도구",
-      title: "질문부터 영상까지, 브라우징이 더 우아하게",
+      title: "브라우징이 더 우아하게",
+      learnMore: "자세히 보기",
     },
     utilities: {
       clip: { title: "웹 클립", description: "페이지 일부를 작은 창에 띄워 비교하며 봅니다. 내용은 실시간으로 바뀝니다." },
@@ -1794,23 +1725,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["“", "”"],
     },
     openSource: {
-      title: "개인정보와 보안을 최우선으로",
+      title: "개인정보와 보안을 최우선으로, 사용 데이터는 수집하지 않음",
       points: {
-        local: "데이터를 전혀 수집하지 않음",
+        account: "계정 가입 불필요",
         source: "GPL-3.0 오픈 소스",
+        permissions: "꼭 필요한 권한만 요청",
         optional: "설정 동기화 방식 선택 가능",
-      },
-      art: {
-        privacy: {
-          title: "Lumno가 수집하는 데이터",
-          status: "수집 안 함",
-          items: { history: "방문 기록", bookmarks: "북마크와 탭", searches: "검색어", usage: "사용 통계", location: "위치 정보" },
-        },
-        sync: {
-          browser: "브라우저 동기화",
-          webdav: "WebDAV",
-          file: "파일로 내보내기",
-        },
       },
       browsersLabel: "Chrome, Edge 등 대부분의 Chromium 기반 브라우저에서 작동합니다",
       browserNames: BROWSER_NAMES,
@@ -1939,7 +1859,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Lumnos Quellcode auf GitHub ansehen ({count} Sterne)",
     },
     heroDescription:
-      "Lumno ist eine schlanke Open-Source-Befehlsleiste mit zeitsparendem neuen Tab.\nEin Kürzel durchsucht Tabs, Lesezeichen und Verlauf.",
+      "Lumno ist eine Open-Source-Befehlsleiste mit zeitsparendem neuen Tab.\nEin Kürzel durchsucht Tabs, Lesezeichen und Verlauf.",
     heroInstallLabel: "Lumno kostenlos installieren",
     heroInstallAria: {
       chrome: "Lumno kostenlos im Chrome Web Store installieren",
@@ -2085,7 +2005,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "Auf der Seite",
-      title: "Fragen, ansehen, schauen.\nSurfen war nie eleganter.",
+      title: "Surfen war nie eleganter.",
+      learnMore: "Mehr erfahren",
     },
     utilities: {
       clip: { title: "Webausschnitt", description: "Behalte ein Stück der Seite im schwebenden Fenster im Blick." },
@@ -2118,23 +2039,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["„", "“"],
     },
     openSource: {
-      title: "Datenschutz und\nSicherheit zuerst.",
+      title: "Datenschutz und Sicherheit.\nKeine Nutzungsdaten.",
       points: {
-        local: "Sammelt keinerlei Daten",
+        account: "Kein Konto nötig",
         source: "Open Source unter GPL-3.0",
+        permissions: "Nur die nötigen Berechtigungen",
         optional: "Flexibel synchronisieren",
-      },
-      art: {
-        privacy: {
-          title: "Daten, die Lumno sammelt",
-          status: "Keine",
-          items: { history: "Browserverlauf", bookmarks: "Lesezeichen & Tabs", searches: "Suchanfragen", usage: "Nutzungsstatistik", location: "Standort" },
-        },
-        sync: {
-          browser: "Browser-Sync",
-          webdav: "WebDAV",
-          file: "Datei-Export",
-        },
       },
       browsersLabel: "Läuft in Chrome, Edge und den meisten Chromium-Browsern",
       browserNames: BROWSER_NAMES,
@@ -2263,7 +2173,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Voir le code source de Lumno sur GitHub ({count} étoiles)",
     },
     heroDescription:
-      "Lumno est une barre de commandes open source épurée et un nouvel onglet efficace.\nUn raccourci suffit pour chercher dans vos onglets, favoris et historique.",
+      "Lumno est une barre de commandes open source et un nouvel onglet efficace.\nUn raccourci suffit pour chercher dans vos onglets, favoris et historique.",
     heroInstallLabel: "Installer Lumno, c’est gratuit",
     heroInstallAria: {
       chrome: "Installer gratuitement Lumno depuis le Chrome Web Store",
@@ -2409,7 +2319,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "Dans la page",
-      title: "Demander, voir, regarder.\nNaviguer avec élégance.",
+      title: "Naviguer avec élégance.",
+      learnMore: "En savoir plus",
     },
     utilities: {
       clip: { title: "Extrait Web", description: "Gardez un morceau de page visible dans une fenêtre flottante." },
@@ -2442,23 +2353,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["«\u00A0", "\u00A0»"],
     },
     openSource: {
-      title: "Vie privée et sécurité\navant tout.",
+      title: "Vie privée et sécurité.\nZéro donnée d’usage.",
       points: {
-        local: "Zéro donnée collectée",
+        account: "Aucun compte requis",
         source: "Open source sous GPL-3.0",
+        permissions: "Seulement les autorisations nécessaires",
         optional: "Synchro à votre façon",
-      },
-      art: {
-        privacy: {
-          title: "Données collectées par Lumno",
-          status: "Aucune",
-          items: { history: "Historique", bookmarks: "Favoris et onglets", searches: "Recherches", usage: "Statistiques d’usage", location: "Localisation" },
-        },
-        sync: {
-          browser: "Synchro du navigateur",
-          webdav: "WebDAV",
-          file: "Fichier exporté",
-        },
       },
       browsersLabel: "Fonctionne dans Chrome, Edge et la plupart des navigateurs Chromium",
       browserNames: BROWSER_NAMES,
@@ -2587,7 +2487,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Ver el código fuente de Lumno en GitHub ({count} estrellas)",
     },
     heroDescription:
-      "Lumno es una barra de comandos open source minimalista y una nueva pestaña ágil.\nCon un atajo buscas en tus pestañas, marcadores e historial.",
+      "Lumno es una barra de comandos open source y una nueva pestaña ágil.\nCon un atajo buscas en tus pestañas, marcadores e historial.",
     heroInstallLabel: "Instalar Lumno, es gratis",
     heroInstallAria: {
       chrome: "Instalar Lumno gratis desde Chrome Web Store",
@@ -2733,7 +2633,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "En la página",
-      title: "Pregunta, consulta, mira.\nNavegar, sin fricciones.",
+      title: "Navegar, sin fricciones.",
+      learnMore: "Más información",
     },
     utilities: {
       clip: { title: "Recorte web", description: "Ten una parte de la página a la vista en una ventana flotante, siempre al día." },
@@ -2766,23 +2667,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["“", "”"],
     },
     openSource: {
-      title: "Privacidad y seguridad\npor principio.",
+      title: "Privacidad y seguridad.\nSin recopilar datos de uso.",
       points: {
-        local: "No recopila ningún dato",
+        account: "Sin necesidad de cuenta",
         source: "Código abierto con GPL-3.0",
+        permissions: "Solo los permisos necesarios",
         optional: "Varias formas de sincronizar",
-      },
-      art: {
-        privacy: {
-          title: "Datos que recopila Lumno",
-          status: "Ninguno",
-          items: { history: "Historial", bookmarks: "Marcadores y pestañas", searches: "Búsquedas", usage: "Estadísticas de uso", location: "Ubicación" },
-        },
-        sync: {
-          browser: "Sincronización del navegador",
-          webdav: "WebDAV",
-          file: "Archivo exportado",
-        },
       },
       browsersLabel: "Funciona en Chrome, Edge y la mayoría de navegadores Chromium",
       browserNames: BROWSER_NAMES,
@@ -2911,7 +2801,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Ver o código-fonte do Lumno no GitHub ({count} estrelas)",
     },
     heroDescription:
-      "O Lumno é uma barra de comandos minimalista e uma nova aba ágil de código aberto.\nCom um atalho, você pesquisa abas, favoritos e histórico.",
+      "O Lumno é uma barra de comandos e uma nova aba ágil de código aberto.\nCom um atalho, você pesquisa abas, favoritos e histórico.",
     heroInstallLabel: "Instalar o Lumno, é grátis",
     heroInstallAria: {
       chrome: "Instalar o Lumno grátis pela Chrome Web Store",
@@ -3057,7 +2947,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "Na página",
-      title: "Pergunte, veja, assista.\nNavegar com mais leveza.",
+      title: "Navegar com mais leveza.",
+      learnMore: "Saiba mais",
     },
     utilities: {
       clip: { title: "Recorte da Web", description: "Mantenha parte da página à vista numa janela flutuante." },
@@ -3087,23 +2978,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["“", "”"],
     },
     openSource: {
-      title: "Privacidade e segurança\nem primeiro lugar.",
+      title: "Privacidade e segurança.\nSem coletar dados de uso.",
       points: {
-        local: "Não coleta nenhum dado",
+        account: "Não precisa de conta",
         source: "Código aberto sob GPL-3.0",
+        permissions: "Só as permissões necessárias",
         optional: "Várias formas de sincronizar",
-      },
-      art: {
-        privacy: {
-          title: "Dados que o Lumno coleta",
-          status: "Nenhum",
-          items: { history: "Histórico", bookmarks: "Favoritos e abas", searches: "Pesquisas", usage: "Estatísticas de uso", location: "Localização" },
-        },
-        sync: {
-          browser: "Sincronização do navegador",
-          webdav: "WebDAV",
-          file: "Arquivo exportado",
-        },
       },
       browsersLabel: "Funciona no Chrome, no Edge e na maioria dos navegadores Chromium",
       browserNames: BROWSER_NAMES,
@@ -3232,7 +3112,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "Исходный код Lumno на GitHub (звёзд: {count})",
     },
     heroDescription:
-      "Lumno — простая командная панель и удобная новая вкладка с открытым кодом.\nОдно сочетание клавиш ищет по вкладкам, закладкам и истории.",
+      "Lumno — командная панель и удобная новая вкладка с открытым кодом.\nОдно сочетание клавиш ищет по вкладкам, закладкам и истории.",
     heroInstallLabel: "Установить Lumno — бесплатно",
     heroInstallAria: {
       chrome: "Бесплатно установить Lumno из интернет-магазина Chrome",
@@ -3378,7 +3258,8 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     },
     pageTools: {
       eyebrow: "На странице",
-      title: "Вопросы, превью, видео.\nБраузер стал изящнее.",
+      title: "Браузер стал изящнее.",
+      learnMore: "Подробнее",
     },
     utilities: {
       clip: { title: "Вырезка страницы", description: "Часть страницы остаётся на виду в плавающем окне." },
@@ -3411,23 +3292,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       quotes: ["«", "»"],
     },
     openSource: {
-      title: "Приватность и защита\nна первом месте.",
+      title: "Приватность и защита.\nБез сбора статистики.",
       points: {
-        local: "Не собирает никаких данных",
+        account: "Без регистрации",
         source: "Открытый код под GPL-3.0",
+        permissions: "Только нужные разрешения",
         optional: "Синхронизация на выбор",
-      },
-      art: {
-        privacy: {
-          title: "Какие данные собирает Lumno",
-          status: "Никакие",
-          items: { history: "История", bookmarks: "Закладки и вкладки", searches: "Запросы", usage: "Статистика", location: "Местоположение" },
-        },
-        sync: {
-          browser: "Синхронизация браузера",
-          webdav: "WebDAV",
-          file: "Файл экспорта",
-        },
       },
       browsersLabel: "Работает в Chrome, Edge и большинстве браузеров на Chromium",
       browserNames: BROWSER_NAMES,

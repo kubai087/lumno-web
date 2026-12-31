@@ -59,6 +59,7 @@ const GLIDE_DURATIONS: Partial<Record<DemoPhase, number>> = {
   idle: 460,
   mark: 360,
   toolbar: 520,
+  flying: 640,
 };
 const SELECT_DURATION_MS = 480;
 const SELECT_TICK_MS = 30;
@@ -70,6 +71,8 @@ const TAB_ICON_HALF = 7;
 const DOT_HALF = 13;
 /** The click lands low on the button, so the arrow leaves its label readable. */
 const PRESS_OFFSET = { x: 8, y: 8 };
+/** Where the arrow waits once the request is off: beside the click, in the blank under the article. */
+const REST_OFFSET = { x: 72, y: 30 };
 const IN_FLIGHT_PHASES = new Set<DemoPhase>(["flying", "landing"]);
 
 interface Segment {
@@ -392,6 +395,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const selectedRef = useRef<HTMLSpanElement>(null);
   const caretAnchorRef = useRef<HTMLSpanElement>(null);
+  const bodyRef = useRef<HTMLParagraphElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const markRef = useRef<HTMLButtonElement>(null);
@@ -584,8 +588,14 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
         cursor = { x: primaryButton.x - slide + PRESS_OFFSET.x, y: primaryButton.y + PRESS_OFFSET.y };
         clickPointRef.current = cursor;
       } else {
-        // After the click the cursor stays put; only the request (and the button with it) moves.
-        cursor = clickPointRef.current;
+        // The cursor stays put for the click, then moves off the text while the request travels.
+        const click = clickPointRef.current;
+        const body = bodyRef.current ? local(bodyRef.current.getBoundingClientRect()) : null;
+        const restY = body ? body.bottom + REST_OFFSET.y : 0;
+        cursor =
+          click && phase !== "sending" && restY - click.y > REST_OFFSET.y
+            ? { x: Math.min(click.x + REST_OFFSET.x, frame.offsetWidth - 40), y: restY }
+            : click;
       }
       const pointer = cursorRef.current;
       const last = cursorPointRef.current;
@@ -694,7 +704,7 @@ export function AiIntentDemo({ locale }: AiIntentDemoProps) {
           <article className="ai-intent-demo__page">
             <p className="ai-intent-demo__kicker">{copy.kicker}</p>
             <p className="ai-intent-demo__title">{copy.pageTitle}</p>
-            <p className="ai-intent-demo__body">
+            <p ref={bodyRef} className="ai-intent-demo__body">
               {copy.segments.map((segment, index) =>
                 segment.scenario === scenario ? (
                   <span key={index} lang={quoteLanguage(segment.text)}>

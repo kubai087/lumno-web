@@ -8,18 +8,11 @@ const WALLPAPER_ROOT = "/assets/feature-newtab/wallpapers";
 export const wallpaper = (name: string) => `${WALLPAPER_ROOT}/${name}.webp`;
 export const wallpaperThumb = (name: string) => `${WALLPAPER_ROOT}/${name}-thumb.webp`;
 
-/** Built-in wallpapers the appearance panel clicks through, each with its night version. */
+/** Built-in wallpapers the appearance panel clicks through, one by day and one by night. Their left and top edges stand out from the card. */
 export const PANEL_WALLPAPERS = [
-  ["monet-coastal-white", "dark-monet-coastal"],
-  ["pointillist-lakeside-white", "dark-pointillist-lakeside"],
-  ["seurat-riverside-white", "dark-seurat-riverside"],
-];
-
-/** More built-ins under them in the panel. */
-export const MORE_WALLPAPERS = [
-  ["monet-lily-pond-white", "dark-monet-lily-nocturne"],
-  ["white-risograph-collage", "dark-risograph-collage"],
   ["impressionist-orchard-white", "dark-impressionist-orchard"],
+  ["white-3d-observatory", "dark-seurat-coast"],
+  ["monet-lily-pond-white", "dark-monet-lily-nocturne"],
 ];
 
 export type Shortcut = {

@@ -1,6 +1,6 @@
 /*
  * Shared primitives for the homepage sections below the hero.
- * Section-specific layout lives in each component's scoped <style>.
+ * Section-specific layout lives in each component's scoped \3c style>.
  */
 
 :root {
@@ -23,16 +23,22 @@
    * Spacing. A 4px ladder, then one named step per level of the page, so the
    * same relationship always gets the same distance. Each level is roughly
    * half the one above it, which is what makes the grouping readable:
-   *   section-space  top and bottom of every section (twice this between two)
-   *   part-space     before a new part heading inside a section: the same air as over the section
+   *   section-space  the end of a section to the line that opens the next
+   *   rule-gap       that line to the heading under it
+   *   part-space     before a new part heading inside a section: the same air as over a section's line
    *   head-gap       a heading block to the content it introduces
    *   split-gap      a heading column beside its content (AI intent, FAQ)
-   *   part-head-gap  a part heading to its cards
+   *   part-head-gap  a part heading to its cards: half of head-gap
    *   grid-gap       card to card, in grids, rows and carousels
    *   card-pad       card edge to its copy
    *   art-gap        copy to the window drawn under it
    *   card-inset     card edge to a panel nested inside it (see radius)
-   * Text stacks use their own small steps: eyebrow → title → lead → actions.
+   * Text stacks step down with the size of their title, so the smaller the title,
+   * the closer its text and its button or link:
+   *   section (--type-heading)  eyebrow-gap, lead-gap, actions-gap
+   *   part (--type-part)        part-lead-gap, part-actions-gap
+   *   card (--type-title)       title-gap, card-actions-gap
+   * Inside a card, mark-gap parts an icon or a row of keys from the title under it.
    */
   --home-space-1: 4px;
   --home-space-2: 8px;
@@ -45,10 +51,11 @@
   --home-space-12: 48px;
   --home-space-16: 64px;
   --home-section-space: clamp(88px, 10vw, 136px);
+  --home-rule-gap: clamp(28px, 3vw, 40px);
   --home-part-space: var(--home-section-space);
   --home-head-gap: clamp(40px, 5vw, 64px);
   --home-split-gap: clamp(40px, 6vw, 96px);
-  --home-part-head-gap: var(--home-space-6);
+  --home-part-head-gap: clamp(24px, 2.5vw, 32px);
   --home-grid-gap: var(--home-space-4);
   --home-card-pad: var(--home-space-8);
   --home-art-gap: var(--home-space-6);
@@ -58,6 +65,11 @@
   --home-eyebrow-gap: var(--home-space-4);
   --home-lead-gap: var(--home-space-5);
   --home-actions-gap: 28px;
+  --home-part-lead-gap: var(--home-space-3);
+  --home-part-actions-gap: var(--home-space-6);
+  --home-mark-gap: var(--home-space-3);
+  --home-title-gap: var(--home-space-2);
+  --home-card-actions-gap: var(--home-space-5);
   --home-control-gap: var(--home-space-3);
 
   --home-olive: #6d7f63;
@@ -109,29 +121,50 @@
   --home-ui-panel-max: 440px;
 
   /*
-   * Type ladder. Three weights only: 400 for reading copy, 500 for controls,
-   * labels and links, 600 for headings. PingFang SC has no cut above 600 and
-   * rounds 550 up to it, so anything in between looks the same in Chinese
-   * (tests/typography.test.mjs keeps the site to these three).
-   * Three heading levels, one body size:
-   *   section  eyebrow + .home-h2 + .home-lead (a page-level claim)
-   *   part     .home-part-head: claim in ink, the explanation in regular grey
-   *            at the same size, for a group of cards inside a section
-   *   card     title-lg on feature cards, title-md on carousel cards,
-   *            title-sm on text-only cells; body under all of them
-   *   row      row-title on rows that open or lead somewhere (FAQ, the Arc table)
-   * Part and card titles share one leading and one tracking.
+   * Type. Every piece of the site's own copy on the homepage takes one of eight
+   * roles; its size, weight and leading come from here. Drawings of the
+   * extension keep the extension's numbers, and icons are sized to what they
+   * stand beside.
+   *
+   *   role      weight          for
+   *   display   strong          the hero's slogan
+   *   heading   strong          a section's title (.home-h2)
+   *   part      strong          a claim over a group of cards, or on a feature
+   *                             as wide as the page; its explanation is regular
+   *                             grey at the same size (.home-part-head)
+   *   title     strong          a card's or a tool's name
+   *   lead      regular         the line under a heading; the eyebrow over it is medium
+   *   body      regular         reading copy; medium in ink for the name of a
+   *                             row (the FAQ, the Arc table, a list in a card)
+   *   label     medium          buttons, tabs and links; regular in the footer
+   *   caption   regular/medium  notes, ratings, licenses, keycaps
+   *
+   * PingFang SC has no cut above 600 and rounds 550 up to it, so there are only
+   * three weights. tests/typography.test.mjs keeps the homepage to these.
    */
-  --home-part-size: clamp(20px, 2vw, 26px);
-  --home-title-lg: clamp(20px, 1.8vw, 24px);
-  --home-title-md: 20px;
-  --home-title-sm: 17px;
-  --home-row-title: 16px;
-  --home-title-leading: 1.35;
-  --home-title-tracking: -0.02em;
-  --home-body: 15px;
-  --home-body-leading: 1.65;
-  --home-title-gap: var(--home-space-2);
+  --type-display: clamp(36px, 3.6vw, 48px);
+  --type-heading: clamp(34px, 3.4vw, 48px);
+  --type-part: clamp(22px, 2vw, 26px);
+  --type-title: 20px;
+  --type-lead: clamp(16px, 1.3vw, 18px);
+  --type-body: 16px;
+  --type-label: 14px;
+  --type-caption: 12px;
+
+  --type-regular: 400;
+  --type-medium: 500;
+  --type-strong: 600;
+
+  --type-leading-heading: 1.1;
+  --type-leading-title: 1.35;
+  --type-leading-body: 1.65;
+  /* Body copy of a line or two under a card's title. */
+  --type-leading-brief: 1.5;
+  --type-leading-label: 1.4;
+
+  --type-tracking-heading: -0.025em;
+  --type-tracking-title: -0.02em;
+  --type-tracking-body: 0;
   /* Keycaps: the system face has full-bodied ⌘ ⇧ ⌥; the reading faces draw them thin. */
   --home-key-face: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Open Sans", sans-serif;
   /* How short copy wraps: full lines on wide screens, even ones on phones (below). */
@@ -141,26 +174,36 @@
 :root,
 [data-theme] {
   /*
-   * Surface system: cards are flat. No outline, shadow or highlight: a card
-   * (.home-card) is a near-neutral white one step off the page, and colour comes from
+   * Surface system: a card (.home-card) is white on the off-white page, with a
+   * faint edge and no shade or gradient, and colour comes from
    * the paintings and from what the cards show. Only the extension's panels and
    * windows float, and only the page's controls (--home-shadow-control) have an
    * edge. Neighbouring sections don't repeat each other's cards:
    *   command bar  paper; the lead card's panel stands on a painting
    *   tabs, new tab  the painting edge to edge
-   *   page tools   no card: the picture is the panel, the copy is on the page
-   *   reviews      a hairline, no fill
+   *   page tools   no card: columns on the page, each under a hairline
+   *   reviews      paper
    *   open source  paper
    * Pictures keep a faint inner edge (--home-shadow-picture), since their skies
-   * are as pale as the page. Hairlines divide rows (the FAQ, the footer).
+   * are as pale as the page. A row of dots opens the sections; hairlines divide
+   * columns and rows (the page tools, the FAQ, the footer).
    */
   --home-star: #f7b500;
-  --home-hairline: rgba(var(--home-edge), min(0.14, var(--line-max)));
-  --home-shadow-picture: inset 0 0 0 1px rgba(var(--home-edge), min(0.07, var(--ring-max)));
+  --home-dots: rgba(var(--home-edge), 0.36);
+  --home-hairline: rgba(var(--home-edge), min(0.08, var(--line-max)));
+  --home-shadow-picture: inset 0 0 0 var(--home-outline-width) rgba(var(--home-edge), min(var(--home-outline-light), var(--ring-max)));
   --home-shadow-control: var(--control-shadow);
   --home-shadow-chip: 0 1px 2px rgba(var(--ui-shade), 0.12);
-  --home-shadow-window: 0 1px 2px rgba(var(--ui-shade), 0.1), 0 2px 6px -1px rgba(var(--ui-shade), 0.12);
+  /* Wide and pale, so a white window lifts off its white card without a dark rim. */
+  --home-shadow-window:
+    0 0 0 1px rgba(var(--home-edge), min(0.05, var(--line-max))),
+    0 2px 12px rgba(var(--ui-shade), 0.04),
+    0 12px 48px rgba(var(--ui-shade), 0.09);
   --home-card: var(--ui-surface);
+  /* The one outline of cards, pictures and white windows: a single device pixel, very pale. */
+  --home-outline-width: 1px;
+  --home-outline-light: 0.08;
+  --home-card-edge: rgba(var(--home-edge), min(var(--home-outline-light), var(--line-max)));
   --home-card-border: rgba(var(--home-edge), min(0.08, var(--line-max)));
   /* Popovers and sheets that float over the page. */
   --home-shadow-card:
@@ -169,10 +212,31 @@
     0 14px 32px -16px rgba(var(--ui-shade), 0.14);
 }
 
+@media (min-resolution: 1.5dppx) {
+  :root {
+    --home-outline-width: 0.5px;
+    --home-outline-light: 0.16;
+  }
+}
+
 .home-section {
   width: var(--home-column);
   margin-inline: auto;
-  padding-block: var(--home-section-space);
+  padding-block: var(--home-rule-gap) var(--home-section-space);
+}
+
+/* A row of fine dots, like the grain of the paintings, opens every section. */
+.home-section:not(.final-cta),
+.home-rule,
+.hero-parallax__header::after {
+  background: linear-gradient(90deg, var(--home-dots) 1px, transparent 1px) 0 0 / 4px 1px repeat-x;
+}
+
+/* A link to a section leaves its line in sight under the top bar. */
+.home-section,
+.chrome-review-marquee,
+.feature-intro {
+  scroll-margin-top: 96px;
 }
 
 /* Section headings share the page's left edge; only the hero and the closing panel are centred. */
@@ -181,20 +245,50 @@
   margin: 0 0 var(--home-head-gap);
 }
 
+/* A head with a button at its right, level with its first line. */
+.home-section__head:has(> .home-head-more),
+.hero-parallax__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--home-space-8);
+  justify-items: start;
+  max-width: none;
+}
+
+.home-section__head > .home-h2 {
+  max-width: 720px;
+}
+
+.home-section__head > :not(.home-head-more),
+.hero-parallax__header > :not(.home-head-more) {
+  grid-column: 1;
+}
+
+.home-head-more {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: start;
+}
+
+/* No room beside the title: the button follows the words. */
+@media (max-width: 760px) {
+  .home-head-more {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: var(--home-part-actions-gap);
+  }
+}
+
 /* The mark at the end of a button that opens a new tab, quieter than its words. */
 .home-new-tab > .ri-external-link-line {
   color: var(--ui-400);
   font-size: 16px;
 }
 
-/* A heading with its one action at the other end of the line; under it where they don't fit. */
-.home-section__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--home-space-5) var(--home-space-12);
-  margin: 0 0 var(--home-head-gap);
+/* On the dark face the arrow is the label's own colour, a step quieter. */
+.home-new-tab.lumno-settings-button-primary > .ri-external-link-line {
+  color: inherit;
+  opacity: 0.6;
 }
 
 .home-eyebrow {
@@ -203,9 +297,9 @@
   gap: 10px;
   margin: 0 0 var(--home-eyebrow-gap);
   color: var(--home-ink-soft);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: var(--type-lead);
+  font-weight: var(--type-medium);
+  line-height: var(--type-leading-label);
 }
 
 /* The places Lumno works in, numbered in page order. */
@@ -222,14 +316,8 @@ body {
 .hero-parallax__header > .home-eyebrow::before {
   content: counter(home-place, decimal-leading-zero);
   color: var(--text-soft);
-  font-weight: 400;
+  font-weight: var(--type-regular);
   font-variant-numeric: tabular-nums;
-}
-
-/* Over a section title the eyebrow is as large as the lead, so the step up to the title isn't abrupt. */
-.home-section__head > .home-eyebrow,
-.hero-parallax__header > .home-eyebrow {
-  font-size: clamp(16px, 1.3vw, 18px);
 }
 
 /* Feature eyebrows show how the feature is triggered: keycaps for shortcuts. */
@@ -243,7 +331,7 @@ body {
   height: 22px;
   padding: 0 5px;
   color: var(--home-ink-soft);
-  font-size: 12px;
+  font-size: var(--type-caption);
   font-style: normal;
   letter-spacing: 0;
 }
@@ -273,10 +361,10 @@ html[data-platform="other"] [data-key-mac] {
 .home-h2 {
   margin: 0;
   color: var(--home-ink);
-  font-size: clamp(32px, 3.6vw, 48px);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
+  font-size: var(--type-heading);
+  font-weight: var(--type-strong);
+  line-height: var(--type-leading-heading);
+  letter-spacing: var(--type-tracking-heading);
   text-wrap: balance;
 }
 
@@ -289,8 +377,12 @@ html[data-platform="other"] [data-key-mac] {
  */
 [data-script="cjk"] {
   --cjk-word-break: keep-all;
-  /* Negative tracking crowds Han characters. */
-  --home-title-tracking: 0;
+  /* Han characters fill their box: they look as large as the serif titles at a smaller size, and negative tracking crowds them. */
+  --type-heading: clamp(28px, 2.4vw, 34px);
+  --type-leading-heading: 1.26;
+  --type-tracking-heading: -0.01em;
+  --type-tracking-title: 0;
+  --type-tracking-body: 0.01em;
 }
 
 [data-script="cjk"]:lang(ja) {
@@ -309,12 +401,8 @@ html[data-platform="other"] [data-key-mac] {
  * crowds Han characters.
  */
 [data-script="cjk"] .home-h2 {
-  /* Han characters fill their box: they look as large as the serif titles at a smaller size. */
-  font-size: clamp(32px, 2.9vw, 40px);
   word-break: var(--cjk-word-break);
   overflow-wrap: anywhere;
-  line-height: 1.26;
-  letter-spacing: -0.01em;
 }
 
 /* A title with two clauses breaks between them before it breaks inside one (TitlePair.astro). */
@@ -370,13 +458,12 @@ html[data-platform="other"] [data-key-mac] {
 [data-script="cjk"] .hero-parallax__description,
 [data-script="cjk"] .home-cell__text,
 [data-script="cjk"] .ntf-text,
-[data-script="cjk"] .open-source__browsers p,
 [data-script="cjk"] .faq__more,
 [data-script="cjk"] .command-bar .bento p {
   word-break: var(--cjk-word-break);
   overflow-wrap: anywhere;
   line-break: strict;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--type-tracking-body);
 }
 
 [data-script="cjk"] .home-cell__title,
@@ -388,7 +475,6 @@ html[data-platform="other"] [data-key-mac] {
 
 @supports (word-break: auto-phrase) {
   :lang(ja) .hero-title-segment,
-  :lang(ja) .hero-description-line,
   :lang(ja) .home-lead {
     word-break: auto-phrase;
   }
@@ -398,8 +484,8 @@ html[data-platform="other"] [data-key-mac] {
   margin: var(--home-lead-gap) 0 0;
   max-width: 780px;
   color: var(--text-sub);
-  font-size: clamp(16px, 1.3vw, 18px);
-  line-height: 1.72;
+  font-size: var(--type-lead);
+  line-height: var(--type-leading-body);
   text-wrap: var(--home-copy-wrap);
 }
 
@@ -417,7 +503,7 @@ html[data-platform="other"] [data-key-mac] {
   color: var(--home-ink);
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 0.82em;
-  font-weight: 600;
+  font-weight: var(--type-strong);
   line-height: 1;
 }
 
@@ -442,7 +528,7 @@ html[data-platform="other"] [data-key-mac] {
   /* Cormorant's small x-height needs a larger size to balance the roman lead. */
   font-size: 1.18em;
   font-style: italic;
-  font-weight: 600;
+  font-weight: var(--type-strong);
   /* Room between the lead's descenders and the accent's capitals and ascenders. */
   line-height: 1.08;
   letter-spacing: -0.005em;
@@ -484,10 +570,7 @@ html[data-platform="other"] [data-key-mac] {
  */
 [data-script="alphabetic"] .home-h2 {
   font-family: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  font-size: clamp(38px, 4.1vw, 56px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-weight: var(--type-medium);
 }
 
 
@@ -529,8 +612,10 @@ html[data-platform="other"] [data-key-mac] {
     --home-gutter: 16px;
     --home-section-space: 72px;
     --home-head-gap: 32px;
+    --home-part-head-gap: 20px;
     --home-grid-gap: var(--home-space-3);
     --home-actions-gap: var(--home-space-6);
+    --home-part-actions-gap: var(--home-space-5);
     --home-control-gap: 10px;
     /* Copy here runs two or three lines, so a full first line would leave a word or two alone on the last. */
     --home-copy-wrap: balance;
@@ -553,12 +638,12 @@ html[data-platform="other"] [data-key-mac] {
    * One title size per script, set by the longest line that has to fit: 11
    * characters in Japanese, about 11em in Latin (German, Spanish).
    */
-  [data-script="cjk"] .home-h2 {
-    font-size: min(32px, 8vw);
+  [data-script="cjk"] {
+    --type-heading: min(28px, 7.4vw);
   }
 
-  [data-script="alphabetic"] .home-h2 {
-    font-size: clamp(26px, 8.2vw, 38px);
+  [data-script="alphabetic"] {
+    --type-heading: clamp(25px, 7.6vw, 34px);
   }
 }
 
@@ -587,19 +672,39 @@ html[data-platform="other"] [data-key-mac] {
   max-width: 780px;
 }
 
+/*
+ * Tabs in a row on a hairline, with one line under the current tab that slides to
+ * the next (scripts/tab-line.ts). Each row says where the line stands.
+ */
+.home-tab-line[data-measured]::after {
+  content: "";
+  width: 1px;
+  height: 2px;
+  background: var(--home-ink);
+  transform: translateX(var(--tab-x)) scaleX(var(--tab-w));
+  transform-origin: 0 0;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-tab-line[data-measured]::after {
+    transition: none;
+  }
+}
+
 .home-part-head__title,
 .home-part-head__lead {
   margin: 0;
-  font-size: var(--home-part-size);
-  font-weight: 600;
-  line-height: var(--home-title-leading);
-  letter-spacing: var(--home-title-tracking);
+  font-size: var(--type-part);
+  font-weight: var(--type-strong);
+  line-height: var(--type-leading-title);
+  letter-spacing: var(--type-tracking-title);
   text-wrap: balance;
 }
 
 .home-part-head__lead {
   color: var(--text-soft);
-  font-weight: 400;
+  font-weight: var(--type-regular);
 }
 
 [data-script="cjk"] .home-part-head__title,
@@ -609,50 +714,68 @@ html[data-platform="other"] [data-key-mac] {
 }
 
 /*
- * A link to a help page: its words stand on a faint dashed line, and resting on
- * them says there is more to read. A link may cover its whole card: the words lie
- * above that cover, so the tooltip answers to them and the click to the card.
+ * A link to a help page. At rest its words are plain; under the pointer they
+ * stand on a dashed line and end in the icon of a link that opens a tab. The
+ * icon takes no room, so nothing moves or wraps when it shows.
  */
 .guide-mark {
-  position: relative;
-  z-index: 2;
-  text-decoration: underline dashed 1px;
-  text-decoration-color: rgba(var(--ui-tint), 0.3);
+  text-decoration: underline dashed 1px transparent;
   text-underline-offset: 0.32em;
   transition: text-decoration-color 160ms ease;
 }
 
-/* An inline box already leaves some air over the letters. */
-.guide-mark > .lumno-tooltip {
-  bottom: calc(100% + 6px);
+.guide-mark__icon {
+  display: inline-block;
+  width: 0.8em;
+  margin-inline: 0.3em -1.1em;
+  color: var(--ui-400);
+  font-size: 0.8em;
+  font-weight: var(--type-regular);
+  opacity: 0;
+  transition: opacity 160ms ease;
 }
 
-a:focus-visible > .guide-mark > .lumno-tooltip {
+a:focus-visible > .guide-mark {
+  text-decoration-color: rgba(var(--ui-tint), 0.4);
+}
+
+a:focus-visible > .guide-mark > .guide-mark__icon {
   opacity: 1;
-  translate: -50% 0;
 }
 
 @media (hover: hover) {
   a:hover > .guide-mark {
-    text-decoration-color: rgba(var(--ui-tint), 0.6);
+    text-decoration-color: rgba(var(--ui-tint), 0.4);
   }
 
-  .guide-mark:hover > .lumno-tooltip {
+  a:hover > .guide-mark > .guide-mark__icon {
     opacity: 1;
-    translate: -50% 0;
   }
 }
 
-/* The site's one card. Position, padding and layout belong to each component. */
+/* The site's one card: plain white with a faint edge. Padding and layout belong to each component. */
 .home-card {
+  position: relative;
+  isolation: isolate;
   border-radius: var(--home-radius-xl);
   background: var(--home-paper);
+}
+
+/* Over what the card shows, so a picture that runs off it ends at the same edge. */
+.home-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--home-outline-width) var(--home-card-edge);
+  pointer-events: none;
 }
 
 /*
  * The page's own tab bars (demo scenes, wallpaper filters, bookmark layouts):
  * the settings kit's tabs without a track, the active one on paper. On a
- * picture or a grey card (.home-switch--on-art) a white capsule holds them.
+ * picture (.home-switch--on-art) a white capsule holds them.
  */
 .lumno-settings-kit.home-switch {
   --lumno-settings-tabs-radius: var(--home-radius-pill);
@@ -677,6 +800,16 @@ a:focus-visible > .guide-mark > .lumno-tooltip {
 .home-switch > .lumno-tabs-indicator {
   --lumno-corner-shape: round;
   box-shadow: none;
+}
+
+.home-switch .lumno-settings-tab {
+  font-size: var(--type-label);
+}
+
+@media (max-width: 359px) {
+  .home-switch .lumno-settings-tab {
+    font-size: var(--type-caption);
+  }
 }
 
 .home-switch .lumno-settings-tab i {
@@ -753,14 +886,26 @@ html.dark .home-arrow:active:not(:disabled) {
   border-radius: var(--home-radius-xl);
 }
 
+/* The edge of a picture that is a block of its own (Painting.astro draws its own). */
+.home-media::after,
+.ai-intent-demo__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: var(--home-shadow-picture);
+  pointer-events: none;
+}
+
 /* Small text card: a small title and a line under it. */
 .home-cell__title {
   margin: 0;
   color: var(--home-ink);
-  font-size: var(--home-title-sm);
-  font-weight: 600;
-  line-height: var(--home-title-leading);
-  letter-spacing: var(--home-title-tracking);
+  font-size: var(--type-title);
+  font-weight: var(--type-strong);
+  line-height: var(--type-leading-title);
+  letter-spacing: var(--type-tracking-title);
 }
 
 /* The keys that start a feature, beside or over its title. They go down as its demo uses them. */
@@ -779,11 +924,11 @@ html.dark .home-arrow:active:not(:disabled) {
   padding: 0 8px;
   border-radius: var(--home-radius-sm);
   background: var(--ui-surface);
-  box-shadow: var(--home-shadow-chip);
+  box-shadow: var(--home-shadow-control);
   color: var(--ui-600);
   font-family: var(--home-key-face);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--type-caption);
+  font-weight: var(--type-medium);
   line-height: 1;
 }
 
@@ -798,7 +943,6 @@ html.dark .home-arrow:active:not(:disabled) {
     height: 22px;
     padding: 0 6px;
     border-radius: 6px;
-    font-size: 11px;
   }
 }
 
@@ -815,22 +959,22 @@ html.dark .home-arrow:active:not(:disabled) {
 
 /* Small links and tabs keep their size on touch screens and get the room of a full control around them. */
 @media (pointer: coarse) {
-  :is(.source-link, .hero-open-source, .faq__ask-link, .faq__more a, .faq__guide, .arc__table a) {
+  :is(.source-link, .hero-open-source, .faq__more a, .faq__guide, .arc__table a) {
     position: relative;
   }
 
-  :is(.source-link, .hero-open-source, .faq__ask-link, .faq__more a, .faq__guide, .arc__table a)::after,
-  :is(.nt-tabs, .ntf-tabs) .lumno-settings-tab::after {
+  :is(.source-link, .hero-open-source, .faq__more a, .faq__guide, .arc__table a)::after,
+  .ntf-tabs .lumno-settings-tab::after {
     content: "";
     position: absolute;
     inset: -11px -4px;
   }
 
-  :is(.nt-tabs, .ntf-tabs) .lumno-settings-tab {
+  .ntf-tabs .lumno-settings-tab {
     position: relative;
   }
 
-  :is(.nt-tabs, .ntf-tabs) .lumno-settings-tab::after {
+  .ntf-tabs .lumno-settings-tab::after {
     inset: -8px 0;
   }
 }
@@ -838,8 +982,8 @@ html.dark .home-arrow:active:not(:disabled) {
 .home-cell__text {
   margin: var(--home-title-gap) 0 0;
   color: var(--text-sub);
-  font-size: var(--home-body);
-  line-height: var(--home-body-leading);
+  font-size: var(--type-body);
+  line-height: var(--type-leading-brief);
   text-wrap: balance;
 }
 

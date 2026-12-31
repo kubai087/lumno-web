@@ -276,7 +276,7 @@ test("homepage shows search crawlers the settled page instead of the intro and s
   // Google's renderer stretches the viewport, which would push a screen-tall hero's copy off its screenshot.
   assert.match(source, /html\[data-crawler\] \.hero-section \{\s*min-height: auto;/);
 
-  // The New Tab heading fades in on view, which a crawler never scrolls to.
+  // The New Tab heading comes in with the rest of the page, so the same check covers it.
   const parallax = readSource("src/components/ui/hero-parallax.tsx");
-  assert.match(parallax, /document\.documentElement\.hasAttribute\("data-crawler"\)\s*\|\| element\.getBoundingClientRect\(\)/);
+  assert.match(parallax, /className="hero-parallax__title home-h2"\s*data-reveal="text"/);
 });

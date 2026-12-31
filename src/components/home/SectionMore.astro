@@ -1,0 +1,33 @@
+---
+import { SettingsButton } from "../extension-settings/SettingsKit";
+
+interface Props {
+  /** The title the button follows; the button is named after it, too. */
+  titleId: string;
+  label: string;
+  href: string;
+  analyticsEvent: string;
+  analyticsLabel: string;
+}
+
+const { titleId, label, href, analyticsEvent, analyticsLabel } = Astro.props;
+const id = `${titleId}-more`;
+---
+
+{/* The way to more, at the right of a section's title (.home-section__head, styles/home.css). */}
+<SettingsButton
+  as="a"
+  variant="primary"
+  className="hero-actions-button home-new-tab home-head-more"
+  id={id}
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-labelledby={`${id} ${titleId}`}
+  data-reveal
+  data-analytics-event={analyticsEvent}
+  data-analytics-category="cta"
+  data-analytics-label={analyticsLabel}
+>
+  {label}<i class="ri-external-link-line" aria-hidden="true"></i>
+</SettingsButton>

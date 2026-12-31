@@ -90,13 +90,13 @@ test("testimonial marquee fills two continuous lanes with hover-intent pause and
   assert.match(source, /<article class="chrome-review-card home-card"/);
   assert.match(source, /chrome-review-marquee__header[\s\S]*?chrome-review-marquee__frame[\s\S]*?chrome-review-marquee__rows/);
   assert.match(source, /\.chrome-review-marquee__frame \{[\s\S]*?width: var\(--home-column\);/);
-  assert.match(source, /font-size: 16px;[\s\S]*?font-weight: 400/);
+  assert.match(source, /font-size: var\(--type-body\);\s*font-weight: var\(--type-regular\)/);
   assert.match(source, /grid-template-columns: 32px minmax\(0, 1fr\)/);
   assert.match(source, /\.chrome-review-card__avatar \{[\s\S]*?width: 32px;[\s\S]*?height: 32px/);
   // Google-hosted avatars can be blocked; the reviewer's initial stays visible underneath.
   assert.match(source, /data-initial=\{Array\.from\(review\.reviewerId\)\[0\]\?\.toUpperCase\(\)\}/);
   assert.match(source, /onerror="this\.remove\(\)"/);
-  assert.match(source, /\.chrome-review-card__identity strong \{[\s\S]*?font-size: 12px/);
+  assert.match(source, /\.chrome-review-card__identity strong \{[\s\S]*?font-size: var\(--type-caption\)/);
   assert.doesNotMatch(source, /<time\b|chrome-review-card__rating|ratingLabel|dateFormatter/);
   assert.doesNotMatch(source, /reviewRatingLabel:/);
   assert.match(source, /\.chrome-review-card \{[\s\S]*?min-height: 172px/);
@@ -152,7 +152,6 @@ test("homepage places the new-tab showcase and the page tools before the review 
   assert.match(pageTools, /<h2 id="page-tools-title" class="home-h2"[^>]*><TitlePair title=\{content\.title\} \/><\/h2>/);
   assert.match(pageTools, /<AiIntentDemo locale=\{locale\} client:visible \/>/);
   assert.match(pageTools, /\.ai-intent-demo-slot\s*\{[\s\S]*?min-width: 0;/);
-  assert.match(pageTools, /@media \(max-width: 1080px\)[\s\S]*?\.ai-intent\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(source, /reviews=\{showcaseReviews\}/);
   assert.match(source, /padding: 120px 0 clamp\(var\(--home-gutter\), calc\(\(100% - var\(--home-column\)\) \/ 2\), 40px\);/);
   assert.match(source, /height: max\(300px, calc\(100svh - 546px\)\)/);
@@ -188,7 +187,7 @@ test("review heading shares the homepage section heading system", () => {
   const source = readSource("src/components/home/ChromeReviewMarquee.astro");
 
   assert.match(source, /<h2 id="reviews-title" class="home-h2"[^>]*><TitlePair title=\{title\} \/><\/h2>/);
-  assert.match(source, /<header class="home-section__head chrome-review-marquee__header">/);
+  assert.match(source, /<header class="home-section__head [^"]*chrome-review-marquee__header">/);
 });
 
 test("showcase reviews leave out feature requests and questions", async () => {

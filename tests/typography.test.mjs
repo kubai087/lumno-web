@@ -27,8 +27,38 @@ test("site copy uses three font weights: 400, 500 and 600", () => {
     return [...source.matchAll(/([^{}]*)\{([^{}]*)\}/g)]
       .filter(([, selector]) => !DRAWN_SELECTOR.test(selector))
       .flatMap(([, selector, body]) => [...body.matchAll(/font-weight:\s*([^;]+);/g)]
-        .filter(([, weight]) => !["400", "500", "600"].includes(weight))
+        .filter(([, weight]) => !["400", "500", "600"].includes(weight) && !/^var\(--type-(regular|medium|strong)\)$/.test(weight))
         .map(([, weight]) => `${file} ${selector.trim().split("\n").at(-1)}: ${weight}`));
+  });
+  assert.deepEqual(odd, []);
+});
+
+test("homepage copy takes its size from the type tokens", () => {
+  const home = fs.readFileSync(path.join(workspaceRoot, "src/styles/home.css"), "utf8");
+  const roles = ["display", "heading", "part", "title", "lead", "body", "label", "caption"];
+  for (const role of roles) assert.match(home, new RegExp(`--type-${role}: [^;]+;`), role);
+  assert.match(home, /--type-regular: 400;\s*--type-medium: 500;\s*--type-strong: 600;/);
+
+  const files = [
+    "src/styles/home.css",
+    "src/pages/index.astro",
+    ...fs.readdirSync(path.join(workspaceRoot, "src/components/home/sections")).map((name) => `src/components/home/sections/${name}`),
+    ...["ChromeReviewMarquee", "PageToolColumns", "ReleasePopover", "SourceLink", "UtilityCells"].map((name) => `src/components/home/${name}.astro`),
+    "src/components/home/newtab/NewTabFeatureCard.astro",
+  ];
+  // Icons and round controls are sized to what they stand beside.
+  const ICON = /(\bi|icon|arrow|knob|check|socials a|\.ri-[\w-]+\)?|\.home-new-tab[^,]*|__more[^,]*|__none|td)$/;
+  // The hero's slogan is fitted to its longest line on phones.
+  const FITTED = /\.hero-copy h1/;
+  const odd = files.flatMap((file) => {
+    const source = fs.readFileSync(path.join(workspaceRoot, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    return [...source.matchAll(/([^{}]*)\{([^{}]*)\}/g)].flatMap(([, selector, body]) => {
+      const name = selector.trim().split("\n").at(-1).trim();
+      if (DRAWN_SELECTOR.test(name) || ICON.test(name) || FITTED.test(name)) return [];
+      return [...body.matchAll(/font-size:\s*([^;]+);/g)]
+        .filter(([, size]) => /\dpx/.test(size) && !size.includes("var(--type-"))
+        .map(([, size]) => `${file} ${name}: ${size}`);
+    });
   });
   assert.deepEqual(odd, []);
 });

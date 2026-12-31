@@ -1,5 +1,6 @@
 ---
 import type { HomeNewTabScene } from "../../../lib/home-content";
+import SceneBookmarks from "./SceneBookmarks.astro";
 import SceneSearch from "./SceneSearch.astro";
 
 interface Props {
@@ -14,7 +15,7 @@ const quotes = scene.quotes || [];
 {/* The visitor's own time; on Chinese pages the quote under the search box turns over once. */}
 <div class="nts-scene clk" data-clock-scene role="img" aria-label={alt}>
   <div class="nts-line nts-line--clock" aria-hidden="true">
-    <p class="nts-clock" data-now>09:41</p>
+    <p class="nts-clock" data-live-clock>09:41</p>
   </div>
   <div class="nts-line nts-line--search" aria-hidden="true"><SceneSearch placeholder={scene.searchPlaceholder} /></div>
   {quotes.length > 0 && (
@@ -24,6 +25,7 @@ const quotes = scene.quotes || [];
       </p>
     </div>
   )}
+  <div class="nts-line nts-line--section" style={`--below: ${quotes.length > 0 ? 48 : 0}px`} aria-hidden="true"><SceneBookmarks scene={scene} /></div>
 </div>
 
 <style>
@@ -76,14 +78,6 @@ const quotes = scene.quotes || [];
   };
 
   document.querySelectorAll<HTMLElement>("[data-clock-scene]").forEach((root) => {
-    const clock = root.querySelector<HTMLElement>("[data-now]")!;
-    const showTime = () => {
-      const now = new Date();
-      clock.textContent = [now.getHours(), now.getMinutes()].map((part) => String(part).padStart(2, "0")).join(":");
-      window.setTimeout(showTime, 60_000 - (now.getTime() % 60_000));
-    };
-    showTime();
-
     const quote = root.querySelector<HTMLElement>("[data-quote]");
     const quotes: string[] = quote ? JSON.parse(quote.dataset.quotes || "[]") : [];
     if (!quote || quotes.length < 2 || prefersReducedMotion()) return;

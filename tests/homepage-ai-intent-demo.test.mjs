@@ -44,3 +44,20 @@ test("AI intent demo walks through one selection per intent before sending to a 
   assert.match(styles, /ai-intent-demo__caret-cap--top/);
   assert.match(styles, /ai-intent-demo__caret-cap--bottom/);
 });
+
+test("AI intent demo is as tall as its article and keeps the arrow off the text", () => {
+  const component = readSource("src/components/home/AiIntentDemo.tsx");
+  const styles = readSource("src/components/home/ai-intent-demo.css");
+
+  assert.doesNotMatch(styles, /aspect-ratio/);
+  assert.match(styles, /\.ai-intent-demo__window \{\s*position: relative;/);
+  assert.match(component, /const REST_OFFSET = /);
+  assert.match(component, /phase !== "sending" && restY - click\.y > REST_OFFSET\.y/);
+});
+
+test("the section's one main button is at its title, not at the AI demo", () => {
+  const section = readSource("src/components/home/sections/PageToolsSection.astro");
+  assert.match(section, /<SectionMore\s+titleId="page-tools-title"/);
+  assert.doesNotMatch(section.slice(section.indexOf('id="ai-intent"')), /<SettingsButton|<SectionMore/);
+  assert.match(readSource("src/components/home/ai-intent-demo.css"), /\.ai-intent-demo__window \{[^}]*max-width: 860px;/);
+});

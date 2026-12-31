@@ -198,22 +198,26 @@ test("homepage hero exposes install and community actions below the subtitle", (
     source,
     /<p class="hero-description">[\s\S]*?<CopyLines text=\{content\.heroDescription\} \/>[\s\S]*?<div class="hero-actions">[\s\S]*?content\.heroInstallLabel[\s\S]*?community\.kind === "group"/,
   );
-  // The tooltip only matters on hover, so it hydrates once the page is idle instead of competing with the demo.
-  assert.match(source, /<HeroInstallTooltip[^/]*?hrefs=\{installStoreUrls\}[^/]*?client:idle/);
+  // Static HTML with a small script, no React of its own.
+  const installLinks = readSource("src/scripts/install-links.ts");
+  assert.match(source, /<HeroInstallTooltip[^/]*?hrefs=\{installStoreUrls\}/);
+  assert.doesNotMatch(source, /<HeroInstallTooltip[^/]*?client:/);
+  assert.match(source, /import "\.\.\/scripts\/install-links";/);
   // Edge goes to Edge Add-ons, Firefox and its forks to Firefox Add-ons once listed, the rest (Safari too) to Chrome.
   assert.match(source, /const installStoreUrls = \{ chrome: CHROME_STORE_URL, edge: EDGE_STORE_URL, firefox: FIREFOX_STORE_URL \}/);
   assert.match(source, /define:vars=\{\{ firefoxListed \}\}[\s\S]*?"data-install-store"[\s\S]*?Edg\(\?:e\|A\|iOS\)[\s\S]*?"edge"[\s\S]*?firefoxListed && [\s\S]*?Firefox\|FxiOS[\s\S]*?"firefox"[\s\S]*?"chrome"/);
-  assert.match(installTooltip, /dataset\.installStore[\s\S]*?setStore\(picked\)/);
-  assert.match(installTooltip, /aria-label=\{ariaLabels\[store\]\}[\s\S]*?data-analytics-event=\{STORE_ANALYTICS_EVENTS\[store\]\}/);
+  assert.match(installLinks, /links\[document\.documentElement\.dataset\.installStore \|\| ""\]/);
+  assert.match(installLinks, /button\.href = link\.href;[\s\S]*?"aria-label", link\.label[\s\S]*?dataset\.analyticsEvent = link\.event/);
+  assert.match(installTooltip, /href: hrefs\[store\], label: ariaLabels\[store\], event: STORE_ANALYTICS_EVENTS\[store\]/);
   assert.match(installTooltip, /hero-install-store-icon[\s\S]*?\{label\}/);
-  assert.match(installTooltip, /<TooltipTrigger asChild>[\s\S]*?<SettingsButton[\s\S]*?variant="primary"/);
+  assert.match(installTooltip, /<SettingsButton[\s\S]*?variant="primary"/);
   assert.match(installTooltip, /<SettingsButton[\s\S]*?\{label\}[\s\S]*?\{HERO_BUTTERFLY_MARK\}/);
   // Chinese: join the group (the community panel). Elsewhere: the source on GitHub.
   assert.match(source, /<CommunityTrigger[\s\S]*?label=\{community\.cta\}[\s\S]*?variant="hero"[\s\S]*?analyticsLabel="home_hero_community"/);
   assert.match(source, /href=\{GITHUB_URL\}[\s\S]*?data-analytics-label="home_hero_github"[\s\S]*?\{community\.heroLabel\}/);
   // The community triggers are static HTML; the panel loads on first use (src/scripts/community-panel.ts).
   assert.doesNotMatch(source, /<CommunityTrigger\b[^>]*?client:/);
-  assert.match(trigger, /<SettingsButton[\s\S]*?variant="secondary"[\s\S]*?hero-community-button/);
+  assert.match(trigger, /<SettingsButton[\s\S]*?variant=\{variant === "primary" \? "primary" : "secondary"\}[\s\S]*?hero-community-button/);
   assert.match(trigger, /"data-analytics-event": "open_community_panel"/);
   assert.match(installTooltip, /const HERO_BUTTERFLY_MARK = \([\s\S]*?className="hero-install-butterfly"/);
   assert.match(installTooltip, /className="hero-install-butterfly-wing hero-install-butterfly-wing-back"/);
@@ -223,11 +227,11 @@ test("homepage hero exposes install and community actions below the subtitle", (
   assert.doesNotMatch(installTooltip, /lumno-selection-mark\.png/);
   assert.doesNotMatch(installTooltip, /iconClass=|ri-external-link-line/);
   // The closing CTA is the install button alone; the hero keeps the community entry.
-  assert.match(installTooltip, /analyticsLabel = "home_hero_install"[\s\S]*?href=\{hrefs\[store\]\}[\s\S]*?data-analytics-label=\{analyticsLabel\}/);
+  assert.match(installTooltip, /analyticsLabel = "home_hero_install"[\s\S]*?href=\{hrefs\.chrome\}[\s\S]*?data-analytics-label=\{analyticsLabel\}/);
   assert.match(source, /<FinalCta[\s\S]*?<HeroInstallTooltip[\s\S]*?id="final-install-primary"[\s\S]*?analyticsLabel="home_final_install"[\s\S]*?<\/FinalCta>/);
   assert.doesNotMatch(source.slice(source.indexOf("<FinalCta"), source.indexOf("</FinalCta>")), /CommunityTrigger/);
-  assert.match(source, /\.hero-actions-button \{[\s\S]*?padding: 8px 16px;[\s\S]*?font-size: 14px;/);
-  assert.match(source, /\.hero-actions-button \{[\s\S]*?padding: 7px 14px;[\s\S]*?font-size: 13px;/);
+  assert.match(source, /\.hero-actions-button \{[\s\S]*?padding: 8px 16px;[\s\S]*?font-size: var\(--type-label\);/);
+  assert.match(source, /\.hero-actions-button \{[\s\S]*?padding: 7px 14px;/);
   assert.match(content, /heroInstallLabel: "免费安装 Lumno"/);
   assert.match(content, /cta: "反馈与功能许愿"/);
   assert.doesNotMatch(content, /heroReviewLabel|heroReviewAria|heroCommunityLabel/);
@@ -290,14 +294,16 @@ test("homepage install tooltip communicates broad Chromium browser support", () 
   const source = readSource("src/pages/index.astro");
   const installTooltip = readSource("src/components/home/HeroInstallTooltip.tsx");
   const installTooltipStyles = readSource("src/components/home/hero-install-tooltip.css");
-  const sharedTooltip = readSource("src/components/ui/tooltip.tsx");
+  const installLinks = readSource("src/scripts/install-links.ts");
   const sharedTooltipStyles = readSource("src/components/ui/tooltip.css");
   const content = readSource("src/lib/home-content.ts");
 
   assert.match(source, /browserNames=\{content\.openSource\.browserNames\}/);
-  assert.match(installTooltip, /<TooltipProvider delayDuration=\{180\}/);
-  assert.match(installTooltip, /<TooltipTrigger asChild>/);
-  assert.match(installTooltip, /side="bottom"[\s\S]*?align="start"/);
+  assert.match(installLinks, /const SHOW_DELAY_MS = 180;/);
+  // Under the button where there is room, over it otherwise; a mouse or the keyboard shows it, Escape hides it.
+  assert.match(installLinks, /element\.dataset\.side = below \? "bottom" : "top"/);
+  assert.match(installLinks, /pointerType !== "mouse"[\s\S]*?:focus-visible/);
+  assert.match(installLinks, /event\.key === "Escape"\) hide\(\)/);
   // The same browsers, in the same order, as the facts line under the hero.
   assert.match(installTooltip, /import \{ BROWSER_LOGOS \} from "\.\.\/\.\.\/lib\/browser-logos"/);
   assert.match(installTooltip, /\{browsersLabel\}/);
@@ -312,9 +318,7 @@ test("homepage install tooltip communicates broad Chromium browser support", () 
   assert.doesNotMatch(installTooltip, /className="hero-browser-tooltip"/);
   assert.doesNotMatch(installTooltipStyles, /\.hero-browser-tooltip\s*\{/);
   assert.doesNotMatch(installTooltipStyles, /background:\s*#fff|box-shadow:/);
-  assert.match(sharedTooltip, /className=\{cn\(\s*"lumno-tooltip-content"/);
-  assert.doesNotMatch(sharedTooltip, /bg-foreground|text-background/);
-  assert.match(sharedTooltip, /<TooltipPrimitive\.Arrow asChild>/);
+  assert.match(installTooltip, /<template data-install-tip=\{id\}>\s*<div className="lumno-tooltip-content" role="tooltip">[\s\S]*?className="lumno-tooltip__arrow"/);
   // The extension's own tooltip colours.
   assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-top:\s*#ffffff/);
   assert.match(sharedTooltipStyles, /--lumno-tooltip-bg-bottom:\s*#f7f9fc/);
@@ -462,12 +466,18 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(component, /\{ id: "browser-search", durationMs: 3_100 \}/);
   assert.match(component, /setIsAutoPlaying\(false\)/);
   assert.match(component, /data-auto-playing=\{isAutoPlaying \? "true" : "false"\}/);
-  assert.match(component, /AnimatePresence custom=\{sceneDirection\} mode="wait"/);
-  assert.match(component, /exit=\{reducedMotion \? undefined : "exit"\}/);
+  // The chosen tab's face fills in the time its scene takes, and starts over with every scene.
+  assert.match(component, /data-turn=\{replayKey % 2\}/);
+  assert.match(component, /"--scene-ms": `\$\{SCENE_MS\[scene\.id as SceneId\]\}ms`/);
+  // The scene on show leaves before the next one comes in; reduced motion swaps them at once.
+  const sceneSwitch = readSource("src/components/home/SceneSwitch.tsx");
+  assert.match(component, /<SceneSwitch[\s\S]*?direction=\{sceneDirection\}[\s\S]*?sceneKey=\{animationKey\}/);
+  assert.match(sceneSwitch, /const isLeaving = shownKey !== sceneKey && !reducedMotion;/);
+  assert.match(sceneSwitch, /window\.setTimeout\(onGone, LEAVE\.duration\)/);
   // Each blur radius is a separate GPU program to compile on a first visit.
   assert.doesNotMatch(component, /filter: "blur\(/);
-  assert.match(component, /duration: 0\.14/);
-  assert.match(component, /duration: 0\.28/);
+  assert.match(sceneSwitch, /const LEAVE = \{ duration: 140,/);
+  assert.match(sceneSwitch, /const ENTER = \{ duration: 280,[^\n]*from: 24 \}/);
   assert.match(component, /highlightBg: "rgb\(236, 236, 237\)"/);
   assert.match(component, /highlightBg: "rgb\(223, 238, 249\)"/);
   assert.match(component, /highlightBg: "rgb\(228, 237, 250\)"/);
@@ -546,8 +556,8 @@ test("hero demo exposes three replayable plugin-consistent search scenes", () =>
   assert.match(styles, /height: min\(220px, 36vh\);/);
   assert.match(styles, /\.site-search-demo-stack \{[\s\S]*?top: 18%;/);
   assert.match(styles, /@media \(max-width: 760px\)[\s\S]*?\.lumno-overlay-panel \{[\s\S]*?top: 16px;[\s\S]*?\.site-search-demo-stack \{[\s\S]*?top: 16px;/);
-  assert.match(component, /data-scene-direction=\{sceneDirection\}/);
-  assert.match(component, /x: direction === "forward" \? 24 : -24/);
+  assert.match(sceneSwitch, /data-scene-direction=\{direction\}/);
+  assert.match(sceneSwitch, /direction === "forward" \? distance : -distance/);
   assert.doesNotMatch(component, /hero-demo-page-indicator/);
   assert.doesNotMatch(styles, /hero-demo-page-indicator/);
   assert.doesNotMatch(switcherStyles, /backdrop-filter/);

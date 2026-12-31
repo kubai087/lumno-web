@@ -44,6 +44,11 @@ const { title, description } = Astro.props;
 </section>
 
 <style>
+  /* The panel closes the page by itself; the end of the section before it is its room. */
+  .final-cta {
+    padding-top: 0;
+  }
+
   .final-cta__panel {
     position: relative;
     display: grid;

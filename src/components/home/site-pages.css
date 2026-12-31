@@ -1,58 +1,17 @@
 /*
- * The colours of the three drawn sites (PageThumb, and UtilityArt's split view),
- * as the sites have them in each theme. A drawn page takes its site's name in [data-site].
+ * A drawn web page (PageThumb, and UtilityArt's split view): the page's ground
+ * and one grey for everything on it. The site is told by its layout and by the
+ * favicon next to it, so colour is left to what the extension picks out.
  */
-[data-site="github"] {
+.site-page {
   --site-page: #ffffff;
-  --site-head: #f6f8fa;
-  --site-line: #d1d9e0;
-  --site-row-line: #e6eaef;
-  --site-mark: #1f2328;
-  --site-name: #8b949e;
-  --site-text: #c8d1da;
-  --site-action: #1f883d;
-  --site-folder: #54aeff;
+  --site-ink: #e6e6e5;
+  --site-line: #efefee;
+  background: var(--site-page);
 }
 
-[data-site="youtube"] {
-  --site-page: #ffffff;
-  --site-field: #f2f2f2;
-  --site-text: #cfcfcf;
-  /* How much of each video's tint shows on the page. */
-  --site-video-strength: 100%;
-}
-
-[data-site="figma"] {
-  --site-page: #f0f0f0;
-  --site-side: #ffffff;
-  --site-line: #e0e0e0;
-  --site-picked: #e5f4ff;
-  --site-text: #cfcfcf;
-}
-
-html.dark [data-site="github"] {
-  --site-page: #0d1117;
-  --site-head: #151b23;
-  --site-line: #212830;
-  --site-row-line: #1c222a;
-  --site-mark: #f0f6fc;
-  --site-name: #656c76;
-  --site-text: #4b535d;
-  --site-action: #238636;
-  --site-folder: #9198a1;
-}
-
-html.dark [data-site="youtube"] {
-  --site-page: #0f0f0f;
-  --site-field: #272727;
-  --site-text: #4d4d4d;
-  --site-video-strength: 34%;
-}
-
-html.dark [data-site="figma"] {
-  --site-page: #1e1e1e;
-  --site-side: #2c2c2c;
-  --site-line: #383838;
-  --site-picked: #394360;
-  --site-text: #5c5c5c;
+html.dark .site-page {
+  --site-page: #18181a;
+  --site-ink: #353538;
+  --site-line: #27272a;
 }

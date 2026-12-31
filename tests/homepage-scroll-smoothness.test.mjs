@@ -89,29 +89,16 @@ test("pictures behind the cards drift by scroll position alone, and only near th
   }
 });
 
-test("the row of tab features follows the page and never holds it", () => {
+test("the page's scroll never holds, moves or snaps a row of cards", () => {
+  // On an iPhone each of these changes how every swipe feels.
   const row = read("src/scripts/card-row.ts");
-  const follow = row.slice(row.indexOf("export function followPage"));
-  // The scroll is the visitor's: only read, never held, moved or redirected.
-  assert.doesNotMatch(follow, /preventDefault|window\.scroll(To|By)|scrollIntoView|setInterval/);
-  // On the way back up the row stays as it is, and a visitor's own swipe ends its moves.
-  assert.match(follow, /if \(!down \|\| still\.matches/);
-  assert.match(follow, /across > Math\.abs\(touch\.clientY - start\.clientY\)\) letGo\(\)/);
-  // One card at a time, each seen before the next.
-  assert.match(follow, /const wait = PACE - \(performance\.now\(\) - movedAt\);/);
-  assert.match(follow, /if \(card > shown && wait <= 0\) move\(\);/);
-  assert.match(follow, /shown \+= 1;/);
-  // A page that stops on the first card gets the second; a stray sideways step does not end the row's moves.
-  assert.match(follow, /else if \(!shown\) due = window\.setTimeout\(move, FIRST_LOOK\);/);
-  assert.match(follow, /across > TAKEN && across > /);
-  assert.match(read("src/components/home/sections/CommandBarSection.astro"), /<UtilityCells [^>]*arrows=\{arrows\} follow \/>/);
-  // No pinned block and no page that snaps: on an iPhone either changes how every swipe feels.
+  assert.doesNotMatch(row, /preventDefault|window\.scroll(To|By)|scrollIntoView|window\.addEventListener\("scroll"/);
   const sources = ["src/components/home", "src/scripts", "src/styles"].flatMap((folder) =>
     fs.readdirSync(path.join(root, folder), { recursive: true })
       .filter((file) => /\.(astro|css|ts|tsx)$/.test(file))
       .map((file) => read(path.join(folder, file)))).join("\n");
   assert.doesNotMatch(sources, /scroll-snap-type: (y|block|both)/);
-  assert.doesNotMatch(sources, /data-card-deck/);
+  assert.doesNotMatch(sources, /data-card-deck|data-card-pin/);
 });
 
 test("both rows of cards are moved by the same arrows", () => {
@@ -120,7 +107,33 @@ test("both rows of cards are moved by the same arrows", () => {
     assert.match(row, /import \{[^}]*\bsetupCardRow \}/, file);
     assert.equal(row.match(/class="home-arrow"/g)?.length, 2, file);
   }
-  assert.match(read("src/components/home/sections/PageToolsSection.astro"), /arrows=\{arrows\}/);
+  // On phones the tab features slide; the page tools stand one below another.
+  assert.match(read("src/components/home/sections/CommandBarSection.astro"), /<UtilityCells [^>]*arrows=\{arrows\} \/>/);
+  assert.doesNotMatch(read("src/components/home/sections/PageToolsSection.astro"), /arrows/);
+});
+
+test("each tab feature is drawn in an outline of its own", () => {
+  const art = read("src/components/home/UtilityArt.astro");
+  for (const scene of ["ua-sw", "ua-window", "ua-bar ua-list", "ua-split"]) {
+    assert.equal(art.match(new RegExp(`<div class="${scene}">`, "g"))?.length, 1, scene);
+  }
+  // Five tabs, as the card's text says.
+  assert.equal(art.match(/const SWITCHER_TABS = \[([\s\S]*?)\] as const/)[1].match(/icon:/g).length, 5);
+});
+
+test("the page tools share their lines across four columns", () => {
+  const tools = read("src/components/home/PageToolColumns.astro");
+  const section = read("src/components/home/sections/PageToolsSection.astro");
+  assert.ok(section.indexOf("<PageToolColumns ") > 0);
+  assert.ok(section.indexOf("<PageToolColumns ") < section.indexOf('<article id="ai-intent"'));
+  assert.match(tools, /grid-template-rows: subgrid;/);
+  // Chinese breaks after the one comma of each text.
+  const content = read("src/lib/home-content.ts");
+  for (const id of ["clip", "linkPreview", "autoPip", "progress"]) {
+    const texts = [...content.matchAll(new RegExp(`\\n      ${id}: \\{\\s*title: "[^"]+",\\s*description: "([^"]+)"`, "g"))].map((match) => match[1]);
+    assert.equal(texts.length, 10, id);
+    for (const text of texts.slice(0, 2)) assert.equal(text.split("，").length, 2, text);
+  }
 });
 
 test("the slogan interlocks the same way in the hero and on the closing panel", () => {
@@ -137,7 +150,7 @@ test("phones fold part of the FAQ again when a wide window narrows", () => {
 
 test("phones draw every illustration at one scale", () => {
   assert.match(read("src/styles/home.css"), /@media \(max-width: 760px\)[\s\S]*?\.home-art \{\s*--art-scale: var\(--home-ui-scale\);/);
-  for (const file of ["UtilityArt.astro", "new-tab-mock.css", "open-source-art.css", "newtab/NewTabFeatureCard.astro", "sections/CommandBarSection.astro"]) {
+  for (const file of ["UtilityArt.astro", "new-tab-mock.css", "newtab/NewTabFeatureCard.astro", "sections/CommandBarSection.astro"]) {
     const source = read(`src/components/home/${file}`);
     const phones = source.slice(source.search(/@media \(max-width: (?:620|700|760)px\)/) >>> 0);
     assert.doesNotMatch(phones, /--art-(?:min|scale):/, file);
@@ -150,4 +163,46 @@ test("keyboard focus is a fill set in one place, never an outline", () => {
   for (const file of ["src/styles/site.css", "src/styles/home.css", "src/styles/guides.css", "src/components/extension-settings/settings-kit.css", "src/components/home/ReleasePopover.astro", "src/pages/index.astro", "src/pages/release/index.astro"]) {
     assert.doesNotMatch(read(file), /focus-visible[^{}]*\{[^}]*outline: \d/, file);
   }
+});
+
+test("tabs over a changing text share one sliding line", () => {
+  assert.match(read("src/styles/home.css"), /\.home-tab-line\[data-measured\]::after \{[^}]*transform: translateX\(var\(--tab-x\)\) scaleX\(var\(--tab-w\)\);/);
+  for (const file of ["CommandBarSection", "NewTabSection"]) {
+    const source = read(`src/components/home/sections/${file}.astro`);
+    assert.match(source, /home-tab-line/, file);
+    assert.match(source, /import \{ placeTabLine \} from "\.\.\/\.\.\/\.\.\/scripts\/tab-line";/, file);
+  }
+});
+
+test("spacing steps down with the level", () => {
+  const styles = read("src/styles/home.css");
+  const px = (name) => {
+    const value = styles.match(new RegExp(`\\n  --home-${name}: ([^;]+);`))[1];
+    const step = value.match(/^var\(--home-(space-\d+)\)$/);
+    // A fluid step counts at its widest.
+    return step ? px(step[1]) : Number(value.match(/([\d.]+)px\)?$/)[1]);
+  };
+  const falls = (...names) => names.reduce((above, name) => {
+    assert.ok(px(name) < above, name);
+    return px(name);
+  }, Infinity);
+  falls("section-space", "head-gap", "part-head-gap", "grid-gap");
+  falls("lead-gap", "part-lead-gap", "title-gap");
+  falls("actions-gap", "part-actions-gap", "card-actions-gap");
+  assert.match(styles, /--home-part-space: var\(--home-section-space\);/);
+  // Every part inside a section starts after the same distance.
+  for (const file of ["CommandBarSection", "NewTabSection", "PageToolsSection"]) {
+    assert.match(read(`src/components/home/sections/${file}.astro`), /margin-top: (calc\()?var\(--home-part-space\)/, file);
+  }
+});
+
+test("cards are white on an off-white page and a row of dots opens each section", () => {
+  const theme = read("src/styles/theme.css");
+  const ground = theme.match(/\n  --bg: (#[0-9a-f]{6});/)[1];
+  assert.notEqual(ground, "#ffffff");
+  assert.match(theme, /--home-paper: #ffffff;/);
+  assert.ok(read("src/components/ThemeInit.astro").includes(`content="${ground}"`));
+  const styles = read("src/styles/home.css");
+  assert.match(styles, /\.home-section:not\(\.final-cta\),\s*\.home-rule,\s*\.hero-parallax__header::after \{\s*background: linear-gradient\(90deg, var\(--home-dots\) 1px/);
+  assert.doesNotMatch(styles.match(/\.home-card \{[^}]*\}/)[0], /gradient/);
 });

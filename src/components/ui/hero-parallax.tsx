@@ -1,10 +1,14 @@
-import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
-import { motion, useReducedMotion, type Transition, type Variants } from "motion/react";
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
 import type { ShortcutKey } from "@/lib/shortcut-keys";
 import { splitTitleClauses, splitTitlePair } from "@/lib/title-pair";
 import { cn } from "@/lib/utils";
-import { Drawer, DrawerContent } from "./drawer";
+import { SettingsButton } from "@/components/extension-settings/SettingsKit";
+import { ShotClock } from "./shot-clock";
 import { ShortcutKeys } from "./shortcut-keys";
+
+// Only a tap on a phone opens it, so it loads with the first one.
+const loadDrawer = () => import("./shot-drawer");
+const ShotDrawer = lazy(loadDrawer);
 
 /*
  * The new tab section's opening: a heading over a wall of new tab screenshots.
@@ -28,6 +32,8 @@ export interface HeroParallaxShot {
   srcSet?: string;
   /** Tiny inline image painted under the card until `thumbnail` arrives. */
   preview?: string;
+  /** The page's clock, which the render leaves out: its middle, in px of the 1280 × 800 render, and its ink there. */
+  clock?: { y: number; ink: string };
 }
 
 interface HeroParallaxProps {
@@ -38,6 +44,8 @@ interface HeroParallaxProps {
   title: string;
   description: string;
   headingId: string;
+  /** The button at the right of the title. */
+  more: { label: string; href: string };
   /** Phones: name of the tap that opens a screenshot full size, and of its close button. */
   openLabel: string;
   closeLabel: string;
@@ -130,12 +138,11 @@ const stageStyle = (values: Record<Channel, number>) =>
 function useStageMotion(
   wallRef: RefObject<HTMLElement | null>,
   stageRef: RefObject<HTMLElement | null>,
-  enabled: boolean,
 ) {
   useEffect(() => {
     const wall = wallRef.current;
     const stage = stageRef.current;
-    if (!enabled || !wall || !stage) return;
+    if (!wall || !stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // The springs start from the server frame and spring to wherever the page
     // already is, so a late hydration eases the wall flat instead of jumping.
@@ -233,36 +240,7 @@ function useStageMotion(
       stage.style.transform = "";
       for (const { element } of rows) element.style.transform = "";
     };
-  }, [wallRef, stageRef, enabled]);
-}
-
-/**
- * True once the heading should be shown: when 40% of it is on screen, or right
- * away if the page is already past it (a late hydration after a fast fling) or
- * a search crawler rendered it (html[data-crawler], set by the homepage head script).
- */
-function useRevealOnce(ref: RefObject<HTMLElement | null>) {
-  const [revealed, setRevealed] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    if (
-      document.documentElement.hasAttribute("data-crawler")
-      || element.getBoundingClientRect().top < window.innerHeight * 0.6
-    ) {
-      setRevealed(true);
-      return;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        setRevealed(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.4 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [ref]);
-  return revealed;
+  }, [wallRef, stageRef]);
 }
 
 // Below Tailwind's md breakpoint the cards are 224px wide, too small to read, so a tap opens one.
@@ -282,26 +260,18 @@ interface RowPlan {
   pick: (shots: readonly HeroParallaxShot[]) => readonly HeroParallaxShot[];
   /** Laid out right to left and drifting right; the others run left to right and drift left. */
   driftsRight: boolean;
-  className?: string;
+  className: string;
 }
 
-const ROWS: readonly RowPlan[] = [
-  { pick: (shots) => shots.slice(0, 5), driftsRight: true },
-  { pick: (shots) => shots.slice(5, 10), driftsRight: false },
-  { pick: (shots) => shots.slice(10, 15), driftsRight: true, className: "md:mb-0 lg:mb-0" },
-  // Phones show smaller cards, so a fourth row (a reshuffle of the same renders) fills the stage.
-  { pick: (shots) => shots.filter((_, index) => index % 3 === 0), driftsRight: false, className: "mb-0 md:hidden" },
-];
+const ROW_GAP = "mb-6 md:mb-12 lg:mb-20";
 
-const COPY_EASE = [0.22, 1, 0.36, 1] as const;
-const copyTransition = (delay: number): Transition => ({
-  opacity: { duration: 0.72, delay, ease: "easeOut" },
-  y: { duration: 0.82, delay, ease: COPY_EASE },
-});
-const COPY_VARIANTS: Variants = {
-  hidden: { opacity: 0, y: 22 },
-  shown: { opacity: 1, y: 0 },
-};
+const ROWS: readonly RowPlan[] = [
+  { pick: (shots) => shots.slice(0, 5), driftsRight: true, className: ROW_GAP },
+  { pick: (shots) => shots.slice(5, 10), driftsRight: false, className: ROW_GAP },
+  { pick: (shots) => shots.slice(10, 15), driftsRight: true, className: "mb-6 md:mb-0" },
+  // Phones show smaller cards, so a fourth row (a reshuffle of the same renders) fills the stage.
+  { pick: (shots) => shots.filter((_, index) => index % 3 === 0), driftsRight: false, className: "md:hidden" },
+];
 
 export function HeroParallax({
   shots,
@@ -310,24 +280,20 @@ export function HeroParallax({
   title,
   description,
   headingId,
+  more,
   openLabel,
   closeLabel,
 }: HeroParallaxProps) {
-  const reduceMotion = Boolean(useReducedMotion());
   const isPhone = useSyncExternalStore(watchPhone, readPhone, readPhoneOnServer);
   const [opened, setOpened] = useState<HeroParallaxShot | null>(null);
   // The picture stays while its drawer slides out.
   const shownRef = useRef<HeroParallaxShot | null>(null);
   if (opened) shownRef.current = opened;
-  const shown = shownRef.current;
   const wallRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const copyRef = useRef<HTMLDivElement>(null);
-  const copyRevealed = useRevealOnce(copyRef) || reduceMotion;
-  useStageMotion(wallRef, stageRef, !reduceMotion);
+  useStageMotion(wallRef, stageRef);
 
   const onOpen = isPhone ? setOpened : undefined;
-  const copyState = copyRevealed ? "shown" : "hidden";
   const pair = splitTitlePair(title);
 
   return (
@@ -338,29 +304,24 @@ export function HeroParallax({
       data-hero-parallax
     >
       <div
-        ref={copyRef}
         className="hero-parallax__header relative -top-20 z-10 mx-auto w-[var(--home-column)] py-20 md:py-40"
         data-hero-parallax-copy
       >
         {eyebrow ? (
-          <motion.p
+          <p
             className="home-eyebrow"
-            variants={COPY_VARIANTS}
-            initial="hidden"
-            animate={copyState}
-            transition={copyTransition(0)}
+            data-reveal="text"
+            suppressHydrationWarning
           >
             {eyebrow}
             {eyebrowKeys?.length ? <ShortcutKeys keys={eyebrowKeys} className="home-eyebrow__keys" /> : null}
-          </motion.p>
+          </p>
         ) : null}
-        <motion.h2
+        <h2
           id={headingId}
           className="hero-parallax__title home-h2"
-          variants={COPY_VARIANTS}
-          initial="hidden"
-          animate={copyState}
-          transition={copyTransition(0)}
+          data-reveal="text"
+          suppressHydrationWarning
         >
           {pair ? (
             <>
@@ -374,18 +335,38 @@ export function HeroParallax({
               ))}
             </span>
           )}
-        </motion.h2>
-        <motion.p
+        </h2>
+        <p
           className="hero-parallax__description"
-          variants={COPY_VARIANTS}
-          initial="hidden"
-          animate={copyState}
-          transition={copyTransition(0.13)}
+          data-reveal="text"
+          suppressHydrationWarning
         >
           {description.split("\n").map((line, index) => (
             <span key={index} className="home-copy-line">{line}</span>
           ))}
-        </motion.p>
+        </p>
+        <div
+          className="home-head-more"
+          data-reveal="text"
+          suppressHydrationWarning
+        >
+          <SettingsButton
+            as="a"
+            variant="primary"
+            className="hero-actions-button home-new-tab"
+            id={`${headingId}-more`}
+            href={more.href}
+            target="_blank"
+            rel="noopener"
+            aria-labelledby={`${headingId}-more ${headingId}`}
+            data-analytics-event="open_guide"
+            data-analytics-category="cta"
+            data-analytics-label="home_new_tab_guide"
+          >
+            {more.label}
+            <i className="ri-external-link-line" aria-hidden="true" />
+          </SettingsButton>
+        </div>
       </div>
 
       <div
@@ -406,11 +387,17 @@ export function HeroParallax({
         ))}
       </div>
 
-      <Drawer open={opened !== null} onOpenChange={(open) => !open && setOpened(null)}>
-        <DrawerContent aria-describedby={undefined} title={openLabel} closeLabel={closeLabel} bodyClassName="site-drawer__picture">
-          {shown ? <img src={shown.thumbnail} alt={shown.title} width="1280" height="800" /> : null}
-        </DrawerContent>
-      </Drawer>
+      {shownRef.current ? (
+        <Suspense>
+          <ShotDrawer
+            shot={shownRef.current}
+            open={opened !== null}
+            onClose={() => setOpened(null)}
+            title={openLabel}
+            closeLabel={closeLabel}
+          />
+        </Suspense>
+      ) : null}
     </div>
   );
 }
@@ -430,7 +417,7 @@ function ShotRow({ shots, driftsRight, className, onOpen, openLabel }: ShotRowPr
   return (
     <div
       className={cn(
-        "hero-parallax__row mb-6 flex w-max gap-6 md:mb-12 md:gap-12 lg:mb-20 lg:gap-20 will-change-transform motion-reduce:[transform:none] motion-reduce:will-change-auto",
+        "hero-parallax__row flex w-max gap-6 md:gap-12 lg:gap-20 will-change-transform motion-reduce:[transform:none] motion-reduce:will-change-auto",
         driftsRight
           ? "hero-parallax__row--reverse flex-row-reverse [transform:translateX(var(--hp-drift))]"
           : "flex-row [transform:translateX(calc(var(--hp-drift)*-1))]",
@@ -469,7 +456,7 @@ function ShotCard({ shot, hidden, onOpen, openLabel }: ShotCardProps) {
       // The screenshots are 1280x800, so 8/5 fills the card edge to edge. Phones get a
       // tighter radius: 12px on a 224px card cut into the bookmark bar along the top.
       className={cn(
-        "relative aspect-[8/5] w-[14rem] shrink-0 overflow-hidden rounded-[8px] bg-card bg-cover bg-center md:w-[22rem] lg:w-[30rem] md:rounded-[var(--home-radius-md,12px)]",
+        "@container relative aspect-[8/5] w-[14rem] shrink-0 overflow-hidden rounded-[8px] bg-card bg-cover bg-center md:w-[22rem] lg:w-[30rem] md:rounded-[var(--home-radius-md,12px)]",
         // The palest wallpapers are as light as the page: a faint edge closes them, as on the paintings.
         "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_rgba(var(--ui-tint),min(0.08,var(--ring-max)))]",
         onOpen && "cursor-zoom-in",
@@ -477,6 +464,7 @@ function ShotCard({ shot, hidden, onOpen, openLabel }: ShotCardProps) {
       style={shot.preview ? { backgroundImage: `url("${shot.preview}")` } : undefined}
       aria-hidden={hidden || undefined}
       data-hero-parallax-card
+      onPointerDown={onOpen ? () => void loadDrawer() : undefined}
       onClick={onOpen ? () => onOpen(shot) : undefined}
       role={button ? "button" : undefined}
       tabIndex={button ? 0 : undefined}
@@ -498,6 +486,7 @@ function ShotCard({ shot, hidden, onOpen, openLabel }: ShotCardProps) {
         decoding="async"
         sizes="(min-width: 1024px) 480px, (min-width: 768px) 352px, 224px"
       />
+      {shot.clock ? <ShotClock {...shot.clock} time="09:41" /> : null}
     </article>
   );
 }

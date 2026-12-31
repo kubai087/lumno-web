@@ -6,8 +6,8 @@ interface Props {
   panel: CommunityPanel;
   label: string;
   ariaLabel?: string;
-  /** "hero": a secondary button beside a primary one; "footer": a plain footer link. */
-  variant: "hero" | "footer";
+  /** "hero": a secondary button beside a primary one; "primary": the main one of its place; "footer": a plain footer link. */
+  variant: "hero" | "primary" | "footer";
   iconSvg?: string;
   analyticsLabel: string;
 }
@@ -23,8 +23,8 @@ export function CommunityTrigger({ panel, label, ariaLabel, variant, iconSvg, an
     ...communityTriggerAttributes(panel),
   };
 
-  return variant === "hero" ? (
-    <SettingsButton type="button" variant="secondary" className="hero-actions-button hero-community-button" iconSvg={iconSvg} {...attributes}>
+  return variant !== "footer" ? (
+    <SettingsButton type="button" variant={variant === "primary" ? "primary" : "secondary"} className="hero-actions-button hero-community-button" iconSvg={iconSvg} {...attributes}>
       {label}
     </SettingsButton>
   ) : (

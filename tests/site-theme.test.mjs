@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { NIGHT_TONE, buildNightTable, ditherPixels, turnPixels } from "../src/lib/ordered-dither.ts";
+import { DAY_TONE, NIGHT_TONE, buildDitherTable, buildNightTable, ditherPixels, turnPixels } from "../src/lib/ordered-dither.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -53,4 +53,25 @@ test("a night sky dithers in shades of its own colour", () => {
   }
   assert.equal(shades.size, 2);
   assert.ok(Math.abs(light / 256 - sky[1]) < 5);
+});
+
+test("a day painting on a card keeps its colours in a coarse grain", () => {
+  const sky = [222, 218, 206];
+  const frame = picture(16, 16, 255);
+  for (let index = 0; index < frame.data.length; index += 4) frame.data.set(sky, index);
+  const context = { drawImage() {}, getImageData: () => frame };
+  ditherPixels(context, null, 16, 16, 16, 16, buildDitherTable(DAY_TONE));
+
+  const shades = new Set();
+  for (let index = 0; index < frame.data.length; index += 4) {
+    const [red, green, blue] = frame.data.slice(index, index + 3);
+    shades.add(red);
+    assert.ok(red >= green && green > blue, `${red},${green},${blue} keeps the sky's order of channels`);
+  }
+  assert.equal(shades.size, 2);
+  assert.ok(Math.max(...shades) - Math.min(...shades) > 24, "the dots are plain to see");
+});
+
+test("the hero painting's day dither has its own light and grain", () => {
+  assert.match(read("src/components/home/DitherShader.tsx"), /brightness = 0\.01,\s*contrast = 1\.08,\s*grain = 0\.78,/);
 });

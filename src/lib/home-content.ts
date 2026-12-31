@@ -338,7 +338,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "在 GitHub 查看 Lumno 的源代码（{count} 个星标）",
     },
     heroDescription:
-      "Lumno\u00A0是开源的浏览器命令栏\u200B与精美新标签页插件\n按下快捷键，直接搜标签页、书签和历史记录",
+      "Lumno\u00A0是开源极简的网页命令栏\u200B与新标签页提效插件\n按下快捷键，直接搜标签页、书签和历史记录",
     heroInstallLabel: "免费安装 Lumno",
     heroInstallAria: {
       chrome: "通过 Chrome 应用商店免费安装 Lumno",
@@ -663,7 +663,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       ariaWithStars: "在 GitHub 查看 Lumno 的原始碼（{count} 顆星）",
     },
     heroDescription:
-      "Lumno\u00A0是開源的瀏覽器命令列\u200B與精美新分頁擴充功能\n按下快速鍵，直接搜尋分頁、書籤和瀏覽紀錄",
+      "Lumno\u00A0是開源極簡的網頁命令列\u200B與新分頁效率擴充功能\n按下快速鍵，直接搜尋分頁、書籤和瀏覽紀錄",
     heroInstallLabel: "免費安裝 Lumno",
     heroInstallAria: {
       chrome: "透過 Chrome 線上應用程式商店免費安裝 Lumno",

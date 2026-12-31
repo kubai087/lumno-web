@@ -6,6 +6,9 @@
  * every card is, so a card follows the finger and scrolling back returns it.
  * Let go, and the browser's own scroll snapping finishes the card: one swipe
  * deals one card and none rests halfway (the stops are in CommandBarSection).
+ * While a page can snap, an iPhone brakes every scroll on it, wherever it is: a
+ * swipe glides a quarter as far. So on touch screens the snapping is on only
+ * while the scroll is heading through the deck, never for the rest of the page.
  * Low windows and reduced motion keep the list's own layout.
  *
  * Where the browser has scroll timelines it moves the cards itself, along
@@ -78,6 +81,9 @@ document.querySelectorAll<HTMLElement>("[data-card-deck]").forEach((deck) => {
   const cards = Array.from(pin?.querySelectorAll<HTMLElement>("ul > li") ?? []);
   if (!pin || cards.length < 2) return;
 
+  const root = document.documentElement;
+  /** Touch screens have the stops only around the deck; with a mouse they brake nothing and stay on. */
+  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
   const fits = window.matchMedia("(max-width: 700px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
   const last = cards.length - 1;
   let request = 0;
@@ -97,10 +103,14 @@ document.querySelectorAll<HTMLElement>("[data-card-deck]").forEach((deck) => {
     element.style.setProperty(property, value);
   };
 
+  /** Cards dealt so far; under 0 before the deck is pinned, over the last after it. */
+  const progressNow = () => (top - deck.getBoundingClientRect().top) / step;
+  const setStops = (on: boolean) => root.toggleAttribute("data-deck-stops", on);
+
   const draw = () => {
     request = 0;
     if (!fits.matches) return;
-    const progress = clamp((top - deck.getBoundingClientRect().top) / step, 0, last);
+    const progress = clamp(progressNow(), 0, last);
     const away = awayAt(progress, cards.length);
     const dealt = sum(away);
     const front = Math.min(last, Math.round(dealt));
@@ -155,7 +165,7 @@ document.querySelectorAll<HTMLElement>("[data-card-deck]").forEach((deck) => {
   const measure = () => {
     if (deck.hasAttribute("data-dealing") !== fits.matches) {
       deck.toggleAttribute("data-dealing", fits.matches);
-      document.documentElement.toggleAttribute("data-deck-stops", fits.matches);
+      setStops(fits.matches && mouse.matches);
       if (!fits.matches) {
         stopMoves();
         cards.forEach((card) => {
@@ -189,6 +199,44 @@ document.querySelectorAll<HTMLElement>("[data-card-deck]").forEach((deck) => {
     cards.forEach((card) => (card.style.willChange = near && fits.matches ? "transform" : ""));
     requestDraw();
   }, { rootMargin: "200px 0px" }).observe(deck);
+
+  /** Whether going on this way (1 down the page, -1 up) deals a card, or brings the deck in from close by. */
+  const deals = (way: number) => {
+    if (!near || !fits.matches) return false;
+    const progress = progressNow();
+    return way > 0 ? progress > -1 && progress < last - 0.01 : progress > 0.01 && progress < last + 1;
+  };
+
+  let touching = false;
+  let scrolled = window.scrollY;
+  let rest: number | undefined;
+  /*
+   * A swipe from further up glides in at the page's own pace and may end between
+   * two cards: once it has come to rest, the nearer one is brought in whole.
+   */
+  const settle = () => {
+    if (touching || !near || !fits.matches || mouse.matches) return;
+    const progress = progressNow();
+    if (progress <= 0 || progress >= last) return;
+    const off = progress - Math.round(progress - GONE / 2 + 0.5);
+    if (Math.abs(off) * step > 2) window.scrollBy({ top: -off * step, behavior: "smooth" });
+  };
+  const settleSoon = () => {
+    window.clearTimeout(rest);
+    if (near) rest = window.setTimeout(settle, 140);
+  };
+  window.addEventListener("touchstart", () => (touching = true), { passive: true });
+  ["touchend", "touchcancel"].forEach((type) => window.addEventListener(type, (event) => {
+    touching = (event as TouchEvent).touches.length > 0;
+    settleSoon();
+  }, { passive: true }));
+  window.addEventListener("scroll", () => {
+    const way = window.scrollY - scrolled;
+    scrolled = window.scrollY;
+    // An iPhone fixes how a swipe will brake before the finger moves, so the stops are set by where the last one led.
+    if (way && !mouse.matches) setStops(deals(way));
+    settleSoon();
+  }, { passive: true });
 
   // The keyboard reaches a card that lies under another: scroll to its turn.
   cards.forEach((card, index) => {

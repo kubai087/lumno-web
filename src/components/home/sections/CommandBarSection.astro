@@ -4,7 +4,7 @@ import globe from "kubai-icons/line/icons/globe";
 import layers from "kubai-icons/line/icons/layers";
 import searchAi from "kubai-icons/line/icons/search-ai";
 import { LUMNO_SITE_SEARCH_ICON_ROOT } from "../../../lib/lumno-search-providers";
-import type { HOME_CONTENT, HomeScopeId } from "../../../lib/home-content";
+import type { HOME_CONTENT, HomeScopeId, HomeUtilityId } from "../../../lib/home-content";
 import TitlePair from "../TitlePair.astro";
 import Painting from "../Painting.astro";
 import { wallpaper } from "../newtab/scene-data";
@@ -22,6 +22,9 @@ interface Props {
 }
 
 const { content, utilities, locale } = Astro.props;
+
+/** The tab features, in reading order; on phones each is a card of the deck. */
+const TAB_FEATURES: HomeUtilityId[] = ["tabSwitcher", "openTabs", "splitView", "pinned"];
 const placeholders = SEARCH_PLACEHOLDERS[locale];
 
 /*
@@ -385,6 +388,8 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
 
   {/* ---------- Managing the tabs that are already open ---------- */}
   <div class="command-bar__tabs" data-card-deck>
+    <span class="command-bar__stop command-bar__stop--before" aria-hidden="true" />
+    {TAB_FEATURES.map((_, index) => <span class:list={["command-bar__stop", index === TAB_FEATURES.length - 1 && "command-bar__stop--last"]} style={`--stop: ${index}`} aria-hidden="true" />)}
     <div class="command-bar__deck" data-deck-pin>
       <header class="home-part-head">
         <div class="home-part-head__copy">
@@ -392,7 +397,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
           <p class="home-part-head__lead" data-reveal="text"><TitlePair title={content.tabsPart.lead} /></p>
         </div>
       </header>
-      <UtilityCells ids={["tabSwitcher", "openTabs", "splitView", "pinned"]} content={utilities} words={{ ...content.tabWords, switchTo: search.switchLabel }} locale={locale} heading="h4" />
+      <UtilityCells ids={TAB_FEATURES} content={utilities} words={{ ...content.tabWords, switchTo: search.switchLabel }} locale={locale} heading="h4" />
     </div>
   </div>
 </section>
@@ -454,10 +459,19 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
    * Phones: the four cards lie on one another and the scroll deals them
    * (scripts/card-deck.ts), so they take the room of one. The heading and the
    * deck stay pinned in the middle of the window meanwhile; the block after
-   * them is the way the scroll goes.
+   * them is the way the scroll goes. The scroll comes to rest only where a card
+   * lies whole on top, and a swipe goes no further than the next such stop.
    */
   .command-bar__tabs[data-dealing] {
-    --deck-step: 260px;
+    /*
+     * Longer than a finger travels in most swipes, or the finger itself drags
+     * two cards off. Under 0.6 of the lowest window (620px, card-deck.ts):
+     * Safari snaps from no further than 0.3 of it, so a longer step leaves a
+     * card halfway in between.
+     */
+    --deck-step: 340px;
+    --deck-top: max(84px, calc(50svh - var(--deck-height, 480px) / 2));
+    position: relative;
     --deck-under: var(--home-paper-deep);
   }
 
@@ -471,9 +485,56 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     height: calc(3 * var(--deck-step));
   }
 
+  /* A narrow desktop window: under two notches of a mouse wheel (100px each), so that one is past the middle and deals a card. */
+  @media (hover: hover) and (pointer: fine) {
+    .command-bar__tabs[data-dealing] {
+      --deck-step: 190px;
+    }
+  }
+
+  .command-bar__stop {
+    display: none;
+  }
+
+  /* Reaches the snap line as its card comes to lie on top; the page's own scroll padding (site.css) is taken off. */
+  .command-bar__tabs[data-dealing] .command-bar__stop {
+    position: absolute;
+    top: calc(var(--stop) * var(--deck-step));
+    left: 0;
+    display: block;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    scroll-margin-top: calc(var(--deck-top) - 88px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /*
+   * Inside a stop taller than the window the page scrolls freely, so the one
+   * for the last card runs on below the deck and one more lies above it:
+   * without them a short swipe out of the deck is pulled back.
+   */
+  .command-bar__tabs[data-dealing] .command-bar__stop--last {
+    height: 200lvh;
+  }
+
+  .command-bar__tabs[data-dealing] .command-bar__stop--before {
+    top: calc(100svh - var(--deck-top) - 200lvh);
+    height: 200lvh;
+    scroll-margin-top: 0;
+    scroll-snap-align: end;
+    scroll-snap-stop: normal;
+  }
+
+  /* Only near the deck does the page snap; everywhere else it scrolls as ever. */
+  :global(html[data-deck-stops]) {
+    scroll-snap-type: y proximity;
+  }
+
   .command-bar__tabs[data-dealing] .command-bar__deck {
     position: sticky;
-    top: max(84px, calc(50svh - var(--deck-height, 480px) / 2));
+    top: var(--deck-top);
     /* What shows of the cards under the top one. */
     padding-bottom: 20px;
   }
@@ -489,6 +550,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
   .command-bar__tabs[data-dealing] :global(.utilities__grid > li) {
     grid-area: 1 / 1;
     width: auto;
+    scroll-snap-align: none; /* In the sliding row the cards are the stops. */
     clip-path: none;
     background: color-mix(in srgb, var(--deck-under) calc(min(var(--deck-depth, 0), 2) * 50%), var(--home-paper));
     box-shadow: 0 16px 36px -14px rgba(var(--ui-shade), calc(0.24 * var(--deck-lift, 0)));

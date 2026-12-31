@@ -7,6 +7,9 @@ export interface PlatformKey {
   other: string;
 }
 
+/** iPhones and iPads draw a bare ↩ as a blue emoji; U+FE0E after it asks for the plain sign. */
+export const keyLabel = (key: string) => key.replace(/↩(?!\uFE0E)/g, "↩\uFE0E");
+
 export type ShortcutKey = string | PlatformKey;
 
 export const MOD_KEY: PlatformKey = { mac: "⌘", other: "Ctrl" };

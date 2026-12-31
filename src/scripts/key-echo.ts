@@ -24,7 +24,7 @@ const nameOf = ({ code, key }: KeyboardEvent) =>
 const show = () => {
   document.querySelectorAll<HTMLElement>(KEYCAPS).forEach((keycap) => {
     const label = keycap.querySelector(mac ? "[data-key-mac]" : "[data-key-other]") ?? keycap;
-    keycap.toggleAttribute("data-held", held.has(label.textContent?.trim() ?? ""));
+    keycap.toggleAttribute("data-held", held.has(label.textContent?.replace("\uFE0E", "").trim() ?? ""));
   });
 };
 

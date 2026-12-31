@@ -5,6 +5,7 @@ import { marked } from "marked";
 import SitePage from "../../layouts/SitePage.astro";
 import GuideShell from "./GuideShell.astro";
 import { getChromeStoreReviews } from "../../lib/chrome-store-reviews";
+import { keyLabel } from "../../lib/shortcut-keys";
 import { DEFAULT_LOCALE, buildLocalizedPath } from "../../lib/locales";
 import {
   GUIDES_EXTENSION_VERSION,
@@ -69,10 +70,13 @@ const OTHER_KEY: Record<string, string> = {
     es: { "⇧": "Mayús", "↩": "Intro" },
   }[locale as string],
 };
+// ↩ has a look of its own on iPhones (styles/home.css).
+const macKey = (key: string) =>
+  `<span data-key-mac${key === "↩" ? " data-key-return" : ""}>${escapeHtml(keyLabel(key))}</span>`;
 const keycap = (key: string, convert: boolean) =>
   convert && OTHER_KEY[key]
-    ? `<kbd class="home-kbd"><span data-key-mac>${escapeHtml(key)}</span><span data-key-other>${escapeHtml(OTHER_KEY[key])}</span></kbd>`
-    : `<kbd class="home-kbd">${escapeHtml(key)}</kbd>`;
+    ? `<kbd class="home-kbd">${macKey(key)}<span data-key-other>${escapeHtml(OTHER_KEY[key])}</span></kbd>`
+    : `<kbd class="home-kbd">${escapeHtml(keyLabel(key))}</kbd>`;
 function parseKeys(text: string): string[] | null {
   const keys = text.trim().split(/\s*\+\s*|\s+/).filter(Boolean);
   return keys.length && keys.every((key) => KEY_NAME.test(key)) ? keys : null;

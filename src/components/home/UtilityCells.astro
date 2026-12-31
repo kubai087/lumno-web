@@ -2,7 +2,7 @@
 import type { HOME_CONTENT, HomeUtilityId } from "../../lib/home-content";
 import { getGuidePath, type GuideSlug } from "../../lib/guides";
 import type { SupportedLocale } from "../../lib/locales";
-import { TAB_SWITCHER_KEYS, type PlatformKey } from "../../lib/shortcut-keys";
+import { TAB_SWITCHER_KEYS, keyLabel, type PlatformKey } from "../../lib/shortcut-keys";
 import GuideMark from "./GuideMark.astro";
 import ToolArt, { type ToolArtId } from "./ToolArt.astro";
 import UtilityArt, { type UtilityWords } from "./UtilityArt.astro";
@@ -16,9 +16,11 @@ interface Props {
   locale: SupportedLocale;
   /** One level under the heading the row stands below. */
   heading?: "h3" | "h4";
+  /** Labels of the arrows under the sliding row on phones; without them the row has none. */
+  arrows?: { previous: string; next: string };
 }
 
-const { ids, content, words, locale, heading: Heading = "h3" } = Astro.props;
+const { ids, content, words, locale, heading: Heading = "h3", arrows } = Astro.props;
 
 /** Page tools are sketches beside their text; the tab features stand in a browser window under it. */
 const SKETCHES: HomeUtilityId[] = ["clip", "linkPreview", "autoPip", "progress"];
@@ -60,7 +62,7 @@ const guideHref = (id: HomeUtilityId) => {
             </Heading>
             {KEYS[id] && (
               <span class="home-keys utilities__keys" data-keys={id} aria-hidden="true">
-                {KEYS[id].map(({ mac, other }) => <kbd><span data-key-mac>{mac}</span><span data-key-other>{other}</span></kbd>)}
+                {KEYS[id].map(({ mac, other }) => <kbd><span data-key-mac data-key-return={mac === "↩" ? "" : undefined}>{keyLabel(mac)}</span><span data-key-other>{other}</span></kbd>)}
               </span>
             )}
           </div>
@@ -72,9 +74,27 @@ const guideHref = (id: HomeUtilityId) => {
   ))}
 </ul>
 
+{arrows && (
+  <div class="utilities__nav" data-utilities-nav>
+    <button type="button" class="home-arrow" aria-label={arrows.previous} disabled>
+      <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="home-arrow" aria-label={arrows.next}>
+      <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+    </button>
+  </div>
+)}
+
 <script>
   import { DECK_FRONT_EVENT, whenArrived } from "../../scripts/reveal-arrival";
+  import { setupCardRow } from "../../scripts/card-row";
   import { HOVER_INTENT } from "./newtab/scene-runtime";
+
+  document.querySelectorAll<HTMLElement>("[data-utilities-nav]").forEach((nav) => {
+    const row = nav.previousElementSibling as HTMLElement;
+    const [previous, next] = Array.from(nav.querySelectorAll("button"));
+    setupCardRow({ viewport: row, cards: Array.from(row.children) as HTMLElement[], previous, next });
+  });
 
   /*
    * Each cell plays its art once, a moment after it is mostly on screen, then
@@ -203,7 +223,11 @@ const guideHref = (id: HomeUtilityId) => {
     cells.forEach((cell) => {
       artOf(cell)?.setAttribute("data-armed", "");
       observer.observe(cell);
-      cell.addEventListener(DECK_FRONT_EVENT, () => queue(cell));
+      cell.addEventListener(DECK_FRONT_EVENT, () => {
+        // The card it follows has left with its scene: no need to wait for that to end.
+        freeAt = 0;
+        queue(cell);
+      });
       let intent: number | undefined;
       cell.addEventListener("pointerenter", (event) => {
         if (event.pointerType === "mouse") intent = window.setTimeout(() => replay(cell), HOVER_INTENT);
@@ -325,6 +349,11 @@ const guideHref = (id: HomeUtilityId) => {
     background: rgba(var(--ui-tint), 0.03);
   }
 
+  /* Under the row, at the end of the column, where a thumb reaches them. */
+  .utilities__nav {
+    display: none;
+  }
+
   /*
    * Phones: one row that slides, out to the edges of the window. A swipe moves
    * one card, which comes to rest in the middle with as much of its neighbours
@@ -351,6 +380,14 @@ const guideHref = (id: HomeUtilityId) => {
       width: min(340px, calc(100vw - 48px));
       scroll-snap-align: center;
       scroll-snap-stop: always;
+    }
+
+    .utilities__nav {
+      position: relative; /* Over the row's bottom padding. */
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--home-space-2);
+      margin-top: var(--home-space-4);
     }
   }
 </style>

@@ -461,7 +461,8 @@ const searchLibHref = `/help/help-center-search.js?v=${createHash("sha256").upda
         const pattern = new RegExp(escape(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
         html = html.replace(pattern, (match) => `<mark>${match}</mark>`);
       });
-      return html;
+      // The plain sign, not the emoji iPhones draw (keyLabel in lib/shortcut-keys.ts).
+      return html.replace(/↩/g, "↩\uFE0E");
     };
     const options = () => [...results.querySelectorAll('[role="option"]')];
 

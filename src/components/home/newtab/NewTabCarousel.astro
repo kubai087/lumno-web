@@ -24,10 +24,10 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
 <section class="ntc" data-ntc aria-label={toolsPart.title}>
   <NewTabPartHead title={toolsPart.title} lead={toolsPart.lead}>
     <div class="ntc-nav" data-ntc-nav>
-      <button type="button" class="ntc-arrow" data-ntc-step="-1" aria-label={toolsPart.previous} disabled>
+      <button type="button" class="home-arrow" data-ntc-step aria-label={toolsPart.previous} disabled>
         <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
       </button>
-      <button type="button" class="ntc-arrow" data-ntc-step="1" aria-label={toolsPart.next}>
+      <button type="button" class="home-arrow" data-ntc-step aria-label={toolsPart.next}>
         <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
       </button>
     </div>
@@ -64,42 +64,6 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
 
   .ntc[data-fits] .ntc-nav {
     visibility: hidden;
-  }
-
-  .ntc-arrow {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    --lumno-corner-shape: round;
-    background: var(--control-face);
-    box-shadow: var(--home-shadow-control);
-    color: var(--home-ink);
-    font-size: 20px;
-    cursor: pointer;
-    transition:
-      background-color 160ms ease,
-      opacity 160ms ease;
-  }
-
-  .ntc-arrow:hover:not(:disabled) {
-    background: var(--control-face-hover);
-  }
-
-  .ntc-arrow:active:not(:disabled) {
-    background: var(--home-paper-deep);
-  }
-
-  :global(html.dark) .ntc-arrow:active:not(:disabled) {
-    background: var(--control-face-press);
-  }
-
-  .ntc-arrow:disabled {
-    opacity: 0.4;
-    cursor: default;
   }
 
   /*
@@ -156,69 +120,28 @@ const CARDS: FeatureId[] = ["bookmarks", "dock", "clock", "wallpapers", "dark", 
       scroll-snap-stop: always;
     }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ntc-arrow {
-      transition: none;
-    }
-  }
 </style>
 
 <script>
-  /*
-   * The arrows step one card. Snap points start on the content column, so the
-   * viewport's scroll padding is set to its side padding once it is known.
-   */
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  import { setupCardRow } from "../../../scripts/card-row";
 
+  /*
+   * Snap points start on the content column, so the viewport's scroll padding
+   * is set to its side padding once it is known.
+   */
   document.querySelectorAll<HTMLElement>("[data-ntc]").forEach((root) => {
     const viewport = root.querySelector<HTMLElement>("[data-ntc-viewport]")!;
-    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-ntc-card]"));
     const [previous, next] = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ntc-step]"));
-    const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
-
-    const inset = () => parseFloat(getComputedStyle(viewport).paddingLeft) || 0;
-    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : viewport.clientWidth);
-    const currentIndex = () => Math.round(viewport.scrollLeft / step());
-    // Where a smooth scroll is heading, so quick repeated clicks keep counting from there.
-    let target = -1;
-    let settle = 0;
-    const scrollToCard = (index: number) => {
-      target = Math.max(0, Math.min(cards.length - 1, index));
-      viewport.scrollTo({ left: cards[target].offsetLeft - inset(), behavior });
-    };
-
-    const sync = () => {
-      const max = viewport.scrollWidth - viewport.clientWidth;
-      previous.disabled = viewport.scrollLeft <= 2;
-      next.disabled = viewport.scrollLeft >= max - 2;
-      root.toggleAttribute("data-fits", max <= 2);
-    };
-
-    const fitPadding = () => {
-      viewport.style.scrollPaddingInline = `${inset()}px`;
-      viewport.style.setProperty("--inset", `${inset()}px`);
-      sync();
-    };
-
-    [previous, next].forEach((button) => {
-      button.addEventListener("click", () => {
-        scrollToCard((target >= 0 ? target : currentIndex()) + Number(button.dataset.ntcStep));
-      });
-    });
-
-    let frame = 0;
-    viewport.addEventListener(
-      "scroll",
-      () => {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(sync);
-        window.clearTimeout(settle);
-        settle = window.setTimeout(() => (target = -1), 160);
+    setupCardRow({
+      viewport,
+      cards: Array.from(root.querySelectorAll<HTMLElement>("[data-ntc-card]")),
+      previous,
+      next,
+      onResize: (inset) => {
+        viewport.style.scrollPaddingInline = `${inset}px`;
+        viewport.style.setProperty("--inset", `${inset}px`);
       },
-      { passive: true },
-    );
-    // Also reports once at the start.
-    new ResizeObserver(fitPadding).observe(viewport);
+      onSync: (fits) => root.toggleAttribute("data-fits", fits),
+    });
   });
 </script>

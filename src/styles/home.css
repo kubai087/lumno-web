@@ -260,6 +260,16 @@ html[data-platform="other"] [data-key-mac] {
   font-size: 1.16em;
 }
 
+/* iPhones have no ↩ in the system face and take a small, thin one from another. This one is as heavy as the ⌥ beside it. */
+@supports (-webkit-touch-callout: none) {
+  [data-key-return] {
+    margin-inline: -0.25em;
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 1.45em;
+    line-height: 1;
+  }
+}
+
 .home-h2 {
   margin: 0;
   color: var(--home-ink);
@@ -677,6 +687,53 @@ a:focus-visible > .guide-mark > .lumno-tooltip {
 .home-switch .lumno-settings-tab i {
   font-size: 15px;
   line-height: 1;
+}
+
+/* The round arrows that move a row of cards by one (scripts/card-row.ts). */
+.home-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  --lumno-corner-shape: round;
+  background: var(--control-face);
+  box-shadow: var(--home-shadow-control);
+  color: var(--home-ink);
+  font-size: 20px;
+  cursor: pointer;
+  /* Quick taps move card after card instead of zooming the page. */
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+
+@media (hover: hover) {
+  .home-arrow:hover:not(:disabled) {
+    background: var(--control-face-hover);
+  }
+}
+
+.home-arrow:active:not(:disabled) {
+  background: var(--home-paper-deep);
+}
+
+html.dark .home-arrow:active:not(:disabled) {
+  background: var(--control-face-press);
+}
+
+.home-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-arrow {
+    transition: none;
+  }
 }
 
 /* A grid of small cards, each with a title and a line of text (utilities). */

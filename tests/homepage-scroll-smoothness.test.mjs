@@ -94,11 +94,36 @@ test("the card deck follows the scroll and leaves the row to low windows and red
   assert.match(deck, /max-width: 700px\) and \(min-height: 620px\) and \(prefers-reduced-motion: no-preference/);
   // The scroll is the visitor's: read, never held or redirected.
   assert.doesNotMatch(deck, /preventDefault|"wheel"|"touchmove"|setTimeout|setInterval/);
+  // The browser moves the cards where it can, by transform alone (all that iPhones update at 120Hz); draw() is for the rest.
+  assert.match(deck, /new Timeline\(\{ subject: deck/);
+  assert.match(deck, /if \(!moves\.length\) write\(card, "transform"/);
+  assert.doesNotMatch(deck, /write\(card, "(translate|rotate|scale)"/);
+  // Those animations never finish, so an entrance waits for its own alone.
+  assert.match(read("src/scripts/home-reveal.ts"), /animation instanceof CSSAnimation && animation\.animationName\.startsWith\("home-reveal"\)/);
+  // One swipe, one card: the browser's own snapping rests the scroll where a card lies whole on top.
+  const section = read("src/components/home/sections/CommandBarSection.astro");
+  assert.match(section, /scroll-snap-type: y proximity;/);
+  assert.match(section, /scroll-snap-stop: always;/);
+  // Safari snaps from no further than 0.3 of the window: from halfway between two stops it has to reach one.
+  const step = Number(section.match(/--deck-step: (\d+)px;/)[1]);
+  assert.ok(step / 2 < 620 * 0.3, `${step}px leaves cards halfway in low windows`);
+  // The page snaps on phones, so cards in a column there must not be stops of it.
+  const column = read("src/components/home/sections/OpenSourceSection.astro").split("@media (max-width: 700px)")[1];
+  assert.match(column, /scroll-snap-align: none;/);
   // Without the script the cards still slide in one row.
   assert.match(read("src/components/home/UtilityCells.astro"), /@media \(max-width: 700px\) \{\s*\.utilities__grid \{\s*display: flex;/);
   // One scroll-dealt set of cards on the page.
   const sections = ["CommandBarSection", "PageToolsSection", "OpenSourceSection", "ArcSection", "FaqSection"];
   assert.equal(sections.filter((name) => read(`src/components/home/sections/${name}.astro`).includes("data-card-deck")).length, 1);
+});
+
+test("both rows of cards are moved by the same arrows", () => {
+  for (const file of ["newtab/NewTabCarousel.astro", "UtilityCells.astro"]) {
+    const row = read(`src/components/home/${file}`);
+    assert.match(row, /import \{ setupCardRow \}/, file);
+    assert.equal(row.match(/class="home-arrow"/g)?.length, 2, file);
+  }
+  assert.match(read("src/components/home/sections/PageToolsSection.astro"), /arrows=\{arrows\}/);
 });
 
 test("the slogan interlocks the same way in the hero and on the closing panel", () => {

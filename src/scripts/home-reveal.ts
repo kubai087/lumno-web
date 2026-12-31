@@ -51,7 +51,9 @@ const play = (element: HTMLElement, delay: number) => {
   movers.forEach((mover) => mover.style.setProperty("--reveal-delay", `${delay}ms`));
   element.dataset.revealed = "in";
   window.setTimeout(() => arrive(element), delay + duration * ARRIVED_AT);
-  const animations = movers.flatMap((mover) => mover.getAnimations());
+  // Its own entrance only: a card may also be moved by the scroll (card-deck.ts), and that never finishes.
+  const animations = movers.flatMap((mover) => mover.getAnimations())
+    .filter((animation) => animation instanceof CSSAnimation && animation.animationName.startsWith("home-reveal"));
   Promise.allSettled(animations.map((animation) => animation.finished)).then(() => settle(element));
 };
 

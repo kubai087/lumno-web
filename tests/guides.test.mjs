@@ -113,6 +113,10 @@ test("pages read like a wiki: search, sidebar, keycaps, zoomable screenshots, pr
   assert.doesNotMatch(shell, /GUIDE_ICONS/);
   assert.match(readSource("src/styles/guides.css"), /\.guide-nav a\[aria-current="page"\] \{\s*background: var\(--guide-row-current\);/);
   assert.match(article, /<kbd class="home-kbd">/);
+  // iPhones draw a bare ↩ as an emoji: every keycap goes through keyLabel.
+  assert.equal(article.match(/escapeHtml\(keyLabel\(key\)\)/g)?.length, 2);
+  assert.match(readSource("src/lib/shortcut-keys.ts"), /"↩\\uFE0E"/);
+  assert.match(readSource("src/components/home/UtilityCells.astro"), /<span data-key-mac [^>]*>\{keyLabel\(mac\)\}/);
   assert.match(article, /data-guide-zoom/);
   assert.match(shell, /<dialog class="site-drawer site-drawer--wide guide-lightbox"[\s\S]*?setupDrawer\(lightbox\)/);
   assert.match(article, /class="guide__pager"/);
@@ -360,7 +364,7 @@ test("each help search result carries the passage around its match, laid out by 
 
 test("keys are written once, in Mac form, and each reader sees their own platform's keys", () => {
   const article = readSource("src/components/guides/GuideArticle.astro");
-  assert.match(article, /<span data-key-mac>\$\{escapeHtml\(key\)\}<\/span><span data-key-other>/);
+  assert.match(article, /<kbd class="home-kbd">\$\{macKey\(key\)\}<span data-key-other>/);
   assert.match(article, /"⌘": "Ctrl"[\s\S]*?"⌥": "Alt"[\s\S]*?"⇧": "Shift"[\s\S]*?"↩": "Enter"/);
   assert.match(readSource("src/layouts/SitePage.astro"), /setAttribute\("data-platform"/);
   for (const slug of slugs) {

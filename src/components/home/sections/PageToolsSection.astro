@@ -11,10 +11,12 @@ interface Props {
   content: Content["pageTools"];
   aiIntent: Content["aiIntent"];
   utilities: Content["utilities"];
+  /** Labels of the arrows that move the row of tools on phones. */
+  arrows: { previous: string; next: string };
   locale: SupportedLocale;
 }
 
-const { content, aiIntent, utilities, locale } = Astro.props;
+const { content, aiIntent, utilities, arrows, locale } = Astro.props;
 ---
 
 {/*
@@ -38,7 +40,7 @@ const { content, aiIntent, utilities, locale } = Astro.props;
     </div>
   </article>
 
-  <UtilityCells ids={["clip", "linkPreview", "autoPip", "progress"]} content={utilities} locale={locale} />
+  <UtilityCells ids={["clip", "linkPreview", "autoPip", "progress"]} content={utilities} locale={locale} arrows={arrows} />
 </section>
 
 <style>

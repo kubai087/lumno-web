@@ -32,14 +32,14 @@ const content: GuideLocaleContent = {
     privacyLabel: "Privacy Policy",
     searchPlaceholder: "Search help",
     searchLabel: "Search the help center",
-    searchEmpty: "Nothing found. Feel free to contact the developer.",
+    searchEmpty: "No results. Try other words, or get in touch below.",
     searchRecommended: "Suggested reading",
     searchFeedbackGroup: "Join WeChat group",
-    searchFeedbackIssue: "Create Issue",
+    searchFeedbackIssue: "Open an issue on GitHub",
     searchFeedbackAuthor: "Contact the author",
-    stuckText: "Still need help? Ask on GitHub or contact us on X.",
+    stuckText: "Still need help? Ask on GitHub or get in touch on X.",
     stuckPrimary: "Ask on GitHub",
-    stuckSecondary: "Contact us on X",
+    stuckSecondary: "Get in touch on X",
   },
   pages: {
     "what-is-lumno": {
@@ -286,7 +286,7 @@ const content: GuideLocaleContent = {
     "browser-compatibility": {
       pageTitle: "Browser compatibility: Chrome, Edge, Dia, Firefox, Safari | Lumno Help",
       pageDescription:
-        "Lumno works fully in Chrome, Edge, Brave, Vivaldi and other Chromium browsers. Dia has no Lumno new tab, Firefox has a few gaps, no Safari or mobile.",
+        "Lumno works fully in Chrome, Edge, Brave and other Chromium browsers. Dia has no Lumno new tab, Firefox has a few gaps, and Safari and mobile aren't supported.",
       keywords: ["Lumno compatibility", "Dia extension", "Edge extension", "Firefox version", "Chromium extension"],
       title: "Browser compatibility",
       navTitle: "Browser compatibility",

@@ -59,7 +59,7 @@ Type the AI's shortcut, press `Tab`, write your question and press `↩`. Lumno 
 | Perplexity | `pplx` |
 | DeepSeek | `ds` |
 | Kimi | `kimi` |
-| Ant Afu | `af` |
+| Copilot | `cp` |
 
 ![The search box shows ChatGPT on the left with a question about alternatives to Arc's command bar, ready to open ChatGPT](ai "Type gpt and press Tab to send your question to ChatGPT")
 

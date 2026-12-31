@@ -94,7 +94,7 @@ export const PRIVACY_CONTENT: Record<SupportedLocale, PrivacyPageContent> = {
   en: {
     pageTitle: "Lumno Privacy Policy | Local Data, Browser Sync & WebDAV",
     pageDescription:
-      "Lumno has no accounts or servers. Tabs, bookmarks and history stay on your device, and no usage data is collected. What leaves your device, and your rights.",
+      "Lumno has no accounts or servers. Tabs, bookmarks and history stay on your device, and no usage data is collected. See what does leave it, and your rights.",
     pageKeywords: ["Lumno privacy policy", "Chrome extension privacy policy", "browser extension privacy notice", "Lumno privacy", "browser extension privacy", "Chrome extension data"],
     breadcrumbLabel: "Privacy Policy",
     title: "Lumno Privacy Policy",

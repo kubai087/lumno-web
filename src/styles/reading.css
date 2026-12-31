@@ -58,6 +58,11 @@
   text-wrap: wrap;
 }
 
+/* Two questions in one heading: the second starts a line rather than being cut (typesetHtml). */
+.reading .reading-question {
+  display: inline-block;
+}
+
 /* A monospaced face looks larger than the text at the same size. */
 .reading code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

@@ -59,7 +59,7 @@ Last updated: 2026-12-30
   - add language variants and localized metadata, but do not introduce extra landing-page categories by default
 - When extending language coverage, keep the existing search intents consistent across locales:
   - browser command bar
-  - focus search
+  - focus search (Chinese 聚焦搜索 only, after the name of macOS Spotlight; other languages say command palette or tab search)
   - tab search
   - bookmark search
   - history search
@@ -144,4 +144,5 @@ Last updated: 2026-12-30
 - When introducing new SVG assets or refactoring existing SVG rendering, ask Kevin first:
   - "Do you want to apply the inline-SVG Safari-clarity strategy used on the homepage?"
 - On phones the small feature cards (page tools, new tab) slide in one row, one card a swipe, at rest in the middle; the page tools also have arrows under the row (`.home-arrow`, `scripts/card-row.ts`, shared with the new tab row on wide screens). What is there to be read stands in a column instead: the trust cards one below another, each drawing cropped to what it shows, and the reviews as a plain list. The tab features slide in one row like them, and that row moves on by itself while the page scrolls down past it (`followPage` in `scripts/card-row.ts`): one card at a time, never on the way back up, and no more once the visitor has moved it. It only reads the page's scroll. Don't pin a block, add scroll snapping to the page or move its scroll: a deck of cards dealt by the scroll was tried and given up, because on iPhones each of these changes how every swipe on the page feels.
+- The social preview images (`public/assets/og-image*-<date>.png`) are the hero in small: `scripts/build-og-images.mjs` renders them from the dev server's English homepage. A new slogan or a new command bar panel needs new ones, under a new date (`src/lib/seo.ts`), since networks keep a picture by its address.
 - The slogan's two lines interlock in the hero on phones and on the closing panel: `--slogan-step` in `src/styles/home.css` holds how far in the italic line stands in each language. A new slogan needs a new step, measured on the letters.

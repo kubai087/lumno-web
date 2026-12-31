@@ -78,3 +78,11 @@ test("no escape code is written out in the copy", () => {
     assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /\\\\u[0-9a-f]{4}/i, file);
   }
 });
+
+test("a help heading with two questions breaks between them", () => {
+  assert.equal(
+    typesetHtml('<h3 id="k">What is it? Can I change it?</h3><p>One? Two?</p>', "en").replaceAll("\u00a0", " "),
+    '<h3 id="k"><span class="reading-question">What is it?</span> <span class="reading-question">Can I change it?</span></h3><p>One? Two?</p>',
+  );
+  assert.equal(typesetHtml("<h3>Is it free?</h3>", "en"), "<h3>Is it free?</h3>");
+});

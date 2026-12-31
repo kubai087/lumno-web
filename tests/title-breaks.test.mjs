@@ -10,7 +10,7 @@ test("CJK titles break at the clause, not inside a list", () => {
   assert.deepEqual(clauses("分頁、書籤、瀏覽紀錄，一搜就有"), ["分頁、書籤、瀏覽紀錄，", "一搜就有"]);
   assert.deepEqual(clauses("ブラウザのすべてを、キーひとつで。"), ["ブラウザのすべてを、", "キーひとつで。"]);
   assert.deepEqual(clauses("텍스트를 선택하고, 바로 AI에게"), ["텍스트를 선택하고,", "바로 AI에게"]);
-  assert.deepEqual(clauses("Your browser, at command."), ["Your browser, at command."]);
+  assert.deepEqual(clauses("The whole browser, at your command."), ["The whole browser, at your command."]);
 });
 
 test("long Chinese clauses only gain breaks between words", () => {

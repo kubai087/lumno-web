@@ -586,7 +586,7 @@ const SCENES_BY_LOCALE: Record<WrittenLocale, DemoScene[]> = {
       label: "Search All",
       query: "lumno",
       results: [
-        { type: "topSite", title: "lumno-extension - Browser focus search", detail: "https://github.com/kubai087/lumno-extension", sourceTag: "Opened", sourceTagKind: "open-tab", favicon: GITHUB_FAVICON, actionTagLabel: "Switch", visitButtonLabel: "Switch", theme: GITHUB_THEME },
+        { type: "topSite", title: "lumno-extension - Browser command bar", detail: "https://github.com/kubai087/lumno-extension", sourceTag: "Opened", sourceTagKind: "open-tab", favicon: GITHUB_FAVICON, actionTagLabel: "Switch", visitButtonLabel: "Switch", theme: GITHUB_THEME },
         { type: "bookmark", title: "Lumno features and shortcuts", detail: "Bookmarks / Productivity / Browser", sourceTag: "Bookmark", sourceTagKind: "bookmark", favicon: LUMNO_FAVICON, visitButtonLabel: "New Tab", theme: LUMNO_THEME },
         { type: "history", title: "Lumno release notes", detail: "https://lumno.kubai.design/release/", sourceTag: "History", favicon: LUMNO_FAVICON, visitButtonLabel: "New Tab", historyDeletable: true, theme: LUMNO_THEME },
         { type: "topSite", title: "Lumno - Chrome Web Store", detail: "https://chromewebstore.google.com/detail/lumno", sourceTag: "Frequent", favicon: CHROME_STORE_FAVICON, visitButtonLabel: "New Tab", theme: CHROME_THEME },

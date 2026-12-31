@@ -114,7 +114,7 @@ const REVIEW_TRANSLATIONS: Record<string, ReviewTranslations> = {
   "美丽至极！原本用的小舒同学很久没更新了，换壁纸的图库链接都崩了。找了很久按照书签进行展示的新标签页，这样不用维护两个，最后发现了这个新的标签页，非常好用！": {
     "zh-TW":
       "美到極致！原本用的小舒同學很久沒更新，換桌布的圖庫連結都掛了。找了很久能依書籤顯示的新分頁，這樣就不用維護兩套，最後發現了這個新分頁，非常好用！",
-    en: "Absolutely gorgeous! My old new tab hadn’t been updated in ages and its wallpaper links were all broken. I’d been hunting for a new tab built around my bookmarks, so I wouldn’t have to maintain two, and finally found this one. Love it!",
+    en: "Absolutely gorgeous! My old new tab hadn’t been updated in ages and its wallpaper links were all broken. I’d been hunting for a new tab built around my bookmarks, so I wouldn’t have to maintain two sets, and finally found this one. Love it!",
     ja: "最高に美しい！ 以前使っていた新しいタブはずっと更新されず、壁紙のリンクも切れていました。二つを管理しなくて済むよう、ブックマークをそのまま表示できる新しいタブを長いこと探して、ようやく見つけたのがこれ。とても使いやすいです！",
     ko: "정말 아름다워요! 예전에 쓰던 새 탭은 오랫동안 업데이트가 없어서 배경화면 링크까지 다 깨졌어요. 두 개를 따로 관리하지 않도록 북마크를 그대로 보여 주는 새 탭을 오래 찾다가 드디어 이걸 만났어요. 정말 좋아요!",
     de: "Wunderschön! Mein alter neuer Tab wurde ewig nicht aktualisiert, die Hintergrundbild-Links waren alle kaputt. Ich habe lange einen neuen Tab gesucht, der meine Lesezeichen zeigt, damit ich nicht zwei Dinge pflegen muss – und endlich diesen gefunden. Super praktisch!",

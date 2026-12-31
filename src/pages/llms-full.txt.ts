@@ -48,7 +48,7 @@ export const GET: APIRoute = async () => {
 
   const body = `# Lumno Help Center
 
-> Lumno is an open-source browser command bar, focus search and minimalist new tab extension for ${browsers}. This is every page of its help center in English, checked against Lumno ${GUIDES_EXTENSION_VERSION} on ${GUIDES_LAST_UPDATED}. Keys are written for Mac; on Windows and Linux ⌘ and ⌃ are Ctrl, ⌥ is Alt, ⇧ is Shift. Summary: ${SITE_URL}/llms.txt
+> Lumno is an open-source browser command bar and minimalist new tab extension for ${browsers}. This is every page of its help center in English, checked against Lumno ${GUIDES_EXTENSION_VERSION} on ${GUIDES_LAST_UPDATED}. Keys are written for Mac; on Windows and Linux ⌘ and ⌃ are Ctrl, ⌥ is Alt, ⇧ is Shift. Summary: ${SITE_URL}/llms.txt
 
 ${[...guides, privacy].join("\n\n---\n\n")}
 `;

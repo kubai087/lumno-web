@@ -18,14 +18,14 @@ export const GET: APIRoute = async () => {
   ).join("\n");
   const body = `# Lumno
 
-Lumno is an open-source browser command bar and focus search extension for ${browsers}. It helps people run tab search, bookmark search, history search, site search, and minimalist new tab workflows from a lightweight command surface.
+Lumno is an open-source browser command bar and new tab extension for ${browsers}. It helps people run tab search, bookmark search, history search, site search, and minimalist new tab workflows from a lightweight command surface.
 
 ## Core Product
 
 - Product: Lumno
-- Category: browser command bar, focus search, new tab extension
+- Category: browser command bar, command palette, new tab extension
 - Primary use cases: tab search, bookmark search, history search, site search, read later list in the browser side panel, Arc migration workflows, minimalist new tab
-- Search intent coverage: browser command bar, browser command palette, focus search, tab search extension, bookmark search extension, history search extension, site search shortcut, minimalist new tab, Arc browser alternative, Dia browser extension
+- Search intent coverage: browser command bar, browser command palette, tab search extension, bookmark search extension, history search extension, site search shortcut, minimalist new tab, Arc browser alternative, Dia browser extension
 - Supported browsers: ${browsers}
 - Interface languages: Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, Brazilian Portuguese, and Russian (the website covers the same ten languages)
 - Pricing: free

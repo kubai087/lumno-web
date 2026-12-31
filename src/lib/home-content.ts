@@ -375,7 +375,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "搜网站&问 AI，一键即达",
         description: "丝滑\u00A0TAB\u00A0面板，双手无需离开键盘",
         items: {
-          site: { title: "站内搜索", description: "内置小红书、知乎、GitHub\u00A0等\u00A046\u00A0个网站，还可自定义" },
+          site: { title: "站内搜索", description: "内置小红书、知乎、GitHub\u00A0等\u00A053\u00A0个网站，还可自定义" },
           ai: { title: "AI 搜索", description: "输入\u00A0Prompt，回车后一键发送" },
           aggregate: { title: "聚合搜索", description: "一次召回多个站点的搜索结果" },
         },
@@ -700,7 +700,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "搜網站&問 AI，一鍵即達",
         description: "順暢\u00A0TAB\u00A0面板，雙手不用離開鍵盤",
         items: {
-          site: { title: "站內搜尋", description: "內建\u00A0YouTube、Reddit、GitHub\u00A0等\u00A046\u00A0個網站，也能自訂" },
+          site: { title: "站內搜尋", description: "內建\u00A0YouTube、Reddit、GitHub\u00A0等\u00A053\u00A0個網站，也能自訂" },
           ai: { title: "AI 搜尋", description: "輸入\u00A0Prompt，按\u00A0Enter\u00A0一鍵送出" },
           aggregate: { title: "彙整搜尋", description: "一次取得多個網站的搜尋結果" },
         },
@@ -976,15 +976,15 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     installChromeRecommendation: "Recommended",
     installChromeRecommendationNote: "Faster updates",
 
-    heroTitle: "Your browser, at command.",
-    heroTitleSerif: { lead: "Your browser,", accent: "at command." },
+    heroTitle: "The whole browser, at your command.",
+    heroTitleSerif: { lead: "The whole browser,", accent: "at your command." },
     heroOpenSource: {
       label: "Open source under GPL 3.0",
       aria: "View Lumno's source code on GitHub",
       ariaWithStars: "View Lumno's source code on GitHub ({count} stars)",
     },
     heroDescription:
-      "Lumno is an open-source command bar and crafted new tab extension.\nPress one shortcut to search your tabs, bookmarks, and history.",
+      "Lumno is an open-source command bar and a beautifully crafted new tab.\nPress one shortcut to search your tabs, bookmarks, and history.",
     heroInstallLabel: "Install Lumno — it’s free",
     heroInstallAria: {
       chrome: "Install Lumno for free from the Chrome Web Store",
@@ -992,7 +992,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       firefox: "Install Lumno for free from Firefox Add-ons",
     },
     firefoxCopy: {
-      browsersLabel: "Works in Chrome, Edge, Firefox, and most Chromium-based browsers",
+      browsersLabel: "Works in Chrome, Edge, Firefox, and other Chromium browsers",
     },
     heroDemoAria: "Lumno command bar demo: browser search, site search, and commands",
 
@@ -1000,10 +1000,10 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       name: "Command bar",
       eyebrow: "Global search",
       title: "A powerful command bar,\non any page.",
-      tabsPart: { title: "However many tabs, all under control", lead: "The tab management you know, now in any browser" },
+      tabsPart: { title: "Dozens of tabs, all under control", lead: "The tab management you know, now in any browser" },
       search: {
         title: "Tabs, bookmarks, history.\nSearch it all.",
-        description: "Matches titles and URLs, ignoring accents and wrong keyboard layouts.",
+        description: "A few letters of a title or URL are enough, even in the wrong keyboard layout.",
         query: "design",
         mark: "design",
         switchLabel: "Switch",
@@ -1018,12 +1018,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         webAction: "Search",
       },
       scopes: {
-        title: "Search sites & ask AI, in one keystroke",
-        description: "A smooth Tab panel — hands never leave the keyboard.",
+        title: "Search sites or ask AI, straight from the bar",
+        description: "Press Tab to choose where to search. Your hands never leave the keyboard.",
         items: {
-          site: { title: "Site search", description: "46 built-in sites like Reddit and GitHub, plus custom ones." },
+          site: { title: "Site search", description: "53 sites built in, including Reddit and GitHub. Add your own too." },
           ai: { title: "AI search", description: "Type your prompt and hit Enter to send it right away." },
-          aggregate: { title: "Aggregate searches", description: "Pull search results from multiple sites at once." },
+          aggregate: { title: "Aggregate searches", description: "Search several sites at once with a single query." },
         },
         query: "headphones",
         aggregates: ["Shopping", "Learning"],
@@ -1048,7 +1048,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
     newTab: {
       eyebrow: "New tab",
       title: "Bookmarks and sites,\nready in every new tab.",
-      description: "Packed with built-in wallpapers for a fresh mood every day.",
+      description: "A large collection of built-in wallpapers to brighten every day.",
       screenshotAlt: "Lumno new tab with a wallpaper, search box, and site cards",
       screenshotOpenLabel: "View full size",
       screenshotCloseLabel: "Close full-size view",
@@ -1063,7 +1063,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           grain: { name: "Grain", note: "Fine, film-like noise" },
           blocks: { name: "Blocks", note: "Rebuilt from pixel tiles" },
           halftone: { name: "Halftone", note: "Print-style dot screen" },
-          dither: { name: "Dither", note: "Retro, limited-palette dither" },
+          dither: { name: "Dither", note: "Retro dots in a limited palette" },
           ascii: { name: "ASCII", note: "Shadows or highlights, in type" },
           crt: { name: "CRT", note: "Scanlines, bloom, and curve" },
         },
@@ -1077,20 +1077,20 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       dark: {
         label: "Dark mode",
         title: "Dark mode",
-        description: "Follows your browser automatically.",
+        description: "Follows your browser’s theme automatically.",
         alt: "The Lumno new tab in dark mode",
       },
       bookmarks: {
         label: "Bookmarks",
         title: "3 bookmark layouts",
-        description: "Nested lists, multi-level folders, or pinned to the top.",
+        description: "Nested menus, multi-level folders, or a bar pinned to the top.",
         alt: "Three bookmark layouts on the Lumno new tab: folders, nested menus, and a top bar",
         views: { folder: "Folders", list: "Nested menus", top: "Top bar" },
       },
       dock: {
         label: "Shortcuts",
         title: "Site shortcuts",
-        description: "Shows your frequent sites, with folders too.",
+        description: "Your most-used sites, with folders to group them.",
         alt: "Shortcut icons magnifying under the pointer",
       },
       clock: {
@@ -1119,11 +1119,11 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         zenEnter: "Lumno: enter Zen mode",
       },
       wallpaperPart: {
-        title: "Seven custom filters to make your start page yours",
+        title: "Seven wallpaper filters, tuned to your taste",
       },
       toolsPart: {
-        title: "Minimal or practical, your call",
-        lead: "A new tab made yours",
+        title: "Minimal or fully loaded, your call",
+        lead: "A customizable new tab",
         previous: "Previous",
         next: "Next",
       },
@@ -1140,16 +1140,16 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       },
       linkPreview: {
         title: "Link preview",
-        description: "Shift+click a link to read it without a new tab.",
+        description: "Shift+click a link to read it without opening a new tab.",
       },
       tabSwitcher: { title: "Tab switcher", description: "Quickly switch between your 5 most recent tabs." },
       progress: {
-        title: "Progress cards",
-        description: "Remembers your episode, so you can pick up where you left off.",
+        title: "Episode tracking",
+        description: "Remembers which episode you’re on, so you can pick up where you left off.",
       },
-      pinned: { title: "Tab recovery", description: "Restores your pinned tabs automatically after a restart." },
+      pinned: { title: "Pinned tab recovery", description: "Brings your pinned tabs back automatically after a restart." },
       openTabs: { title: "Tab list", description: "Search and jump straight to any open tab." },
-      splitView: { title: "Split view shortcut", description: "Open any search result in split view with one shortcut." },
+      splitView: { title: "Split view shortcut", description: "Open any search result right beside the current page." },
     },
     reviews: {
       eyebrow: "Chrome Web Store",
@@ -1178,7 +1178,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
           file: "Export file",
         },
       },
-      browsersLabel: "Works in Chrome, Edge, and most Chromium-based browsers",
+      browsersLabel: "Works in Chrome, Edge, and other Chromium browsers",
       browserNames: BROWSER_NAMES,
       githubLabel: "View source on GitHub",
     },
@@ -1205,12 +1205,12 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       {
         question: "Can I keep my current new tab and just use the command bar?",
         answer:
-          "Yes. Leave Lumno on, then reinstall your other new tab extension so it takes the new tab back. The command bar isn’t affected.",
+          "Yes. Leave Lumno on, then turn your other new tab extension off and on again, or reinstall it, so it takes the new tab back. The command bar isn’t affected.",
       },
       {
         question: "Arc has shut down. Can I keep the command bar I’m used to?",
         answer:
-          "Yes. Arc shut down on December 22, 2026, but Lumno borrows from its interactions (it isn’t affiliated with Arc), so in Dia, Chrome, or Edge you can still call up the command bar anytime, search everything in one place, and switch fast. Set the shortcut to ⌘ T for the Arc feel you know. You can still import your Arc data into Dia or export it, so don’t uninstall Arc until you’re done.",
+          "Yes. Arc shut down on December 22, 2026, but Lumno’s command bar borrows from the way Arc’s worked (the two aren’t affiliated). In Dia, Chrome, or Edge, you can still call it up anytime, search everything in one place, and switch fast. Set the shortcut to ⌘ T and it will feel familiar. You can still import your Arc data into Dia or export it, so don’t uninstall Arc until you’re done.",
         guide: { slug: "arc-command-bar", label: "Read the Arc migration guide" },
       },
       {
@@ -1223,14 +1223,14 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
       {
         question: "Can I sync my settings across devices?",
         answer:
-          "Yes. Settings sync through your browser account by default. Turn on WebDAV (Nutstore or your own server) to also sync icons and wallpapers between different browsers.",
+          "Yes. Settings sync through your browser account by default. Turn on WebDAV (Nextcloud, a NAS, or your own server) to also sync icons and wallpapers between different browsers.",
       },
       {
         question: "Why does the shortcut open a new tab on some pages?",
         answer:
-          "Browsers don’t let any extension run on restricted pages like `chrome://` settings and the Web Store, so Lumno can’t show the command bar there and opens a new tab with the search box instead. That isn’t a bug. To get your browser’s own new tab instead, choose “Follow browser setting” under Settings › General › Shortcut Settings › Restricted page behavior. For local PDF and HTML files, turn on “Allow access to file URLs” on the extension’s details page.",
+          "Browsers don’t let any extension run on restricted pages like `chrome://` settings and the Web Store, so Lumno can’t show the command bar there and opens a new tab with the search box instead. That isn’t a bug. To open your browser’s own new tab there, choose “Follow browser setting” under Settings › General › Shortcut Settings › Restricted page behavior. For local PDF and HTML files, turn on “Allow access to file URLs” on the extension’s details page.",
         firefoxAnswer:
-          "Browsers don’t let any extension run on restricted pages like `chrome://` settings, Firefox’s `about:` pages, and the add-on stores, so Lumno can’t show the command bar there and opens a new tab with the search box instead. That isn’t a bug. To get your browser’s own new tab instead, choose “Follow browser setting” under Settings › General › Shortcut Settings › Restricted page behavior. In Chromium browsers, turn on “Allow access to file URLs” on the extension’s details page to use it in local PDF and HTML files too.",
+          "Browsers don’t let any extension run on restricted pages like `chrome://` settings, Firefox’s `about:` pages, and the add-on stores, so Lumno can’t show the command bar there and opens a new tab with the search box instead. That isn’t a bug. To open your browser’s own new tab there, choose “Follow browser setting” under Settings › General › Shortcut Settings › Restricted page behavior. In Chromium browsers, turn on “Allow access to file URLs” on the extension’s details page to use it in local PDF and HTML files too.",
       },
       {
         question: "How is the Firefox version different?",
@@ -1341,7 +1341,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "サイト検索も AI 質問も、キーひとつで",
         description: "軽快な Tab パネル。キーボードから手を離さずに完結。",
         items: {
-          site: { title: "サイト内検索", description: "YouTube や GitHub など 46 サイトを内蔵。追加も自在。" },
+          site: { title: "サイト内検索", description: "YouTube や GitHub など 53 サイトを内蔵。追加も自在。" },
           ai: { title: "AI検索", description: "プロンプトを入力し、Enter でそのまま送信。" },
           aggregate: { title: "一括検索", description: "一度の検索で複数サイトの結果をまとめて表示。" },
         },
@@ -1658,7 +1658,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "사이트 검색과 AI 질문을 한 번에",
         description: "매끄러운 Tab 패널, 키보드에서 손을 떼지 마세요.",
         items: {
-          site: { title: "사이트 검색", description: "YouTube, GitHub 등 46개 사이트 내장, 직접 추가도 가능." },
+          site: { title: "사이트 검색", description: "YouTube, GitHub 등 53개 사이트 내장, 직접 추가도 가능." },
           ai: { title: "AI 검색", description: "프롬프트를 입력하고 Enter 한 번으로 바로 전송." },
           aggregate: { title: "통합 검색", description: "한 번의 검색으로 여러 사이트의 결과를 동시에 확인." },
         },
@@ -1976,7 +1976,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "Websites & KI auf Knopfdruck",
         description: "Flüssiges Tab-Panel – die Hände bleiben auf der Tastatur.",
         items: {
-          site: { title: "Websitesuche", description: "46 Websites wie Reddit und GitHub integriert, plus eigene." },
+          site: { title: "Websitesuche", description: "53 Websites wie Reddit und GitHub integriert, plus eigene." },
           ai: { title: "KI-Suche", description: "Prompt eingeben und mit Enter direkt absenden." },
           aggregate: { title: "Sammelsuchen", description: "Ergebnisse mehrerer Websites in einer Suche abrufen." },
         },
@@ -2300,7 +2300,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "Sites et IA, en une touche",
         description: "Panneau Tab fluide, sans quitter le clavier.",
         items: {
-          site: { title: "Recherche sur site", description: "46 sites intégrés comme Reddit et GitHub, plus les vôtres." },
+          site: { title: "Recherche sur site", description: "53 sites intégrés comme Reddit et GitHub, plus les vôtres." },
           ai: { title: "Recherche IA", description: "Saisissez votre prompt, appuyez sur Entrée pour l’envoyer." },
           aggregate: { title: "Recherches combinées", description: "Affichez les résultats de plusieurs sites en une seule recherche." },
         },
@@ -2624,7 +2624,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "Sitios e IA, en una tecla",
         description: "Panel Tab fluido, sin despegar las manos del teclado.",
         items: {
-          site: { title: "Búsqueda en sitios", description: "46 sitios integrados como Reddit y GitHub, y personalizables." },
+          site: { title: "Búsqueda en sitios", description: "53 sitios integrados como Reddit y GitHub, y personalizables." },
           ai: { title: "Búsqueda con IA", description: "Escribe tu prompt y pulsa Intro para enviarlo al instante." },
           aggregate: { title: "Búsquedas combinadas", description: "Obtén resultados de varios sitios en una sola búsqueda." },
         },
@@ -2948,7 +2948,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "Sites e IA em uma só tecla",
         description: "Painel Tab fluido, sem tirar as mãos do teclado.",
         items: {
-          site: { title: "Pesquisa no site", description: "46 sites integrados como Reddit e GitHub, e personalizáveis." },
+          site: { title: "Pesquisa no site", description: "53 sites integrados como Reddit e GitHub, e personalizáveis." },
           ai: { title: "Pesquisa com IA", description: "Digite o prompt e aperte Enter para enviar na hora." },
           aggregate: { title: "Pesquisas combinadas", description: "Reúna resultados de vários sites em uma única busca." },
         },
@@ -3269,7 +3269,7 @@ export const HOME_CONTENT: Record<SupportedLocale, HomeContent> = {
         title: "Сайты и ИИ — по одной клавише",
         description: "Плавная панель Tab: руки не покидают клавиатуру.",
         items: {
-          site: { title: "Поиск по сайту", description: "46 встроенных сайтов вроде Reddit и GitHub, плюс свои." },
+          site: { title: "Поиск по сайту", description: "53 встроенных сайта вроде Reddit и GitHub, плюс свои." },
           ai: { title: "Поиск с ИИ", description: "Введите промпт и нажмите Enter для отправки." },
           aggregate: { title: "Сводные поиски", description: "Результаты сразу с нескольких сайтов за один запрос." },
         },

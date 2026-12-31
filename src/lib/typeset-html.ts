@@ -1,4 +1,4 @@
-import { keepTogether } from "./line-breaks.ts";
+import { keepTogether, splitQuestions } from "./line-breaks.ts";
 import type { SupportedLocale } from "./locales";
 
 /** The last two characters of a Chinese or Japanese paragraph, and the marks that close it. */
@@ -11,6 +11,12 @@ const LAST_PAIR =
  */
 const KEYS_WITH_TAIL =
   /((?:<span class="guide-keys"[^>]*>(?:<kbd\b[^>]*>(?:(?!<\/kbd>).)*<\/kbd>)+<\/span>)+)([.,;:!?)\]…。，、；：！？）」』]+|[\uac00-\ud7a3]+[.,]?)/g;
+
+/** A heading that asks two questions starts the second on a line of its own when they don't share one. */
+function splitHeadingQuestions(html: string): string {
+  return html.replace(/(<h([2-4])\b[^>]*>)([^<]*[?？]\s[^<]+)(?=<\/h\2>)/g, (_, open, _level, text) =>
+    open + splitQuestions(text).map((part) => `<span class="reading-question">${part}</span>`).join(" "));
+}
 
 /**
  * Readies HTML made from our own Markdown for reading: words that belong
@@ -31,6 +37,6 @@ export function typesetHtml(html: string, locale: SupportedLocale): string {
     })
     .join("")
     .replace(KEYS_WITH_TAIL, '<span class="keep-together">$1$2</span>');
-  if (!/^(?:zh|ja)/.test(locale)) return tied;
+  if (!/^(?:zh|ja)/.test(locale)) return splitHeadingQuestions(tied);
   return tied.replace(LAST_PAIR, '<span class="keep-together">$1</span>$2');
 }

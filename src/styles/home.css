@@ -446,6 +446,7 @@ html[data-platform="other"] [data-key-mac] {
   /* Room between the lead's descenders and the accent's capitals and ascenders. */
   line-height: 1.08;
   letter-spacing: -0.005em;
+  word-spacing: var(--accent-word-spacing);
 }
 
 /* Here a "g" stands right over a "d", or a "p" over an "f": a little more room between the lines. */
@@ -463,6 +464,13 @@ html[data-platform="other"] [data-key-mac] {
  */
 :root {
   --slogan-step: 0.14;
+  /* Cormorant's italic spaces its words wider than the roman line above does. English closes them up to match. */
+  --accent-word-spacing: normal;
+}
+
+:root:lang(en) {
+  --slogan-step: 0.3;
+  --accent-word-spacing: -0.07em;
 }
 
 :root:lang(de) { --slogan-step: 0.36; }

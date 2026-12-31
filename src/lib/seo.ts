@@ -2,11 +2,11 @@ import { DEFAULT_LOCALE, LOCALE_CONFIG, SUPPORTED_UI_LANGUAGES, type SupportedLo
 
 export const SITE_URL = "https://lumno.kubai.design";
 export const SITE_NAME = "Lumno";
-export const SITE_TITLE = "Lumno | Focus Search, Browser Command Bar & Minimal New Tab";
+export const SITE_TITLE = "Lumno | Browser Command Bar, Tab Search & Minimal New Tab";
 export const SITE_LOGO_IMAGE = `${SITE_URL}/assets/logo@3x.png`;
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-image-20260701.png`;
-export const DEFAULT_TWITTER_IMAGE = `${SITE_URL}/assets/og-image-twitter-20260701.png`;
-export const DEFAULT_SOCIAL_SQUARE_IMAGE = `${SITE_URL}/assets/og-image-square-20260701.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-image-20261231.png`;
+export const DEFAULT_TWITTER_IMAGE = `${SITE_URL}/assets/og-image-twitter-20261231.png`;
+export const DEFAULT_SOCIAL_SQUARE_IMAGE = `${SITE_URL}/assets/og-image-square-20261231.png`;
 export const CHROME_STORE_URL =
   "https://chromewebstore.google.com/detail/lumno-%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E5%91%BD%E4%BB%A4%E6%B5%AE%E5%B1%82/nggfkkbmogmadfoikakkfegkoilfcfao";
 export const EDGE_STORE_URL = "https://microsoftedge.microsoft.com/addons/detail/pfbklkaefmfamjpibfiapaiihlddhchc";
@@ -34,7 +34,7 @@ const OG_LOCALE_BY_LOCALE: Partial<Record<string, string>> = Object.fromEntries(
 const LOCALE_KEYWORDS: Record<SupportedLocale, string[]> = {
   "zh-CN": ["Lumno", "浏览器命令栏", "聚焦搜索", "标签页搜索", "书签搜索", "历史记录搜索", "站内搜索", "极简新标签页", "Arc 浏览器替代", "Chrome 扩展"],
   "zh-TW": ["Lumno", "瀏覽器命令列", "聚焦搜尋", "分頁搜尋", "書籤搜尋", "歷史紀錄搜尋", "站內搜尋", "極簡新分頁", "Arc 瀏覽器替代", "Chrome 擴充功能"],
-  en: ["Lumno", "browser command bar", "focus search", "tab search", "bookmark search", "history search", "site search", "minimal new tab", "Arc browser alternative", "Chrome extension"],
+  en: ["Lumno", "browser command bar", "command palette extension", "tab search", "bookmark search", "history search", "site search", "minimal new tab", "Arc browser alternative", "Chrome extension"],
   ja: ["Lumno", "ブラウザ コマンドバー", "コマンドパレット 拡張機能", "タブ検索", "ブックマーク検索", "履歴検索", "サイト内検索", "シンプル 新しいタブ", "Arc 代替", "Chrome 拡張機能"],
   ko: ["Lumno", "브라우저 커맨드 바", "커맨드 팔레트 확장 프로그램", "탭 검색", "북마크 검색", "방문 기록 검색", "사이트 내 검색", "미니멀 새 탭", "Arc 대안", "크롬 확장 프로그램"],
   de: ["Lumno", "Befehlsleiste Browser", "Command Palette Chrome-Erweiterung", "Tabs durchsuchen", "Lesezeichen durchsuchen", "Verlauf durchsuchen", "Seitensuche", "minimalistischer neuer Tab", "Arc Alternative", "Chrome-Erweiterung"],
@@ -206,7 +206,7 @@ export function buildSoftwareApplicationSchema({
     },
     featureList: [
       "Open a browser command bar from any page",
-      "Run tab search, bookmark search, and history search in one focus search surface",
+      "Run tab search, bookmark search, and history search from one search box",
       "Use built-in site engines to start site search instantly with Tab",
       "Keep a minimalist new tab with bookmarks and useful page cards",
       "Ask ChatGPT, Gemini, DeepSeek, and other AI sites straight from the command bar",

@@ -124,7 +124,7 @@ const ogLocale = getOpenGraphLocale(uiLocale);
 const pageTitleByLocale: Record<SupportedLocale, string> = {
   "zh-CN": "Lumno｜浏览器命令栏、聚焦搜索与极简新标签页",
   "zh-TW": "Lumno｜瀏覽器命令列、聚焦搜尋與極簡新分頁",
-  en: "Lumno | Focus Search, Browser Command Bar & Minimal New Tab",
+  en: "Lumno | Browser Command Bar, Tab Search & Minimal New Tab",
   ja: "Lumno｜ブラウザのコマンドバー・タブ検索・シンプルな新しいタブ",
   ko: "Lumno | 브라우저 커맨드 바, 탭 검색, 미니멀 새 탭",
   de: "Lumno | Befehlsleiste & minimalistischer neuer Tab für Chrome",
@@ -948,6 +948,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         font-weight: 600;
         line-height: 1;
         letter-spacing: -0.005em;
+        word-spacing: var(--accent-word-spacing);
       }
 
       .hero-title-serif-marked .hero-title-serif-accent {
@@ -1295,7 +1296,11 @@ import LanguageHint from "../components/LanguageHint.astro";
           font-size: clamp(36px, 12.4vw, 54px);
         }
 
-        /* "Votre navigateur," and "Весь браузер —" are longer: with the icon they fill the column at these sizes. */
+        /* "The whole browser,", "Votre navigateur," and "Весь браузер —" are longer: with the icon they fill the column at these sizes. */
+        .hero-copy h1.hero-title-serif:lang(en) {
+          font-size: clamp(32px, 10.3vw, 54px);
+        }
+
         .hero-copy h1.hero-title-serif:lang(fr) {
           font-size: clamp(36px, 11.3vw, 54px);
         }

@@ -527,7 +527,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     scroll-snap-stop: normal;
   }
 
-  /* Only near the deck does the page snap; everywhere else it scrolls as ever. */
+  /* On touch screens only while the page rests in the deck (card-deck.ts): anywhere else it scrolls as ever. */
   :global(html[data-deck-stops]) {
     scroll-snap-type: y proximity;
   }

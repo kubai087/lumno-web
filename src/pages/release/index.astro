@@ -799,22 +799,30 @@ const STORE_CHIPS = [
       }
 
       .accordion-group {
-        margin-top: 40px;
+        margin-top: 28px;
         display: grid;
-        gap: 40px;
+        gap: 16px;
+      }
+
+      /* A group is one block: its label on a tinted head, its notes on the page's own surface. */
+      .accordion {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--ui-surface);
       }
 
       .accordion > summary {
         display: flex;
         align-items: center;
         gap: 6px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid var(--line-strong);
+        padding: 11px 16px;
+        background: var(--ui-50);
         cursor: pointer;
         color: var(--text);
-        font-size: 17px;
+        font-size: 16px;
         font-weight: 600;
-        line-height: 26px;
+        line-height: 24px;
         list-style: none;
       }
 
@@ -829,7 +837,7 @@ const STORE_CHIPS = [
       }
 
       .accordion > summary > i {
-        /* The arrow is drawn 4px inside its box; its tip ends with the line. */
+        /* The arrow is drawn 4px inside its box; its tip ends with the text. */
         margin: 0 -4px 0 auto;
         color: var(--text-sub);
         font-size: 18px;
@@ -856,7 +864,7 @@ const STORE_CHIPS = [
       .accordion-list {
         overflow: hidden;
         margin: 0;
-        padding: 16px 0 0 1.25em;
+        padding: 14px 16px 18px calc(16px + 1.25em);
         color: var(--ui-800);
         list-style: disc;
       }

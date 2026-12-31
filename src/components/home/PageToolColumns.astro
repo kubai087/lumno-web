@@ -68,22 +68,48 @@ const clausesOf = (text: string) => (locale.startsWith("zh") ? text.split(/(?<=ï
     justify-items: start;
     min-width: 0;
     padding-top: var(--home-space-6);
-    border-top: 1px solid var(--home-hairline);
+    border-top: 1px solid transparent;
   }
 
-  /* The line starts with a few darker dots as wide as the icon; they run along the whole of it under a mouse. */
-  .page-tools__columns > li::before {
+  /*
+   * Dots turn into the line: they thin out over the same stretch in which the
+   * line comes in, so neither has an end. Under a mouse the dots run along the
+   * whole of it.
+   */
+  .page-tools__columns > li::before,
+  .page-tools__columns > li::after {
     content: "";
     position: absolute;
-    top: -2px;
     left: 0;
-    width: 28px;
+    pointer-events: none;
+  }
+
+  .page-tools__columns > li::before {
+    --fade: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.78) 24%, rgba(0, 0, 0, 0.46) 48%, rgba(0, 0, 0, 0.18) 72%, rgba(0, 0, 0, 0.05) 88%, transparent);
+    top: -2px;
+    width: 96px;
     height: 2px;
     background: linear-gradient(90deg, var(--ui-900) 2px, transparent 2px) 0 0 / 4px 2px;
-    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent);
-    mask-image: linear-gradient(90deg, #000 40%, transparent);
-    pointer-events: none;
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
     transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .page-tools__columns > li::after {
+    --fade: linear-gradient(90deg, transparent 12px, rgba(0, 0, 0, 0.2) 36px, rgba(0, 0, 0, 0.62) 68px, rgba(0, 0, 0, 0.9) 92px, #000 112px);
+    top: -1px;
+    right: 0;
+    height: 1px;
+    background: var(--home-hairline);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+
+  /* Where a pixel can be halved, the line runs through the middle of the dots. */
+  @media (min-resolution: 2dppx) {
+    .page-tools__columns > li::after {
+      top: -1.5px;
+    }
   }
 
   @media (hover: hover) {

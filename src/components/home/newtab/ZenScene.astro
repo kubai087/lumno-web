@@ -58,13 +58,13 @@ const { scene, alt } = Astro.props;
     right: var(--page-side);
     left: var(--page-side);
     /* Leaving Zen: the box rises first, the page fills back in under it. */
-    transition: top 620ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition: translate 620ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   /* Once everything else has gone, the search box settles in the middle. */
   .zen[data-zen="on"] .zen-search {
-    top: 196px;
-    transition: top 760ms cubic-bezier(0.65, 0, 0.35, 1) 160ms;
+    translate: 0 calc(120px - var(--page-top));
+    transition: translate 760ms cubic-bezier(0.65, 0, 0.35, 1) 160ms;
   }
 
   .zen-search :global(.nts-search) {

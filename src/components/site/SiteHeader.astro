@@ -313,6 +313,11 @@ const {
      * the page glides back to its top, starting at most a screen down so a long
      * page still arrives quickly. Touching the page hands control back.
      */
+    const takeOver = () => {
+      if (!returningToTop) return;
+      returningToTop = false;
+      scheduleNavUpdate();
+    };
     const samePath = (href: string) => {
       const url = new URL(href, window.location.href);
       const trim = (path: string) => path.replace(/\/$/, "");
@@ -321,6 +326,10 @@ const {
     const returnToTop = () => {
       if (window.scrollY <= 0) return;
       returningToTop = true;
+      // Listens from here on only: a page with a wheel listener, even a passive one, scrolls on Safari's main thread.
+      for (const type of ["wheel", "touchstart", "keydown"] as const) {
+        window.addEventListener(type, takeOver, { passive: true, once: true });
+      }
       if (isSurfaced() && !body.classList.contains("is-nav-install-exiting")) exitNav();
       if (reduceMotion()) {
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -342,14 +351,6 @@ const {
       delete document.documentElement.dataset.navArrival;
       returnToTop();
     }
-    for (const type of ["wheel", "touchstart", "keydown"] as const) {
-      window.addEventListener(type, () => {
-        if (!returningToTop) return;
-        returningToTop = false;
-        scheduleNavUpdate();
-      }, { passive: true });
-    }
-
     window.addEventListener("scroll", scheduleNavUpdate, { passive: true });
     window.addEventListener("resize", scheduleNavUpdate);
     const navResizeObserver = new ResizeObserver(scheduleNavUpdate);

@@ -269,6 +269,19 @@ import LanguageHint from "../components/LanguageHint.astro";
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="/assets/remixicon.css" />
     <script is:inline>
+      /*
+       * React listens for every event on each island's root, `wheel` included, and Safari
+       * then scrolls that part of the page on the main thread. No island has a wheel handler.
+       */
+      {
+        const add = EventTarget.prototype.addEventListener;
+        HTMLElement.prototype.addEventListener = function (type, ...rest) {
+          if (type === "wheel" && this.localName === "astro-island") return;
+          add.call(this, type, ...rest);
+        };
+      }
+    </script>
+    <script is:inline>
       // The hero intro hides the page until the demo hydrates. Gate that on JS so crawlers and
       // no-JS visitors always get visible content, and lift it if hydration never finishes.
       // The intro greets a visit, not a page view: it plays when the homepage hasn't been seen

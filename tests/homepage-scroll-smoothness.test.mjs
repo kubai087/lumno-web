@@ -78,15 +78,30 @@ test("an entrance restyles the elements that move, not everything inside them", 
   assert.doesNotMatch(styles, /\[data-reveal="row"\]\[data-revealed="in"\] > (\*|:)/);
 });
 
-test("pictures behind the cards drift by scroll position alone, and only near the screen", () => {
-  const drift = read("src/scripts/picture-drift.ts");
-  assert.match(drift, /prefers-reduced-motion: reduce/);
-  assert.match(drift, /new IntersectionObserver/);
-  assert.match(drift, /Math\.round\(drift \* dpr\) \/ dpr/);
+test("the browser moves the parallax with the scroll, off the main thread in Safari", () => {
+  const motion = read("src/scripts/scroll-motion.ts");
+  assert.match(motion, /prefers-reduced-motion: reduce/);
+  assert.match(motion, /new ScrollTimeline\(\{ source: document\.documentElement, axis: "block" \}\)/);
+  assert.match(motion, /new IntersectionObserver/);
+  // A stepped animation falls back to the main thread; whole device pixels are only for the picture at rest.
+  assert.doesNotMatch(motion, /easing: [^\n]*steps\(/);
+  assert.match(motion, /Math\.round\(y \* dpr\) \/ dpr - y/);
+  for (const file of ["scripts/picture-drift.ts", "scripts/hero-drift.ts", "components/ui/hero-parallax.tsx", "components/home/sections/FinalCta.astro"]) {
+    const source = read(`src/${file}`);
+    assert.match(source, /moveWithScroll\(/, file);
+    assert.doesNotMatch(source, /addEventListener\("scroll"/, file);
+  }
   assert.match(read("src/pages/index.astro"), /import "\.\.\/scripts\/picture-drift";/);
   for (const file of ["Painting.astro", "AiIntentDemo.tsx", "sections/FinalCta.astro"]) {
     assert.match(read(`src/components/home/${file}`), /data-picture-drift/, file);
   }
+});
+
+test("no wheel listener covers the page: Safari would scroll it on the main thread", () => {
+  assert.match(read("src/pages/index.astro"), /type === "wheel" && this\.localName === "astro-island"/);
+  const header = read("src/components/site/SiteHeader.astro");
+  assert.equal(header.match(/"wheel"/g).length, 1);
+  assert.match(header, /const returnToTop = \(\) => \{[\s\S]*?"wheel"[\s\S]*?once: true/);
 });
 
 test("the page's scroll never holds, moves or snaps a row of cards", () => {

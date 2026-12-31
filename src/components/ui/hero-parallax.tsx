@@ -1,7 +1,8 @@
-import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import type { ShortcutKey } from "@/lib/shortcut-keys";
 import { splitTitleClauses, splitTitlePair } from "@/lib/title-pair";
 import { cn } from "@/lib/utils";
+import { moveWithScroll, pageTop } from "@/scripts/scroll-motion";
 import { SettingsButton } from "@/components/extension-settings/SettingsKit";
 import { ShotClock } from "./shot-clock";
 import { ShortcutKeys } from "./shortcut-keys";
@@ -15,13 +16,11 @@ const ShotDrawer = lazy(loadDrawer);
  * The wall starts tilted back and lifted, flattens as it scrolls into view, and
  * its rows drift sideways in alternating directions while the page scrolls.
  *
- * Scroll never re-renders React. The server markup carries the starting
- * transforms (custom properties on the stage), so the first paint is already
- * the tilted wall, and prefers-reduced-motion swaps in the flat resting frame
- * from CSS alone. From then on useStageMotion reads the scroll position, runs
- * four springs and writes transforms straight to the stage and its rows: a
- * custom property changed per frame would restyle every card that inherits it.
- * The rows are layers of their own, so drifting moves them without a repaint.
+ * Scroll never re-renders React. The server markup carries the tilt, so the
+ * first paint is already the tilted wall, and prefers-reduced-motion swaps in
+ * the flat resting frame from CSS alone. From then on the scroll itself moves
+ * the stage and its rows (scripts/scroll-motion.ts). The rows are layers of
+ * their own, so drifting moves them without a repaint.
  */
 
 export interface HeroParallaxShot {
@@ -60,80 +59,9 @@ const TILT_SPAN = 0.18;
 const DRIFT_SPAN = 0.72;
 const DRIFT_PX = 820;
 
-/** Stage values at progress 0 (`from`) and once flat (`to`). */
-const STAGE = {
-  tiltX: { from: 15, to: 0 },
-  tiltZ: { from: 20, to: 0 },
-  lift: { from: -700, to: -300 },
-} as const;
-
-// Every channel follows its target on the same spring: stiffness 300, damping 30, mass 1.
-// That is underdamped (ratio ≈ 0.87), so it settles with a faint overshoot.
-const SPRING_OMEGA = Math.sqrt(300);
-const SPRING_ZETA = 30 / (2 * SPRING_OMEGA);
-const SPRING_OMEGA_D = SPRING_OMEGA * Math.sqrt(1 - SPRING_ZETA * SPRING_ZETA);
-const SPRING_REST = 0.01;
-
-type Channel = "drift" | "tiltX" | "tiltZ" | "lift";
-const CHANNEL_UNITS: Record<Channel, string> = { drift: "px", tiltX: "deg", tiltZ: "deg", lift: "px" };
-const CHANNEL_VARS: Record<Channel, string> = {
-  drift: "--hp-drift",
-  tiltX: "--hp-tilt-x",
-  tiltZ: "--hp-tilt-z",
-  lift: "--hp-lift",
-};
-const RESTING: Record<Channel, number> = {
-  drift: 0,
-  tiltX: STAGE.tiltX.from,
-  tiltZ: STAGE.tiltZ.from,
-  lift: STAGE.lift.from,
-};
-
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-const lerp = (from: number, to: number, amount: number) => from + (to - from) * amount;
-
-interface SpringState {
-  value: number;
-  velocity: number;
-}
-
-/** Advances a spring toward `target` by `dt` seconds, using the closed-form solution so any frame length is exact. */
-function advanceSpring(state: SpringState, target: number, dt: number) {
-  const offset = state.value - target;
-  const decay = Math.exp(-SPRING_ZETA * SPRING_OMEGA * dt);
-  const cos = Math.cos(SPRING_OMEGA_D * dt);
-  const sin = Math.sin(SPRING_OMEGA_D * dt);
-  const b = (state.velocity + SPRING_ZETA * SPRING_OMEGA * offset) / SPRING_OMEGA_D;
-  const nextOffset = decay * (offset * cos + b * sin);
-  state.velocity = decay * (
-    (b * SPRING_OMEGA_D - SPRING_ZETA * SPRING_OMEGA * offset) * cos
-    - (offset * SPRING_OMEGA_D + SPRING_ZETA * SPRING_OMEGA * b) * sin
-  );
-  state.value = target + nextOffset;
-  if (Math.abs(nextOffset) < SPRING_REST && Math.abs(state.velocity) < SPRING_REST) {
-    state.value = target;
-    state.velocity = 0;
-    return false;
-  }
-  return true;
-}
-
-/** Top of `element` in page coordinates from layout boxes, so transforms on the way up don't move it. */
-function pageTop(element: HTMLElement) {
-  let top = 0;
-  for (let node: HTMLElement | null = element; node; node = node.offsetParent as HTMLElement | null) {
-    top += node.offsetTop;
-  }
-  return top;
-}
-
-const stageStyle = (values: Record<Channel, number>) =>
-  Object.fromEntries(
-    (Object.keys(values) as Channel[]).map((channel) => [
-      CHANNEL_VARS[channel],
-      `${values[channel]}${CHANNEL_UNITS[channel]}`,
-    ]),
-  ) as CSSProperties;
+// The stage's classes hold the same two frames: tilted from the server, flat under reduced motion.
+const TILTED = "translateY(-700px) rotateX(15deg) rotateZ(20deg)";
+const FLAT = "translateY(-300px) rotateX(0deg) rotateZ(0deg)";
 
 function useStageMotion(
   wallRef: RefObject<HTMLElement | null>,
@@ -142,104 +70,32 @@ function useStageMotion(
   useEffect(() => {
     const wall = wallRef.current;
     const stage = stageRef.current;
-    if (!wall || !stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!wall || !stage) return;
 
-    // The springs start from the server frame and spring to wherever the page
-    // already is, so a late hydration eases the wall flat instead of jumping.
-    const springs = Object.fromEntries(
-      (Object.keys(RESTING) as Channel[]).map((channel) => [channel, { value: RESTING[channel], velocity: 0 }]),
-    ) as Record<Channel, SpringState>;
-    // The tilt plays once, on the first scroll down. After the wall has flattened it stays
-    // flat for the rest of the page view, so scrolling back up only drifts the rows.
-    let hasFlattened = false;
-    let geometry = { top: 0, height: 0, viewport: 0 };
-    let frame = 0;
-    let lastTime = 0;
-    const rows = Array.from(stage.querySelectorAll<HTMLElement>("[data-drift]"), (element) => ({
-      element,
-      direction: Number(element.dataset.drift),
-    }));
-
-    const render = () => {
-      const { drift, tiltX, tiltZ, lift } = springs;
-      stage.style.transform = `translateY(${lift.value}px) rotateX(${tiltX.value}deg) rotateZ(${tiltZ.value}deg)`;
-      for (const { element, direction } of rows) {
-        element.style.transform = `translateX(${drift.value * direction}px)`;
-      }
+    /** The part of the scroll in which the first `share` of the progress passes. */
+    const stretch = (share: number) => {
+      const viewport = document.documentElement.clientHeight;
+      const from = pageTop(wall) - PROGRESS_START * viewport;
+      return { from, to: from + share * (wall.offsetHeight + (PROGRESS_START - PROGRESS_END) * viewport) };
     };
 
-    const measure = () => {
-      geometry = {
-        top: pageTop(wall),
-        height: wall.offsetHeight,
-        viewport: document.documentElement.clientHeight,
-      };
-    };
-
-    const targets = (): Record<Channel, number> => {
-      const { top, height, viewport } = geometry;
-      const span = height + (PROGRESS_START - PROGRESS_END) * viewport;
-      const progress = span > 0 ? clamp01((window.scrollY + PROGRESS_START * viewport - top) / span) : 0;
-      if (progress >= TILT_SPAN) hasFlattened = true;
-      const flatness = hasFlattened ? 1 : progress / TILT_SPAN;
-      return {
-        drift: DRIFT_PX * clamp01(progress / DRIFT_SPAN),
-        tiltX: lerp(STAGE.tiltX.from, STAGE.tiltX.to, flatness),
-        tiltZ: lerp(STAGE.tiltZ.from, STAGE.tiltZ.to, flatness),
-        lift: lerp(STAGE.lift.from, STAGE.lift.to, flatness),
-      };
-    };
-
-    const tick = (time: number) => {
-      // A frame after a long pause (a background tab) would be a huge step; the
-      // closed-form spring handles it, but cap it so the motion stays readable.
-      const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.1) : 1 / 60;
-      lastTime = time;
-      const goal = targets();
-      let moving = false;
-      let changed = false;
-      for (const channel of Object.keys(springs) as Channel[]) {
-        const spring = springs[channel];
-        // Scrolling anywhere on the page wakes this: springs already at rest have nothing to draw.
-        if (spring.value === goal[channel] && spring.velocity === 0) continue;
-        changed = true;
-        if (advanceSpring(spring, goal[channel], dt)) moving = true;
-      }
-      if (changed) render();
-      if (moving) {
-        frame = requestAnimationFrame(tick);
-      } else {
-        frame = 0;
-        lastTime = 0;
-      }
-    };
-
-    const wake = () => {
-      if (!frame) frame = requestAnimationFrame(tick);
-    };
-    const remeasure = () => {
-      measure();
-      wake();
-    };
-
-    measure();
-    wake();
-    window.addEventListener("scroll", wake, { passive: true });
-    window.addEventListener("resize", remeasure);
-    // Content above the wall (fonts, images, demos) can shift it after load.
-    const resizeObserver = new ResizeObserver(remeasure);
-    resizeObserver.observe(wall);
-    resizeObserver.observe(document.body);
-
-    return () => {
-      window.removeEventListener("scroll", wake);
-      window.removeEventListener("resize", remeasure);
-      resizeObserver.disconnect();
-      if (frame) cancelAnimationFrame(frame);
-      // Hand back to the classes, which hold the resting frame for reduced motion.
-      stage.style.transform = "";
-      for (const { element } of rows) element.style.transform = "";
-    };
+    const stops = [
+      // Once: the wall stays flat for the rest of the page view, so scrolling back up only drifts the rows.
+      moveWithScroll(stage, {
+        watch: wall,
+        once: true,
+        plan: () => ({ ...stretch(TILT_SPAN), easing: "ease-out", keyframes: [{ transform: TILTED }, { transform: FLAT }] }),
+      }),
+      ...Array.from(stage.querySelectorAll<HTMLElement>("[data-drift]"), (row) =>
+        moveWithScroll(row, {
+          watch: wall,
+          plan: () => ({
+            ...stretch(DRIFT_SPAN),
+            keyframes: [{ transform: "translateX(0px)" }, { transform: `translateX(${DRIFT_PX * Number(row.dataset.drift)}px)` }],
+          }),
+        })),
+    ];
+    return () => stops.forEach((stop) => stop());
   }, [wallRef, stageRef]);
 }
 
@@ -371,8 +227,7 @@ export function HeroParallax({
 
       <div
         ref={stageRef}
-        className="will-change-transform [transform:translateY(var(--hp-lift))_rotateX(var(--hp-tilt-x))_rotateZ(var(--hp-tilt-z))] motion-reduce:[transform:translateY(-300px)] motion-reduce:will-change-auto"
-        style={stageStyle(RESTING)}
+        className="will-change-transform [transform:translateY(-700px)_rotateX(15deg)_rotateZ(20deg)] motion-reduce:[transform:translateY(-300px)] motion-reduce:will-change-auto"
         data-hero-parallax-stage
       >
         {ROWS.map((row, rowIndex) => (
@@ -417,10 +272,10 @@ function ShotRow({ shots, driftsRight, className, onOpen, openLabel }: ShotRowPr
   return (
     <div
       className={cn(
-        "hero-parallax__row flex w-max gap-6 md:gap-12 lg:gap-20 will-change-transform motion-reduce:[transform:none] motion-reduce:will-change-auto",
+        "hero-parallax__row flex w-max gap-6 md:gap-12 lg:gap-20 will-change-transform motion-reduce:will-change-auto",
         driftsRight
-          ? "hero-parallax__row--reverse flex-row-reverse [transform:translateX(var(--hp-drift))]"
-          : "flex-row [transform:translateX(calc(var(--hp-drift)*-1))]",
+          ? "hero-parallax__row--reverse flex-row-reverse"
+          : "flex-row",
         className,
       )}
       data-drift={driftsRight ? 1 : -1}

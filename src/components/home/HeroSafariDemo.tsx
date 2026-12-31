@@ -1850,7 +1850,7 @@ export function HeroSafariDemo({
   }, [revealHomeIntro]);
 
   useEffect(() => {
-    if (introState === "complete") {
+    if (introState === "complete" || document.documentElement.hasAttribute("data-home-intro-skip")) {
       return undefined;
     }
 
@@ -1895,12 +1895,15 @@ export function HeroSafariDemo({
       }
     };
 
-    window.addEventListener("wheel", handleWheel, { passive: false });
+    // On the artwork, which covers the window meanwhile: Safari keeps scrolling on the main thread
+    // wherever a wheel listener has been, also after it is gone.
+    const visual = visualRef.current;
+    visual?.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener("wheel", handleWheel);
+      visual?.removeEventListener("wheel", handleWheel);
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("keydown", handleKeyDown);
     };

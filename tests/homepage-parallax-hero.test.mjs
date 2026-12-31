@@ -53,31 +53,20 @@ test("homepage second section opens with the tilted screenshot wall", () => {
   assert.match(componentSource, /hero-parallax__row--reverse flex-row-reverse/);
   assert.doesNotMatch(componentSource, /<a\b/);
 
-  // Scroll drives four springs without React renders; CSS turns their variables into transforms.
-  assert.doesNotMatch(componentSource, /useScroll|useSpring|useTransform|MotionValue/);
+  // The page's scroll moves the wall, without React renders (scripts/scroll-motion.ts).
+  assert.doesNotMatch(componentSource, /useScroll|useSpring|useTransform|MotionValue|requestAnimationFrame/);
   assert.match(componentSource, /const PROGRESS_START = 0\.55;/);
   assert.match(componentSource, /const PROGRESS_END = 0\.18;/);
   assert.match(componentSource, /const TILT_SPAN = 0\.18;/);
   assert.match(componentSource, /const DRIFT_SPAN = 0\.72;/);
   assert.match(componentSource, /const DRIFT_PX = 820;/);
-  assert.match(componentSource, /tiltX: \{ from: 15, to: 0 \}/);
-  assert.match(componentSource, /tiltZ: \{ from: 20, to: 0 \}/);
-  assert.match(componentSource, /lift: \{ from: -700, to: -300 \}/);
-  assert.match(componentSource, /const SPRING_OMEGA = Math\.sqrt\(300\);/);
-  assert.match(componentSource, /const SPRING_ZETA = 30 \/ \(2 \* SPRING_OMEGA\);/);
-  assert.match(componentSource, /\[transform:translateY\(var\(--hp-lift\)\)_rotateX\(var\(--hp-tilt-x\)\)_rotateZ\(var\(--hp-tilt-z\)\)\]/);
-  assert.match(componentSource, /\[transform:translateX\(var\(--hp-drift\)\)\]/);
-  assert.match(componentSource, /\[transform:translateX\(calc\(var\(--hp-drift\)\*-1\)\)\]/);
   // The server frame is the tilted wall, and reduced motion gets the flat one from CSS alone.
-  assert.match(componentSource, /style=\{stageStyle\(RESTING\)\}/);
+  assert.match(componentSource, /const TILTED = "translateY\(-700px\) rotateX\(15deg\) rotateZ\(20deg\)";/);
+  assert.match(componentSource, /\[transform:translateY\(-700px\)_rotateX\(15deg\)_rotateZ\(20deg\)\]/);
+  assert.match(componentSource, /const FLAT = "translateY\(-300px\) rotateX\(0deg\) rotateZ\(0deg\)";/);
   assert.match(componentSource, /motion-reduce:\[transform:translateY\(-300px\)\]/);
-  assert.match(componentSource, /motion-reduce:\[transform:none\]/);
-  assert.match(componentSource, /if \(!wall \|\| !stage \|\| window\.matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\) return;/);
   // The tilt plays once per page view: after the stage first flattens, it stays flat.
-  assert.match(componentSource, /if \(progress >= TILT_SPAN\) hasFlattened = true;/);
-  assert.match(componentSource, /const flatness = hasFlattened \? 1 : progress \/ TILT_SPAN;/);
-  // Layout offsets, not boxes, so a transformed ancestor can't shift the progress.
-  assert.match(componentSource, /node\.offsetTop/);
+  assert.match(componentSource, /moveWithScroll\(stage, \{\s*watch: wall,\s*once: true,/);
   // A flat container lets the copy's z-index sit above the rotated card stage.
   assert.doesNotMatch(componentSource, /\[transform-style:preserve-3d\]/);
   assert.match(componentSource, /\[perspective:1000px\]/);

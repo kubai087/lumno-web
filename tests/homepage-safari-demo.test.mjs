@@ -109,7 +109,9 @@ test("homepage opens with a full-screen Search All demo and can settle early on 
   // Scrolling ends the intro within the same event and replays that wheel's scroll on the unlocked page.
   assert.match(component, /flushSync\(completeHomeIntroForScroll\)/);
   assert.match(component, /const handleWheel = \(event: WheelEvent\) => \{[\s\S]*?event\.preventDefault\(\);[\s\S]*?unlock\(\);[\s\S]*?window\.scrollBy\(/);
-  assert.match(component, /window\.addEventListener\("wheel", handleWheel, \{ passive: false \}\)/);
+  assert.match(component, /visual\?\.addEventListener\("wheel", handleWheel, \{ passive: false \}\)/);
+  // In Safari a page-wide wheel listener, even a passive or a removed one, keeps scrolling on the main thread.
+  assert.doesNotMatch(component, /window\.addEventListener\("wheel"/);
   assert.match(component, /window\.addEventListener\("keydown", handleKeyDown\)/);
   assert.match(component, /className="hero-intro-skip-hint"[\s\S]*?onClick=\{handleHomeIntroSkip\}[\s\S]*?\{siteCopy\.skipIntroLabel\}/);
   assert.match(component, /skipIntroLabel: "点击任意处跳过"/);

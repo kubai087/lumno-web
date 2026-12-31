@@ -389,7 +389,7 @@ test("bar links to the open page glide back to the top, and the bar morphs betwe
   const header = fs.readFileSync(path.join(workspaceRoot, "src/components/site/SiteHeader.astro"), "utf8");
   // Same page: no reload; the pill retracts and the page glides up from at most a screen down.
   assert.match(header, /if \(!link \|\| link\.target === "_blank" \|\| !samePath\(link\.href\)\) return;[\s\S]*?event\.preventDefault\(\);[\s\S]*?returnToTop\(\);/);
-  assert.match(header, /returningToTop = true;\s*if \(isSurfaced\(\) && !body\.classList\.contains\("is-nav-install-exiting"\)\) exitNav\(\);/);
+  assert.match(header, /returningToTop = true;[\s\S]*?window\.addEventListener\(type, takeOver, \{ passive: true, once: true \}\);\s*\}\s*if \(isSurfaced\(\) && !body\.classList\.contains\("is-nav-install-exiting"\)\) exitNav\(\);/);
   assert.match(header, /window\.scrollTo\(\{ top: window\.innerHeight, behavior: "instant" \}\)[\s\S]*?window\.scrollTo\(\{ top: 0, behavior: "smooth" \}\)/);
   assert.match(header, /const shouldSurface = !returningToTop && window\.scrollY > 0/);
   // Across pages: the page swaps at once and only the bar morphs.

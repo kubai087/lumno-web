@@ -483,17 +483,10 @@ html.dark :is(.guide, .guide-dock, .guide-sheet) {
   margin-top: 2px;
 }
 
-/* Links in the lists beside the article break evenly, and Japanese ones between phrases. */
+/* Links in the lists beside the article fill their lines like the text does; Japanese ones break between phrases. */
 .guide-nav a,
 .guide__toc a {
-  text-wrap: balance;
   line-break: strict;
-}
-
-/* Chinese ones break after a comma rather than inside a word. */
-:lang(zh) :is(.guide-nav a, .guide__toc a) {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
 @supports (word-break: auto-phrase) {
@@ -563,11 +556,6 @@ html.dark .guide__banner img:has(+ img) {
   color: var(--guide-ink);
   font-size: 32px;
   font-weight: 600;
-}
-
-[data-script="cjk"] .guide__head h1 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
 .guide__meta {
@@ -1022,7 +1010,7 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
   .guide-dock {
     position: fixed;
     left: calc(50% - var(--removed-body-scroll-bar-size, 0px) / 2);
-    bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+    bottom: max(20px, var(--screen-foot));
     z-index: 40;
     display: flex;
     align-items: stretch;
@@ -1035,13 +1023,6 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
     backdrop-filter: blur(16px);
     box-shadow: 0 6px 20px rgba(var(--ui-shade), 0.08), 0 1px 2px rgba(var(--ui-shade), 0.06);
     transform: translateX(-50%);
-  }
-
-  /* iOS Safari already keeps its own toolbar clear of the page, so the bar can sit lower. */
-  @supports (-webkit-touch-callout: none) {
-    .guide-dock {
-      bottom: max(12px, env(safe-area-inset-bottom));
-    }
   }
 
   .guide-dock__button {
@@ -1127,7 +1108,7 @@ html.dark .guide-link__icon[src$="/lumno.svg"] {
     z-index: 1;
     inset: auto 0 0;
     display: block;
-    height: max(8px, env(safe-area-inset-bottom));
+    height: max(8px, var(--screen-foot));
     background: var(--ui-surface);
   }
 

@@ -21,8 +21,8 @@
   font-size: 16px;
   line-height: var(--reading-leading);
   overflow-wrap: break-word;
-  /* No paragraph ends on a line of one short word. */
-  text-wrap: pretty;
+  /* Every line is filled before the next begins: Safari's "pretty" draws all the lines of a paragraph in. */
+  text-wrap: wrap;
 }
 
 /* Characters fill their square, so the lines need more air and the letters none taken away. */
@@ -50,7 +50,12 @@
 .reading :is(h1, h2, h3) {
   line-height: var(--reading-title-leading);
   letter-spacing: var(--reading-title-tracking);
-  text-wrap: balance;
+  text-wrap: pretty;
+}
+
+/* Chinese and Japanese titles run to the end of the line too. */
+.reading:is(:lang(zh), :lang(ja)) :is(h1, h2, h3):not([lang="en"]) {
+  text-wrap: wrap;
 }
 
 /* A monospaced face looks larger than the text at the same size. */

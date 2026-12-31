@@ -51,7 +51,7 @@ const play = (element: HTMLElement, delay: number) => {
   movers.forEach((mover) => mover.style.setProperty("--reveal-delay", `${delay}ms`));
   element.dataset.revealed = "in";
   window.setTimeout(() => arrive(element), delay + duration * ARRIVED_AT);
-  // Its own entrance only: a card may also be moved by the scroll (card-deck.ts), and that never finishes.
+  // Its own entrance only: anything else that moves it may never finish.
   const animations = movers.flatMap((mover) => mover.getAnimations())
     .filter((animation) => animation instanceof CSSAnimation && animation.animationName.startsWith("home-reveal"));
   Promise.allSettled(animations.map((animation) => animation.finished)).then(() => settle(element));
@@ -75,6 +75,13 @@ const start = () => {
         observer.unobserve(element);
         if (index) delay = Math.min(MAX_DELAY_MS, delay + gapAfter(arrived[index - 1], element));
         play(element, delay);
+        // The cards of a sliding row that wait beyond the window's edge come in with it, not one by one as they slide in.
+        pending.forEach((other) => {
+          if (other.parentElement !== element.parentElement || other.getBoundingClientRect().left < window.innerWidth) return;
+          observer.unobserve(other);
+          pending.delete(other);
+          settle(other);
+        });
       });
 
       // A jump (anchor link, restored scroll) skips whatever lies above the viewport;

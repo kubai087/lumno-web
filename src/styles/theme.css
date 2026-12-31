@@ -134,6 +134,23 @@
   --bg-rgb: 18, 18, 19;
 }
 
+/*
+ * What the foot of a touch screen takes: its rounded corners and the home bar.
+ * Without viewport-fit=cover env() may read 0 even where a browser draws the
+ * page down to the edge, so the room is always kept; Safari with its tabs at the
+ * top does tell it. Whatever floats over a page or opens from its lower edge
+ * ends above it.
+ */
+:root {
+  --screen-foot: 0px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --screen-foot: max(34px, calc(env(safe-area-inset-bottom) + 12px));
+  }
+}
+
 /* What is built from the values above, worked out again wherever the theme changes. */
 :root,
 [data-theme] {
@@ -186,7 +203,7 @@ html:lang(ko) {
   overflow-wrap: break-word;
 }
 
-/* The last words of a paragraph (lib/typeset-html.ts). */
+/* The last two characters of a paragraph, or keys with the mark after them (lib/typeset-html.ts). */
 .keep-together {
   white-space: nowrap;
 }

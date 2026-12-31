@@ -34,6 +34,3 @@ export function beforeArrival(element: Element, run: () => void) {
   );
   observer.observe(host);
 }
-
-/** Sent to a card when it comes to the top of its deck (card-deck.ts). */
-export const DECK_FRONT_EVENT = "lumno:deck-front";

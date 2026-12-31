@@ -45,7 +45,7 @@ import { SettingsButton, SettingsIconButton } from "./extension-settings/Setting
     --lumno-control-hover-bg: rgba(var(--ui-tint), 0.08);
     position: fixed;
     right: calc(max(var(--lang-hint-inset), env(safe-area-inset-right)) + var(--removed-body-scroll-bar-size, 0px));
-    bottom: max(var(--lang-hint-inset), env(safe-area-inset-bottom));
+    bottom: max(var(--lang-hint-inset), var(--screen-foot));
     z-index: calc(var(--home-z-nav) - 1);
     box-sizing: border-box;
     width: min(340px, calc(100vw - var(--lang-hint-inset) * 2));

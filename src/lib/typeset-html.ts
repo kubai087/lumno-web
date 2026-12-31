@@ -1,20 +1,9 @@
 import { keepTogether } from "./line-breaks.ts";
 import type { SupportedLocale } from "./locales";
 
-const CJK_TEXT = /[\u3040-\u30ff\u3400-\u9fff]/;
-/** A last line has at least this many characters. */
-const MIN_LAST = 4;
-
-/** The last words of a Chinese or Japanese text, from MIN_LAST characters up. */
-function lastWords(text: string, locale: SupportedLocale): string {
-  const run = /[\u3040-\u30ff\u3400-\u9fff]+$/.exec(text)?.[0] ?? "";
-  let tail = "";
-  for (const { segment } of [...new Intl.Segmenter(locale, { granularity: "word" }).segment(run)].reverse()) {
-    if (tail.length >= MIN_LAST) break;
-    tail = segment + tail;
-  }
-  return tail.length > MIN_LAST * 2 ? "" : tail;
-}
+/** The last two characters of a Chinese or Japanese paragraph, and the marks that close it. */
+const LAST_PAIR =
+  /([\u3040-\u30ff\u3400-\u9fff]{2})([。！？」』）]*(?:<\/a>|<\/strong>)?[。！？」』）]*)(?=\s*(?:<\/(?:p|li|td)>|$))/g;
 
 /**
  * Drawn keys (GuideArticle.astro) with what follows them unspaced: punctuation, or a Korean particle.
@@ -26,7 +15,7 @@ const KEYS_WITH_TAIL =
 /**
  * Readies HTML made from our own Markdown for reading: words that belong
  * together share a line (keepTogether), keys keep the mark after them, and a Chinese or Japanese paragraph
- * doesn't end on a line of one or two characters.
+ * doesn't end on a line of one character. Everything else fills its lines.
  */
 export function typesetHtml(html: string, locale: SupportedLocale): string {
   let verbatim = 0;
@@ -43,11 +32,5 @@ export function typesetHtml(html: string, locale: SupportedLocale): string {
     .join("")
     .replace(KEYS_WITH_TAIL, '<span class="keep-together">$1$2</span>');
   if (!/^(?:zh|ja)/.test(locale)) return tied;
-  return tied.replace(
-    /([^<>]+?)([。！？」』）]*(?:<\/a>|<\/strong>)?[。！？」』）]*)(?=\s*(?:<\/(?:p|li|td)>|$))/g,
-    (whole, text: string, end: string) => {
-      const tail = CJK_TEXT.test(text) ? lastWords(text, locale) : "";
-      return tail ? `${text.slice(0, -tail.length)}<span class="keep-together">${tail}</span>${end}` : whole;
-    },
-  );
+  return tied.replace(LAST_PAIR, '<span class="keep-together">$1</span>$2');
 }

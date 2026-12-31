@@ -227,7 +227,7 @@ const renderInline = (markdown: string) => marked.parseInline(markdown, { async:
     all: unset;
     position: fixed;
     right: calc(max(var(--release-popover-inset), env(safe-area-inset-right)) + var(--removed-body-scroll-bar-size, 0px));
-    bottom: max(var(--release-popover-inset), env(safe-area-inset-bottom));
+    bottom: max(var(--release-popover-inset), var(--screen-foot));
     z-index: calc(var(--home-z-nav) - 1);
     display: inline-flex;
     align-items: center;

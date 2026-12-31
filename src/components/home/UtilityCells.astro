@@ -18,9 +18,11 @@ interface Props {
   heading?: "h3" | "h4";
   /** Labels of the arrows under the sliding row on phones; without them the row has none. */
   arrows?: { previous: string; next: string };
+  /** On phones, the row moves on by itself while the page scrolls down past it (scripts/card-row.ts). */
+  follow?: boolean;
 }
 
-const { ids, content, words, locale, heading: Heading = "h3", arrows } = Astro.props;
+const { ids, content, words, locale, heading: Heading = "h3", arrows, follow } = Astro.props;
 
 /** Page tools are sketches beside their text; the tab features stand in a browser window under it. */
 const SKETCHES: HomeUtilityId[] = ["clip", "linkPreview", "autoPip", "progress"];
@@ -75,7 +77,7 @@ const guideHref = (id: HomeUtilityId) => {
 </ul>
 
 {arrows && (
-  <div class="utilities__nav" data-utilities-nav>
+  <div class="utilities__nav" data-utilities-nav data-follow={follow ? "" : undefined}>
     <button type="button" class="home-arrow" aria-label={arrows.previous} disabled>
       <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
     </button>
@@ -86,14 +88,16 @@ const guideHref = (id: HomeUtilityId) => {
 )}
 
 <script>
-  import { DECK_FRONT_EVENT, whenArrived } from "../../scripts/reveal-arrival";
-  import { setupCardRow } from "../../scripts/card-row";
+  import { whenArrived } from "../../scripts/reveal-arrival";
+  import { followPage, setupCardRow } from "../../scripts/card-row";
   import { HOVER_INTENT } from "./newtab/scene-runtime";
 
   document.querySelectorAll<HTMLElement>("[data-utilities-nav]").forEach((nav) => {
     const row = nav.previousElementSibling as HTMLElement;
     const [previous, next] = Array.from(nav.querySelectorAll("button"));
-    setupCardRow({ viewport: row, cards: Array.from(row.children) as HTMLElement[], previous, next });
+    const cards = Array.from(row.children) as HTMLElement[];
+    const scrollToCard = setupCardRow({ viewport: row, cards, previous, next });
+    if ("follow" in nav.dataset) followPage({ viewport: row, cards, buttons: [previous, next], scrollToCard });
   });
 
   /*
@@ -196,10 +200,8 @@ const guideHref = (id: HomeUtilityId) => {
       });
     };
 
-    // In a deck a cell under another waits until it lies on top.
     const queue = (cell: HTMLElement) => whenArrived(cell, () => {
       if (!cell.hasAttribute("data-on-screen") || playedAt.has(cell)) return;
-      if (cell.dataset.deck && cell.dataset.deck !== "front") return;
       waiting.add(cell);
       playNext();
     });
@@ -223,11 +225,6 @@ const guideHref = (id: HomeUtilityId) => {
     cells.forEach((cell) => {
       artOf(cell)?.setAttribute("data-armed", "");
       observer.observe(cell);
-      cell.addEventListener(DECK_FRONT_EVENT, () => {
-        // The card it follows has left with its scene: no need to wait for that to end.
-        freeAt = 0;
-        queue(cell);
-      });
       let intent: number | undefined;
       cell.addEventListener("pointerenter", (event) => {
         if (event.pointerType === "mouse") intent = window.setTimeout(() => replay(cell), HOVER_INTENT);

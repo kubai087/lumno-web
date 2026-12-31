@@ -43,16 +43,34 @@ test("headings break at their one comma, sentence or dash", () => {
   assert.deepEqual(splitQuestions("Arc has shut down. Can I keep the command bar?"), ["Arc has shut down. Can I keep the command bar?"]);
 });
 
-test("long text keeps code as written and its last words in one piece", () => {
+test("long text keeps code as written and never ends on one character", () => {
   assert.equal(
     typesetHtml("<p>按 <code>Ctrl + K</code>，详见<a href=\"/x\">修改快捷键</a>。</p>", "zh-CN"),
-    "<p>按 <code>Ctrl + K</code>，详见<a href=\"/x\"><span class=\"keep-together\">修改快捷键</span></a>。</p>",
+    "<p>按 <code>Ctrl + K</code>，详见<a href=\"/x\">修改快<span class=\"keep-together\">捷键</span></a>。</p>",
   );
   const keys = '<span class="guide-keys"><kbd class="home-kbd">⌘</kbd><kbd class="home-kbd">K</kbd></span>';
   assert.equal(typesetHtml(`<p>Drücke ${keys}. Dann</p>`, "de"), `<p>Drücke <span class="keep-together">${keys}.</span> Dann</p>`);
   assert.equal(typesetHtml(`<p>${keys}를 누르면</p>`, "ko"), `<p><span class="keep-together">${keys}를</span> 누르면</p>`);
   assert.equal(typesetHtml(`<p>${keys} drücken</p>`, "de"), `<p>${keys} drücken</p>`);
   assert.equal(typesetHtml("<p>Appuyez sur Entrée !</p>", "fr"), "<p>Appuyez sur Entrée\u00a0!</p>");
+});
+
+test("long Chinese text is set flush left and fills its lines", () => {
+  const css = fs.readFileSync(path.join(root, "src/styles/reading.css"), "utf8");
+  // Safari's "pretty" and "balance" draw every line of a Chinese paragraph in; justifying pulls lines with code apart.
+  assert.match(css, /^\.reading \{[^}]*text-wrap: wrap;/m);
+  assert.match(css, /:is\(:lang\(zh\), :lang\(ja\)\) :is\(h1, h2, h3\)[^{]*\{\s*text-wrap: wrap;/);
+  const guides = fs.readFileSync(path.join(root, "src/styles/guides.css"), "utf8");
+  for (const source of [css, guides]) assert.doesNotMatch(source, /text-align: justify|word-break: keep-all/);
+});
+
+test("what floats at the foot of a touch screen clears its corners", () => {
+  const css = (file) => fs.readFileSync(path.join(root, file), "utf8");
+  assert.match(css("src/styles/theme.css"), /@media \(pointer: coarse\) \{\s*:root \{\s*--screen-foot: max\(34px, /);
+  for (const file of ["src/styles/guides.css", "src/styles/drawer.css", "src/components/LanguageHint.astro", "src/components/home/ReleasePopover.astro"]) {
+    assert.match(css(file), /var\(--screen-foot\)/, file);
+    assert.doesNotMatch(css(file), /bottom: max\([^;]*env\(safe-area-inset-bottom/, file);
+  }
 });
 
 test("no escape code is written out in the copy", () => {

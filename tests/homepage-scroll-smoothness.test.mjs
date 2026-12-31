@@ -89,46 +89,31 @@ test("pictures behind the cards drift by scroll position alone, and only near th
   }
 });
 
-test("the card deck follows the scroll and leaves the row to low windows and reduced motion", () => {
-  const deck = read("src/scripts/card-deck.ts");
-  assert.match(deck, /max-width: 700px\) and \(min-height: 620px\) and \(prefers-reduced-motion: no-preference/);
-  // The scroll is the visitor's: never held or redirected.
-  assert.doesNotMatch(deck, /preventDefault|"wheel"|"touchmove"|setInterval/);
-  // A card let go of finishes by itself, and what is left of the swipe moves no card: none starts off and comes back.
-  assert.match(deck, /clamp\(progress \+ shift, low, high\)/);
-  assert.match(deck, /setReach\(to, to\)/);
-  // iOS tells of old places for a while, so the scroll is put on a place, never moved by a distance.
-  assert.match(deck, /window\.scrollTo\(\{ top: window\.scrollY \+ off, behavior \}\)/);
-  assert.doesNotMatch(deck.slice(0, deck.indexOf("The keyboard reaches a card")), /scrollBy/);
-  // A page that can snap brakes every swipe on an iPhone: on touch screens the stops are on only at rest on a card with another to come.
-  assert.match(deck, /setStops\(fits\.matches && mouse\.matches\)/);
-  assert.match(deck, /setStops\(within && card < last && /);
-  assert.match(deck, /new Timeline\(\{ subject: deck/);
-  assert.match(deck, /if \(!moves\.length\) write\(card, "transform"/);
-  assert.doesNotMatch(deck, /write\(card, "(translate|rotate|scale)"/);
-  // Those animations never finish, so an entrance waits for its own alone.
-  assert.match(read("src/scripts/home-reveal.ts"), /animation instanceof CSSAnimation && animation\.animationName\.startsWith\("home-reveal"\)/);
-  // One swipe, one card: the browser's own snapping rests the scroll where a card lies whole on top.
-  const section = read("src/components/home/sections/CommandBarSection.astro");
-  assert.match(section, /scroll-snap-type: y proximity;/);
-  assert.match(section, /scroll-snap-stop: always;/);
-  // Safari snaps from no further than 0.3 of the window: from halfway between two stops it has to reach one.
-  const step = Number(section.match(/--deck-step: (\d+)px;/)[1]);
-  assert.ok(step / 2 < 620 * 0.3, `${step}px leaves cards halfway in low windows`);
-  // The page snaps on phones, so cards in a column there must not be stops of it.
-  const column = read("src/components/home/sections/OpenSourceSection.astro").split("@media (max-width: 700px)")[1];
-  assert.match(column, /scroll-snap-align: none;/);
-  // Without the script the cards still slide in one row.
-  assert.match(read("src/components/home/UtilityCells.astro"), /@media \(max-width: 700px\) \{\s*\.utilities__grid \{\s*display: flex;/);
-  // One scroll-dealt set of cards on the page.
-  const sections = ["CommandBarSection", "PageToolsSection", "OpenSourceSection", "ArcSection", "FaqSection"];
-  assert.equal(sections.filter((name) => read(`src/components/home/sections/${name}.astro`).includes("data-card-deck")).length, 1);
+test("the row of tab features follows the page and never holds it", () => {
+  const row = read("src/scripts/card-row.ts");
+  const follow = row.slice(row.indexOf("export function followPage"));
+  // The scroll is the visitor's: only read, never held, moved or redirected.
+  assert.doesNotMatch(follow, /preventDefault|window\.scroll(To|By)|scrollIntoView|setInterval/);
+  // On the way back up the row stays as it is, and a visitor's own swipe ends its moves.
+  assert.match(follow, /if \(!down \|\| still\.matches/);
+  assert.match(follow, /across > Math\.abs\(touch\.clientY - start\.clientY\)\) letGo\(\)/);
+  // One card at a time, each seen before the next.
+  assert.match(follow, /performance\.now\(\) - movedAt < PACE\) return;/);
+  assert.match(follow, /shown \+= 1;/);
+  assert.match(read("src/components/home/sections/CommandBarSection.astro"), /<UtilityCells [^>]*arrows=\{arrows\} follow \/>/);
+  // No pinned block and no page that snaps: on an iPhone either changes how every swipe feels.
+  const sources = ["src/components/home", "src/scripts", "src/styles"].flatMap((folder) =>
+    fs.readdirSync(path.join(root, folder), { recursive: true })
+      .filter((file) => /\.(astro|css|ts|tsx)$/.test(file))
+      .map((file) => read(path.join(folder, file)))).join("\n");
+  assert.doesNotMatch(sources, /scroll-snap-type: (y|block|both)/);
+  assert.doesNotMatch(sources, /data-card-deck/);
 });
 
 test("both rows of cards are moved by the same arrows", () => {
   for (const file of ["newtab/NewTabCarousel.astro", "UtilityCells.astro"]) {
     const row = read(`src/components/home/${file}`);
-    assert.match(row, /import \{ setupCardRow \}/, file);
+    assert.match(row, /import \{[^}]*\bsetupCardRow \}/, file);
     assert.equal(row.match(/class="home-arrow"/g)?.length, 2, file);
   }
   assert.match(read("src/components/home/sections/PageToolsSection.astro"), /arrows=\{arrows\}/);

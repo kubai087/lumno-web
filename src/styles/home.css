@@ -454,19 +454,6 @@ html[data-platform="other"] [data-key-mac] {
   margin-top: -0.32em;
 }
 
-/* Set on each card of the deck (scripts/card-deck.ts) and used by that card alone, so a change stops there. */
-@property --deck-depth {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --deck-lift {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
 /*
  * The slogan on two lines, in the hero on phones and on the closing panel. The
  * letters of its two lines interlock: the italic line stands one step (in its

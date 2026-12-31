@@ -553,7 +553,7 @@ import LanguageHint from "../components/LanguageHint.astro";
         press={content.reviews.press}
       />
 
-      <CommandBarSection content={content.commandBar} utilities={content.utilities} locale={uiLocale} />
+      <CommandBarSection content={content.commandBar} utilities={content.utilities} arrows={content.newTab.toolsPart} locale={uiLocale} />
 
       <section id="new-tab" class="feature-intro" aria-labelledby="new-tab-title">
         {/* Hydrates on idle, not on approach: on a slow connection the island's code otherwise

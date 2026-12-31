@@ -605,10 +605,12 @@ html[data-platform="other"] [data-key-mac] {
 
 /*
  * A link to a help page: its words stand on a faint dashed line, and resting on
- * them (or on the card the link covers) says there is more to read.
+ * them says there is more to read. A link may cover its whole card: the words lie
+ * above that cover, so the tooltip answers to them and the click to the card.
  */
 .guide-mark {
   position: relative;
+  z-index: 2;
   text-decoration: underline dashed 1px;
   text-decoration-color: rgba(var(--ui-tint), 0.3);
   text-underline-offset: 0.32em;
@@ -630,7 +632,7 @@ a:focus-visible > .guide-mark > .lumno-tooltip {
     text-decoration-color: rgba(var(--ui-tint), 0.6);
   }
 
-  a:hover > .guide-mark > .lumno-tooltip {
+  .guide-mark:hover > .lumno-tooltip {
     opacity: 1;
     translate: -50% 0;
   }

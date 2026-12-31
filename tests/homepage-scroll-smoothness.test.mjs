@@ -98,8 +98,12 @@ test("the row of tab features follows the page and never holds it", () => {
   assert.match(follow, /if \(!down \|\| still\.matches/);
   assert.match(follow, /across > Math\.abs\(touch\.clientY - start\.clientY\)\) letGo\(\)/);
   // One card at a time, each seen before the next.
-  assert.match(follow, /performance\.now\(\) - movedAt < PACE\) return;/);
+  assert.match(follow, /const wait = PACE - \(performance\.now\(\) - movedAt\);/);
+  assert.match(follow, /if \(card > shown && wait <= 0\) move\(\);/);
   assert.match(follow, /shown \+= 1;/);
+  // A page that stops on the first card gets the second; a stray sideways step does not end the row's moves.
+  assert.match(follow, /else if \(!shown\) due = window\.setTimeout\(move, FIRST_LOOK\);/);
+  assert.match(follow, /across > TAKEN && across > /);
   assert.match(read("src/components/home/sections/CommandBarSection.astro"), /<UtilityCells [^>]*arrows=\{arrows\} follow \/>/);
   // No pinned block and no page that snaps: on an iPhone either changes how every swipe feels.
   const sources = ["src/components/home", "src/scripts", "src/styles"].flatMap((folder) =>

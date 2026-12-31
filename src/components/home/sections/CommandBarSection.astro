@@ -198,7 +198,7 @@ const highlight = (text: string, mark: string) => {
 
 const { search, scopes } = content;
 
-/** The result the search demo opens; it ends at the top of the list, so the resting frame starts there too. */
+/** The result the search demo walks down to and opens; the resting frame has it selected. */
 const PICKED_RESULT = 2;
 
 type Provider = { key: string; name: string };
@@ -277,7 +277,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
                       class="ov-row"
                       data-row
                       data-active={index === PICKED_RESULT ? "true" : "false"}
-                      style={`--i:${index};${index === PICKED_RESULT ? "order:-1;" : ""}${themeStyle(result.icon)}`}
+                      style={`--i:${index};${themeStyle(result.icon)}`}
                     >
                       <span class="ov-row__icon"><img src={glyph(result.icon)} width="16" height="16" alt="" loading="lazy" decoding="async" /></span>
                       <span class="ov-row__text">
@@ -807,7 +807,6 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     min-height: 52px;
     padding: 12px 16px;
     border-radius: 13px;
-    /* Opaque, so a row sliding over another (riseToTop) never shows it through. */
     background: var(--ui-surface);
     line-height: 1.5;
     transition: background-color 240ms ease;
@@ -1435,20 +1434,6 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
     });
   }
 
-  /** Moves a row to the top of its list; the rows it passes make room. */
-  function riseToTop(rows: HTMLElement[], row: HTMLElement) {
-    const before = rows.map((item) => item.offsetTop);
-    row.style.order = "-1";
-    rows.forEach((item, index) => {
-      const distance = before[index] - item.offsetTop;
-      if (!distance) return;
-      item.animate(
-        { translate: [`0 ${distance}px`, "0 0"], zIndex: item === row ? [1, 1] : [0, 0] },
-        { duration: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-      );
-    });
-  }
-
   /** Searches somewhere else: the chip, the panel and the tabs follow (CSS), the list beside it too. */
   function showScope(stage: Stage, id: string) {
     one(stage, "[data-scene]").dataset.scene = id;
@@ -1484,7 +1469,6 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         one(stage, "[data-query]").textContent = "";
         const rows = all(stage, "[data-row]");
         setActive(rows, 0);
-        rows.forEach((row) => row.style.removeProperty("order"));
         delete panel.dataset.rewind;
       },
       play(stage, timeline) {
@@ -1507,10 +1491,7 @@ const OPEN_KEYS: PlatformKey[] = [MOD_KEY, SHIFT_KEY, { mac: "K", other: "K" }];
         }
         at += BEAT.follow;
         press(timeline, [rows[picked]], at);
-        at += BEAT.press + BEAT.follow;
-        // What gets opened moves up the list.
-        timeline.at(at, () => riseToTop(rows, rows[picked]));
-        return { shown, end: at + 560 };
+        return { shown, end: at + BEAT.press + BEAT.rest };
       },
     },
 

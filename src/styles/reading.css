@@ -2,7 +2,9 @@
  * Long text: the help center, the privacy policy and the release notes.
  *
  * Space tells the levels apart before size or colour does, so a heading stands
- * close to what it opens and far from what came before, with no rule between.
+ * close to what it opens and far from what came before. Articles have no rules
+ * between; the release notes, a list to look things up in, draw a timeline along
+ * the versions and a line under each group's label.
  * The rest depends on the script and follows the element's own language: a page
  * in one language can hold notes written in another.
  *

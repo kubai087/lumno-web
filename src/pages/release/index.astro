@@ -5,6 +5,7 @@ import SeoHead from "../../components/SeoHead.astro";
 import PageFooter from "../../components/site/PageFooter.astro";
 import SiteHeader from "../../components/site/SiteHeader.astro";
 import LanguageHint from "../../components/LanguageHint.astro";
+import { SettingsButton } from "../../components/extension-settings/SettingsKit";
 import { renderReleaseNote } from "../../lib/release-note-html";
 import "../../styles/globals.css";
 import "../../styles/kubai-icons.css";
@@ -626,10 +627,12 @@ const STORE_CHIPS = [
         position: relative;
       }
 
+      /* A link to a version opens with its title clear of the top bar. */
       .entry {
         display: flex;
         flex-direction: column;
         gap: 24px;
+        scroll-margin-top: calc(var(--release-header-offset) + 24px);
       }
 
       /* The same meadow at night, from the extension's settings page. It fades out along its edges, so it needs no frame. */
@@ -651,10 +654,6 @@ const STORE_CHIPS = [
         flex-shrink: 0;
       }
 
-      .entry-side-sticky {
-        padding-bottom: 36px;
-      }
-
       .entry-date {
         display: block;
         color: var(--ui-700);
@@ -672,15 +671,9 @@ const STORE_CHIPS = [
         font-variant-numeric: tabular-nums;
       }
 
-      /* Versions are set apart by space alone, three times what stands between the parts of one. */
       .entry-main {
         flex: 1;
         min-width: 0;
-        padding-bottom: 104px;
-      }
-
-      .entry:last-child .entry-main {
-        padding-bottom: 0;
       }
 
       .entry-title {
@@ -806,17 +799,17 @@ const STORE_CHIPS = [
       }
 
       .accordion-group {
-        margin-top: 36px;
+        margin-top: 40px;
         display: grid;
-        gap: 36px;
+        gap: 40px;
       }
 
-      /* The label at the text's own size: its weight and the space around it make it a heading. */
       .accordion > summary {
         display: flex;
         align-items: center;
         gap: 6px;
-        width: fit-content;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line-strong);
         cursor: pointer;
         color: var(--text);
         font-size: 17px;
@@ -836,6 +829,8 @@ const STORE_CHIPS = [
       }
 
       .accordion > summary > i {
+        /* The arrow is drawn 4px inside its box; its tip ends with the line. */
+        margin: 0 -4px 0 auto;
         color: var(--text-sub);
         font-size: 18px;
         transform: rotate(-90deg);
@@ -861,7 +856,7 @@ const STORE_CHIPS = [
       .accordion-list {
         overflow: hidden;
         margin: 0;
-        padding: 10px 0 0 1.25em;
+        padding: 16px 0 0 1.25em;
         color: var(--ui-800);
         list-style: disc;
       }
@@ -904,27 +899,11 @@ const STORE_CHIPS = [
         margin-top: 32px;
       }
 
-      /* The extension's link button: words and an arrow, no surface. */
-      .entry-link-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        min-height: 24px;
-        color: var(--ui-700);
+      /* The homepage's secondary button, slightly shorter: it closes every version. */
+      :global(.lumno-settings-button.entry-github) {
+        gap: 6px;
+        padding: 8px 16px;
         font-size: 14px;
-        line-height: 1.2;
-        text-decoration: none;
-        transition: color 160ms ease;
-      }
-
-      .entry-link-btn i {
-        font-size: 15px;
-      }
-
-      @media (hover: hover) {
-        .entry-link-btn:hover {
-          color: var(--text);
-        }
       }
 
       @media (min-width: 768px) {
@@ -940,8 +919,47 @@ const STORE_CHIPS = [
         .entry-side-sticky {
           position: sticky;
           top: calc(var(--release-header-offset) + 24px);
+          padding-bottom: 36px;
         }
 
+        .entry-main {
+          position: relative;
+          padding-bottom: 104px;
+        }
+
+        .entry:last-child .entry-main {
+          padding-bottom: 0;
+        }
+
+        /* The timeline stands between the columns and runs from each version's dot to the next one's. */
+        .entry-main::before {
+          content: "";
+          position: absolute;
+          left: -32px;
+          top: 18px;
+          width: 1px;
+          height: 100%;
+          background: var(--line-strong);
+        }
+
+        .entry:last-child .entry-main::before {
+          height: calc(100% - 18px);
+        }
+
+        .entry-dot {
+          position: absolute;
+          left: -36px;
+          top: 14px;
+          width: 9px;
+          height: 9px;
+          border-radius: 999px;
+          --lumno-corner-shape: round;
+          background: var(--ui-900);
+        }
+
+        .empty .entry-main::before {
+          display: none;
+        }
       }
 
       @media (max-width: 767px) {
@@ -958,7 +976,6 @@ const STORE_CHIPS = [
           display: flex;
           align-items: baseline;
           gap: 10px;
-          padding-bottom: 0;
         }
 
         .entry-wrap {
@@ -969,8 +986,12 @@ const STORE_CHIPS = [
           margin-bottom: 28px;
         }
 
-        .entry-main {
-          padding-bottom: 80px;
+        /* One column has no room for the timeline: a line across parts two versions. */
+        .entry + .entry {
+          margin-top: 48px;
+          padding-top: 36px;
+          border-top: 1px solid var(--line-strong);
+          scroll-margin-top: calc(var(--release-header-offset) - 16px);
         }
 
         .entry-title {
@@ -1035,6 +1056,7 @@ const STORE_CHIPS = [
                     </aside>
 
                     <div class="entry-main">
+                      <span class="entry-dot" aria-hidden="true"></span>
                       <div class="entry-content">
                         <h2 class="entry-title" lang="en">{item.name}</h2>
 
@@ -1119,10 +1141,21 @@ const STORE_CHIPS = [
                         </div>
 
                         <div class="entry-link">
-                          <a class="entry-link-btn" href={item.url} target="_blank" rel="noreferrer noopener" data-analytics-event="open_github_release" data-analytics-category="cta" data-analytics-label={`release_notes_${item.tag}`}>
+                          <SettingsButton
+                            as="a"
+                            variant="secondary"
+                            className="entry-github home-new-tab"
+                            iconClass="ri-external-link-line"
+                            iconPosition="end"
+                            href={item.url}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            data-analytics-event="open_github_release"
+                            data-analytics-category="cta"
+                            data-analytics-label={`release_notes_${item.tag}`}
+                          >
                             <span data-i18n="read_on_github">{initialUi.readOnGithub}</span>
-                            <i class="ri-external-link-line" aria-hidden="true"></i>
-                          </a>
+                          </SettingsButton>
                         </div>
                       </div>
                     </div>

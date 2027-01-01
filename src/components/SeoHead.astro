@@ -24,6 +24,8 @@ interface Props {
   type?: string;
   locale?: string;
   noindex?: boolean;
+  /** The page opens with the homepage intro; Google Analytics loads after it. */
+  hasIntro?: boolean;
   i18nTitleKey?: string;
   twitterImage?: string;
   squareImage?: string;
@@ -38,6 +40,7 @@ const {
   type = "website",
   locale = "zh_CN",
   noindex = false,
+  hasIntro = false,
   i18nTitleKey,
   twitterImage = DEFAULT_TWITTER_IMAGE,
   squareImage = "",
@@ -133,7 +136,39 @@ const normalizedCurrentHreflang = locale === "en_US" ? "en" : locale.replace("_"
   <script is:inline type="application/ld+json" set:html={withPlainSpaces(JSON.stringify(item))} />
 ))}
 
-{gaId ? <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script> : null}
+{gaId && !hasIntro ? <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script> : null}
+{gaId && hasIntro ? (
+  <script is:inline data-ga-after-intro define:vars={{ gaId }}>
+    // gtag.js is large, so it stays out of the intro. Until it arrives, events wait in dataLayer.
+    // The time limit covers an intro that stalls or is paused in a background tab.
+    const GA_WAIT_LIMIT_MS = 10000;
+    const GA_IDLE_TIMEOUT_MS = 2000;
+    let gaRequested = false;
+    const loadGa = () => {
+      if (gaRequested) return;
+      gaRequested = true;
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+      document.head.appendChild(script);
+    };
+    const loadGaWhenIdle = () => {
+      if ("requestIdleCallback" in window) requestIdleCallback(loadGa, { timeout: GA_IDLE_TIMEOUT_MS });
+      else setTimeout(loadGa, 1000);
+    };
+    // The page decides about the intro further down in <head>.
+    document.addEventListener("DOMContentLoaded", () => {
+      const introPlaying = document.documentElement.hasAttribute("data-home-intro-js")
+        && document.body.dataset.homeIntro !== "complete";
+      if (!introPlaying) {
+        loadGa();
+        return;
+      }
+      document.addEventListener("lumno:home-intro-complete", loadGaWhenIdle, { once: true });
+      setTimeout(loadGa, GA_WAIT_LIMIT_MS);
+    }, { once: true });
+  </script>
+) : null}
 {gaId ? (
   <script is:inline define:vars={{ gaId }}>
     window.dataLayer = window.dataLayer || [];

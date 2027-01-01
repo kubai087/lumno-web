@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import vm from "node:vm";
 import { SCROLL_STEPS, describeLink, eventLabel, newSteps } from "../src/lib/analytics-events.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -63,4 +64,48 @@ test("what a visitor types or copies is never read for a report", () => {
   assert.doesNotMatch(read("src/scripts/analytics.ts"), /\.value\b|clipboardData|getSelection/);
   const search = read("src/components/guides/GuideShell.astro").match(/const reportSearch = [\s\S]*?\n    \};/)?.[0] ?? "";
   assert.match(search, /detail: \{ name: "search_help", results: found\.length \}/);
+});
+
+/** Runs the homepage's Google Analytics loader against a stand-in page. */
+function runGaLoader({ intro, state = "pending" }) {
+  const code = read("src/components/SeoHead.astro").match(/<script is:inline data-ga-after-intro[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(code, "the homepage's Google Analytics loader");
+  const listeners = {};
+  const timers = [];
+  const loaded = [];
+  const document = {
+    documentElement: { hasAttribute: (name) => intro && name === "data-home-intro-js" },
+    body: { dataset: { homeIntro: state } },
+    head: { appendChild: (script) => loaded.push(script.src) },
+    createElement: () => ({}),
+    addEventListener: (type, run) => { listeners[type] = run; },
+  };
+  const context = { gaId: "G-TEST", document, setTimeout: (run) => timers.push(run), requestIdleCallback: (run) => run() };
+  context.window = context;
+  vm.runInNewContext(code, context);
+  return { loaded, timers, fire: (type) => listeners[type]?.() };
+}
+
+test("Google Analytics stays out of the homepage intro", () => {
+  const url = "https://www.googletagmanager.com/gtag/js?id=G-TEST";
+  assert.match(read("src/pages/index.astro"), /<SeoHead\s[^>]*?\bhasIntro\b/);
+
+  const playing = runGaLoader({ intro: true });
+  playing.fire("DOMContentLoaded");
+  assert.deepEqual(playing.loaded, []);
+  playing.fire("lumno:home-intro-complete");
+  assert.deepEqual(playing.loaded, [url]);
+  playing.timers.forEach((run) => run());
+  assert.deepEqual(playing.loaded, [url], "loads once");
+
+  const stalled = runGaLoader({ intro: true });
+  stalled.fire("DOMContentLoaded");
+  stalled.timers.forEach((run) => run());
+  assert.deepEqual(stalled.loaded, [url], "a stalled intro still reports");
+
+  for (const settled of [{ intro: false }, { intro: true, state: "complete" }]) {
+    const page = runGaLoader(settled);
+    page.fire("DOMContentLoaded");
+    assert.deepEqual(page.loaded, [url]);
+  }
 });

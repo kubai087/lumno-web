@@ -98,7 +98,14 @@ test("the browser moves the parallax with the scroll, off the main thread in Saf
 });
 
 test("no wheel listener covers the page: Safari would scroll it on the main thread", () => {
-  assert.match(read("src/pages/index.astro"), /type === "wheel" && this\.localName === "astro-island"/);
+  const page = read("src/pages/index.astro");
+  assert.match(page, /type === "wheel" && this\.localName === "astro-island"/);
+  // Skipping the intro before the demo arrives listens on its artwork, and only until the demo takes over.
+  assert.equal(page.match(/addEventListener\("wheel"/g).length, 1);
+  assert.match(page, /artwork\.addEventListener\("wheel", skipHomeIntroEarly, \{ passive: false \}\)/);
+  assert.match(page, /const skipEvents = \["click", "touchmove", "keydown"\];/);
+  assert.match(page, /artwork\.removeEventListener\("wheel", skipHomeIntroEarly\)/);
+  assert.match(page, /attributeFilter: \["data-intro-ready"\]/);
   const header = read("src/components/site/SiteHeader.astro");
   assert.equal(header.match(/"wheel"/g).length, 1);
   assert.match(header, /const returnToTop = \(\) => \{[\s\S]*?"wheel"[\s\S]*?once: true/);

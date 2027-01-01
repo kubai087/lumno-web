@@ -345,7 +345,11 @@ import LanguageHint from "../components/LanguageHint.astro";
         && document.documentElement.hasAttribute("data-home-intro-js")
         && !document.querySelector(".hero-safari-demo[data-intro-ready]")
       );
+      // Both are set below while the intro waits for the demo.
+      let stopEarlySkip = () => {};
+      let skipHomeIntroOnWheel = () => {};
       const settleHomeIntro = () => {
+        stopEarlySkip();
         // Settle into the page as a skipped intro would, so the hero card shows from the server HTML.
         document.documentElement.removeAttribute("data-home-intro-js");
         document.documentElement.setAttribute("data-home-intro-skip", "");
@@ -365,17 +369,11 @@ import LanguageHint from "../components/LanguageHint.astro";
         // HeroSafariDemo listens for (a click anywhere, scrolling down, navigation keys) in that
         // window too, instead of dropping them and then playing the whole intro.
         const skipKeys = new Set(["ArrowDown", "End", "Enter", "Escape", "PageDown", "Tab", " "]);
-        const skipEvents = ["click", "wheel", "touchmove", "keydown"];
-        const stopEarlySkip = () => skipEvents.forEach((type) => window.removeEventListener(type, skipHomeIntroEarly, true));
+        const skipEvents = ["click", "touchmove", "keydown"];
         const skipHomeIntroEarly = (event) => {
-          if (!isHomeIntroWaitingForDemo()) {
-            // The demo took over, or the intro already settled: these listeners are done.
-            if (document.body) stopEarlySkip();
-            return;
-          }
+          if (!isHomeIntroWaitingForDemo()) return;
           if (event.type === "wheel" && (!(event.deltaY > 0) || event.ctrlKey)) return;
           if (event.type === "keydown" && !skipKeys.has(event.key)) return;
-          stopEarlySkip();
           settleHomeIntro();
           // Settling lifts the scroll lock, but the locked page already dropped this wheel's
           // scroll: replay it so the gesture that skipped also moves the page.
@@ -385,7 +383,22 @@ import LanguageHint from "../components/LanguageHint.astro";
             window.scrollBy({ top: event.deltaY * unit });
           }
         };
-        skipEvents.forEach((type) => window.addEventListener(type, skipHomeIntroEarly, { capture: true, passive: type !== "wheel" }));
+        stopEarlySkip = () => skipEvents.forEach((type) => window.removeEventListener(type, skipHomeIntroEarly, true));
+        skipEvents.forEach((type) => window.addEventListener(type, skipHomeIntroEarly, { capture: true, passive: true }));
+        // The script after the hero passes the artwork, which covers the window meanwhile. A wheel
+        // listener on the window would make the whole page's scroll wait for scripts. All of these
+        // go as soon as the demo takes over.
+        skipHomeIntroOnWheel = (artwork) => {
+          const stopOthers = stopEarlySkip;
+          const demoReady = new MutationObserver(() => stopEarlySkip());
+          stopEarlySkip = () => {
+            stopOthers();
+            demoReady.disconnect();
+            artwork.removeEventListener("wheel", skipHomeIntroEarly);
+          };
+          artwork.addEventListener("wheel", skipHomeIntroEarly, { passive: false });
+          demoReady.observe(artwork.closest(".hero-safari-demo"), { attributes: true, attributeFilter: ["data-intro-ready"] });
+        };
       }
     </script>
     <script is:inline define:vars={{ firefoxListed }}>
@@ -542,6 +555,7 @@ import LanguageHint from "../components/LanguageHint.astro";
           const slot = document.querySelector(".hero-demo-slot");
           const visual = slot && slot.querySelector(".hero-safari-visual");
           if (!visual || !document.documentElement.hasAttribute("data-home-intro-js")) return;
+          skipHomeIntroOnWheel(visual);
           const sizeArt = () => {
             const demo = visual.closest(".hero-safari-demo");
             if (!demo || demo.dataset.introReady || demo.dataset.homeIntro !== "pending") return;

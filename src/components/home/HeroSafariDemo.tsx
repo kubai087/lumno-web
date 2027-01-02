@@ -1050,7 +1050,8 @@ function DemoPointerLayer({
       const move = moveTo(target, { x: 0.64, y: 0.56 }, SEARCH_POINTER.glideMs);
       if (!move) return;
       trackRows(move);
-      after(SEARCH_POINTER.glideMs + SEARCH_POINTER.pressMs, () => pressPointer(arrow, target));
+      // The row holds still: it is so wide that the press would visibly shift its text and button.
+      after(SEARCH_POINTER.glideMs + SEARCH_POINTER.pressMs, () => pressPointer(arrow, null));
     };
     const openMenu = () => {
       stage.dataset.scopeMenu = "open";

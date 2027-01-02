@@ -6,7 +6,7 @@ import path from "node:path";
 const workspaceRoot = path.resolve(import.meta.dirname, "..");
 const readSource = (file) => fs.readFileSync(path.join(workspaceRoot, file), "utf8");
 
-test("homepage second section opens with the tilted screenshot wall", () => {
+test("homepage second section opens with the screenshot wall", () => {
   const pageSource = readSource("src/pages/index.astro");
   const componentSource = readSource("src/components/ui/hero-parallax.tsx");
   const copySource = readSource("src/lib/home-content.ts");
@@ -57,19 +57,10 @@ test("homepage second section opens with the tilted screenshot wall", () => {
   assert.doesNotMatch(componentSource, /useScroll|useSpring|useTransform|MotionValue|requestAnimationFrame/);
   assert.match(componentSource, /const PROGRESS_START = 0\.55;/);
   assert.match(componentSource, /const PROGRESS_END = 0\.18;/);
-  assert.match(componentSource, /const TILT_SPAN = 0\.18;/);
   assert.match(componentSource, /const DRIFT_SPAN = 0\.72;/);
   assert.match(componentSource, /const DRIFT_PX = 820;/);
-  // The server frame is the tilted wall, and reduced motion gets the flat one from CSS alone.
-  assert.match(componentSource, /const TILTED = "translateY\(-700px\) rotateX\(15deg\) rotateZ\(20deg\)";/);
-  assert.match(componentSource, /\[transform:translateY\(-700px\)_rotateX\(15deg\)_rotateZ\(20deg\)\]/);
-  assert.match(componentSource, /const FLAT = "translateY\(-300px\) rotateX\(0deg\) rotateZ\(0deg\)";/);
-  assert.match(componentSource, /motion-reduce:\[transform:translateY\(-300px\)\]/);
-  // The tilt plays once per page view: after the stage first flattens, it stays flat.
-  assert.match(componentSource, /moveWithScroll\(stage, \{\s*watch: wall,\s*once: true,/);
-  // A flat container lets the copy's z-index sit above the rotated card stage.
-  assert.doesNotMatch(componentSource, /\[transform-style:preserve-3d\]/);
-  assert.match(componentSource, /\[perspective:1000px\]/);
+  // The wall itself only scrolls with the page: nothing tilts it.
+  assert.doesNotMatch(componentSource, /rotate[XYZ]?\(|perspective|preserve-3d/);
   assert.match(componentSource, /data-hero-parallax-stage/);
   assert.match(componentSource, /data-hero-parallax-card/);
 

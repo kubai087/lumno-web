@@ -13,14 +13,12 @@ const ShotDrawer = lazy(loadDrawer);
 
 /*
  * The new tab section's opening: a heading over a wall of new tab screenshots.
- * The wall starts tilted back and lifted, flattens as it scrolls into view, and
- * its rows drift sideways in alternating directions while the page scrolls.
+ * The wall scrolls with the page, and its rows drift sideways in alternating
+ * directions meanwhile.
  *
- * Scroll never re-renders React. The server markup carries the tilt, so the
- * first paint is already the tilted wall, and prefers-reduced-motion swaps in
- * the flat resting frame from CSS alone. From then on the scroll itself moves
- * the stage and its rows (scripts/scroll-motion.ts). The rows are layers of
- * their own, so drifting moves them without a repaint.
+ * Scroll never re-renders React: it moves the rows itself
+ * (scripts/scroll-motion.ts). They are layers of their own, so drifting moves
+ * them without a repaint. Under prefers-reduced-motion they stand still.
  */
 
 export interface HeroParallaxShot {
@@ -54,49 +52,30 @@ interface HeroParallaxProps {
 // its bottom reaching 18% (1).
 const PROGRESS_START = 0.55;
 const PROGRESS_END = 0.18;
-// The tilt flattens over the first 18% of that range, the rows drift over the first 72%.
-const TILT_SPAN = 0.18;
+// The rows drift over the first 72% of that range.
 const DRIFT_SPAN = 0.72;
 const DRIFT_PX = 820;
 
-// The stage's classes hold the same two frames: tilted from the server, flat under reduced motion.
-const TILTED = "translateY(-700px) rotateX(15deg) rotateZ(20deg)";
-const FLAT = "translateY(-300px) rotateX(0deg) rotateZ(0deg)";
-
-function useStageMotion(
-  wallRef: RefObject<HTMLElement | null>,
-  stageRef: RefObject<HTMLElement | null>,
-) {
+function useRowDrift(wallRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const wall = wallRef.current;
-    const stage = stageRef.current;
-    if (!wall || !stage) return;
+    if (!wall) return;
 
-    /** The part of the scroll in which the first `share` of the progress passes. */
-    const stretch = (share: number) => {
-      const viewport = document.documentElement.clientHeight;
-      const from = pageTop(wall) - PROGRESS_START * viewport;
-      return { from, to: from + share * (wall.offsetHeight + (PROGRESS_START - PROGRESS_END) * viewport) };
-    };
-
-    const stops = [
-      // Once: the wall stays flat for the rest of the page view, so scrolling back up only drifts the rows.
-      moveWithScroll(stage, {
+    const stops = Array.from(wall.querySelectorAll<HTMLElement>("[data-drift]"), (row) =>
+      moveWithScroll(row, {
         watch: wall,
-        once: true,
-        plan: () => ({ ...stretch(TILT_SPAN), easing: "ease-out", keyframes: [{ transform: TILTED }, { transform: FLAT }] }),
-      }),
-      ...Array.from(stage.querySelectorAll<HTMLElement>("[data-drift]"), (row) =>
-        moveWithScroll(row, {
-          watch: wall,
-          plan: () => ({
-            ...stretch(DRIFT_SPAN),
+        plan: () => {
+          const viewport = document.documentElement.clientHeight;
+          const from = pageTop(wall) - PROGRESS_START * viewport;
+          return {
+            from,
+            to: from + DRIFT_SPAN * (wall.offsetHeight + (PROGRESS_START - PROGRESS_END) * viewport),
             keyframes: [{ transform: "translateX(0px)" }, { transform: `translateX(${DRIFT_PX * Number(row.dataset.drift)}px)` }],
-          }),
-        })),
-    ];
+          };
+        },
+      }));
     return () => stops.forEach((stop) => stop());
-  }, [wallRef, stageRef]);
+  }, [wallRef]);
 }
 
 // Below Tailwind's md breakpoint the cards are 224px wide, too small to read, so a tap opens one.
@@ -146,8 +125,7 @@ export function HeroParallax({
   const shownRef = useRef<HeroParallaxShot | null>(null);
   if (opened) shownRef.current = opened;
   const wallRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  useStageMotion(wallRef, stageRef);
+  useRowDrift(wallRef);
 
   const onOpen = isPhone ? setOpened : undefined;
   const pair = splitTitlePair(title);
@@ -155,8 +133,7 @@ export function HeroParallax({
   return (
     <div
       ref={wallRef}
-      // A flat container (no preserve-3d) keeps the copy's z-index above the tilted stage.
-      className="hero-parallax relative flex flex-col overflow-hidden py-24 antialiased [perspective:1000px] md:py-40"
+      className="hero-parallax relative flex flex-col overflow-hidden py-24 antialiased md:py-40"
       data-hero-parallax
     >
       <div
@@ -226,8 +203,8 @@ export function HeroParallax({
       </div>
 
       <div
-        ref={stageRef}
-        className="will-change-transform [transform:translateY(-700px)_rotateX(15deg)_rotateZ(20deg)] motion-reduce:[transform:translateY(-300px)] motion-reduce:will-change-auto"
+        // Up behind the copy's veil, where the first row fades out.
+        className="relative -top-[300px]"
         data-hero-parallax-stage
       >
         {ROWS.map((row, rowIndex) => (

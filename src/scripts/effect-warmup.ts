@@ -100,19 +100,6 @@ function blendedIcon() {
   return wrap(icon, "width:40px;height:40px;background:#fff");
 }
 
-/** A new tab screenshot from the tilted wall. With `curved`, among curved shapes, which the browser draws another way. */
-function tiltedScreenshot(curved: boolean) {
-  const source = document.querySelector<HTMLImageElement>(".hero-parallax__row img");
-  if (!source) return null;
-  const image = source.cloneNode() as HTMLImageElement;
-  image.loading = "eager";
-  image.removeAttribute("class");
-  image.style.cssText = "display:block;width:224px;height:140px;transform:rotate(3deg)";
-  const box = wrap(image, "width:224px;height:140px");
-  if (curved) box.insertAdjacentHTML("beforeend", '<svg width="20" height="20"><path d="M2 2C9 0 20 9 18 18L4 12Z"/></svg>');
-  return box;
-}
-
 /** Frosted glass that is partly off the screen, as when it scrolls in. */
 function enteringGlass(selector: string) {
   const copy = copyStyle(selector, { fullSize: true });
@@ -133,8 +120,6 @@ const SAMPLES: Array<() => HTMLElement | null> = [
   clippedGlass,
   () => movingOutline(".ai-intent-demo__caret"),
   () => movingOutline(".ai-intent-demo__arrow"),
-  () => tiltedScreenshot(false),
-  () => tiltedScreenshot(true),
   () => copyStyle(".nts-menu"),
   () => copyStyle(".nts-card"),
   () => copyStyle(".nt-mock__search"),

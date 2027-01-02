@@ -42,7 +42,7 @@
 | 效果 | 文件 | 看点 |
 | --- | --- | --- |
 | 首屏开场与浏览器演示 | [`HeroSafariDemo.tsx`](src/components/home/HeroSafariDemo.tsx)、[`hero-safari-demo.css`](src/components/home/hero-safari-demo.css) | 光标跟随输入的关键词，再落到搜索结果上；JS 时间线与 CSS 时长通过 `[data-intro-pace]` 保持同步。开场等字体加载完、连续若干帧布局稳定后才开始（不等 `window.load`），然后设置 `data-intro-ready` 解除 CSS 动画的暂停。 |
-| 倾斜的截图墙 | [`ui/hero-parallax.tsx`](src/components/ui/hero-parallax.tsx) | 滚动驱动四个弹簧（用解析解，任何帧长都精确），把数值写成舞台上的 CSS 变量，再由 CSS 组合出倾斜和各行的横移。滚动时 React 完全不重新渲染；服务端 HTML 就是倾斜的第一帧；「减弱动态效果」只靠 CSS 就能得到展平的画面。 |
+| 横移的截图墙 | [`ui/hero-parallax.tsx`](src/components/ui/hero-parallax.tsx)、[`scroll-motion.ts`](src/scripts/scroll-motion.ts) | 页面滚动时，各行截图朝相反方向横移。横移由滚动时间线驱动，每行是单独的图层，所以滚动时 React 不重新渲染，卡片也不重绘；「减弱动态效果」下各行保持静止。 |
 | 抖色油画 | [`DitherShader.tsx`](src/components/home/DitherShader.tsx)、[`ordered-dither.ts`](src/lib/ordered-dither.ts) | 保留原色的有序抖色，只用一块画布，按一张 16 × 256 的查找表原地处理像素。一个画布像素对应一个固定大小的抖色格，窗口缩放时颗粒不会“呼吸”；开场期间画好的画布会一直沿用到开场结束。 |
 | 滚动入场 | [`home-reveal.ts`](src/scripts/home-reveal.ts)、[`home.css`](src/styles/home.css) | `[data-reveal]` 元素等首屏开场结束后才播放、只播一次，同一帧进入视口的元素按文档顺序错开。 |
 | 新标签页场景 | [`newtab/scene-runtime.ts`](src/components/home/newtab/scene-runtime.ts)、[`newtab/`](src/components/home/newtab/) | 一组 Astro 插画共用的播放逻辑，标记本身就是每一轮的最后一帧。 |

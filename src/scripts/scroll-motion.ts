@@ -23,8 +23,6 @@ interface ScrollMotionOptions {
   plan: () => ScrollStretch | null;
   /** The element has its animation, and so a layer, while this one is within a screen of the window. */
   watch: Element;
-  /** Plays once: past the end it keeps its last frame when the page scrolls back. */
-  once?: boolean;
   /** At rest it stands on whole device pixels, which a dithered picture needs to be sharp. */
   crisp?: boolean;
 }
@@ -32,7 +30,6 @@ interface ScrollMotionOptions {
 interface Motion extends ScrollMotionOptions {
   element: HTMLElement;
   near: boolean;
-  done: boolean;
   stretch: ScrollStretch | null;
   key: string;
   animation: Animation | null;
@@ -67,7 +64,7 @@ const place = ({ animation, stretch }: Motion) => {
 /** Measured together, then started together: one layout at most. */
 const measure = () => {
   measureFrame = 0;
-  const plans = Array.from(motions, (motion) => ({ motion, stretch: motion.near && !motion.done ? motion.plan() : null }));
+  const plans = Array.from(motions, (motion) => ({ motion, stretch: motion.near ? motion.plan() : null }));
   plans.forEach(({ motion, stretch }) => {
     const key = stretch ? JSON.stringify(stretch) : "";
     if (key === motion.key) return;
@@ -99,14 +96,7 @@ const sharpen = () => {
 
 const step = () => {
   scrollFrame = 0;
-  motions.forEach((motion) => {
-    place(motion);
-    const { once, stretch, animation, element } = motion;
-    if (!once || !stretch || !animation || window.scrollY < stretch.to) return;
-    Object.assign(element.style, stretch.keyframes[stretch.keyframes.length - 1]);
-    animation.cancel();
-    Object.assign(motion, { done: true, stretch: null, animation: null, key: "" });
-  });
+  motions.forEach(place);
 };
 function onScroll() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(step);
@@ -138,7 +128,7 @@ const start = () => {
 export function moveWithScroll(element: HTMLElement, options: ScrollMotionOptions) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
   if (!watcher) start();
-  const motion: Motion = { ...options, element, near: false, done: false, stretch: null, key: "", animation: null };
+  const motion: Motion = { ...options, element, near: false, stretch: null, key: "", animation: null };
   motions.add(motion);
   watcher!.observe(options.watch);
   return () => {

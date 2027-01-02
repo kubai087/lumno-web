@@ -1223,20 +1223,15 @@ import LanguageHint from "../components/LanguageHint.astro";
       /* Veil behind the copy so cards sliding up never sit under the text. */
       .hero-parallax__header::before {
         position: absolute;
-        /* Also cover the section's top padding, where rotated cards first fly in. */
-        top: -240px;
-        right: -50vw;
-        bottom: -96px;
-        left: -50vw;
+        inset: 0 -50vw -96px;
         z-index: -1;
         pointer-events: none;
         content: "";
         background: linear-gradient(
           to bottom,
-          var(--bg) 0%,
-          var(--bg) 78%,
-          rgba(var(--bg-rgb), 0.7) 90%,
-          transparent 100%
+          var(--bg) calc(100% - 160px),
+          rgba(var(--bg-rgb), 0.7) calc(100% - 72px),
+          transparent
         );
       }
 

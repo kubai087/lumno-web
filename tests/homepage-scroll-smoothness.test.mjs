@@ -48,7 +48,7 @@ test("the effect warm-up finds the elements it copies", () => {
         .map((file) => path.join(folder, file))),
   ].map(read).join("\n");
   const selectors = [...warmup.matchAll(/"((?:\.[\w-]+(?:\[[\w-]+\])* ?)+(?:img)?)"/g)].map((match) => match[1]);
-  assert.ok(selectors.length >= 15);
+  assert.ok(selectors.length >= 14);
   for (const selector of selectors) {
     for (const [, name] of selector.matchAll(/\.([\w-]+)/g)) {
       assert.match(markup, new RegExp(`(?<![\\w-])${name}(?![\\w-])`), `${selector} matches nothing on the homepage`);

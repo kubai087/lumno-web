@@ -110,7 +110,7 @@ test("no wheel listener covers the page: Safari would scroll it on the main thre
   // Skipping the intro before the demo arrives listens on its artwork, and only until the demo takes over.
   assert.equal(page.match(/addEventListener\("wheel"/g).length, 1);
   assert.match(page, /artwork\.addEventListener\("wheel", skipHomeIntroEarly, \{ passive: false \}\)/);
-  assert.match(page, /const skipEvents = \["click", "touchmove", "keydown"\];/);
+  assert.match(page, /const skipEvents = \["click", "touchstart", "touchmove", "keydown"\];/);
   assert.match(page, /artwork\.removeEventListener\("wheel", skipHomeIntroEarly\)/);
   assert.match(page, /attributeFilter: \["data-intro-ready"\]/);
   const header = read("src/components/site/SiteHeader.astro");

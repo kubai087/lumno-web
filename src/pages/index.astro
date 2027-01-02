@@ -354,7 +354,7 @@ import LanguageHint from "../components/LanguageHint.astro";
       ];
       // Both are set below while the intro waits for the demo.
       let stopEarlySkip = () => {};
-      let skipHomeIntroOnWheel = () => {};
+      let skipHomeIntroOnArtwork = () => {};
       const settleHomeIntro = () => {
         stopEarlySkip();
         // Settle into the page as a skipped intro would, so the hero card shows from the server HTML.
@@ -379,9 +379,19 @@ import LanguageHint from "../components/LanguageHint.astro";
         // HeroSafariDemo listens for (a click anywhere, scrolling down, navigation keys) in that
         // window too, instead of dropping them and then playing the whole intro.
         const skipKeys = new Set(["ArrowDown", "End", "Enter", "Escape", "PageDown", "Tab", " "]);
-        const skipEvents = ["click", "touchmove", "keydown"];
+        const skipEvents = ["click", "touchstart", "touchmove", "keydown"];
+        let touchStart = null;
         const skipHomeIntroEarly = (event) => {
           if (!isHomeIntroWaitingForDemo()) return;
+          if (event.type === "touchstart") {
+            touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+            return;
+          }
+          // A finger wobbles during a tap, which its click skips: settling under it would pass that click to the page.
+          if (event.type === "touchmove" && touchStart) {
+            const { clientX, clientY } = event.touches[0];
+            if (Math.hypot(clientX - touchStart.x, clientY - touchStart.y) <= 8) return;
+          }
           if (event.type === "wheel" && (!(event.deltaY > 0) || event.ctrlKey)) return;
           if (event.type === "keydown" && !skipKeys.has(event.key)) return;
           settleHomeIntro();
@@ -398,15 +408,18 @@ import LanguageHint from "../components/LanguageHint.astro";
         // The script after the hero passes the artwork, which covers the window meanwhile. A wheel
         // listener on the window would make the whole page's scroll wait for scripts. All of these
         // go as soon as the demo takes over.
-        skipHomeIntroOnWheel = (artwork) => {
+        skipHomeIntroOnArtwork = (artwork) => {
           const stopOthers = stopEarlySkip;
           const demoReady = new MutationObserver(() => stopEarlySkip());
           stopEarlySkip = () => {
             stopOthers();
             demoReady.disconnect();
             artwork.removeEventListener("wheel", skipHomeIntroEarly);
+            artwork.removeEventListener("click", skipHomeIntroEarly);
           };
           artwork.addEventListener("wheel", skipHomeIntroEarly, { passive: false });
+          // iOS sends a click only to an element that listens for one itself.
+          artwork.addEventListener("click", skipHomeIntroEarly);
           demoReady.observe(artwork.closest(".hero-safari-demo"), { attributes: true, attributeFilter: ["data-intro-ready"] });
         };
       }
@@ -565,7 +578,7 @@ import LanguageHint from "../components/LanguageHint.astro";
           const slot = document.querySelector(".hero-demo-slot");
           const visual = slot && slot.querySelector(".hero-safari-visual");
           if (!visual || !document.documentElement.hasAttribute("data-home-intro-js")) return;
-          skipHomeIntroOnWheel(visual);
+          skipHomeIntroOnArtwork(visual);
           const sizeArt = () => {
             const demo = visual.closest(".hero-safari-demo");
             if (!demo || demo.dataset.introReady || demo.dataset.homeIntro !== "pending") return;
@@ -1070,6 +1083,18 @@ import LanguageHint from "../components/LanguageHint.astro";
       html[data-home-intro-js] body[data-home-intro="pending"],
       html[data-home-intro-js] body[data-home-intro="revealing"] {
         overflow: hidden;
+      }
+
+      /*
+       * iOS decides as a finger lands whether the page can scroll, so a lock lifted during
+       * the swipe comes too late for it. Touch screens stay scrollable: the first pixels of
+       * a scroll end the intro.
+       */
+      @media (pointer: coarse) {
+        html[data-home-intro-js] body[data-home-intro="pending"],
+        html[data-home-intro-js] body[data-home-intro="revealing"] {
+          overflow: hidden auto;
+        }
       }
 
       /*

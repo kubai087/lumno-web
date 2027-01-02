@@ -57,6 +57,7 @@ const HOME_INTRO_SKIP_STABLE_FRAME_COUNT = 2;
 const HOME_INTRO_SKIP_FONT_WAIT_MS = 200;
 const HOME_INTRO_STABLE_FRAME_LIMIT = 120;
 const HOME_INTRO_RECT_EPSILON = 0.5;
+const HOME_INTRO_TAP_SLOP_PX = 8;
 const HOME_INTRO_DESKTOP_SCALE_MAX = 1.32;
 const HOME_INTRO_MOBILE_SCALE_MIN = 0.94;
 const HOME_INTRO_MOBILE_SCALE_MAX = 1.02;
@@ -1884,8 +1885,16 @@ export function HeroSafariDemo({
           : 1;
       window.scrollBy({ top: event.deltaY * unit });
     };
-    const handleTouchMove = () => {
-      unlock();
+    // A finger wobbles during a tap; only a real move is a scroll.
+    let touchStart: { x: number; y: number } | null = null;
+    const handleTouchStart = ({ touches }: TouchEvent) => {
+      touchStart = { x: touches[0].clientX, y: touches[0].clientY };
+    };
+    const handleTouchMove = (event: TouchEvent) => {
+      const { clientX, clientY } = event.touches[0];
+      // The gesture may have begun before this listened.
+      if (!touchStart) handleTouchStart(event);
+      else if (Math.hypot(clientX - touchStart.x, clientY - touchStart.y) > HOME_INTRO_TAP_SLOP_PX) unlock();
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (scrollKeys.has(event.key)) {
@@ -1900,11 +1909,13 @@ export function HeroSafariDemo({
     // wherever a wheel listener has been, also after it is gone.
     const visual = visualRef.current;
     visual?.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
     window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       visual?.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("keydown", handleKeyDown);
     };

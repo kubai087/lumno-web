@@ -316,10 +316,18 @@ function OverlayResult({
             }
           >
             {command ? String(result.title || '') : (
-              <HighlightedText
-                query={model.query}
-                text={String(result.title || '')}
-              />
+              <>
+                <HighlightedText
+                  query={model.query}
+                  text={String(result.title || '')}
+                />
+                <span aria-hidden="true" className="lumno-overlay-title-room">
+                  <HighlightedText
+                    query={model.query}
+                    text={String(result.title || '')}
+                  />
+                </span>
+              </>
             )}
           </span>
           {result.detail ? (

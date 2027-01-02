@@ -542,6 +542,30 @@ html.dark .hero-safari-dither {
         display: none;
       }
 
+      /* The title again at its active weight, unseen: it keeps that width, so the tag after it holds still when the row turns bold. */
+      .lumno-overlay-title-room {
+        display: block;
+        height: 0;
+        overflow: hidden;
+        font-weight: 600;
+        visibility: hidden;
+      }
+
+      /* The resting and the active button share one place and its width, so a long title keeps its room too. */
+      #_x_extension_onboarding_overlay_demo_2026_unique_ .lumno-overlay-result[data-has-action-tags="true"] .x-ov-suggestion-right {
+        display: inline-grid;
+        justify-items: end;
+      }
+
+      #_x_extension_onboarding_overlay_demo_2026_unique_ .lumno-overlay-result[data-has-action-tags="true"] :is(.x-ov-suggestion-action-tags, .x-ov-suggestion-visit-button) {
+        display: inline-flex;
+        grid-area: 1 / 1;
+      }
+
+      #_x_extension_onboarding_overlay_demo_2026_unique_ .lumno-overlay-result[data-has-action-tags="true"] :is(.x-ov-suggestion-action-tags, .x-ov-suggestion-visit-button)[data-visible="false"] {
+        visibility: hidden;
+      }
+
       .lumno-overlay-panel .x-ov-suggestion-source-tag[data-visible="true"] {
         display: inline-flex;
       }

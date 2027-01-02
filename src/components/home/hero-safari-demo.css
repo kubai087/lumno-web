@@ -1452,6 +1452,11 @@ html.dark .hero-safari-dither {
   animation: none;
 }
 
+/* Skipped before the demo hydrates, which is what removes the button. */
+html[data-home-intro-skip] .hero-intro-skip-hint {
+  display: none;
+}
+
 @keyframes hero-intro-skip-hint-enter {
   from {
     opacity: 0;

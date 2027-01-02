@@ -345,6 +345,13 @@ import LanguageHint from "../components/LanguageHint.astro";
         && document.documentElement.hasAttribute("data-home-intro-js")
         && !document.querySelector(".hero-safari-demo[data-intro-ready]")
       );
+      const HOME_INTRO_EARLY_GEOMETRY = [
+        "--hero-intro-target-left",
+        "--hero-intro-target-top",
+        "--hero-intro-art-top",
+        "--hero-intro-art-width",
+        "--hero-intro-art-height",
+      ];
       // Both are set below while the intro waits for the demo.
       let stopEarlySkip = () => {};
       let skipHomeIntroOnWheel = () => {};
@@ -354,6 +361,9 @@ import LanguageHint from "../components/LanguageHint.astro";
         document.documentElement.removeAttribute("data-home-intro-js");
         document.documentElement.setAttribute("data-home-intro-skip", "");
         document.documentElement.setAttribute("data-home-enter", "");
+        // The full-screen geometry (sizeArt, after the hero) would hold the demo below its card until hydration.
+        const visual = document.querySelector(".hero-safari-visual");
+        if (visual) HOME_INTRO_EARLY_GEOMETRY.forEach((name) => visual.style.removeProperty(name));
       };
       const liftStalledHomeIntro = () => {
         // Background tabs legitimately pause the intro; only intervene once the page is visible.
@@ -559,6 +569,8 @@ import LanguageHint from "../components/LanguageHint.astro";
           const sizeArt = () => {
             const demo = visual.closest(".hero-safari-demo");
             if (!demo || demo.dataset.introReady || demo.dataset.homeIntro !== "pending") return;
+            // Skipped meanwhile: the card stands in its frame.
+            if (!document.documentElement.hasAttribute("data-home-intro-js")) return;
             const rect = slot.getBoundingClientRect();
             // The layer sits in the card's box; this offset lifts it to the screen's top-left corner.
             visual.style.setProperty("--hero-intro-target-left", `${rect.left.toFixed(2)}px`);

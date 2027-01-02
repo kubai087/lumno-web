@@ -4,6 +4,10 @@
  * Scripts measure in the scene's own pixels (scene-runtime centerOf). Values
  * come from lumno-extension: newtab.css, shared/tokens.css, shared/tooltip.css,
  * shared/switch.css, and the measured 1440px render that NewTabMock also follows.
+ *
+ * The extension's frosted glass is a plain translucent fill here: nearly all of
+ * it stands on a plain page, where a blur shows nothing, and some thirty
+ * `backdrop-filter`s in one section hold up every frame of a scroll.
  */
 
 /* The extension's own inks and fills in each theme (newtab/styles/page.css). */
@@ -196,7 +200,7 @@
   transition: color 600ms ease;
 }
 
-/* ---------- Search entry: 56px tall, 26px radius, frosted white ---------- */
+/* ---------- Search entry: 56px tall, 26px radius ---------- */
 
 .nts-search {
   display: flex;
@@ -208,8 +212,6 @@
   border-radius: 26px;
   background: var(--nts-search-fill);
   box-shadow: 0 8px 20px rgba(var(--ui-shade), 0.01);
-  -webkit-backdrop-filter: blur(18px) saturate(1.65);
-  backdrop-filter: blur(18px) saturate(1.65);
   color: var(--ui-900);
   font-size: 16px;
   transition:
@@ -404,8 +406,6 @@ html.dark .nts-shortcut[data-dark-mark] .nts-shortcut__icon {
   border-radius: 16px;
   background: rgba(var(--ui-surface-rgb), 0.72);
   box-shadow: 0 8px 20px rgba(var(--ui-shade), 0.08);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
   transition:
     transform 170ms var(--nts-ease),
     background-color 170ms ease,
@@ -529,8 +529,6 @@ html.dark .nts-shortcut[data-dark-mark] .nts-shortcut__icon {
     0 18px 34px rgba(var(--ui-shade), 0.12),
     0 2px 4px rgba(var(--ui-shade), 0.05),
     inset 0 1px 0 rgba(var(--ui-gloss), 0.74);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  backdrop-filter: blur(18px) saturate(135%);
   opacity: 0;
   transform: translateY(-4px);
   transform-origin: top left;
@@ -649,13 +647,11 @@ html.dark .nts-shortcut[data-dark-mark] .nts-shortcut__icon {
   color: var(--ui-900);
 }
 
-/* Floating over a screen (mode switches): a frosted white pill. */
+/* Floating over a screen (mode switches): a white pill. */
 .nts-tabs--float {
   border-color: rgba(var(--ui-tint), 0.08);
   background: rgba(var(--ui-surface-rgb), 0.86);
   box-shadow: 0 10px 24px -12px rgba(var(--ui-shade), 0.3);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
 }
 
 .nts-tabs--float .nts-tabs__indicator {

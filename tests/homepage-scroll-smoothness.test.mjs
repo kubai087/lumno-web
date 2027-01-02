@@ -65,6 +65,13 @@ test("the wallpaper wall moves without restyling or repainting its cards", () =>
   assert.match(wall, /hero-parallax__row [^"]*will-change-transform/);
 });
 
+test("the new tab illustrations blur nothing behind them", () => {
+  const folder = "src/components/home/newtab";
+  for (const file of fs.readdirSync(path.join(root, folder), { recursive: true }).filter((name) => /\.(astro|css)$/.test(name))) {
+    assert.doesNotMatch(read(path.join(folder, file)), /backdrop-filter:/, file);
+  }
+});
+
 test("card paintings are decoded and dithered in a worker", () => {
   const painting = read("src/components/home/Painting.astro");
   assert.match(painting, /new Worker\(new URL\("\.\.\/\.\.\/scripts\/painting-worker\.ts", import\.meta\.url\)/);
